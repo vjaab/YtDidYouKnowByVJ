@@ -10,3 +10,49 @@
 [16:56:29] 🔍 Deduplication & classification: 471 → 20 candidates
 [16:56:29] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
 [16:56:29] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[21:57:12] === STARTING DAILY AI PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: HUGGINGFACE_HUB ===
+[21:57:12] 🔄 Sequential Topic Source: Active='HUGGINGFACE_HUB' (Rotation: github → medium → huggingface_hub)
+[21:57:12] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[21:57:12] STEP 1: Content Ecosystem Check -> Day: Sun, Slot: Slot A (Discovery), Category: AI & Tech Tools, Format: SPEEDRUN (Run 1/3)
+[21:57:12] STEP 2: Fetching articles (RSS + Trending Engine)...
+[21:57:35] 🔥 Trending Engine injected 202 high-signal articles (active_source='huggingface_hub', sources=['huggingface_hub', 'github', 'medium']).
+[21:57:36] 📈 vidIQ: Injected 8 high-signal topics.
+[21:58:31] ✅ Fetched 455 total articles (202 trending engine [huggingface_hub], 8 vidIQ, 180 research, 56 tools, 9 X.com).
+[21:58:31] 📚 Loaded 30 recent topics for deduplication
+[22:00:13] 🔍 Deduplication & classification: 455 → 20 candidates
+[22:00:13] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[22:02:12] ERROR: Script generation failed.
+[22:02:12] STEP 3 (Attempt 2/10): Gemini Searching & Generating Script...
+[22:04:47] Selected Headline: HF Trending Model: voice-isolator
+[22:04:47] Selected URL: https://huggingface.co/inworld/voice-isolator
+[22:04:47] Breaking Level: 8
+[22:04:47] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[22:04:52] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261128_220447.png
+[22:04:56] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261128_220452.png
+[22:04:56] STEP 4: Generating voiceover + word timestamps...
+[22:04:56] Selected Lip-Sync Template: assets/video/green_springboot.mp4 (from 41 options)
+[22:04:56] ⚠️ Script too long (95 words > 84). Asking for a tighter rewrite (shorten retry 1/2) before GPU work.
+[22:04:56] STEP 3 (Attempt 3/10): Gemini Searching & Generating Script...
+[22:05:28] Selected Headline: HF Trending Model: voice-isolator
+[22:05:28] Selected URL: https://huggingface.co/inworld/voice-isolator
+[22:05:28] Breaking Level: 9
+[22:05:28] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[22:05:32] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261128_220528.png
+[22:05:37] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261128_220532.png
+[22:05:37] STEP 4: Generating voiceover + word timestamps...
+[22:05:37] Selected Lip-Sync Template: assets/video/green_springboot.mp4 (from 41 options)
+[22:05:37] ⚠️ Script too long (87 words > 84). Asking for a tighter rewrite (shorten retry 2/2) before GPU work.
+[22:05:37] STEP 3 (Attempt 4/10): Gemini Searching & Generating Script...
+[22:06:50] ERROR: Script generation failed.
+[22:06:50] STEP 3 (Attempt 5/10): Gemini Searching & Generating Script...
+[22:07:21] Selected Headline: HF Trending Dataset: simready-assets
+[22:07:21] Selected URL: https://huggingface.co/datasets/nvidia/simready-assets
+[22:07:21] Breaking Level: 9
+[22:07:21] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[22:07:25] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261128_220721.png
+[22:07:29] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261128_220725.png
+[22:07:29] STEP 4: Generating voiceover + word timestamps...
+[22:07:29] Selected Lip-Sync Template: assets/video/green_springboot.mp4 (from 41 options)
+[22:17:37] ❌ Kaggle Handover failed: [job_error] Kaggle job 'vijayakumarj/ytdidyouknowbyvj-gpu-worker' reported an error after 10 min.
+[22:17:37] 🔄 Kaggle GPU unavailable. Falling back to cloud TTS (ElevenLabs/Edge)...
+[22:17:37] ⚠️ Lip-sync will be SKIPPED for this video (requires GPU).
