@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Unveils Claude Duet: Personal AI Agent",
     "10 AWS Mistakes to Avoid in Production",
     "AI Agent Disk Bloat: Main Sessions vs Subagents",
     "Why Decision Models Outperform LLMs in Logic",
@@ -99,10 +98,10 @@
     "Demystifying 67 Tokens a Second on Million-Token Prompts",
     "Diagnosing RAG Architecture Failures",
     "What Do You Know That ChatGPT Doesn't? The Dev Shift",
-    "7 Claude Prompt Habits to Unlearn (Anthropic Guide)"
+    "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
+    "Anthropic Claude's Riemann Proof Breakdown"
   ],
   "used_keywords": [
-    "relativity",
     "time",
     "satellites",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Unveils Claude Duet: Personal AI Agent",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-06T08:42:28.021775+00:00"
-    },
     {
       "title": "10 AWS Mistakes to Avoid in Production",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-11-28T20:01:05.723525+00:00"
+    },
+    {
+      "title": "Anthropic Claude's Riemann Proof Breakdown",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-11-28T21:08:57.779714+00:00"
     }
   ]
 }
