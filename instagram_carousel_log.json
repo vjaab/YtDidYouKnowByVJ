@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "10 AWS Mistakes to Avoid in Production",
     "AI Agent Disk Bloat: Main Sessions vs Subagents",
     "Why Decision Models Outperform LLMs in Logic",
     "Claude Code Email Leak: User-Agent Header Vulnerability",
@@ -99,10 +98,10 @@
     "Diagnosing RAG Architecture Failures",
     "What Do You Know That ChatGPT Doesn't? The Dev Shift",
     "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
-    "Anthropic Claude's Riemann Proof Breakdown"
+    "Anthropic Claude's Riemann Proof Breakdown",
+    "LangGraph: Planning & Execution Separation"
   ],
   "used_keywords": [
-    "time",
     "satellites",
     "did you know",
     "AI Voice Cloning",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "10 AWS Mistakes to Avoid in Production",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-06T14:36:00.381979+00:00"
-    },
     {
       "title": "AI Agent Disk Bloat: Main Sessions vs Subagents",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-11-28T21:08:57.779714+00:00"
+    },
+    {
+      "title": "LangGraph: Planning & Execution Separation",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-11-29T12:53:02.639178+00:00"
     }
   ]
 }

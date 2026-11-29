@@ -1,0 +1,198 @@
+{
+  "headline": "LangGraph: Planning & Execution Separation",
+  "summary": "New agent frameworks decouple reasoning from action, introducing explicit planning nodes, structured execution graphs, and serializable state checkpoints. This enables controllable, debuggable multi-step agents for production workloads.",
+  "source": "Medium - machine-learning",
+  "source_url": "",
+  "date": "29 Nov 2026",
+  "category": "AI_ML",
+  "topic_type": "framework_update",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "LANGCHAIN / LANGGRAPH / AGENT FRAMEWORKS UPDATE",
+      "title": "Separate Planning from Execution for Reliable AI Agents",
+      "subtitle": "New architecture patterns enable agents to plan, then act with precision.",
+      "body": "Discover how decoupling reasoning from action creates more controllable, debuggable AI agents for complex tasks.",
+      "deep_dive": "Traditional agents fuse reasoning and tool use in a single prompt loop, making mid-task inspection and error recovery difficult. Modern frameworks like LangGraph introduce a graph-based state machine where a planner node decomposes goals into discrete steps, an executor node runs tools per step, and a shared state store persists context. This separation mirrors how human experts solve problems: think first, then act, with checkpoints along the way.",
+      "key_fact": "Planning and execution separation reduces cascading errors in multi-step tasks.",
+      "why_it_matters": "Engineers gain clearer observability and intervention points in agent workflows."
+    },
+    {
+      "slide_number": 2,
+      "role": "whats_new",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT'S NEW",
+      "title": "New Primitives for Agent State and Control",
+      "body": "Frameworks now offer explicit planning nodes, execution graphs, and state checkpoints.",
+      "before_title": "Previous Approach",
+      "before_items": [
+        "Monolithic agent loops",
+        "Implicit state in message history",
+        "Hard to inspect mid-task"
+      ],
+      "after_title": "New Capabilities",
+      "after_items": [
+        "Explicit planning phase",
+        "Structured execution graphs",
+        "Serializable state snapshots"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_graph",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "GRAPH ARCHITECTURE",
+      "title": "Agent Loop as a State Machine",
+      "body": "Planner proposes steps, executor runs tools, state updates, repeat until goal.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Planner",
+            "sub": "Decomposes goal into steps"
+          },
+          {
+            "name": "Executor",
+            "sub": "Runs tools for each step"
+          },
+          {
+            "name": "State Store",
+            "sub": "Tracks progress and context"
+          },
+          {
+            "name": "Evaluator",
+            "sub": "Checks completion and quality"
+          }
+        ],
+        "connections": [
+          {
+            "label": "plan"
+          },
+          {
+            "label": "execute"
+          },
+          {
+            "label": "update"
+          },
+          {
+            "label": "evaluate"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 4,
+      "role": "capability_breakdown",
+      "layout_type": "side_by_side",
+      "eyebrow": "CAPABILITY UPGRADE",
+      "title": "From Implicit to Explicit Control",
+      "body": "Old patterns hid reasoning in prompts; new patterns expose it as inspectable structure.",
+      "left_title": "Implicit Patterns (Before)",
+      "left_items": [
+        "Reasoning buried in LLM context",
+        "No mid-task visibility",
+        "Retry logic entangled with logic"
+      ],
+      "right_title": "Explicit Patterns (Now)",
+      "right_items": [
+        "Planning as separate graph node",
+        "State checkpoints at each step",
+        "Independent retry and fallback policies"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "role": "migration_comparison",
+      "layout_type": "before_after",
+      "eyebrow": "MIGRATION GUIDE",
+      "title": "Refactoring to the New Agent Paradigm",
+      "body": "Migrate by extracting planning logic into a dedicated node and wiring state explicitly.",
+      "before_title": "Legacy Agent Code",
+      "before_items": [
+        "Single prompt with all instructions",
+        "Tools called inline in chain",
+        "Memory as conversation buffer"
+      ],
+      "after_title": "Structured Agent Graph",
+      "after_items": [
+        "Planner node outputs step list",
+        "Executor node runs per step",
+        "State node persists context"
+      ]
+    },
+    {
+      "slide_number": 6,
+      "role": "upgrade_checklist",
+      "layout_type": "checklist",
+      "eyebrow": "UPGRADE STEPS",
+      "title": "Checklist for Production-Ready Migration",
+      "body": "Follow these steps to adopt the new agent architecture safely.",
+      "items": [
+        "Add explicit planning node to graph",
+        "Define state schema for checkpoints",
+        "Implement evaluator for step validation",
+        "Configure retry policies per node",
+        "Add observability hooks for each phase",
+        "Test with complex multi-step tasks"
+      ]
+    },
+    {
+      "slide_number": 7,
+      "role": "takeaway",
+      "layout_type": "takeaway",
+      "eyebrow": "KEY TAKEAWAY",
+      "title": "Build Agents You Can Trust and Debug",
+      "body": "Separate planning from execution to gain control, visibility, and reliability in AI agents.",
+      "takeaways": [
+        "Adopt graph-based agent architectures",
+        "Use explicit state checkpoints for debugging",
+        "Leverage framework primitives for planning and execution"
+      ],
+      "cta": "Follow @vijayakumarj_ai for daily AI engineering insights"
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "framework_update",
+    "domain": "ai_ml",
+    "primary_entity": "LangChain / LangGraph / Agent Frameworks",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What architecture enables planning and execution separation?",
+      "How do you implement task decomposition and tool use?",
+      "What are the key patterns for agent memory and state management?",
+      "How do you evaluate and debug agent trajectories?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Framework & Agent SDK Release",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Building a Task-Oriented AI Agent With Planning and Execution",
+    "hook": "Did You Know About This New Breakthrough? \ud83d\ude80",
+    "headline": "Building a Task-Oriented AI Agent With Planning and Executio",
+    "fact_summary": "Continue reading on Medium \u00bb",
+    "source": "Medium - machine-learning",
+    "news_source_url": "https://medium.com/@hujaifa0699/building-a-task-oriented-ai-agent-with-planning-and-execution-14b7671d9196?source=rss------machine_learning-5",
+    "keywords": [
+      "did you know",
+      "tech trending",
+      "building",
+      "task",
+      "oriented",
+      "agent",
+      "with"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
