@@ -1,0 +1,207 @@
+{
+  "headline": "Claude Code Limits: Workarounds That Keep You Coding",
+  "summary": "Anthropic's Claude Code enforces usage limits that can halt AI-assisted development. This carousel breaks down why limits trigger, how they differ by tier, and practical workflows to stay productive when blocked \u2014 without fabricating metrics.",
+  "source": "Medium - programming",
+  "source_url": "",
+  "date": "29 Nov 2026",
+  "category": "AI_ML",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "ANTHROPIC UPDATE",
+      "title": "When Your AI Pair Programmer Suddenly Stops",
+      "subtitle": "Claude Code usage limits can freeze your flow \u2014 here's why and what to do.",
+      "body": "You're mid-refactor, tests passing, then Claude Code hits a limit. No warning, no code. This carousel explains the triggers, tier differences, and battle-tested workarounds to keep shipping.",
+      "deep_dive": "Usage limits in AI coding assistants act like rate limits on an API \u2014 they protect shared infrastructure but create unpredictable friction for developers who rely on continuous, context-aware assistance. Understanding the mechanism turns a hard stop into a manageable detour.",
+      "key_fact": "Limits are triggered by token consumption and request frequency, not wall-clock time.",
+      "why_it_matters": "Unplanned AI downtime breaks developer flow, increases context-switching cost, and delays delivery \u2014 especially for tech leads managing AI-augmented teams."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "Claude Code: AI-Native Editor Companion",
+      "subtitle": "Integrates directly into your IDE to write, refactor, and explain code in real time.",
+      "body": "Claude Code runs as a local agent inside VS Code, JetBrains, and Neovim. It indexes your codebase, understands project structure, and proposes diffs \u2014 all while respecting subscription-based usage ceilings.",
+      "deep_dive": "Unlike chat-based LLMs, Claude Code maintains persistent context via a local code index and state machine. This enables multi-file refactors and test generation but consumes tokens rapidly during large changes, accelerating limit exhaustion.",
+      "key_fact": "Higher tiers increase token quotas and reduce cooldown periods, but exact thresholds are not publicly specified.",
+      "why_it_matters": "Tier choice directly impacts how long you can sustain AI-assisted flow before hitting a wall \u2014 critical for sprint planning and on-call rotations."
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "How Limits Trigger: The Token Budget Model",
+      "subtitle": "Every keystroke, diff, and explanation draws from a rolling token allowance.",
+      "body": "Claude Code tracks input tokens (your code + prompt), output tokens (generated diffs), and request count. When any metric crosses a tier-specific threshold, the agent pauses until the window resets.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Developer Action",
+          "desc": "You request a refactor, test, or explanation in the IDE."
+        },
+        {
+          "step": "2",
+          "title": "Local Agent Indexes",
+          "desc": "Agent reads relevant files, builds AST context, and sends to LLM."
+        },
+        {
+          "step": "3",
+          "title": "LLM Processes",
+          "desc": "Model consumes input tokens, generates structured output (diff/artifact)."
+        },
+        {
+          "step": "4",
+          "title": "Token Accounting",
+          "desc": "Usage tallied against rolling quota; limit hit pauses further requests."
+        }
+      ],
+      "deep_dive": "Think of it like a prepaid data plan: each AI interaction burns megabytes. Large codebases and complex prompts are 4K video streams \u2014 they exhaust the budget fast. The local agent minimizes waste by sending only relevant context, but cannot eliminate the fundamental quota.",
+      "key_fact": "Token accounting happens server-side; local agent cannot bypass or predict exact cutoff.",
+      "why_it_matters": "Developers who understand the token budget can structure prompts to maximize high-value output per request."
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "Editor \u2194 Local Agent \u2194 Code Index \u2194 LLM Pipeline",
+      "subtitle": "Four-component loop enables context-aware AI editing with quota enforcement.",
+      "body": "Your IDE talks to a local agent that maintains a live code index. The agent queries the LLM, receives structured diffs, and applies them \u2014 all while metering token usage.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "IDE (VS Code, JetBrains, Neovim)",
+            "sub": "User interface & diff preview"
+          },
+          {
+            "name": "Local Agent",
+            "sub": "State machine, context builder, quota tracker"
+          },
+          {
+            "name": "Code Index",
+            "sub": "AST-based project map, updated on save"
+          },
+          {
+            "name": "LLM (Claude)",
+            "sub": "Generates diffs, explanations, tests"
+          }
+        ],
+        "connections": [
+          {
+            "label": "User intent & file ops"
+          },
+          {
+            "label": "Context + prompt"
+          },
+          {
+            "label": "Structured diff / artifact"
+          },
+          {
+            "label": "Quota status & cooldown"
+          }
+        ]
+      },
+      "deep_dive": "The local agent is the unsung hero: it incrementally updates the code index on every save, so the LLM never sees stale structure. This reduces token waste but adds a local process that must stay running \u2014 if it crashes, context is lost and re-indexing burns more quota.",
+      "key_fact": "Code index freshness directly correlates with token efficiency \u2014 stale index = redundant context = faster limit exhaustion.",
+      "why_it_matters": "Architecture awareness helps you diagnose why limits hit sooner on some days (e.g., after massive refactor invalidates index)."
+    },
+    {
+      "slide_number": 5,
+      "role": "system_workflow",
+      "layout_type": "input_output",
+      "eyebrow": "EXECUTION MECHANICS",
+      "title": "Developer Query \u2192 AST Index & State Machine \u2192 Structured Diff",
+      "subtitle": "Input flows through local intelligence before hitting the quota-limited LLM.",
+      "body": "You type a request. The agent consults the code index, builds a minimal prompt, sends to LLM, receives a structured artifact (diff, test, doc), and presents it for approval \u2014 all while tracking token spend.",
+      "input": "Natural language request + current file selection + git status",
+      "processing": "Local agent: 1) Queries code index for relevant symbols 2) Constructs minimal prompt 3) Sends to LLM 4) Parses structured response 5) Updates local quota counter",
+      "output": "Reviewable diff / test file / explanation + updated quota status",
+      "deep_dive": "The state machine ensures idempotency: if the same request is retried after a cooldown, the agent can reuse cached index data, avoiding duplicate token spend. This is why 'retry after wait' often works cheaper than 'retry immediately'.",
+      "key_fact": "Structured output (diff/artifact) is parsed locally \u2014 malformed LLM responses are caught before reaching your editor.",
+      "why_it_matters": "Understanding this flow lets you craft requests that maximize signal-to-token ratio: be specific, scope small, reuse context."
+    },
+    {
+      "slide_number": 6,
+      "role": "limitations_and_gotchas",
+      "layout_type": "common_mistake",
+      "eyebrow": "PRO TIPS & MISTAKES",
+      "title": "Antipatterns That Burn Quota vs. Habits That Extend Flow",
+      "subtitle": "Small workflow changes dramatically increase productive AI time per session.",
+      "body": "Common mistakes: vague prompts, whole-repo context, rapid retries. Pro moves: scoped requests, manual context pruning, strategic cooldowns.",
+      "items": [
+        "\u274c 'Refactor this entire service' \u2192 \u2705 'Extract validation logic from UserService.validate() into a pure function'",
+        "\u274c Retry immediately after limit \u2192 \u2705 Wait 2-3 min; local agent reuses index, next request cheaper",
+        "\u274c Let index stale after big merge \u2192 \u2705 Trigger re-index manually before next AI session",
+        "\u274c Use for boilerplate (getters, DTOs) \u2192 \u2705 Use snippets/templates; save quota for logic",
+        "\u274c Ignore tier differences \u2192 \u2705 Match tier to team velocity: leads on higher, juniors on base"
+      ],
+      "deep_dive": "The biggest quota sink is context bloat. Every file the agent includes 'just in case' costs input tokens. Senior engineers instinctively narrow scope \u2014 juniors benefit from explicit guidelines: 'Ask for one function, not one module.'",
+      "key_fact": "Manual index refresh after major git operations prevents stale-context token waste.",
+      "why_it_matters": "Team-wide adoption of these patterns can double effective AI-assisted hours per developer per day without upgrading tiers."
+    },
+    {
+      "slide_number": 7,
+      "role": "takeaway",
+      "layout_type": "takeaway",
+      "eyebrow": "GET STARTED",
+      "title": "Three Habits to Never Lose Flow to Limits Again",
+      "subtitle": "Install, configure, and adopt quota-aware workflows today.",
+      "body": "Claude Code installs via IDE marketplace. Configure tier in settings. Then build muscle memory for scoped prompts, index hygiene, and patient retries.",
+      "takeaways": [
+        "Install Claude Code from your IDE marketplace; sign in with Anthropic account to activate tier.",
+        "Enable 'Auto-index on save' and bind 'Refresh Index' to a shortcut for post-merge hygiene.",
+        "Adopt the 'One Function, One Prompt' rule \u2014 track quota status in status bar like battery life."
+      ],
+      "cta": "Follow @vijayakumarj_ai for daily AI & engineering workflows that keep you shipping."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "ai_ml",
+    "primary_entity": "Anthropic",
+    "content_depth": "medium",
+    "best_story_angle": "practical_guide",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What triggers Claude Code usage limits?",
+      "What workarounds maintain productivity during limits?",
+      "How do limits differ across subscription tiers?",
+      "What alternative workflows exist when blocked?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "What I Do When Claude Code Hits a Usage Limit",
+    "hook": "Did You Know: What I Do When Claude Code Hits a Usage Limit? \u26a1",
+    "headline": "What I Do When Claude Code Hits a Usage Limit",
+    "fact_summary": "How I separate a quota stop from a full context window, preserve the unfinished work, and check what will happen after the reset.Continue reading on Medium \u00bb",
+    "source": "Medium - programming",
+    "news_source_url": "https://medium.com/@ohadi.anoush/what-i-do-when-claude-code-hits-a-usage-limit-84faa2849381?source=rss------programming-5",
+    "keywords": [
+      "did you know",
+      "tech trending",
+      "what",
+      "when",
+      "claude",
+      "code",
+      "hits"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}

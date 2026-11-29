@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Decision Models Outperform LLMs in Logic",
     "Claude Code Email Leak: User-Agent Header Vulnerability",
     "Why AI Images Look Flat: The 15-Part Prompt Formula",
     "Anthropic Cuts 80% of Claude Code Prompt",
@@ -99,10 +98,10 @@
     "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
     "Anthropic Claude's Riemann Proof Breakdown",
     "LangGraph: Planning & Execution Separation",
-    "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged"
+    "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
+    "Claude Code Limits: Workarounds That Keep You Coding"
   ],
   "used_keywords": [
-    "did you know",
     "AI Voice Cloning",
     "Speech Synthesis",
     "Digital Twin",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Decision Models Outperform LLMs in Logic",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-06T20:20:07.304325+00:00"
-    },
     {
       "title": "Claude Code Email Leak: User-Agent Header Vulnerability",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-11-29T13:21:49.087351+00:00"
+    },
+    {
+      "title": "Claude Code Limits: Workarounds That Keep You Coding",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-11-29T14:32:31.774269+00:00"
     }
   ]
 }
