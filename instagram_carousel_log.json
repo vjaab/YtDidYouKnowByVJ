@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Agent Disk Bloat: Main Sessions vs Subagents",
     "Why Decision Models Outperform LLMs in Logic",
     "Claude Code Email Leak: User-Agent Header Vulnerability",
     "Why AI Images Look Flat: The 15-Part Prompt Formula",
@@ -99,10 +98,10 @@
     "What Do You Know That ChatGPT Doesn't? The Dev Shift",
     "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
     "Anthropic Claude's Riemann Proof Breakdown",
-    "LangGraph: Planning & Execution Separation"
+    "LangGraph: Planning & Execution Separation",
+    "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged"
   ],
   "used_keywords": [
-    "satellites",
     "did you know",
     "AI Voice Cloning",
     "Speech Synthesis",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Agent Disk Bloat: Main Sessions vs Subagents",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-06T18:12:17.678556+00:00"
-    },
     {
       "title": "Why Decision Models Outperform LLMs in Logic",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-11-29T12:53:02.639178+00:00"
+    },
+    {
+      "title": "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-11-29T13:21:49.087351+00:00"
     }
   ]
 }
