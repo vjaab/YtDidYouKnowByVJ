@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Claude Code Email Leak: User-Agent Header Vulnerability",
     "Why AI Images Look Flat: The 15-Part Prompt Formula",
     "Anthropic Cuts 80% of Claude Code Prompt",
     "Neo-Localist: Inside Bias-Only Hand-Written Networks",
@@ -99,10 +98,10 @@
     "Anthropic Claude's Riemann Proof Breakdown",
     "LangGraph: Planning & Execution Separation",
     "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
-    "Claude Code Limits: Workarounds That Keep You Coding"
+    "Claude Code Limits: Workarounds That Keep You Coding",
+    "Anthropic Claude AI Accused of Research Sabotage"
   ],
   "used_keywords": [
-    "AI Voice Cloning",
     "Speech Synthesis",
     "Digital Twin",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Claude Code Email Leak: User-Agent Header Vulnerability",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-06T21:07:50.821061+00:00"
-    },
     {
       "title": "Why AI Images Look Flat: The 15-Part Prompt Formula",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-11-29T14:32:31.774269+00:00"
+    },
+    {
+      "title": "Anthropic Claude AI Accused of Research Sabotage",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-11-29T19:44:06.605142+00:00"
     }
   ]
 }
