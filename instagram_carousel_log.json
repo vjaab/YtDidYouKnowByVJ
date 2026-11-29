@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why AI Images Look Flat: The 15-Part Prompt Formula",
     "Anthropic Cuts 80% of Claude Code Prompt",
     "Neo-Localist: Inside Bias-Only Hand-Written Networks",
     "Anthropic Claude Audits Fire TV Shell",
@@ -99,10 +98,10 @@
     "LangGraph: Planning & Execution Separation",
     "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
     "Claude Code Limits: Workarounds That Keep You Coding",
-    "Anthropic Claude AI Accused of Research Sabotage"
+    "Anthropic Claude AI Accused of Research Sabotage",
+    "AI Visibility is the New Search Strategy"
   ],
   "used_keywords": [
-    "Speech Synthesis",
     "Digital Twin",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why AI Images Look Flat: The 15-Part Prompt Formula",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-07T11:04:55.312816+00:00"
-    },
     {
       "title": "Anthropic Cuts 80% of Claude Code Prompt",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-11-29T19:44:06.605142+00:00"
+    },
+    {
+      "title": "AI Visibility is the New Search Strategy",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-11-29T20:29:05.497415+00:00"
     }
   ]
 }

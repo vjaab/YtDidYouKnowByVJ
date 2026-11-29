@@ -1,0 +1,141 @@
+{
+  "headline": "AI Visibility is the New Search Strategy",
+  "summary": "Generative AI engines are replacing traditional keyword search with contextual retrieval. Engineering teams must adapt publishing and documentation pipelines to ensure their technical content is discovered by LLMs.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "29 Nov 2026",
+  "category": "AI_ML",
+  "topic_type": "industry_trend",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "headline_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "INDUSTRY ANALYSIS",
+      "title": "Traditional SEO is Dying in the Age of AI",
+      "subtitle": "How generative engines and search algorithms are changing content discovery forever.",
+      "body": "Users no longer browse blue links. They ask AI agents for direct answers, shifting power from web page rankings to generative retrieval.",
+      "deep_dive": "As large language models power modern search interfaces, the rules of digital visibility are completely rewritten. Content must now satisfy AI reasoning engines rather than simple keyword indexers.",
+      "key_fact": "AI search engines synthesize answers instead of listing links.",
+      "why_it_matters": "Tech brands invisible to LLMs will disappear from user discovery."
+    },
+    {
+      "slide_number": 2,
+      "role": "market_context",
+      "layout_type": "what_happened",
+      "eyebrow": "WHY NOW",
+      "title": "The Shift from Keywords to Contextual Synthesis",
+      "subtitle": "Why old optimization tactics fail in modern LLM environments.",
+      "body": "Keywords matter less when models evaluate semantic meaning, chunked context, and vector embeddings to answer complex technical questions.",
+      "deep_dive": "Traditional search relied on matching exact keywords. Generative engines read whole documents, summarize codebases, and synthesize direct recommendations, making rigid SEO strategies obsolete.",
+      "key_fact": "Semantic relevance replaces exact keyword matching.",
+      "why_it_matters": "Engineering blogs must shift focus to deep conceptual clarity."
+    },
+    {
+      "slide_number": 3,
+      "role": "technology_backbone",
+      "layout_type": "process_flow",
+      "eyebrow": "TECH DRIVER",
+      "title": "How RAG and Vector Indexes Index the Web",
+      "subtitle": "The retrieval mechanisms powering AI-driven discovery.",
+      "body": "AI tools crawl, chunk, and embed technical documentation into vector databases, retrieving precise paragraphs rather than full web pages.",
+      "deep_dive": "Retrieval-Augmented Generation breaks documentation into logical segments, converts them into high-dimensional vectors, and pulls the exact snippets needed to construct a precise developer answer.",
+      "key_fact": "Documentation is now consumed as fragmented vector embeddings.",
+      "why_it_matters": "Every single page must stand alone with clear technical context."
+    },
+    {
+      "slide_number": 4,
+      "role": "ecosystem_impact",
+      "layout_type": "side_by_side",
+      "eyebrow": "MARKET IMPACT",
+      "title": "Old Ranking Rules vs. New AI Visibility",
+      "subtitle": "Comparing legacy web search dynamics with generative discovery.",
+      "body": "Traffic acquisition has transformed from gaming keyword density to earning authoritative citations within LLM context windows.",
+      "left_title": "Legacy SEO",
+      "left_items": [
+        "Keyword stuffing & meta tags",
+        "Chasing backlink volume",
+        "Optimizing for click-through rates",
+        "Page-level ranking focus"
+      ],
+      "right_title": "AI Search Reality",
+      "right_items": [
+        "Semantic clarity & structure",
+        "Authoritative developer guides",
+        "Direct synthesis in chat outputs",
+        "Chunk-level vector relevance"
+      ],
+      "key_fact": "Citations inside AI responses are the new top ranking.",
+      "why_it_matters": "Teams must redesign content for machine readability."
+    },
+    {
+      "slide_number": 5,
+      "role": "developer_implications",
+      "layout_type": "real_world_scenario",
+      "eyebrow": "WHAT IT MEANS FOR DEVS",
+      "title": "Optimizing Technical Docs for AI Agents",
+      "subtitle": "Actionable publishing strategies for modern engineering teams.",
+      "body": "Structure your technical documentation with clean hierarchies, explicit code descriptions, and modular explanations that RAG pipelines can easily digest.",
+      "deep_dive": "When building technical docs, write for both human developers and autonomous AI agents. Clear headings, concise summaries, and unambiguous architecture descriptions maximize vector retrieval accuracy.",
+      "key_fact": "Modular documentation improves AI citation frequency.",
+      "why_it_matters": "Better AI visibility drives developer adoption and brand trust."
+    },
+    {
+      "slide_number": 6,
+      "role": "takeaway",
+      "layout_type": "takeaway",
+      "eyebrow": "THE BIG PICTURE",
+      "title": "Adapt Your Publishing Pipeline Today",
+      "subtitle": "Master AI visibility to stay ahead in the next era of tech discovery.",
+      "body": "The future belongs to brands whose technical knowledge is effortlessly understood and referenced by generative engines.",
+      "takeaways": [
+        "Treat AI agents as your primary technical audience.",
+        "Restructure documentation for optimal RAG chunking.",
+        "Focus on deep semantic clarity over keyword tricks."
+      ],
+      "cta": "Follow @vijayakumarj_ai for daily AI and engineering strategy updates."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "industry_trend",
+    "domain": "ai_ml",
+    "primary_entity": "Generative Engines & Search Algorithms",
+    "content_depth": "moderate",
+    "best_story_angle": "practical_guide",
+    "audience": [
+      "software_engineers",
+      "ai_engineers",
+      "tech_leads"
+    ],
+    "key_questions": [
+      "How are LLM-based search engines indexing and referencing content differently than traditional SEO?",
+      "What structural data and retrieval strategies make technical documentation AI-visible?",
+      "How does RAG behavior impact brand and documentation discoverability in AI tools?",
+      "What should engineering teams change in their publishing pipelines to adapt?"
+    ],
+    "recommended_slide_count": 6
+  },
+  "_archetype": "AI Industry Strategy & Market Shift",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Warum KI-Sichtbarkeit zur Suchstrategie geh\u00f6rt",
+    "hook": "Did You Know: Warum KI-Sichtbarkeit zur Suchstrategie geh\u00f6rt? \u26a1",
+    "headline": "Warum KI-Sichtbarkeit zur Suchstrategie geh\u00f6rt",
+    "fact_summary": "Wer heute einen Dienstleister, eine Maschine oder eine Software sucht, tippt die Frage immer seltener nur in Google. Ein wachsender Teil&#x2026;Continue reading on Medium \u00bb",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@tobias.clement/warum-ki-sichtbarkeit-zur-suchstrategie-geh%C3%B6rt-6c25c73c5c61?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "did you know",
+      "tech trending",
+      "warum",
+      "sichtbarkeit",
+      "suchstrategie"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
