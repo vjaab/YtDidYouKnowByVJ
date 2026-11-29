@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Cuts 80% of Claude Code Prompt",
     "Neo-Localist: Inside Bias-Only Hand-Written Networks",
     "Anthropic Claude Audits Fire TV Shell",
     "AI Agents: Autonomy's Double-Edged Sword",
@@ -99,10 +98,10 @@
     "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
     "Claude Code Limits: Workarounds That Keep You Coding",
     "Anthropic Claude AI Accused of Research Sabotage",
-    "AI Visibility is the New Search Strategy"
+    "AI Visibility is the New Search Strategy",
+    "New GitHub Project Traction"
   ],
   "used_keywords": [
-    "Digital Twin",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Cuts 80% of Claude Code Prompt",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-07T11:55:40.240516+00:00"
-    },
     {
       "title": "Neo-Localist: Inside Bias-Only Hand-Written Networks",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-11-29T20:29:05.497415+00:00"
+    },
+    {
+      "title": "New GitHub Project Traction",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-11-29T21:25:48.121264+00:00"
     }
   ]
 }
