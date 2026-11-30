@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Neo-Localist: Inside Bias-Only Hand-Written Networks",
     "Anthropic Claude Audits Fire TV Shell",
     "AI Agents: Autonomy's Double-Edged Sword",
     "DeepSeek V4.1 Flash: 12GB GPU Breakthrough",
@@ -99,10 +98,10 @@
     "Claude Code Limits: Workarounds That Keep You Coding",
     "Anthropic Claude AI Accused of Research Sabotage",
     "AI Visibility is the New Search Strategy",
-    "New GitHub Project Traction"
+    "New GitHub Project Traction",
+    "Open-Source LLMs Challenge Big AI Giants"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Neo-Localist: Inside Bias-Only Hand-Written Networks",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-07T17:48:16.224301+00:00"
-    },
     {
       "title": "Anthropic Claude Audits Fire TV Shell",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-11-29T21:25:48.121264+00:00"
+    },
+    {
+      "title": "Open-Source LLMs Challenge Big AI Giants",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-11-30T19:43:38.348861+00:00"
     }
   ]
 }
