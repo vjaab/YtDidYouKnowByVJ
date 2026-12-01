@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Agents: Autonomy's Double-Edged Sword",
     "DeepSeek V4.1 Flash: 12GB GPU Breakthrough",
     "5 Free Local LLM Tools for Developers",
     "AI Agents Write Their Own Memory Notes",
@@ -99,10 +98,10 @@
     "AI Visibility is the New Search Strategy",
     "New GitHub Project Traction",
     "Open-Source LLMs Challenge Big AI Giants",
-    "Run Free AI Tools Locally on Your Own Computer"
+    "Run Free AI Tools Locally on Your Own Computer",
+    "Why GitHub Copilot Bills Surged While AI Got Cheaper"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Agents: Autonomy's Double-Edged Sword",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-08T11:00:11.801466+00:00"
-    },
     {
       "title": "DeepSeek V4.1 Flash: 12GB GPU Breakthrough",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-01T04:32:57.743868+00:00"
+    },
+    {
+      "title": "Why GitHub Copilot Bills Surged While AI Got Cheaper",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-01T04:49:43.184726+00:00"
     }
   ]
 }
