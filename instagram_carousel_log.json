@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "DeepSeek V4.1 Flash: 12GB GPU Breakthrough",
     "5 Free Local LLM Tools for Developers",
     "AI Agents Write Their Own Memory Notes",
     "Anthropic's IPO Hints at Claude's Usage Limits",
@@ -99,10 +98,10 @@
     "New GitHub Project Traction",
     "Open-Source LLMs Challenge Big AI Giants",
     "Run Free AI Tools Locally on Your Own Computer",
-    "Why GitHub Copilot Bills Surged While AI Got Cheaper"
+    "Why GitHub Copilot Bills Surged While AI Got Cheaper",
+    "The Most Underrated AI Skill for 2027 Is Evals"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "DeepSeek V4.1 Flash: 12GB GPU Breakthrough",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-08T11:18:49.342133+00:00"
-    },
     {
       "title": "5 Free Local LLM Tools for Developers",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-01T04:49:43.184726+00:00"
+    },
+    {
+      "title": "The Most Underrated AI Skill for 2027 Is Evals",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-01T18:12:56.078466+00:00"
     }
   ]
 }

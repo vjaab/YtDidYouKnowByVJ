@@ -1,0 +1,141 @@
+{
+  "headline": "The Most Underrated AI Skill for 2027 Is Evals",
+  "summary": "Prompt engineering is rapidly plateauing as modern foundation models grow increasingly capable at interpreting vague instructions. For software engineers and tech leads, long-term competitive advantage now relies entirely on building robust, automated evaluation pipelines to verify production AI reliability.",
+  "source": "Medium - machine-learning",
+  "source_url": "",
+  "date": "01 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "industry_trend",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "headline_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "INDUSTRY ANALYSIS",
+      "title": "Why Prompting Is Plateauing",
+      "subtitle": "The shift from guessing words to engineering systematic verification systems.",
+      "body": "As foundational models get smarter, crafting the magic sentence matters less. Building systematic evaluation frameworks is the new core engineering skill.",
+      "deep_dive": "Prompt tweaking is a guessing game that fails at enterprise scale. True engineering rigor requires systematic testing pipelines.",
+      "key_fact": "Prompting skill yields diminishing returns as models improve.",
+      "why_it_matters": "Teams must pivot from prompt tuning to systematic validation."
+    },
+    {
+      "slide_number": 2,
+      "role": "market_context",
+      "layout_type": "what_happened",
+      "eyebrow": "WHY NOW",
+      "title": "The Illusion of Reliability",
+      "subtitle": "Passing a casual prompt test does not mean production readiness.",
+      "body": "A prompt that works on three test cases can fail catastrophically in production. Without structured evals, engineers are flying blind.",
+      "deep_dive": "Enterprise AI adoption stalls not from weak models, but from unpredictable behavior under edge-case user inputs.",
+      "key_fact": "Ad-hoc testing cannot catch complex runtime hallucinations.",
+      "why_it_matters": "Production scale demands predictable, measurable outputs."
+    },
+    {
+      "slide_number": 3,
+      "role": "technology_backbone",
+      "layout_type": "process_flow",
+      "eyebrow": "TECH DRIVER",
+      "title": "The Anatomy of an Eval Pipeline",
+      "subtitle": "Moving from manual checks to automated regression testing.",
+      "body": "A robust evaluation pipeline tests model responses against golden datasets, semantic correctness criteria, and latency budgets automatically.",
+      "deep_dive": "Automated scoring judges output quality at scale, replacing subjective human review with continuous programmatic verification.",
+      "key_fact": "Continuous evaluation mirrors traditional software CI/CD pipelines.",
+      "why_it_matters": "Automated verification prevents silent regressions during model updates."
+    },
+    {
+      "slide_number": 4,
+      "role": "ecosystem_impact",
+      "layout_type": "side_by_side",
+      "eyebrow": "MARKET IMPACT",
+      "title": "Ad-Hoc vs. Systematic Evals",
+      "subtitle": "How engineering maturity separates hobbyist projects from enterprise AI.",
+      "left_title": "Prior Reality",
+      "left_items": [
+        "Manual prompt tweaking",
+        "Subjective vibe checks",
+        "Reactive bug fixing"
+      ],
+      "right_title": "New Reality",
+      "right_items": [
+        "Automated evaluation suites",
+        "Data-driven metrics",
+        "Proactive regression defense"
+      ],
+      "body": "The gap between toy demos and bulletproof applications is closed entirely by rigorous testing infrastructure.",
+      "deep_dive": "Teams relying on casual observation struggle to scale past initial prototypes.",
+      "key_fact": "Systematic evaluation is the defining trait of mature AI engineering teams.",
+      "why_it_matters": "Enterprise clients require verifiable safety and accuracy guarantees."
+    },
+    {
+      "slide_number": 5,
+      "role": "developer_implications",
+      "layout_type": "real_world_scenario",
+      "eyebrow": "WHAT IT MEANS FOR DEVS",
+      "title": "Building Your First Eval Suite",
+      "subtitle": "Practical steps for software engineers entering the evaluation era.",
+      "body": "Collect real user edge cases, define clear pass/fail rubrics, and run automated scoring checks on every single model update.",
+      "deep_dive": "Treat test datasets with the same importance as production code repositories.",
+      "key_fact": "Evaluation datasets grow more valuable than the prompts themselves.",
+      "why_it_matters": "Engineers who master evals control reliable AI deployment."
+    },
+    {
+      "slide_number": 6,
+      "role": "takeaway",
+      "layout_type": "takeaway",
+      "eyebrow": "THE BIG PICTURE",
+      "title": "Mastering the Future of AI",
+      "subtitle": "Secure your engineering edge by prioritizing evaluation over prompt tricks.",
+      "body": "The future belongs to engineers who can systematically measure, test, and prove AI reliability.",
+      "takeaways": [
+        "Treat prompts as variables, not solutions",
+        "Automate validation with rigorous test suites",
+        "Scale AI products with confidence and metrics"
+      ],
+      "cta": "Follow @vijayakumarj_ai for daily AI engineering strategies."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "industry_trend",
+    "domain": "ai_ml",
+    "primary_entity": "AI Evaluation Frameworks",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "ai_engineers",
+      "software_engineers"
+    ],
+    "key_questions": [
+      "Why is prompting plateauing as a core engineering skill?",
+      "What defines a robust evaluation pipeline for LLM applications?",
+      "How do automated evals compare to human-in-the-loop testing?",
+      "What specific tooling should developers adopt for production evals?"
+    ],
+    "recommended_slide_count": 6
+  },
+  "_archetype": "AI Industry Strategy & Market Shift",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "The Most Underrated AI Skill for 2027 Isn\u2019t Prompting. It\u2019s Evals.",
+    "hook": "Did You Know About This New Breakthrough? \ud83d\ude80",
+    "headline": "The Most Underrated AI Skill for 2027 Isn\u2019t Prompting. It\u2019s ",
+    "fact_summary": "AI agents made building software cheap. Knowing whether it actually works is now the job. Here is the eval stack you can set up this week.Continue reading on Medium \u00bb",
+    "source": "Medium - machine-learning",
+    "news_source_url": "https://medium.com/@henilsinhrajraj/the-most-underrated-ai-skill-for-2027-isnt-prompting-it-s-evals-df726127b3e9?source=rss------machine_learning-5",
+    "keywords": [
+      "did you know",
+      "tech trending",
+      "most",
+      "underrated",
+      "skill",
+      "prompting",
+      "evals"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
