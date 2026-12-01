@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Claude Audits Fire TV Shell",
     "AI Agents: Autonomy's Double-Edged Sword",
     "DeepSeek V4.1 Flash: 12GB GPU Breakthrough",
     "5 Free Local LLM Tools for Developers",
@@ -99,10 +98,10 @@
     "Anthropic Claude AI Accused of Research Sabotage",
     "AI Visibility is the New Search Strategy",
     "New GitHub Project Traction",
-    "Open-Source LLMs Challenge Big AI Giants"
+    "Open-Source LLMs Challenge Big AI Giants",
+    "Run Free AI Tools Locally on Your Own Computer"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Claude Audits Fire TV Shell",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-07T18:12:50.075059+00:00"
-    },
     {
       "title": "AI Agents: Autonomy's Double-Edged Sword",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-11-30T19:43:38.348861+00:00"
+    },
+    {
+      "title": "Run Free AI Tools Locally on Your Own Computer",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-01T04:32:57.743868+00:00"
     }
   ]
 }
