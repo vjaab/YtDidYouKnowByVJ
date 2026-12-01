@@ -1,0 +1,25 @@
+[05:00:11] === STARTING DAILY AI PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: HUGGINGFACE_HUB ===
+[05:00:11] 🔄 Sequential Topic Source: Active='HUGGINGFACE_HUB' (Rotation: github → medium → huggingface_hub)
+[05:00:11] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[05:00:11] STEP 1: Content Ecosystem Check -> Day: Tue, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: SPEEDRUN (Run 1/3)
+[05:00:11] STEP 2: Fetching articles (RSS + Trending Engine)...
+[05:00:40] 🔥 Trending Engine injected 202 high-signal articles (active_source='huggingface_hub', sources=['huggingface_hub', 'github', 'medium']).
+[05:00:41] 📈 vidIQ: Injected 8 high-signal topics.
+[05:02:02] ✅ Fetched 540 total articles (202 trending engine [huggingface_hub], 8 vidIQ, 226 research, 98 tools, 6 X.com).
+[05:02:02] 📚 Loaded 30 recent topics for deduplication
+[05:03:53] 🔍 Deduplication & classification: 540 → 20 candidates
+[05:03:53] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[05:03:53] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[05:04:25] Selected Headline: tradermonty/claude-trading-skills - Claude Code skills for equity investors and traders
+[05:04:25] Selected URL: https://github.com/tradermonty/claude-trading-skills
+[05:04:25] Breaking Level: 9
+[05:04:25] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[05:04:30] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261201_050425.png
+[05:04:30] 🐙 GitHub repo detected — capturing README as evidence screenshot (MANDATORY)...
+[05:04:35] ✅ GitHub README captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_readme_20261201_050430.png
+[05:04:35] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
+[05:04:35] STEP 4: Generating voiceover + word timestamps...
+[05:04:35] Selected Lip-Sync Template: assets/video/green_springboot.mp4 (from 41 options)
+[05:21:49] ❌ Kaggle Handover failed: [job_error] Kaggle job 'vijayakumarj/ytdidyouknowbyvj-gpu-worker' reported an error after 17 min.
+[05:21:49] 🔄 Kaggle GPU unavailable. Falling back to cloud TTS (ElevenLabs/Edge)...
+[05:21:49] ⚠️ Lip-sync will be SKIPPED for this video (requires GPU).
