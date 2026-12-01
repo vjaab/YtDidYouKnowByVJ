@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "5 Free Local LLM Tools for Developers",
     "AI Agents Write Their Own Memory Notes",
     "Anthropic's IPO Hints at Claude's Usage Limits",
     "Aligning SmolLM2-135M",
@@ -99,10 +98,10 @@
     "Open-Source LLMs Challenge Big AI Giants",
     "Run Free AI Tools Locally on Your Own Computer",
     "Why GitHub Copilot Bills Surged While AI Got Cheaper",
-    "The Most Underrated AI Skill for 2027 Is Evals"
+    "The Most Underrated AI Skill for 2027 Is Evals",
+    "Transformers Architecture: The Engine of Modern AI"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "5 Free Local LLM Tools for Developers",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-08T12:09:56.408211+00:00"
-    },
     {
       "title": "AI Agents Write Their Own Memory Notes",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-01T18:12:56.078466+00:00"
+    },
+    {
+      "title": "Transformers Architecture: The Engine of Modern AI",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-01T19:12:54.061849+00:00"
     }
   ]
 }
