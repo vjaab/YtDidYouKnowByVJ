@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Claude Code Mac Sandbox Fails Open",
     "Why Anthropic Released the Same AI Twice",
     "LLM Firewalls: One Year of Guardrails in Production",
     "Autonomous AI Agents: Why You Still Can't Sleep",
@@ -99,10 +98,10 @@
     "21 AI Tools Doing One Job: Developer Workflow Guide",
     "Why Long AI Chats Crash Your VRAM",
     "Your Phone Screen Actually Reads Your Fingerprint",
-    "How Your Phone Tracks Location Anywhere"
+    "How Your Phone Tracks Location Anywhere",
+    "How Wi-Fi Travels Through Solid Walls"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Claude Code Mac Sandbox Fails Open",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-09T21:42:28.317692+00:00"
-    },
     {
       "title": "Why Anthropic Released the Same AI Twice",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-02T09:15:14.941641+00:00"
+    },
+    {
+      "title": "How Wi-Fi Travels Through Solid Walls",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-02T12:20:14.460708+00:00"
     }
   ]
 }

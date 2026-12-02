@@ -1,0 +1,64 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "phone",
+  "speaker_right": "vj",
+  "hook": "Did You Know your Wi-Fi travels through solid walls just like invisible ocean waves \ud83c\udf0a? \ud83e\udd2f",
+  "headline": "How Wi-Fi Travels Through Solid Walls",
+  "source": "Federal Communications Commission (FCC) Radio Frequency Physics",
+  "slides": [
+    {
+      "speaker": "phone",
+      "emotion": "shocked",
+      "title": "Invisible Ocean Waves \ud83c\udf0a",
+      "bubble": "How do I get videos through solid concrete walls?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Radio Frequency Magic \ud83d\udce1",
+      "bubble": "Your internet travels as invisible radio frequency waves.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "phone",
+      "emotion": "curious",
+      "title": "Bouncing Like Light \ud83e\ude9e",
+      "bubble": "Do they just crash straight through every single obstacle?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Hall of Mirrors \ud83c\udfe0",
+      "bubble": "They bounce off your walls and furniture like light mirrors.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "phone",
+      "emotion": "thinking",
+      "title": "Concrete & Wood \ud83e\udeb5",
+      "bubble": "Can they actually pass right through solid wood too?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Bending and Stretching \u26a1",
+      "bubble": "Yes, by stretching and bending around solid material easily.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "phone",
+      "emotion": "excited",
+      "title": "Save This Tool \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "The internet data flowing to your phone isn't magic; it is made of invisible radio waves that bounce off your walls, floors, and furniture like light in a hall of mirrors. Even though you cannot see them, these waves pass right through solid concrete and wood by stretching and bending to deliver videos to your device in milliseconds.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour Wi-Fi travels through solid walls just like invisible ocean waves!\n\nHere is how it works:\n\ud83d\udd39 Internet data moves via invisible radio frequency waves.\n\ud83d\udd39 Waves bounce off walls and furniture like light in a mirror.\n\ud83d\udd39 They pass through concrete and wood by bending and stretching.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech breakdowns!\n#DidYouKnow #WiFi #TechFacts #Physics #Wireless",
+  "vector": "visual_engineering",
+  "characters": "auto"
+}
