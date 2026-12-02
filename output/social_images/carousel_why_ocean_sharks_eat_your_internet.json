@@ -1,0 +1,64 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know deep ocean sharks secretly snack on the cables that bring you the internet \ud83e\udd88\ud83c\udf10?",
+  "headline": "Why Ocean Sharks Eat Your Internet",
+  "source": "International Cable Protection Committee & Submarine Telecoms Forum",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Shark Internet Snacks \ud83e\udd88",
+      "bubble": "Did you know deep ocean sharks secretly snack on your internet cables?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Ocean Floor Cables \ud83c\udf0a",
+      "bubble": "Thousands of miles of glass fiber rest on the pitch-black ocean floor.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Why Bite Cables? \u26a1",
+      "bubble": "Why on earth would a great white shark bite a glass cable?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Leaking Signals \ud83d\udc1f",
+      "bubble": "Leaking electrical signals mimic the natural brainwaves of injured fish nearby.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Shark Versus Glass \ud83d\ude31",
+      "bubble": "Do their powerful jaws actually snap our global internet connection?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Steel Armor Upgrade \ud83d\udee1\ufe0f",
+      "bubble": "Engineers now wrap these deep lifelines in heavy steel armor tougher than bites.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "thinking",
+      "title": "Save This Fact \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Sharks bite deep-sea internet cables because leaking electrical signals mimic injured fish brainwaves, forcing engineers to use steel armor.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd88\ud83c\udf10\n\nDeep ocean sharks secretly snack on the cables that bring you the internet!\n\nHere is how it works:\n\ud83d\udd39 Glass fiber cables on the ocean floor carry nearly all global internet traffic.\n\ud83d\udd39 Great white sharks bite them because leaking electrical signals mimic injured fish.\n\ud83d\udd39 Tech companies protect your streaming by wrapping cables in heavy steel armor.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech facts!\n#DidYouKnow #SharkFacts #InternetHistory #TechTrivia #Engineering",
+  "vector": "ai_secrets",
+  "characters": "auto"
+}

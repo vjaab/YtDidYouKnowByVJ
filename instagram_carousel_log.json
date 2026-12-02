@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Autonomous AI Agents: Why You Still Can't Sleep",
     "Claude 3.5 Family: Which AI Model?",
     "Anthropic Claude: Choose Your AI Power",
     "Building CareGuide: Engineering an Advanced RAG System\u2026",
@@ -99,10 +98,10 @@
     "How Your Phone Tracks Location Anywhere",
     "How Wi-Fi Travels Through Solid Walls",
     "Your Smartphone Camera Sees in the Dark",
-    "How Your Phone Battery Remembers Temperature"
+    "How Your Phone Battery Remembers Temperature",
+    "Why Ocean Sharks Eat Your Internet"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Autonomous AI Agents: Why You Still Can't Sleep",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-10T09:57:10.262404+00:00"
-    },
     {
       "title": "Claude 3.5 Family: Which AI Model?",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-02T13:13:37.331006+00:00"
+    },
+    {
+      "title": "Why Ocean Sharks Eat Your Internet",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-02T23:28:19.196806+00:00"
     }
   ]
 }
