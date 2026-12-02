@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your smartphone camera can actually see invisible infrared light that your eyes completely miss \ud83d\udcf8? \ud83e\udd2f",
+  "headline": "Your Smartphone Camera Sees in the Dark",
+  "source": "IEEE Spectrum Physics and Optoelectronics",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Secret Night Vision \ud83d\udc41\ufe0f",
+      "bubble": "Can my camera lens really see things my human eyes cannot?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Invisible Light Beams \u2728",
+      "bubble": "Yes! Your sensor detects hidden infrared light from TV remotes.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "The Purple Flash \ud83d\udd2e",
+      "bubble": "Pressing a remote button makes a bright purple flash appear?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the Magic \ud83d\udce2",
+      "bubble": "Try it right now and share this trick with your friends!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Human eyes only see a tiny slice of the light rainbow, but your smartphone camera sensor can spot invisible infrared light from TV remotes, turning your pocket device into a secret night-vision gadget.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your smartphone camera can actually see invisible infrared light that your eyes completely miss \ud83d\udcf8? \ud83e\udd2f\n\n\ud83d\udca1 Human eyes only see a tiny slice of the light rainbow, but your smartphone camera sensor can spot invisible infrared light from TV remotes, turning your pocket device into a secret night-vision gadget.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "cybersecurity_secrets",
+  "characters": "auto"
+}

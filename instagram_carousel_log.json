@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Anthropic Released the Same AI Twice",
     "LLM Firewalls: One Year of Guardrails in Production",
     "Autonomous AI Agents: Why You Still Can't Sleep",
     "Claude 3.5 Family: Which AI Model?",
@@ -99,10 +98,10 @@
     "Why Long AI Chats Crash Your VRAM",
     "Your Phone Screen Actually Reads Your Fingerprint",
     "How Your Phone Tracks Location Anywhere",
-    "How Wi-Fi Travels Through Solid Walls"
+    "How Wi-Fi Travels Through Solid Walls",
+    "Your Smartphone Camera Sees in the Dark"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Anthropic Released the Same AI Twice",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-09T23:52:41.394422+00:00"
-    },
     {
       "title": "LLM Firewalls: One Year of Guardrails in Production",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-02T12:20:14.460708+00:00"
+    },
+    {
+      "title": "Your Smartphone Camera Sees in the Dark",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-02T12:28:23.503741+00:00"
     }
   ]
 }
