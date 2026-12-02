@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "OpenAI Releases GPT-6 Cyber: Autonomous Vulnerability Hunting",
     "Claude Code Mac Sandbox Fails Open",
     "Why Anthropic Released the Same AI Twice",
     "LLM Firewalls: One Year of Guardrails in Production",
@@ -99,10 +98,10 @@
     "Transformers Architecture: The Engine of Modern AI",
     "21 AI Tools Doing One Job: Developer Workflow Guide",
     "Why Long AI Chats Crash Your VRAM",
-    "Your Phone Screen Actually Reads Your Fingerprint"
+    "Your Phone Screen Actually Reads Your Fingerprint",
+    "How Your Phone Tracks Location Anywhere"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "OpenAI Releases GPT-6 Cyber: Autonomous Vulnerability Hunting",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-09T16:59:05.520865+00:00"
-    },
     {
       "title": "Claude Code Mac Sandbox Fails Open",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-02T08:00:00.944835+00:00"
+    },
+    {
+      "title": "How Your Phone Tracks Location Anywhere",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-02T09:15:14.941641+00:00"
     }
   ]
 }
