@@ -50,3 +50,26 @@
 [07:07:29] ❌ Kaggle Handover failed: [job_error] Kaggle job 'vijayakumarj/ytdidyouknowbyvj-gpu-worker' reported an error after 10 min.
 [07:07:29] 🔄 Kaggle GPU unavailable. Falling back to cloud TTS (ElevenLabs/Edge)...
 [07:07:29] ⚠️ Lip-sync will be SKIPPED for this video (requires GPU).
+[12:41:59] === STARTING DAILY AI PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: HUGGINGFACE_HUB ===
+[12:41:59] 🔄 Sequential Topic Source: Active='HUGGINGFACE_HUB' (Rotation: github → medium → huggingface_hub)
+[12:41:59] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[12:41:59] STEP 1: Content Ecosystem Check -> Day: Wed, Slot: Slot A (Discovery), Category: Facts & Trivia, Format: PAUSE_AND_GUESS (Run 1/3)
+[12:41:59] STEP 2: Fetching articles (RSS + Trending Engine)...
+[12:42:12] 🔥 Trending Engine injected 76 high-signal articles (active_source='huggingface_hub', sources=['huggingface_hub', 'github', 'medium']).
+[12:42:13] 📈 vidIQ: Injected 8 high-signal topics.
+[12:43:27] ✅ Fetched 416 total articles (76 trending engine [huggingface_hub], 8 vidIQ, 224 research, 99 tools, 9 X.com).
+[12:43:27] 📚 Loaded 30 recent topics for deduplication
+[12:45:13] 🔍 Deduplication & classification: 416 → 20 candidates
+[12:45:13] 🏷️ Zero-shot re-categorized top candidate: Facts & Trivia → AI & Tech Tools
+[12:45:13] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[12:47:42] Selected Headline: HF Trending Dataset: physical-engineerings-last-exam
+[12:47:42] Selected URL: https://huggingface.co/datasets/google/physical-engineerings-last-exam
+[12:47:42] Breaking Level: 9
+[12:47:42] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[12:47:47] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261202_124742.png
+[12:47:58] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261202_124747.png
+[12:47:58] STEP 4: Generating voiceover + word timestamps...
+[12:47:58] Selected Lip-Sync Template: assets/video/green_springboot.mp4 (from 41 options)
+[13:03:10] ❌ Kaggle Handover failed: [queued_timeout] Kaggle job stuck in QUEUED for 15 min (limit: 15 min). GPU likely unavailable or quota exhausted.
+[13:03:10] 🔄 Kaggle GPU unavailable. Falling back to cloud TTS (ElevenLabs/Edge)...
+[13:03:10] ⚠️ Lip-sync will be SKIPPED for this video (requires GPU).
