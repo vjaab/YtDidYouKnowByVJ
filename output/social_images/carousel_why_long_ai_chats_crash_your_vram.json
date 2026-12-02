@@ -1,0 +1,64 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your local AI model has a hidden memory trap that crashes long chats \ud83e\udd2f?",
+  "headline": "Why Long AI Chats Crash Your VRAM",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "The AI Memory Trap \ud83d\uded1",
+      "bubble": "Why do long AI chats suddenly crash my graphics card?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "The Hidden KV-Cache \ud83e\udde0",
+      "bubble": "Your model has a hidden memory bloat called the KV-cache.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "How Memory Expands \ud83d\udcc8",
+      "bubble": "Does memory usage grow faster as the conversation gets longer?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "The Exponential Explosion \ud83d\udca5",
+      "bubble": "Yes! Every new word forces the AI to remember all past words.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "VRAM Overload \u26a1",
+      "bubble": "Even with free VRAM, the cache grows too fast and crashes!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "The Smart Fix \ud83d\udee0\ufe0f",
+      "bubble": "You must clear context or limit chat length to prevent crashes.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Toolkit Essential \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Even when your model fits comfortably in VRAM, expanding conversation lengths exponentially bloats the KV-cache. This sneaky computational overhead consumes massive memory behind the scenes, instantly triggering out-of-memory crashes.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour local AI model has a hidden memory trap that crashes long chats!\n\nHere is the technical reality:\n\ud83d\udd39 The KV-cache stores past conversation details to maintain chat continuity.\n\ud83d\udd39 As chats grow, memory consumption scales exponentially, not linearly.\n\ud83d\udd39 Even if your GPU VRAM looks free, hidden cache bloat triggers sudden crashes.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#ArtificialIntelligence #MachineLearning #VRAM #TechFacts #DidYouKnow",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

@@ -1,0 +1,21 @@
+{
+  "topic": "Why Long AI Chats Crash Your VRAM",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 7,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_did_you_know_your_local_ai_mod_01.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_did_you_know_your_local_ai_mod_02.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_did_you_know_your_local_ai_mod_03.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_did_you_know_your_local_ai_mod_04.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_did_you_know_your_local_ai_mod_05.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_did_you_know_your_local_ai_mod_06.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_did_you_know_your_local_ai_mod_07.jpg"
+  ],
+  "facebook_images": [],
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour local AI model has a hidden memory trap that crashes long chats!\n\nHere is the technical reality:\n\ud83d\udd39 The KV-cache stores past conversation details to maintain chat continuity.\n\ud83d\udd39 As chats grow, memory consumption scales exponentially, not linearly.\n\ud83d\udd39 Even if your GPU VRAM looks free, hidden cache bloat triggers sudden crashes.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#ArtificialIntelligence #MachineLearning #VRAM #TechFacts #DidYouKnow\n\n\ud83d\udccc Save this cheatsheet for your toolkit! | \ud83d\udcac Drop a \ud83e\udd2f if this blew your mind!\n\n#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "hashtags": "#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_why_long_ai_chats_crash_your_vram.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_why_long_ai_chats_crash_your_vram.json",
+  "generated_at": "2026-12-02T07:48:15.404351+00:00"
+}
