@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "LLM Firewalls: One Year of Guardrails in Production",
     "Autonomous AI Agents: Why You Still Can't Sleep",
     "Claude 3.5 Family: Which AI Model?",
     "Anthropic Claude: Choose Your AI Power",
@@ -99,10 +98,10 @@
     "Your Phone Screen Actually Reads Your Fingerprint",
     "How Your Phone Tracks Location Anywhere",
     "How Wi-Fi Travels Through Solid Walls",
-    "Your Smartphone Camera Sees in the Dark"
+    "Your Smartphone Camera Sees in the Dark",
+    "How Your Phone Battery Remembers Temperature"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "LLM Firewalls: One Year of Guardrails in Production",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-10T08:57:38.888021+00:00"
-    },
     {
       "title": "Autonomous AI Agents: Why You Still Can't Sleep",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-02T12:28:23.503741+00:00"
+    },
+    {
+      "title": "How Your Phone Battery Remembers Temperature",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-02T13:13:37.331006+00:00"
     }
   ]
 }
