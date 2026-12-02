@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Agents Write Their Own Memory Notes",
     "Anthropic's IPO Hints at Claude's Usage Limits",
     "Aligning SmolLM2-135M",
     "OpenAI Releases GPT-6 Cyber: Autonomous Vulnerability Hunting",
@@ -99,10 +98,10 @@
     "Run Free AI Tools Locally on Your Own Computer",
     "Why GitHub Copilot Bills Surged While AI Got Cheaper",
     "The Most Underrated AI Skill for 2027 Is Evals",
-    "Transformers Architecture: The Engine of Modern AI"
+    "Transformers Architecture: The Engine of Modern AI",
+    "21 AI Tools Doing One Job: Developer Workflow Guide"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Agents Write Their Own Memory Notes",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-08T17:25:58.266913+00:00"
-    },
     {
       "title": "Anthropic's IPO Hints at Claude's Usage Limits",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-01T19:12:54.061849+00:00"
+    },
+    {
+      "title": "21 AI Tools Doing One Job: Developer Workflow Guide",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-02T03:48:11.208394+00:00"
     }
   ]
 }
