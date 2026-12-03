@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Claude's 8 Secret Prompt Codes Revealed",
     "ChatGPT's Anti-Sycophancy Setting Explained",
     "Anthropic's MCP: Standardizing AI Context",
     "Anthropic: CLAUDE.md vs Scripts vs Hooks",
@@ -99,10 +98,10 @@
     "Seven Silent Python Bugs Kill AI Agents",
     "Why Touchscreens Never Get Confused by Grease",
     "How Your Phone Charges Without Cords",
-    "Why Traffic Lights See You at Night"
+    "Why Traffic Lights See You at Night",
+    "Spotify Audio Analysis Pipeline & ML Architecture"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Claude's 8 Secret Prompt Codes Revealed",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-12T09:52:48.619512+00:00"
-    },
     {
       "title": "ChatGPT's Anti-Sycophancy Setting Explained",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-03T13:40:28.353769+00:00"
+    },
+    {
+      "title": "Spotify Audio Analysis Pipeline & ML Architecture",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-03T16:23:44.162819+00:00"
     }
   ]
 }
