@@ -45,3 +45,28 @@
 [11:11:18] ❌ Kaggle Handover failed: [queued_timeout] Kaggle job stuck in QUEUED for 15 min (limit: 15 min). GPU likely unavailable or quota exhausted.
 [11:11:18] 🔄 Kaggle GPU unavailable. Falling back to cloud TTS (ElevenLabs/Edge)...
 [11:11:18] ⚠️ Lip-sync will be SKIPPED for this video (requires GPU).
+[16:53:06] === STARTING DAILY AI PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: HUGGINGFACE_HUB ===
+[16:53:06] 🔄 Sequential Topic Source: Active='HUGGINGFACE_HUB' (Rotation: github → medium → huggingface_hub)
+[16:53:06] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[16:53:06] STEP 1: Content Ecosystem Check -> Day: Thu, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: MYTH_BUSTER (Run 1/3)
+[16:53:06] STEP 2: Fetching articles (RSS + Trending Engine)...
+[16:53:40] 🔥 Trending Engine injected 207 high-signal articles (active_source='huggingface_hub', sources=['huggingface_hub', 'github', 'medium']).
+[16:53:40] 📈 vidIQ: Injected 8 high-signal topics.
+[16:55:06] ✅ Fetched 532 total articles (207 trending engine [huggingface_hub], 8 vidIQ, 216 research, 92 tools, 9 X.com).
+[16:55:06] 📚 Loaded 30 recent topics for deduplication
+[16:57:00] 🔍 Deduplication & classification: 532 → 20 candidates
+[16:57:00] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[16:57:00] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[16:59:21] Selected Headline: GitHub Gem #46: tradermonty/claude-trading-skills
+[16:59:21] Selected URL: https://github.com/tradermonty/claude-trading-skills
+[16:59:21] Breaking Level: 9
+[16:59:21] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[16:59:28] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261203_165921.png
+[16:59:28] 🐙 GitHub repo detected — capturing README as evidence screenshot (MANDATORY)...
+[16:59:33] ✅ GitHub README captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_readme_20261203_165928.png
+[16:59:33] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
+[16:59:33] STEP 4: Generating voiceover + word timestamps...
+[16:59:33] Selected Lip-Sync Template: assets/video/green_springboot.mp4 (from 41 options)
+[17:14:46] ❌ Kaggle Handover failed: [queued_timeout] Kaggle job stuck in QUEUED for 15 min (limit: 15 min). GPU likely unavailable or quota exhausted.
+[17:14:46] 🔄 Kaggle GPU unavailable. Falling back to cloud TTS (ElevenLabs/Edge)...
+[17:14:46] ⚠️ Lip-sync will be SKIPPED for this video (requires GPU).
