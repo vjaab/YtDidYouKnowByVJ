@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Claude Fable 5.2: Developer & PM Guide",
     "Claude's 8 Secret Prompt Codes Revealed",
     "ChatGPT's Anti-Sycophancy Setting Explained",
     "Anthropic's MCP: Standardizing AI Context",
@@ -99,10 +98,10 @@
     "GPS Relativity: Why Satellite Clocks Run Fast",
     "Seven Silent Python Bugs Kill AI Agents",
     "Why Touchscreens Never Get Confused by Grease",
-    "How Your Phone Charges Without Cords"
+    "How Your Phone Charges Without Cords",
+    "Why Traffic Lights See You at Night"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Claude Fable 5.2: Developer & PM Guide",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-12T09:09:57.079707+00:00"
-    },
     {
       "title": "Claude's 8 Secret Prompt Codes Revealed",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-03T12:37:17.780800+00:00"
+    },
+    {
+      "title": "Why Traffic Lights See You at Night",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-03T13:40:28.353769+00:00"
     }
   ]
 }
