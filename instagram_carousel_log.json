@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "ChatGPT's Anti-Sycophancy Setting Explained",
     "Anthropic's MCP: Standardizing AI Context",
     "Anthropic: CLAUDE.md vs Scripts vs Hooks",
     "MoE vs Dense: Local AI Model Showdown",
@@ -99,10 +98,10 @@
     "Why Touchscreens Never Get Confused by Grease",
     "How Your Phone Charges Without Cords",
     "Why Traffic Lights See You at Night",
-    "Spotify Audio Analysis Pipeline & ML Architecture"
+    "Spotify Audio Analysis Pipeline & ML Architecture",
+    "Engineering Fault Tolerance: Lessons from FAA & Boeing"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "ChatGPT's Anti-Sycophancy Setting Explained",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-12T18:24:27.177247+00:00"
-    },
     {
       "title": "Anthropic's MCP: Standardizing AI Context",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-03T16:23:44.162819+00:00"
+    },
+    {
+      "title": "Engineering Fault Tolerance: Lessons from FAA & Boeing",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-03T16:59:47.868139+00:00"
     }
   ]
 }
