@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Meta's Hidden Small Model Leap",
     "Claude Fable 5.2: Developer & PM Guide",
     "Claude's 8 Secret Prompt Codes Revealed",
     "ChatGPT's Anti-Sycophancy Setting Explained",
@@ -99,10 +98,10 @@
     "Why Ocean Sharks Eat Your Internet",
     "GPS Relativity: Why Satellite Clocks Run Fast",
     "Seven Silent Python Bugs Kill AI Agents",
-    "Why Touchscreens Never Get Confused by Grease"
+    "Why Touchscreens Never Get Confused by Grease",
+    "How Your Phone Charges Without Cords"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Meta's Hidden Small Model Leap",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-11T22:17:49.404811+00:00"
-    },
     {
       "title": "Claude Fable 5.2: Developer & PM Guide",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-03T12:26:54.863180+00:00"
+    },
+    {
+      "title": "How Your Phone Charges Without Cords",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-03T12:37:17.780800+00:00"
     }
   ]
 }

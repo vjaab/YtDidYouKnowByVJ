@@ -1,0 +1,110 @@
+{
+  "headline": "How Your Phone Charges Without Cords",
+  "summary": "Exploring the underlying standards and mechanism behind wireless charging technology managed by the Wireless Power Consortium.",
+  "source": "Wireless Power Consortium (Qi Technology Standards)",
+  "source_url": "",
+  "date": "03 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "industry_trend",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "headline_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "INDUSTRY ANALYSIS",
+      "title": "The Magic Behind Cordless Power",
+      "subtitle": "Energy transfer through empty space using electromagnetic fields.",
+      "body": "Imagine filling a bucket with water without touching it to the hose. Wireless charging achieves this exact invisible transfer for electricity.",
+      "deep_dive": "The Wireless Power Consortium establishes global standards ensuring diverse hardware brands work together seamlessly.",
+      "key_fact": "Power moves purely through invisible magnetic fields.",
+      "why_it_matters": "Eliminates physical wear and tear on device charging ports."
+    },
+    {
+      "slide_number": 2,
+      "role": "market_context",
+      "layout_type": "what_happened",
+      "eyebrow": "WHY NOW",
+      "title": "Universal Standards Evolve",
+      "subtitle": "Ending the era of fragmented proprietary charging accessories.",
+      "body": "Consumers demand uniform compatibility across all mobile devices, driving ecosystem alignment behind a single global standard.",
+      "deep_dive": "Manufacturers unify specifications to ensure safe, cross-brand interoperability without overheating hazards.",
+      "key_fact": "Standardization removes proprietary charging barriers.",
+      "why_it_matters": "Simplifies hardware design and accessory manufacturing."
+    },
+    {
+      "slide_number": 3,
+      "role": "technology_backbone",
+      "layout_type": "process_flow",
+      "eyebrow": "TECH DRIVER",
+      "title": "Under the Hood of Induction",
+      "subtitle": "How electricity transforms into magnetic waves and back.",
+      "body": "Electrical current passes through a transmitter coil, creating an invisible magnetic field that induces current in a nearby receiver coil.",
+      "deep_dive": "Resonant frequency tuning ensures maximum energy transfer efficiency between the charging pad and the mobile device.",
+      "key_fact": "Dual coils create a transformer separated by air.",
+      "why_it_matters": "Enables safe energy transfer without exposed metal connectors."
+    },
+    {
+      "slide_number": 4,
+      "role": "ecosystem_impact",
+      "layout_type": "side_by_side",
+      "eyebrow": "MARKET IMPACT",
+      "title": "Fragmented vs. Unified Charging",
+      "subtitle": "The transition from proprietary tech to open standards.",
+      "body": "Early wireless tech locked users into specific brands. Today's standardized approach guarantees universal accessory compatibility.",
+      "deep_dive": "Universal standards lower production costs and accelerate adoption across automotive, furniture, and public spaces.",
+      "key_fact": "Interoperability replaces closed proprietary ecosystems.",
+      "why_it_matters": "Expands integration opportunities for hardware engineers."
+    },
+    {
+      "slide_number": 5,
+      "role": "developer_implications",
+      "layout_type": "real_world_scenario",
+      "eyebrow": "WHAT IT MEANS FOR DEVS",
+      "title": "Engineering for Cordless Hardware",
+      "subtitle": "Designing software and firmware for wireless power constraints.",
+      "body": "Developers must account for fluctuating power inputs, thermal management signals, and foreign object detection protocols in embedded systems.",
+      "deep_dive": "Smart handshakes between devices optimize power delivery while preventing energy waste and thermal damage.",
+      "key_fact": "Firmware must dynamically manage thermal and electrical states.",
+      "why_it_matters": "Follow @vijayakumarj_ai for daily deep dives into modern engineering standards."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "industry_trend",
+    "domain": "programming",
+    "primary_entity": "Wireless Power Consortium",
+    "content_depth": "surface",
+    "best_story_angle": "industry_context",
+    "audience": [
+      "software_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 5
+  },
+  "_archetype": "AI Industry Strategy & Market Shift",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "How Your Phone Charges Without Cords",
+    "hook": "Did You Know your phone charger uses invisible magic circles of energy to power your battery without touching it? \ud83d\udd0b",
+    "headline": "The Hidden Magnetic Waves Charging Your Phone",
+    "fact_summary": "Wireless chargers do not use actual wires, but instead use hidden copper coils that create invisible magnetic ripples in the air. When you place your phone down, those magnetic waves pass right through the plastic case and turn back into electricity inside your phone, acting just like an invisible trampoline bouncing energy across empty space.",
+    "source": "Wireless Power Consortium (Qi Technology Standards)",
+    "news_source_url": "",
+    "keywords": [
+      "wireless charging",
+      "magnetic fields",
+      "smartphone technology",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}
