@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic's MCP: Standardizing AI Context",
     "Anthropic: CLAUDE.md vs Scripts vs Hooks",
     "MoE vs Dense: Local AI Model Showdown",
     "Demystifying LLM Architecture: Tokens, Roles & Context",
@@ -99,10 +98,10 @@
     "How Your Phone Charges Without Cords",
     "Why Traffic Lights See You at Night",
     "Spotify Audio Analysis Pipeline & ML Architecture",
-    "Engineering Fault Tolerance: Lessons from FAA & Boeing"
+    "Engineering Fault Tolerance: Lessons from FAA & Boeing",
+    "How QR Codes Store Invisible Data"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic's MCP: Standardizing AI Context",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-12T21:26:27.794221+00:00"
-    },
     {
       "title": "Anthropic: CLAUDE.md vs Scripts vs Hooks",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-03T16:59:47.868139+00:00"
+    },
+    {
+      "title": "How QR Codes Store Invisible Data",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-03T17:27:02.969592+00:00"
     }
   ]
 }
