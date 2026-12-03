@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Claude: Choose Your AI Power",
     "Building CareGuide: Engineering an Advanced RAG System\u2026",
     "Meta's Hidden Small Model Leap",
     "Claude Fable 5.2: Developer & PM Guide",
@@ -99,10 +98,10 @@
     "Your Smartphone Camera Sees in the Dark",
     "How Your Phone Battery Remembers Temperature",
     "Why Ocean Sharks Eat Your Internet",
-    "GPS Relativity: Why Satellite Clocks Run Fast"
+    "GPS Relativity: Why Satellite Clocks Run Fast",
+    "Seven Silent Python Bugs Kill AI Agents"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Claude: Choose Your AI Power",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-10T17:51:40.331925+00:00"
-    },
     {
       "title": "Building CareGuide: Engineering an Advanced RAG System\u2026",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-03T00:26:34.375292+00:00"
+    },
+    {
+      "title": "Seven Silent Python Bugs Kill AI Agents",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-03T08:05:58.298395+00:00"
     }
   ]
 }
