@@ -1,0 +1,29 @@
+{
+  "topic": "GPS Relativity: Why Satellite Clocks Run Fast",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 7,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Relativity_Why_Satellite_C_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Relativity_Why_Satellite_C_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Relativity_Why_Satellite_C_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Relativity_Why_Satellite_C_04_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Relativity_Why_Satellite_C_05_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Relativity_Why_Satellite_C_06_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Relativity_Why_Satellite_C_07_1080x1350.jpg"
+  ],
+  "facebook_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_gps_relativity_why_satellite_clocks_run_fast_01.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_gps_relativity_why_satellite_clocks_run_fast_02.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_gps_relativity_why_satellite_clocks_run_fast_03.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_gps_relativity_why_satellite_clocks_run_fast_04.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_gps_relativity_why_satellite_clocks_run_fast_05.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_gps_relativity_why_satellite_clocks_run_fast_06.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_gps_relativity_why_satellite_clocks_run_fast_07.jpg"
+  ],
+  "caption": "\ud83d\udcf0 GPS Relativity: Why Satellite Clocks Run Fast\n\nGPS satellites experience relativistic time dilation: special relativity slows clocks due to speed, while general relativity speeds them up due to weaker gravity. The net effect makes satellite clocks run faster than ground clocks by ~38 \u00b5s/day. Without pre-corrected clock frequencies and receiver-side algorithms, positioning errors would accumulate ~10 km/day. This carousel breaks down the physics, correction pipeline, and engineering impact.\n\n\ud83d\udcc5 03 Dec 2026 | Source: NASA & United States Naval Observatory Relativity Physics\n\ud83d\udd17 \n\nFollow @vijayakumarj_ai for daily AI updates!\n\n#MachineLearning #DeepLearning #AI #ArtificialIntelligence #LLM #GenerativeAI #RAG #LangChain #PyTorch #TensorFlow #HuggingFace #MLOps #DataScience #Tech #Technology\n\n\ud83d\udc49 Share this with your friends and family so they stay informed & safe!\n\ud83d\udcac Drop your reaction below!",
+  "hashtags": "#MachineLearning #DeepLearning #AI #ArtificialIntelligence #LLM #GenerativeAI #RAG #LangChain #PyTorch #TensorFlow #HuggingFace #MLOps #DataScience #Tech #Technology",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_gps_relativity_why_satellite_clocks_run_fast.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_gps_relativity_why_satellite_clocks_run_fast.json",
+  "generated_at": "2026-12-03T00:26:32.365014+00:00"
+}
