@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Building CareGuide: Engineering an Advanced RAG System\u2026",
     "Meta's Hidden Small Model Leap",
     "Claude Fable 5.2: Developer & PM Guide",
     "Claude's 8 Secret Prompt Codes Revealed",
@@ -99,10 +98,10 @@
     "How Your Phone Battery Remembers Temperature",
     "Why Ocean Sharks Eat Your Internet",
     "GPS Relativity: Why Satellite Clocks Run Fast",
-    "Seven Silent Python Bugs Kill AI Agents"
+    "Seven Silent Python Bugs Kill AI Agents",
+    "Why Touchscreens Never Get Confused by Grease"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Building CareGuide: Engineering an Advanced RAG System\u2026",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-10T20:51:24.986762+00:00"
-    },
     {
       "title": "Meta's Hidden Small Model Leap",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-03T08:05:58.298395+00:00"
+    },
+    {
+      "title": "Why Touchscreens Never Get Confused by Grease",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-03T12:26:54.863180+00:00"
     }
   ]
 }
