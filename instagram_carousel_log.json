@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Medium Shifts AI Strategy",
     "Why Movie Spam Hijacks AI Data Feeds",
     "Stop Asking ChatGPT Wrong: Prompt Patterns That Work",
     "DeepSeek-V3 & Coder-V2: The Local Hardware Reality",
@@ -99,10 +98,10 @@
     "Why Video Calls Lag: Physics of Latency",
     "How Netflix Predicts What You Watch",
     "How NTSB Black Boxes Survive Extreme Crashes",
-    "Self-Healing Glass Polymer Mechanics"
+    "Self-Healing Glass Polymer Mechanics",
+    "LLMs Lack Concept of Word Position"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Medium Shifts AI Strategy",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-13T20:50:15.460994+00:00"
-    },
     {
       "title": "Why Movie Spam Hijacks AI Data Feeds",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-04T18:59:29.447474+00:00"
+    },
+    {
+      "title": "LLMs Lack Concept of Word Position",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-04T19:52:29.883104+00:00"
     }
   ]
 }
