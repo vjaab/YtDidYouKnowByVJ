@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Claude Developer Tool & IDE Innovation",
     "Medium Shifts AI Strategy",
     "Why Movie Spam Hijacks AI Data Feeds",
     "Stop Asking ChatGPT Wrong: Prompt Patterns That Work",
@@ -99,10 +98,10 @@
     "How QR Codes Store Invisible Data",
     "Why Video Calls Lag: Physics of Latency",
     "How Netflix Predicts What You Watch",
-    "How NTSB Black Boxes Survive Extreme Crashes"
+    "How NTSB Black Boxes Survive Extreme Crashes",
+    "Self-Healing Glass Polymer Mechanics"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Claude Developer Tool & IDE Innovation",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-13T18:41:43.431479+00:00"
-    },
     {
       "title": "Medium Shifts AI Strategy",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-04T15:17:21.807822+00:00"
+    },
+    {
+      "title": "Self-Healing Glass Polymer Mechanics",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-04T18:59:29.447474+00:00"
     }
   ]
 }
