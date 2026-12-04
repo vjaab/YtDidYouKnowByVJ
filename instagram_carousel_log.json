@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "DeepSeek-V3 & Coder-V2: The Local Hardware Reality",
     "Proactive AI Coding Assistant Messages You First",
     "AI Agents Get Wallets: The New Payment Frontier",
     "7 Boring Prompt Patterns for Production AI",
@@ -99,10 +98,10 @@
     "Self-Healing Glass Polymer Mechanics",
     "LLMs Lack Concept of Word Position",
     "Why Airplane Black Boxes Never Melt",
-    "How Your Phone Camera Counts Heartbeats"
+    "How Your Phone Camera Counts Heartbeats",
+    "Why Airplane Windows Always Have Tiny Holes"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "DeepSeek-V3 & Coder-V2: The Local Hardware Reality",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-14T18:56:50.844863+00:00"
-    },
     {
       "title": "Proactive AI Coding Assistant Messages You First",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-04T22:01:41.012767+00:00"
+    },
+    {
+      "title": "Why Airplane Windows Always Have Tiny Holes",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-04T22:42:29.564956+00:00"
     }
   ]
 }
