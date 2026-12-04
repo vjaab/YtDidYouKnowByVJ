@@ -1,0 +1,44 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know Netflix actually changes its picture covers just for you based on what you like \ud83c\udfac? \ud83e\udd2f",
+  "headline": "How Netflix Predicts What You Watch",
+  "source": "Netflix TechBlog & Recommendation AI Research",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Secret Movie Covers \ud83c\udfac",
+      "bubble": "Why does Netflix show me different movie pictures than my friends see?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Smart AI Trick \ud83e\udd16",
+      "bubble": "Smart AI analyzes your past clicks to trick your brain into watching.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Customized Scenes \ud83d\udca5",
+      "bubble": "So rom-com fans see hugging, while action fans see explosions for the exact same film?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share This Secret \ud83d\udce2",
+      "bubble": "Exactly! Share this with someone who loves binge-watching movies tonight!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Netflix doesn't show the same movie picture to everyone; it uses smart algorithms to pick the exact image that will catch your eye.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know Netflix actually changes its picture covers just for you based on what you like \ud83c\udfac? \ud83e\udd2f\n\n\ud83d\udca1 Netflix doesn't show the same movie picture to everyone; it uses smart algorithms to pick the exact image that will catch your eye.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "visual_style": "High-contrast cinematic neon cyberpunk glow with clean blue and purple hues, crisp typography, viral social media multi-photo layout aesthetics, extreme facial expressiveness on avatars for maximum emotional engagement.",
+  "vector": "everyday_tech_mysteries",
+  "characters": "auto"
+}
