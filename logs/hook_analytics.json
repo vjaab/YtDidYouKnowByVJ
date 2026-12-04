@@ -1728,26 +1728,31 @@
           },
           "B": {
             "views": 29,
-            "retention": 0.15,
+            "retention": 0.09999999999999999,
             "engagement": 0.0,
-            "swipe_away_rate": 0.34675,
-            "avg_view_percentage": 15.325,
-            "count": 2,
+            "swipe_away_rate": 0.23116666666666666,
+            "avg_view_percentage": 10.216666666666667,
+            "count": 3,
             "hook_texts": [
               {
                 "text": "Stop paying for cloud AI",
                 "video_id": "tc4wpRzPSGQ",
                 "recorded_at": "2026-10-28T16:12:57.578140"
+              },
+              {
+                "text": "Stop hardcoding passwords in your codebase.",
+                "video_id": "_VxFfYDu3fo",
+                "recorded_at": "2026-12-04T18:07:31.906944"
               }
             ]
           }
         },
         "total_views": 105,
-        "total_videos": 6,
-        "avg_retention": 0.26794871794871794,
-        "avg_engagement": 0.002564102564102564,
-        "avg_swipe_away": 0.3959333333333333,
-        "avg_view_percentage": 171.74333333333334
+        "total_videos": 7,
+        "avg_retention": 0.2296703296703297,
+        "avg_engagement": 0.002197802197802198,
+        "avg_swipe_away": 0.33937142857142855,
+        "avg_view_percentage": 147.20857142857145
       },
       "result_first": {
         "variants": {
@@ -1978,11 +1983,11 @@
   "global": {
     "negative_warning": {
       "views": 771,
-      "retention": 0.19147543861666316,
-      "engagement": 0.028267321994068582,
-      "count": 41,
-      "swipe_away_rate": 0.3161268292682928,
-      "avg_view_percentage": 90.05219512195123
+      "retention": 0.1869164996019807,
+      "engagement": 0.027594290518019333,
+      "count": 42,
+      "swipe_away_rate": 0.3086000000000001,
+      "avg_view_percentage": 87.90809523809524
     },
     "result_first": {
       "views": 1551,
@@ -2017,5 +2022,5 @@
       "avg_view_percentage": 39.66279069767441
     }
   },
-  "last_updated": "2026-11-25T23:38:28.939152"
+  "last_updated": "2026-12-04T18:07:31.906970"
 }

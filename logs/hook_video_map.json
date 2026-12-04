@@ -2292,5 +2292,15 @@
       "shares": 0,
       "subscribers_gained": 0
     }
+  },
+  "_VxFfYDu3fo": {
+    "video_id": "_VxFfYDu3fo",
+    "hook_pattern": "negative_warning",
+    "hook_variant": "B",
+    "hook_text": "Stop hardcoding passwords in your codebase.",
+    "category": "Facts & Trivia",
+    "title": "The Secret Your Code Is Hiding \ud83e\udd2f",
+    "uploaded_at": "2026-12-04T18:07:31.963943",
+    "synced": false
   }
 }

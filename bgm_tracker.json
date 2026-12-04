@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "modern_tech.mp3",
+      "headline": "Infisical GitHub Trending Platform for Securing Secrets",
+      "topic_type": "auto",
+      "timestamp": "47380030521"
+    },
+    {
       "track": "jam_Energy.mp3",
       "headline": "Arc Is Gone. These 7 Mac Apps Bring Back What You Loved About It (2026)",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "Surprise! Meta and Apple Worked Together on a New Open-Source AI Model (Muse Spa",
       "topic_type": "auto",
       "timestamp": "39127748609"
-    },
-    {
-      "track": "jam_Energetic_Pop.mp3",
-      "headline": "Cloudflare Clef Makes Your Agent Router Obsolete",
-      "topic_type": "auto",
-      "timestamp": "39053694510"
     }
   ],
   "usage_counts": {
@@ -191,7 +191,7 @@
     "Defiance.mp3": 1,
     "jam_Confidence.mp3": 3,
     "jam_Upbeat.mp3": 7,
-    "modern_tech.mp3": 6,
+    "modern_tech.mp3": 7,
     "jam_Elite.mp3": 5,
     "jam_Energetic_Pop.mp3": 5,
     "jam_Groovy_SIX.mp3": 3,
