@@ -18,12 +18,12 @@
     }
   },
   "gemini_models": {
-    "gemini-2.5-flash": 1796314248.6443028,
-    "gemini-2.5-pro": 1796357342.9288197,
-    "gemini-2.5-flash-lite": 1795690388.9774978,
-    "gemini-3.8-flash": 1796357266.3838356,
-    "gemini-3.1-pro-preview": 1796357339.634666,
-    "gemini-3.5-flash-lite": 1796314259.266843
+    "gemini-2.5-flash": 1796421892.9875174,
+    "gemini-2.5-pro": 1796463968.0331264,
+    "gemini-2.5-flash-lite": 1796465030.4591148,
+    "gemini-3.8-flash": 1796463951.2892098,
+    "gemini-3.1-pro-preview": 1796463964.9181528,
+    "gemini-3.5-flash-lite": 1796421892.195631
   },
   "groq_models": {
     "llama-3.3-70b-versatile": 1786987162.8149407,
