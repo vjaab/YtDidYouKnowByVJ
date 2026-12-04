@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic: CLAUDE.md vs Scripts vs Hooks",
     "MoE vs Dense: Local AI Model Showdown",
     "Demystifying LLM Architecture: Tokens, Roles & Context",
     "Anthropic Claude Developer Tool & IDE Innovation",
@@ -99,10 +98,10 @@
     "Why Traffic Lights See You at Night",
     "Spotify Audio Analysis Pipeline & ML Architecture",
     "Engineering Fault Tolerance: Lessons from FAA & Boeing",
-    "How QR Codes Store Invisible Data"
+    "How QR Codes Store Invisible Data",
+    "Why Video Calls Lag: Physics of Latency"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic: CLAUDE.md vs Scripts vs Hooks",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-13T08:53:35.220419+00:00"
-    },
     {
       "title": "MoE vs Dense: Local AI Model Showdown",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-03T17:27:02.969592+00:00"
+    },
+    {
+      "title": "Why Video Calls Lag: Physics of Latency",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-04T02:52:33.115975+00:00"
     }
   ]
 }
