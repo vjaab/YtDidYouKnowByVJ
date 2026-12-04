@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Demystifying LLM Architecture: Tokens, Roles & Context",
     "Anthropic Claude Developer Tool & IDE Innovation",
     "Medium Shifts AI Strategy",
     "Why Movie Spam Hijacks AI Data Feeds",
@@ -99,10 +98,10 @@
     "Engineering Fault Tolerance: Lessons from FAA & Boeing",
     "How QR Codes Store Invisible Data",
     "Why Video Calls Lag: Physics of Latency",
-    "How Netflix Predicts What You Watch"
+    "How Netflix Predicts What You Watch",
+    "How NTSB Black Boxes Survive Extreme Crashes"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Demystifying LLM Architecture: Tokens, Roles & Context",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-13T17:40:01.724245+00:00"
-    },
     {
       "title": "Anthropic Claude Developer Tool & IDE Innovation",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-04T03:10:06.956205+00:00"
+    },
+    {
+      "title": "How NTSB Black Boxes Survive Extreme Crashes",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-04T15:17:21.807822+00:00"
     }
   ]
 }
