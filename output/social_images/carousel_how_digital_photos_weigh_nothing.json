@@ -1,0 +1,64 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your smartphone actually gets heavier when you take a photo? \ud83e\udd2f",
+  "headline": "How Digital Photos Weigh Nothing",
+  "source": "Mass-Energy Equivalence and Flash Memory Physics",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Photos Add Weight? \ud83d\udcf8",
+      "bubble": "Did you know your smartphone gets heavier when you take a photo?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Trapped Electrons \u26a1",
+      "bubble": "Every photo saves data by trapping tiny extra electrons inside memory chips.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Digital Ones and Zeros \ud83d\udd22",
+      "bubble": "How do those tiny electrical charges actually store pictures?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Physical Energy Mass \u2696\ufe0f",
+      "bubble": "According to Einstein, trapped electrical energy has tiny physical mass.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Billionth of a Gram \ud83d\udd2c",
+      "bubble": "A completely full phone is a fraction of a billionth of a gram heavier!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Invisible Weight Gain \ud83c\udf1f",
+      "bubble": "Pure data literally changes the physical weight of your phone device.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Save This Tech Fact \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Every time you save a new picture or download a song, your phone's memory chips trap tiny extra electrons to store those ones and zeros, making a full phone a fraction of a billionth of a gram heavier according to Einstein's physics.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour smartphone actually gets heavier when you take a photo or download a song!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Saving pictures traps tiny extra electrons inside your phone's flash memory chips.\n\ud83d\udd39 According to Einstein's physics, trapped electrical energy has physical mass.\n\ud83d\udd39 A completely full phone is literally a fraction of a billionth of a gram heavier than an empty one!\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #TechFacts #SmartphonePhysics #Einstein #MindBlowingFacts",
+  "vector": "ai_secrets",
+  "characters": "auto"
+}

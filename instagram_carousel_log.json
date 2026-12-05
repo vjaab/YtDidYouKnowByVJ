@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Advanced RAG Pipelines: Rewriting & Reranking Decoded",
     "Demystifying AI Agents vs Standard LLMs",
     "Demystifying AI Agent Architecture",
     "Weekly AI Digest: Nov 16, 2026",
@@ -99,10 +98,10 @@
     "Why Airplane Windows Always Have Tiny Holes",
     "How Spotify Learns Your Musical Taste",
     "How Face ID Recognizes You in Total Darkness",
-    "How Rolls-Royce & Boeing Stream Jet Engine Data"
+    "How Rolls-Royce & Boeing Stream Jet Engine Data",
+    "How Digital Photos Weigh Nothing"
   ],
   "used_keywords": [
-    "did you know",
     "AI",
     "natural language processing",
     "NLP",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Advanced RAG Pipelines: Rewriting & Reranking Decoded",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-15T18:15:16.820449+00:00"
-    },
     {
       "title": "Demystifying AI Agents vs Standard LLMs",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-05T14:41:32.941959+00:00"
+    },
+    {
+      "title": "How Digital Photos Weigh Nothing",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-05T19:42:16.486873+00:00"
     }
   ]
 }
