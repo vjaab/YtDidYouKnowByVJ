@@ -1790,11 +1790,11 @@
         "variants": {
           "B": {
             "views": 20,
-            "retention": 0.13944128787878787,
-            "engagement": 0.25,
-            "swipe_away_rate": 0.3542,
-            "avg_view_percentage": 14.58,
-            "count": 4,
+            "retention": 0.11155303030303029,
+            "engagement": 0.2,
+            "swipe_away_rate": 0.28336,
+            "avg_view_percentage": 11.664,
+            "count": 5,
             "hook_texts": [
               {
                 "text": "Stop buying expensive smartphones right now.",
@@ -1805,6 +1805,11 @@
                 "text": "Don't upload private IP to cloud video APIs",
                 "video_id": "-cfc_ypHfe8",
                 "recorded_at": "2026-11-12T18:02:46.690939"
+              },
+              {
+                "text": "Don't ignore this critical browser certificate warning.",
+                "video_id": "4nRQXANrkgQ",
+                "recorded_at": "2026-12-05T17:58:20.697937"
               }
             ]
           },
@@ -1825,11 +1830,11 @@
           }
         },
         "total_views": 80,
-        "total_videos": 6,
-        "avg_retention": 0.14388678451178452,
-        "avg_engagement": 0.16666666666666666,
-        "avg_swipe_away": 0.3515,
-        "avg_view_percentage": 14.85
+        "total_videos": 7,
+        "avg_retention": 0.12333152958152958,
+        "avg_engagement": 0.14285714285714285,
+        "avg_swipe_away": 0.30128571428571427,
+        "avg_view_percentage": 12.728571428571428
       },
       "curiosity_gap": {
         "variants": {
@@ -1983,11 +1988,11 @@
   "global": {
     "negative_warning": {
       "views": 771,
-      "retention": 0.1869164996019807,
-      "engagement": 0.027594290518019333,
-      "count": 42,
-      "swipe_away_rate": 0.3086000000000001,
-      "avg_view_percentage": 87.90809523809524
+      "retention": 0.18256960426239974,
+      "engagement": 0.026952562831553766,
+      "count": 43,
+      "swipe_away_rate": 0.3014232558139536,
+      "avg_view_percentage": 85.86372093023256
     },
     "result_first": {
       "views": 1551,
@@ -2022,5 +2027,5 @@
       "avg_view_percentage": 39.66279069767441
     }
   },
-  "last_updated": "2026-12-04T18:07:31.906970"
+  "last_updated": "2026-12-05T17:58:20.697987"
 }
