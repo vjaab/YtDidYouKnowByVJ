@@ -1,24 +1,6 @@
 {
   "source_history": [
     {
-      "source": "huggingface",
-      "articles_count": 15,
-      "timestamp": "2026-09-12T00:48:01.283532",
-      "video_number": 7
-    },
-    {
-      "source": "reddit",
-      "articles_count": 2,
-      "timestamp": "2026-09-12T00:48:01.283737",
-      "video_number": 8
-    },
-    {
-      "source": "medium",
-      "articles_count": 1,
-      "timestamp": "2026-09-12T00:50:17.500818",
-      "video_number": 9
-    },
-    {
       "source": "github",
       "articles_count": 174,
       "timestamp": "2026-09-12T00:50:17.501364",
@@ -599,7 +581,25 @@
       "articles_count": 23,
       "timestamp": "2026-11-22T20:55:30.319474",
       "video_number": 106
+    },
+    {
+      "source": "github",
+      "articles_count": 144,
+      "timestamp": "2026-12-05T22:05:19.489129",
+      "video_number": 107
+    },
+    {
+      "source": "medium",
+      "articles_count": 8,
+      "timestamp": "2026-12-05T22:05:19.490066",
+      "video_number": 108
+    },
+    {
+      "source": "huggingface_hub",
+      "articles_count": 23,
+      "timestamp": "2026-12-05T22:05:19.490877",
+      "video_number": 109
     }
   ],
-  "video_count": 106
+  "video_count": 109
 }

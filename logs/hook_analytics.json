@@ -1466,26 +1466,31 @@
           },
           "B": {
             "views": 118,
-            "retention": 0.171875,
-            "engagement": 0.00423728813559322,
-            "swipe_away_rate": 0.3275,
-            "avg_view_percentage": 17.25,
-            "count": 2,
+            "retention": 0.11458333333333333,
+            "engagement": 0.002824858757062147,
+            "swipe_away_rate": 0.21833333333333335,
+            "avg_view_percentage": 11.5,
+            "count": 3,
             "hook_texts": [
               {
                 "text": "Stop paying for AI chat tools.",
                 "video_id": "nnVreUA_03A",
                 "recorded_at": "2026-11-07T19:57:38.470796"
+              },
+              {
+                "text": "You are training your world models completely wrong",
+                "video_id": "Z5QK1vVCnBE",
+                "recorded_at": "2026-12-05T22:52:10.124866"
               }
             ]
           }
         },
         "total_views": 162,
-        "total_videos": 6,
-        "avg_retention": 0.32514880952380953,
-        "avg_engagement": 0.0014124293785310734,
-        "avg_swipe_away": 0.33565,
-        "avg_view_percentage": 347.885
+        "total_videos": 7,
+        "avg_retention": 0.27869897959183676,
+        "avg_engagement": 0.0012106537530266344,
+        "avg_swipe_away": 0.2877,
+        "avg_view_percentage": 298.1871428571429
       },
       "result_first": {
         "variants": {
@@ -1988,11 +1993,11 @@
   "global": {
     "negative_warning": {
       "views": 771,
-      "retention": 0.18256960426239974,
-      "engagement": 0.026952562831553766,
-      "count": 43,
-      "swipe_away_rate": 0.3014232558139536,
-      "avg_view_percentage": 85.86372093023256
+      "retention": 0.17842029507461793,
+      "engagement": 0.02634000458538209,
+      "count": 44,
+      "swipe_away_rate": 0.2945727272727274,
+      "avg_view_percentage": 83.91227272727272
     },
     "result_first": {
       "views": 1551,
@@ -2027,5 +2032,5 @@
       "avg_view_percentage": 39.66279069767441
     }
   },
-  "last_updated": "2026-12-05T17:58:20.697987"
+  "last_updated": "2026-12-05T22:52:10.124896"
 }

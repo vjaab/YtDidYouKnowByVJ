@@ -4,8 +4,13 @@
     "full_name": "jundot/omlx",
     "description": "LLM inference server with continuous batching & SSD caching for Apple Silicon \u2014 managed from the macOS menu bar",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 24437,
     "forks_count": 2352,
+=======
+    "stargazers_count": 24444,
+    "forks_count": 2354,
+>>>>>>> Stashed changes
     "stars_in_period": 75,
     "url": "https://github.com/jundot/omlx",
     "html_url": "https://github.com/jundot/omlx"
@@ -15,8 +20,13 @@
     "full_name": "unslothai/unsloth",
     "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 81155,
     "forks_count": 7670,
+=======
+    "stargazers_count": 81164,
+    "forks_count": 7673,
+>>>>>>> Stashed changes
     "stars_in_period": 175,
     "url": "https://github.com/unslothai/unsloth",
     "html_url": "https://github.com/unslothai/unsloth"
@@ -26,8 +36,13 @@
     "full_name": "Alishahryar1/free-claude-code",
     "description": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 77170,
     "forks_count": 12075,
+=======
+    "stargazers_count": 77186,
+    "forks_count": 12078,
+>>>>>>> Stashed changes
     "stars_in_period": 388,
     "url": "https://github.com/Alishahryar1/free-claude-code",
     "html_url": "https://github.com/Alishahryar1/free-claude-code"
@@ -37,8 +52,13 @@
     "full_name": "figma/mcp-server-guide",
     "description": "A guide on how to use the Figma MCP server",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 2366,
     "forks_count": 300,
+=======
+    "stargazers_count": 2370,
+    "forks_count": 302,
+>>>>>>> Stashed changes
     "stars_in_period": 36,
     "url": "https://github.com/figma/mcp-server-guide",
     "html_url": "https://github.com/figma/mcp-server-guide"
@@ -48,7 +68,11 @@
     "full_name": "andrewyng/openworker",
     "description": "",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 20735,
+=======
+    "stargazers_count": 20746,
+>>>>>>> Stashed changes
     "forks_count": 3017,
     "stars_in_period": 456,
     "url": "https://github.com/andrewyng/openworker",
@@ -59,8 +83,13 @@
     "full_name": "debpalash/VoiceStudio",
     "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative \u2014 voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 123476,
     "forks_count": 13832,
+=======
+    "stargazers_count": 123483,
+    "forks_count": 13834,
+>>>>>>> Stashed changes
     "stars_in_period": 738,
     "url": "https://github.com/debpalash/VoiceStudio",
     "html_url": "https://github.com/debpalash/VoiceStudio"
@@ -70,8 +99,13 @@
     "full_name": "ethanplusai/sellbird",
     "description": "Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and handles the replies.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 8509,
     "forks_count": 1788,
+=======
+    "stargazers_count": 8516,
+    "forks_count": 1789,
+>>>>>>> Stashed changes
     "stars_in_period": 180,
     "url": "https://github.com/ethanplusai/sellbird",
     "html_url": "https://github.com/ethanplusai/sellbird"
@@ -103,7 +137,11 @@
     "full_name": "ayghri/i-have-adhd",
     "description": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 64635,
+=======
+    "stargazers_count": 64642,
+>>>>>>> Stashed changes
     "forks_count": 3804,
     "stars_in_period": 338,
     "url": "https://github.com/ayghri/i-have-adhd",
@@ -136,7 +174,11 @@
     "full_name": "Jakeschincariol/instagram-agent-skill",
     "description": "Thirteen Claude skills that run an Instagram account: Reels off 26 scored hook formulas, a viral research skill, a caption linter, and a humanizer. Free, MIT.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 12214,
+=======
+    "stargazers_count": 12217,
+>>>>>>> Stashed changes
     "forks_count": 1892,
     "stars_in_period": 185,
     "url": "https://github.com/Jakeschincariol/instagram-agent-skill",
@@ -147,8 +189,13 @@
     "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
     "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 159365,
     "forks_count": 16780,
+=======
+    "stargazers_count": 159375,
+    "forks_count": 16779,
+>>>>>>> Stashed changes
     "stars_in_period": 536,
     "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
     "html_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
@@ -158,8 +205,13 @@
     "full_name": "Infisical/infisical",
     "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 31879,
     "forks_count": 2713,
+=======
+    "stargazers_count": 31902,
+    "forks_count": 2718,
+>>>>>>> Stashed changes
     "stars_in_period": 513,
     "url": "https://github.com/Infisical/infisical",
     "html_url": "https://github.com/Infisical/infisical"
@@ -169,8 +221,13 @@
     "full_name": "cursor/plugins",
     "description": "Cursor plugin specification and official plugins",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 21876,
     "forks_count": 2752,
+=======
+    "stargazers_count": 21878,
+    "forks_count": 2754,
+>>>>>>> Stashed changes
     "stars_in_period": 276,
     "url": "https://github.com/cursor/plugins",
     "html_url": "https://github.com/cursor/plugins"
@@ -180,8 +237,13 @@
     "full_name": "thesysdev/openui",
     "description": "The Open Standard for Generative UI",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 18096,
     "forks_count": 1333,
+=======
+    "stargazers_count": 18117,
+    "forks_count": 1335,
+>>>>>>> Stashed changes
     "stars_in_period": 969,
     "url": "https://github.com/thesysdev/openui",
     "html_url": "https://github.com/thesysdev/openui"
@@ -191,8 +253,13 @@
     "full_name": "ChromeDevTools/chrome-devtools-mcp",
     "description": "Chrome DevTools for coding agents",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 60937,
     "forks_count": 5039,
+=======
+    "stargazers_count": 60945,
+    "forks_count": 5040,
+>>>>>>> Stashed changes
     "stars_in_period": 346,
     "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
     "html_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
@@ -202,8 +269,13 @@
     "full_name": "ArnasDon/wacrm",
     "description": "Self-hostable CRM template for WhatsApp \u2014 shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 3230,
     "forks_count": 7351,
+=======
+    "stargazers_count": 3236,
+    "forks_count": 7352,
+>>>>>>> Stashed changes
     "stars_in_period": 156,
     "url": "https://github.com/ArnasDon/wacrm",
     "html_url": "https://github.com/ArnasDon/wacrm"
@@ -213,7 +285,11 @@
     "full_name": "m14r41/PentestingEverything",
     "description": "Complete Solution for VAPT/AppSec and Pentesting Guide: Web | Mobile | API | Thick Client | Source Code Review | DevSecOps | Wireless | Network Pentesting | SAST | DAST etc...",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 2462,
+=======
+    "stargazers_count": 2463,
+>>>>>>> Stashed changes
     "forks_count": 559,
     "stars_in_period": 48,
     "url": "https://github.com/m14r41/PentestingEverything",
@@ -224,7 +300,11 @@
     "full_name": "TauricResearch/TradingAgents",
     "description": "TradingAgents: Towards Agentic Finance Research",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 125449,
+=======
+    "stargazers_count": 125450,
+>>>>>>> Stashed changes
     "forks_count": 23997,
     "stars_in_period": 708,
     "url": "https://github.com/TauricResearch/TradingAgents",
@@ -268,7 +348,11 @@
     "full_name": "google-labs-code/stitch-skills",
     "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 16697,
+=======
+    "stargazers_count": 16700,
+>>>>>>> Stashed changes
     "forks_count": 1918,
     "stars_in_period": 260,
     "url": "https://github.com/google-labs-code/stitch-skills",
@@ -279,8 +363,13 @@
     "full_name": "stablyai/orca",
     "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 158118,
     "forks_count": 10189,
+=======
+    "stargazers_count": 158151,
+    "forks_count": 10190,
+>>>>>>> Stashed changes
     "stars_in_period": 1870,
     "url": "https://github.com/stablyai/orca",
     "html_url": "https://github.com/stablyai/orca"
@@ -290,7 +379,11 @@
     "full_name": "Vincentwei1021/video-shotcraft",
     "description": "AI video skill for Claude Code & Codex \u2014 cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 25098,
+=======
+    "stargazers_count": 25101,
+>>>>>>> Stashed changes
     "forks_count": 2262,
     "stars_in_period": 218,
     "url": "https://github.com/Vincentwei1021/video-shotcraft",
@@ -301,7 +394,11 @@
     "full_name": "Hao0321/Editkin",
     "description": "Community source for Editkin, a local-first video editor with an editable timeline and structured AI commands",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 980,
+=======
+    "stargazers_count": 983,
+>>>>>>> Stashed changes
     "forks_count": 130,
     "stars_in_period": 239,
     "url": "https://github.com/Hao0321/Editkin",
@@ -312,7 +409,11 @@
     "full_name": "langfuse/langfuse",
     "description": "\ud83e\udea2 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 38242,
+=======
+    "stargazers_count": 38243,
+>>>>>>> Stashed changes
     "forks_count": 4392,
     "stars_in_period": 29,
     "url": "https://github.com/langfuse/langfuse",
@@ -323,7 +424,11 @@
     "full_name": "meta/astryx",
     "description": "An open source design system that's fully customizable and agent ready",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 35048,
+=======
+    "stargazers_count": 35051,
+>>>>>>> Stashed changes
     "forks_count": 2741,
     "stars_in_period": 126,
     "url": "https://github.com/meta/astryx",
@@ -334,8 +439,13 @@
     "full_name": "dmtrKovalenko/fframes",
     "description": "programmatic video rendering framework that is actually fast",
     "language": "Rust",
+<<<<<<< Updated upstream
     "stargazers_count": 5675,
     "forks_count": 168,
+=======
+    "stargazers_count": 5688,
+    "forks_count": 169,
+>>>>>>> Stashed changes
     "stars_in_period": 523,
     "url": "https://github.com/dmtrKovalenko/fframes",
     "html_url": "https://github.com/dmtrKovalenko/fframes"
@@ -356,7 +466,11 @@
     "full_name": "rustls/rustls",
     "description": "A modern TLS library in Rust",
     "language": "Rust",
+<<<<<<< Updated upstream
     "stargazers_count": 7929,
+=======
+    "stargazers_count": 7930,
+>>>>>>> Stashed changes
     "forks_count": 971,
     "stars_in_period": 21,
     "url": "https://github.com/rustls/rustls",
@@ -378,7 +492,11 @@
     "full_name": "donutbrowser/donutbrowser",
     "description": "The Most Private Anti-Detect Browser \ud83c\udf69",
     "language": "Rust",
+<<<<<<< Updated upstream
     "stargazers_count": 4629,
+=======
+    "stargazers_count": 4634,
+>>>>>>> Stashed changes
     "forks_count": 498,
     "stars_in_period": 66,
     "url": "https://github.com/donutbrowser/donutbrowser",
@@ -389,7 +507,11 @@
     "full_name": "trycua/cua",
     "description": "Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation.",
     "language": "Rust",
+<<<<<<< Updated upstream
     "stargazers_count": 34333,
+=======
+    "stargazers_count": 34334,
+>>>>>>> Stashed changes
     "forks_count": 2589,
     "stars_in_period": 113,
     "url": "https://github.com/trycua/cua",
@@ -400,7 +522,11 @@
     "full_name": "hydra-db/hydradb",
     "description": "HydraDB - fast graph database on object storage",
     "language": "Rust",
+<<<<<<< Updated upstream
     "stargazers_count": 13159,
+=======
+    "stargazers_count": 13161,
+>>>>>>> Stashed changes
     "forks_count": 5358,
     "stars_in_period": 16,
     "url": "https://github.com/hydra-db/hydradb",
@@ -411,8 +537,13 @@
     "full_name": "p-e-w/heretic",
     "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 45687,
     "forks_count": 8733,
+=======
+    "stargazers_count": 45693,
+    "forks_count": 8738,
+>>>>>>> Stashed changes
     "stars_in_period": 2050,
     "url": "https://github.com/p-e-w/heretic",
     "html_url": "https://github.com/p-e-w/heretic"
@@ -422,7 +553,11 @@
     "full_name": "mvanhorn/last30days-skill",
     "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 81037,
+=======
+    "stargazers_count": 81041,
+>>>>>>> Stashed changes
     "forks_count": 7526,
     "stars_in_period": 4550,
     "url": "https://github.com/mvanhorn/last30days-skill",
@@ -433,8 +568,13 @@
     "full_name": "zhouxiaoka/autoclip",
     "description": "AutoClip\uff5cThe open-source OpusClip alternative \u2014 local-first AI clipping & MCP server, zero subscriptions. \u4e00\u4e2a\u94fe\u63a5\uff0c\u4e00\u952e\u51fa\u7247\u3002\u5f00\u6e90 AI \u89c6\u9891\u526a\u8f91\u684c\u9762\u5de5\u5177\uff0c\u5c06\u64ad\u5ba2\u3001\u8bbf\u8c08\u3001\u8bfe\u7a0b\u7b49\u957f\u89c6\u9891\u81ea\u52a8\u526a\u6210\u77ed\u89c6\u9891\uff0c\u751f\u6210\u5b57\u5e55\u3001\u5c01\u9762\u548c\u53d1\u5e03\u6587\u6848\uff0c\u9002\u914d\u6296\u97f3\u3001\u5c0f\u7ea2\u4e66\u3001TikTok\u3001Reels \u4e0e YouTube Shorts\u3002",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 22330,
     "forks_count": 3104,
+=======
+    "stargazers_count": 22331,
+    "forks_count": 3105,
+>>>>>>> Stashed changes
     "stars_in_period": 4676,
     "url": "https://github.com/zhouxiaoka/autoclip",
     "html_url": "https://github.com/zhouxiaoka/autoclip"
@@ -444,8 +584,13 @@
     "full_name": "HKUDS/CLI-Anything",
     "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub:https://clianything.cc/",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 71252,
     "forks_count": 6720,
+=======
+    "stargazers_count": 71257,
+    "forks_count": 6721,
+>>>>>>> Stashed changes
     "stars_in_period": 4236,
     "url": "https://github.com/HKUDS/CLI-Anything",
     "html_url": "https://github.com/HKUDS/CLI-Anything"
@@ -455,7 +600,11 @@
     "full_name": "XiaoYouChR/Ghost-Downloader-3",
     "description": "The only downloader you need. \u4e0b\u8f7d\u5668\u7684\u96c6\u5927\u6210\u8005\u3002",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 24840,
+=======
+    "stargazers_count": 24841,
+>>>>>>> Stashed changes
     "forks_count": 1793,
     "stars_in_period": 5097,
     "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
@@ -477,7 +626,11 @@
     "full_name": "ayghri/i-have-adhd",
     "description": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 64635,
+=======
+    "stargazers_count": 64642,
+>>>>>>> Stashed changes
     "forks_count": 3804,
     "stars_in_period": 1570,
     "url": "https://github.com/ayghri/i-have-adhd",
@@ -488,7 +641,11 @@
     "full_name": "CloakHQ/CloakBrowser",
     "description": "Stealth Chromium that passes every bot detection test. Drop-in Playwright replacement with source-level fingerprint patches. 50+ tests passed.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 35475,
+=======
+    "stargazers_count": 35476,
+>>>>>>> Stashed changes
     "forks_count": 3037,
     "stars_in_period": 2367,
     "url": "https://github.com/CloakHQ/CloakBrowser",
@@ -510,7 +667,11 @@
     "full_name": "majidmanzarpour/threejs-game-skills",
     "description": "Agent skills for building playable, polished Three.js browser games with gameplay, AAA-style graphics, UI, QA, and optional AI-generated 3D, image, and audio assets.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 3432,
+=======
+    "stargazers_count": 3434,
+>>>>>>> Stashed changes
     "forks_count": 349,
     "stars_in_period": 442,
     "url": "https://github.com/majidmanzarpour/threejs-game-skills",
@@ -521,7 +682,11 @@
     "full_name": "ManimCommunity/manim",
     "description": "A community-maintained Python framework for creating mathematical animations.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 43537,
+=======
+    "stargazers_count": 43539,
+>>>>>>> Stashed changes
     "forks_count": 3514,
     "stars_in_period": 468,
     "url": "https://github.com/ManimCommunity/manim",
@@ -532,7 +697,11 @@
     "full_name": "anthropics/claude-plugins-official",
     "description": "Official, Anthropic-managed directory of high quality Claude Code Plugins.",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 49219,
+=======
+    "stargazers_count": 49221,
+>>>>>>> Stashed changes
     "forks_count": 5210,
     "stars_in_period": 746,
     "url": "https://github.com/anthropics/claude-plugins-official",
@@ -576,8 +745,13 @@
     "full_name": "Alishahryar1/free-claude-code",
     "description": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
     "language": "Python",
+<<<<<<< Updated upstream
     "stargazers_count": 77170,
     "forks_count": 12075,
+=======
+    "stargazers_count": 77186,
+    "forks_count": 12078,
+>>>>>>> Stashed changes
     "stars_in_period": 3307,
     "url": "https://github.com/Alishahryar1/free-claude-code",
     "html_url": "https://github.com/Alishahryar1/free-claude-code"
@@ -587,8 +761,13 @@
     "full_name": "stablyai/orca",
     "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 158118,
     "forks_count": 10189,
+=======
+    "stargazers_count": 158151,
+    "forks_count": 10190,
+>>>>>>> Stashed changes
     "stars_in_period": 14211,
     "url": "https://github.com/stablyai/orca",
     "html_url": "https://github.com/stablyai/orca"
@@ -598,7 +777,11 @@
     "full_name": "google-labs-code/stitch-skills",
     "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 16697,
+=======
+    "stargazers_count": 16700,
+>>>>>>> Stashed changes
     "forks_count": 1918,
     "stars_in_period": 2963,
     "url": "https://github.com/google-labs-code/stitch-skills",
@@ -609,7 +792,11 @@
     "full_name": "yc-software/qm",
     "description": "Multiplayer agent harness for teams",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 16353,
+=======
+    "stargazers_count": 16354,
+>>>>>>> Stashed changes
     "forks_count": 2026,
     "stars_in_period": 440,
     "url": "https://github.com/yc-software/qm",
@@ -620,8 +807,13 @@
     "full_name": "cursor/plugins",
     "description": "Cursor plugin specification and official plugins",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 21876,
     "forks_count": 2752,
+=======
+    "stargazers_count": 21878,
+    "forks_count": 2754,
+>>>>>>> Stashed changes
     "stars_in_period": 1667,
     "url": "https://github.com/cursor/plugins",
     "html_url": "https://github.com/cursor/plugins"
@@ -631,8 +823,13 @@
     "full_name": "thesysdev/openui",
     "description": "The Open Standard for Generative UI",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 18096,
     "forks_count": 1333,
+=======
+    "stargazers_count": 18117,
+    "forks_count": 1335,
+>>>>>>> Stashed changes
     "stars_in_period": 1386,
     "url": "https://github.com/thesysdev/openui",
     "html_url": "https://github.com/thesysdev/openui"
@@ -642,7 +839,11 @@
     "full_name": "toeverything/AFFiNE",
     "description": "There can be more than Notion and Miro. AFFiNE(pronounced [\u0259\u2018fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 82470,
+=======
+    "stargazers_count": 82473,
+>>>>>>> Stashed changes
     "forks_count": 6233,
     "stars_in_period": 3257,
     "url": "https://github.com/toeverything/AFFiNE",
@@ -653,8 +854,13 @@
     "full_name": "n8n-io/nod",
     "description": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 6900,
     "forks_count": 994,
+=======
+    "stargazers_count": 6903,
+    "forks_count": 996,
+>>>>>>> Stashed changes
     "stars_in_period": 2552,
     "url": "https://github.com/n8n-io/nod",
     "html_url": "https://github.com/n8n-io/nod"
@@ -665,7 +871,11 @@
     "description": "Email and Workspace, open-source for Professionals and Teams",
     "language": "TypeScript",
     "stargazers_count": 8729,
+<<<<<<< Updated upstream
     "forks_count": 1589,
+=======
+    "forks_count": 1590,
+>>>>>>> Stashed changes
     "stars_in_period": 911,
     "url": "https://github.com/hieunc229/mailflare",
     "html_url": "https://github.com/hieunc229/mailflare"
@@ -675,7 +885,11 @@
     "full_name": "danielmiessler/LifeOS",
     "description": "\u26f0\ufe0f LifeOS \u2014 The AI-powered Life Operating System that helps you hill climb to wherever you're going.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 20780,
+=======
+    "stargazers_count": 20781,
+>>>>>>> Stashed changes
     "forks_count": 2597,
     "stars_in_period": 638,
     "url": "https://github.com/danielmiessler/LifeOS",
@@ -686,7 +900,11 @@
     "full_name": "WhiteTowerAI/ohmygame",
     "description": "The open-source studio for making games with AI. Your own one-person game studio. Everything you need to make games with AI, in one app. Game canvas. Bring your own key.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 5478,
+=======
+    "stargazers_count": 5480,
+>>>>>>> Stashed changes
     "forks_count": 627,
     "stars_in_period": 1483,
     "url": "https://github.com/WhiteTowerAI/ohmygame",
@@ -708,8 +926,13 @@
     "full_name": "fluxerapp/fluxer",
     "description": "A free and open source instant messaging and VoIP chat app built for friends, groups, and communities.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 11299,
     "forks_count": 908,
+=======
+    "stargazers_count": 11302,
+    "forks_count": 909,
+>>>>>>> Stashed changes
     "stars_in_period": 257,
     "url": "https://github.com/fluxerapp/fluxer",
     "html_url": "https://github.com/fluxerapp/fluxer"
@@ -719,7 +942,11 @@
     "full_name": "trpc/trpc",
     "description": "\ud83e\uddd9\u200d\u2640\ufe0f Move Fast and Break Nothing. End-to-end typesafe APIs made easy.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 41038,
+=======
+    "stargazers_count": 41039,
+>>>>>>> Stashed changes
     "forks_count": 1771,
     "stars_in_period": 172,
     "url": "https://github.com/trpc/trpc",
@@ -741,8 +968,13 @@
     "full_name": "firecrawl/firecrawl",
     "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 217199,
     "forks_count": 11639,
+=======
+    "stargazers_count": 217207,
+    "forks_count": 11642,
+>>>>>>> Stashed changes
     "stars_in_period": 5570,
     "url": "https://github.com/firecrawl/firecrawl",
     "html_url": "https://github.com/firecrawl/firecrawl"
@@ -752,7 +984,11 @@
     "full_name": "alexgreensh/anidoodle",
     "description": "Art and animation, written as code. Illustrations, loops, interactive web art, launch-videos and scored films in dozens of styles, identical on every render.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 2755,
+=======
+    "stargazers_count": 2757,
+>>>>>>> Stashed changes
     "forks_count": 246,
     "stars_in_period": 598,
     "url": "https://github.com/alexgreensh/anidoodle",
@@ -763,7 +999,11 @@
     "full_name": "Marker-Inc-Korea/AutoRAG",
     "description": "Your Personal Librarian Agent. Ask anything on your computer, organize files, remember important info and files.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 6532,
+=======
+    "stargazers_count": 6535,
+>>>>>>> Stashed changes
     "forks_count": 566,
     "stars_in_period": 477,
     "url": "https://github.com/Marker-Inc-Korea/AutoRAG",
@@ -774,8 +1014,13 @@
     "full_name": "Infisical/infisical",
     "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
     "language": "TypeScript",
+<<<<<<< Updated upstream
     "stargazers_count": 31879,
     "forks_count": 2713,
+=======
+    "stargazers_count": 31902,
+    "forks_count": 2718,
+>>>>>>> Stashed changes
     "stars_in_period": 519,
     "url": "https://github.com/Infisical/infisical",
     "html_url": "https://github.com/Infisical/infisical"
@@ -785,7 +1030,11 @@
     "full_name": "magnitudedev/magnitude",
     "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
     "language": "Rust",
+<<<<<<< Updated upstream
     "stargazers_count": 9807,
+=======
+    "stargazers_count": 9808,
+>>>>>>> Stashed changes
     "forks_count": 729,
     "stars_in_period": 677,
     "url": "https://github.com/magnitudedev/magnitude",
@@ -796,7 +1045,11 @@
     "full_name": "lbjlaq/Antigravity-Manager",
     "description": "Professional Antigravity Account Manager & Switcher. One-click seamless account switching for Antigravity Tools. Built with Tauri v2 + React (Rust).\u4e13\u4e1a\u7684 Antigravity \u8d26\u53f7\u7ba1\u7406\u4e0e\u5207\u6362\u5de5\u5177\u3002\u4e3a Antigravity \u63d0\u4f9b\u4e00\u952e\u65e0\u7f1d\u8d26\u53f7\u5207\u6362\u529f\u80fd\u3002",
     "language": "Rust",
+<<<<<<< Updated upstream
     "stargazers_count": 34975,
+=======
+    "stargazers_count": 34976,
+>>>>>>> Stashed changes
     "forks_count": 3659,
     "stars_in_period": 637,
     "url": "https://github.com/lbjlaq/Antigravity-Manager",
@@ -807,8 +1060,13 @@
     "full_name": "rustdesk/rustdesk",
     "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
     "language": "Rust",
+<<<<<<< Updated upstream
     "stargazers_count": 133380,
     "forks_count": 21751,
+=======
+    "stargazers_count": 133381,
+    "forks_count": 21752,
+>>>>>>> Stashed changes
     "stars_in_period": 1483,
     "url": "https://github.com/rustdesk/rustdesk",
     "html_url": "https://github.com/rustdesk/rustdesk"
@@ -840,7 +1098,11 @@
     "full_name": "hyperium/hyper",
     "description": "An HTTP library for Rust",
     "language": "Rust",
+<<<<<<< Updated upstream
     "stargazers_count": 16559,
+=======
+    "stargazers_count": 16560,
+>>>>>>> Stashed changes
     "forks_count": 1859,
     "stars_in_period": 66,
     "url": "https://github.com/hyperium/hyper",

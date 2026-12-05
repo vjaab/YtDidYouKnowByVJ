@@ -1,10 +1,10 @@
 {
-  "last_source": "medium",
-  "next_source": "huggingface_hub",
+  "last_source": "huggingface_hub",
+  "next_source": "github",
   "sequence": [
     "github",
     "medium",
     "huggingface_hub"
   ],
-  "last_updated": "2026-12-05T17:45:43.168135"
+  "last_updated": "2026-12-05T22:31:00.485156"
 }

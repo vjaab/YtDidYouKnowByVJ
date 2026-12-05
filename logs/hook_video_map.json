@@ -2312,5 +2312,15 @@
     "title": "Why Chrome Is Killing Your Certificates \u26a1",
     "uploaded_at": "2026-12-05T17:58:20.703270",
     "synced": false
+  },
+  "Z5QK1vVCnBE": {
+    "video_id": "Z5QK1vVCnBE",
+    "hook_pattern": "negative_warning",
+    "hook_variant": "B",
+    "hook_text": "You are training your world models completely wrong",
+    "category": "AI & Tech Tools",
+    "title": "The 2018 Ghost Score AI Glitch \ud83e\udd2b",
+    "uploaded_at": "2026-12-05T22:52:10.128310",
+    "synced": false
   }
 }
