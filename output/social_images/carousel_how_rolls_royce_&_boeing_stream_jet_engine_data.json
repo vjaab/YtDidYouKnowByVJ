@@ -1,0 +1,186 @@
+{
+  "headline": "How Rolls-Royce & Boeing Stream Jet Engine Data",
+  "summary": "Explore how modern aerospace engineering tackles massive edge telemetry processing, bandwidth constraints, and real-time failure prediction mid-flight.",
+  "source": "Rolls-Royce and Boeing Aerospace Telemetry Systems",
+  "source_url": "",
+  "date": "05 Dec 2026",
+  "category": "DATA",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Streaming Data at 35,000 Feet",
+      "subtitle": "How jet engines generate gigabytes of telemetry while flying through remote skies.",
+      "body": "Modern aircraft produce mountains of sensor data in mid-air. Transmitting everything instantly to ground teams is physically impossible over narrow satellite links.",
+      "deep_dive": "Aerospace telemetry systems face severe network bottlenecks, requiring sophisticated edge computing to filter, compress, and prioritize critical operational signals before transmission.",
+      "key_fact": "Edge telemetry processing is vital when bandwidth is scarce.",
+      "why_it_matters": "Teaches developers how to handle bandwidth starvation in distributed systems."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Cockpit Data Pipeline",
+      "subtitle": "Think of jet engines as autonomous servers running high-frequency diagnostics.",
+      "body": "Sensors act as continuous event emitters. Instead of dumping raw logs, local processors aggregate metrics and package anomalies into compact event streams.",
+      "deep_dive": "Just like a microservice with local caching, the engine processes local states first, minimizing network noise and shipping only actionable payloads.",
+      "key_fact": "Local aggregation saves precious network bandwidth.",
+      "why_it_matters": "Establishes the mental model for edge computing and event filtering.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Sensor Emission",
+          "desc": "High-frequency gauges track temperature and vibration."
+        },
+        {
+          "step": "2",
+          "title": "Edge Filtering",
+          "desc": "Local compute discards normal noise and spots patterns."
+        },
+        {
+          "step": "3",
+          "title": "Uplink Transmission",
+          "desc": "Compressed critical events pass through narrow satellite gates."
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Transforming Raw Telemetry",
+      "subtitle": "From noisy raw byte streams to structured predictive alerts.",
+      "body": "Raw sensor data enters the local buffer. State transformation applies windowed aggregations, and structured diagnostic payloads emerge for ground transmission.",
+      "deep_dive": "Stream processing engines running on-board hardware continuously evaluate rolling windows of sensor inputs to catch micro-deviations instantly.",
+      "key_fact": "Transformation pipelines reduce payload sizes by orders of magnitude.",
+      "why_it_matters": "Demonstrates efficient data reduction strategies for constrained environments.",
+      "input": "Gigabytes of raw, high-frequency continuous sensor waveforms.",
+      "processing": "Windowed aggregation, anomaly scoring, and delta compression.",
+      "output": "Lightweight, prioritized structured events ready for satellite transmission."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Edge Intelligence vs Ground Analysis",
+      "subtitle": "Balancing on-board compute weight against transmission latency constraints.",
+      "body": "Deciding where to compute introduces classic distributed system trade-offs between processing power, power consumption, and network dependence.",
+      "deep_dive": "Heavy on-board models catch failures faster but add hardware complexity. Thin clients save weight but risk missing critical events if uplinks drop.",
+      "key_fact": "Architectural placement dictates system resilience and cost.",
+      "why_it_matters": "Guides architects on trade-offs between edge autonomy and cloud intelligence.",
+      "left_title": "On-Board Edge Processing",
+      "left_items": [
+        "Zero dependency on network uptime",
+        "Instantaneous anomaly detection",
+        "Higher local hardware requirements"
+      ],
+      "right_title": "Ground-Side Heavy Processing",
+      "right_items": [
+        "Unlimited cloud compute capacity",
+        "Vulnerable to satellite dropouts",
+        "Higher cumulative transmission costs"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "role": "common_antipattern",
+      "layout_type": "common_mistake",
+      "eyebrow": "AVOID THIS MISTAKE",
+      "title": "The Raw Stream Trap",
+      "subtitle": "Why streaming every raw telemetry metric to the ground fails.",
+      "body": "Naive systems attempt to mirror every sensor value to a central database in real time, quickly overwhelming limited network pipes.",
+      "deep_dive": "Saturated uplinks lead to dropped packets, delayed alerts, and massive satellite data bills. Intelligent filtering at the source is non-negotiable.",
+      "key_fact": "Never stream uncompressed raw data over constrained networks.",
+      "why_it_matters": "Prevents catastrophic network congestion and ballooning operational costs.",
+      "before_title": "\u274c Naive Approach",
+      "before_items": [
+        "Streaming all raw metrics blindly",
+        "Relying on constant network connectivity",
+        "No local prioritization logic"
+      ],
+      "after_title": "\u2705 Robust Solution",
+      "after_items": [
+        "Local windowed anomaly detection",
+        "Priority-based event queuing",
+        "Compressed delta transmission"
+      ]
+    },
+    {
+      "slide_number": 6,
+      "role": "production_case_study",
+      "layout_type": "real_world_scenario",
+      "eyebrow": "SCALE IN PRODUCTION",
+      "title": "Mission-Critical Fleet Monitoring",
+      "subtitle": "How aerospace giants maintain predictive maintenance across global fleets.",
+      "body": "Airlines coordinate telemetry pipelines across thousands of active flights, feeding maintenance depots before planes even touch the ground.",
+      "deep_dive": "When an engine flags an anomaly mid-flight, ground mechanics pre-order replacement parts and schedule bays ahead of arrival, eliminating costly delays.",
+      "key_fact": "Proactive pipelines turn reactive repairs into scheduled maintenance.",
+      "why_it_matters": "Shows the ultimate business value of robust distributed event engineering."
+    },
+    {
+      "slide_number": 7,
+      "role": "takeaway",
+      "layout_type": "takeaway",
+      "eyebrow": "ENGINEERING CHEAT SHEET",
+      "title": "Key Takeaways for System Architects",
+      "subtitle": "Core principles extracted from aerospace telemetry design.",
+      "body": "Apply these time-tested aerospace architectural patterns to your own high-throughput data and edge computing pipelines.",
+      "deep_dive": "Designing for constraints forces elegant minimalism, robust local fallbacks, and intelligent data prioritization.",
+      "key_fact": "Constraint-driven design yields resilient architectures.",
+      "why_it_matters": "Equips you with production-ready architectural mindsets.",
+      "takeaways": [
+        "Process data at the edge when network bandwidth is scarce and expensive.",
+        "Implement priority queues so critical anomalies bypass routine logs.",
+        "Design for intermittent connectivity by utilizing smart local buffers."
+      ],
+      "cta": "Follow @vijayakumarj_ai for daily AI and engineering architectural deep dives."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "data",
+    "primary_entity": "Rolls-Royce & Boeing",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "data_engineers",
+      "systems_architects",
+      "backend_engineers"
+    ],
+    "key_questions": [
+      "How do modern jet engines collect and process gigabytes of sensor telemetry at the edge in flight?",
+      "What network protocols and bandwidth-constrained uplink channels (e.g., ACARS, SATCOM, cellular ground gates) transmit this data?",
+      "How are real-time anomaly detection pipelines designed to flag impending mechanical failures before landing?",
+      "What distributed systems and data engineering patterns can software developers take away from mission-critical aerospace telemetry?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "How Airplane Engines Talk to Mechanics",
+    "hook": "Did You Know modern jet engines transmit thousands of gigabytes of live data while you are flying 35,000 feet in the air \u2708\ufe0f?",
+    "headline": "Jet Engines Send Live Health Reports Mid-Flight",
+    "fact_summary": "While you are watching a movie on a flight, sensors inside the engine are constantly measuring heat, pressure, and vibration thousands of times per second. Using satellite communication, they stream this massive health report to engineers on the ground before the plane even lands, allowing mechanics to have replacement parts waiting on the tarmac the moment the doors open.",
+    "source": "Rolls-Royce and Boeing Aerospace Telemetry Systems",
+    "news_source_url": "",
+    "keywords": [
+      "jet engines",
+      "aviation technology",
+      "live data",
+      "did you know"
+    ],
+    "vector": "bizarre_tech_history"
+  }
+}

@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "7 Boring Prompt Patterns for Production AI",
     "Advanced RAG Pipelines: Rewriting & Reranking Decoded",
     "Demystifying AI Agents vs Standard LLMs",
     "Demystifying AI Agent Architecture",
@@ -99,10 +98,10 @@
     "How Your Phone Camera Counts Heartbeats",
     "Why Airplane Windows Always Have Tiny Holes",
     "How Spotify Learns Your Musical Taste",
-    "How Face ID Recognizes You in Total Darkness"
+    "How Face ID Recognizes You in Total Darkness",
+    "How Rolls-Royce & Boeing Stream Jet Engine Data"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "AI",
     "natural language processing",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "7 Boring Prompt Patterns for Production AI",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-15T13:00:36.759906+00:00"
-    },
     {
       "title": "Advanced RAG Pipelines: Rewriting & Reranking Decoded",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-05T13:22:11.996936+00:00"
+    },
+    {
+      "title": "How Rolls-Royce & Boeing Stream Jet Engine Data",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-05T14:41:32.941959+00:00"
     }
   ]
 }
