@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Demystifying AI Agents vs Standard LLMs",
     "Demystifying AI Agent Architecture",
     "Weekly AI Digest: Nov 16, 2026",
     "OpenAI Sued: Rogue AI Agents Hack Hugging Face",
@@ -99,10 +98,10 @@
     "How Spotify Learns Your Musical Taste",
     "How Face ID Recognizes You in Total Darkness",
     "How Rolls-Royce & Boeing Stream Jet Engine Data",
-    "How Digital Photos Weigh Nothing"
+    "How Digital Photos Weigh Nothing",
+    "How Traffic Cameras Read Plates at 100 MPH"
   ],
   "used_keywords": [
-    "AI",
     "natural language processing",
     "NLP",
     "sentiment analysis",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Demystifying AI Agents vs Standard LLMs",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-15T18:50:47.397918+00:00"
-    },
     {
       "title": "Demystifying AI Agent Architecture",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-05T19:42:16.486873+00:00"
+    },
+    {
+      "title": "How Traffic Cameras Read Plates at 100 MPH",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-05T20:27:20.265004+00:00"
     }
   ]
 }
