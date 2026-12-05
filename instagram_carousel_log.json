@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Demystifying AI Agent Architecture",
     "Weekly AI Digest: Nov 16, 2026",
     "OpenAI Sued: Rogue AI Agents Hack Hugging Face",
     "Worker 755: Inside the LLM Subagent Terminal Game",
@@ -99,10 +98,10 @@
     "How Face ID Recognizes You in Total Darkness",
     "How Rolls-Royce & Boeing Stream Jet Engine Data",
     "How Digital Photos Weigh Nothing",
-    "How Traffic Cameras Read Plates at 100 MPH"
+    "How Traffic Cameras Read Plates at 100 MPH",
+    "How Your Voice Travels Across Oceans in Seconds"
   ],
   "used_keywords": [
-    "natural language processing",
     "NLP",
     "sentiment analysis",
     "language understanding",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Demystifying AI Agent Architecture",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-15T19:27:59.670321+00:00"
-    },
     {
       "title": "Weekly AI Digest: Nov 16, 2026",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-05T20:27:20.265004+00:00"
+    },
+    {
+      "title": "How Your Voice Travels Across Oceans in Seconds",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-05T21:24:43.230306+00:00"
     }
   ]
 }
