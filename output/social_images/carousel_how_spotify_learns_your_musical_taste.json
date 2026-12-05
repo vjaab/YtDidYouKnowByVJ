@@ -1,0 +1,64 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "earbuds",
+  "speaker_right": "vj",
+  "hook": "Did You Know your music app reads the invisible math of your soul \ud83c\udfb6? \ud83e\udd2f",
+  "headline": "How Spotify Learns Your Musical Taste",
+  "source": "Spotify Engineering and Echo Nest Music Analysis",
+  "slides": [
+    {
+      "speaker": "earbuds",
+      "emotion": "shocked",
+      "title": "Invisible Math of Sound \ud83c\udfb5",
+      "bubble": "Did You Know your music app reads the invisible math of your soul \ud83c\udfb6? \ud83e\udd2f",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Beyond Titles and Genres \ud83c\udfa7",
+      "bubble": "True! AI ignores the song title and genre completely.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "earbuds",
+      "emotion": "curious",
+      "title": "Slicing Audio Into Numbers \ud83d\udd22",
+      "bubble": "So how does it figure out what I like?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Thousands of Tiny Numbers \ud83d\udcca",
+      "bubble": "It chops every song into thousands of tiny numerical pieces.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "earbuds",
+      "emotion": "thinking",
+      "title": "Energy and Danceability \ud83d\udc83",
+      "bubble": "What kind of numbers are we talking about here?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "The Musical DNA Map \ud83d\uddfa\ufe0f",
+      "bubble": "Scores for danceability, acousticness, and pure energy create a map.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "earbuds",
+      "emotion": "excited",
+      "title": "Save This Tech Fact \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you listen to a song, AI breaks the audio down into thousands of tiny numbers representing acoustic features like danceability, energy, and acousticness, creating a mathematical map of your exact musical taste.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour favorite music app reads the invisible math of your soul!\n\nHere is how Spotify actually learns your taste:\n\ud83d\udd39 AI completely ignores song titles and basic genre labels.\n\ud83d\udd39 It slices every track into thousands of precise acoustic numbers.\n\ud83d\udd39 It measures hidden traits like danceability, energy, and acousticness.\n\ud83d\udd39 It builds a massive mathematical map of your exact listening habits.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech breakdowns!\n#DidYouKnow #Spotify #MusicTech #ArtificialIntelligence #TechFacts",
+  "vector": "visual_engineering",
+  "characters": "auto"
+}

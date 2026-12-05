@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Proactive AI Coding Assistant Messages You First",
     "AI Agents Get Wallets: The New Payment Frontier",
     "7 Boring Prompt Patterns for Production AI",
     "Advanced RAG Pipelines: Rewriting & Reranking Decoded",
@@ -99,10 +98,10 @@
     "LLMs Lack Concept of Word Position",
     "Why Airplane Black Boxes Never Melt",
     "How Your Phone Camera Counts Heartbeats",
-    "Why Airplane Windows Always Have Tiny Holes"
+    "Why Airplane Windows Always Have Tiny Holes",
+    "How Spotify Learns Your Musical Taste"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Proactive AI Coding Assistant Messages You First",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-15T11:46:35.517519+00:00"
-    },
     {
       "title": "AI Agents Get Wallets: The New Payment Frontier",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-04T22:42:29.564956+00:00"
+    },
+    {
+      "title": "How Spotify Learns Your Musical Taste",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-05T12:52:33.032478+00:00"
     }
   ]
 }
