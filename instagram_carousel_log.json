@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "ChatGPT in Education: Delegate vs. Own",
     "Why AI Coding Agents Slow Down & 5 Caching Fixes",
     "The Rise of AI Debt: Beyond Technical Debt",
     "Transforming Data Workflows with Claude",
@@ -99,10 +98,10 @@
     "How Your Voice Travels Across Oceans in Seconds",
     "How Shazam Recognizes Songs Instantly",
     "How Touchless Elevator Buttons Actually Work Under the Hood",
-    "How Automatic Doors See You Coming: The Sensor Architecture"
+    "How Automatic Doors See You Coming: The Sensor Architecture",
+    "How Microwave Ovens Heat Food from Within"
   ],
   "used_keywords": [
-    "chatbots",
     "did you know",
     "flash memory",
     "data storage",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "ChatGPT in Education: Delegate vs. Own",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-17T09:52:23.638231+00:00"
-    },
     {
       "title": "Why AI Coding Agents Slow Down & 5 Caching Fixes",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-06T14:48:59.314283+00:00"
+    },
+    {
+      "title": "How Microwave Ovens Heat Food from Within",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-06T19:41:22.021328+00:00"
     }
   ]
 }
