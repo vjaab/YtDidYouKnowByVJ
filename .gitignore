@@ -13,6 +13,8 @@ client_secret.json
 .DS_Store
 decorator_flow_template/.DS_Store
 output/
+scratch/
+test_dir/
 shorts_studio/node_modules/
 logs/*
 !logs/api_exhaustion_cache.json
