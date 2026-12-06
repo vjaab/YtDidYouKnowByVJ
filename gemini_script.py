@@ -80,6 +80,32 @@ def _get_editorial_perspective(headline):
     seed = int(hashlib.md5(headline.encode('utf-8')).hexdigest(), 16)
     return EDITORIAL_PERSPECTIVES[seed % len(EDITORIAL_PERSPECTIVES)]
 
+
+SHORTS_CREATOR_SKILL_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    ".agents",
+    "skills",
+    "english-edutainment-shorts-creator",
+    "SKILL.md",
+)
+
+
+def _load_shorts_creator_skill():
+    """Load the English Edutainment Shorts Creator skill instructions (without YAML frontmatter)."""
+    if not os.path.exists(SHORTS_CREATOR_SKILL_PATH):
+        return ""
+    try:
+        with open(SHORTS_CREATOR_SKILL_PATH, "r", encoding="utf-8") as f:
+            raw = f.read().strip()
+        if raw.startswith("---"):
+            parts = raw.split("---", 2)
+            if len(parts) == 3:
+                return parts[2].strip()
+        return raw
+    except Exception as e:
+        print(f"⚠️ Could not load Shorts creator skill file: {e}")
+        return ""
+
 # ── PROMPT TEMPLATES (AGENTIC LOOP) ────────────────────────────────────────
 
 SYSTEM_PERSONA = """Role: You are an expert scriptwriter for highly engaging, tech-focused YouTube Shorts.
@@ -2092,6 +2118,14 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
 
     if 'format_enhancement' in locals() and format_enhancement:
         selection_instruction += "\n" + format_enhancement
+
+    if not is_longform:
+        shorts_skill_text = _load_shorts_creator_skill()
+        if shorts_skill_text:
+            selection_instruction += (
+                "\n\n─── SHORTS CREATOR SKILL PLAYBOOK (APPLY TO HOOK, PACING, VISUAL CUES & METADATA) ───\n"
+                f"{shorts_skill_text}\n"
+            )
 
     engine = MultiAgentGenerationEngine(client, news_context, slot, category, strategy_enhancement, is_longform, raw_articles=articles, topic_type=topic_type, failed_topics=failed_topics, run_index=run_index)
     script_data = engine.execute(selection_instruction, prompt_requirements)

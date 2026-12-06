@@ -133,3 +133,14 @@ def test_tech_news_pillars_boosted_in_reach_and_rss():
     assert trending_engine.compute_audience_reach_multiplier(cyber_art) >= 1.25
     assert trending_engine.compute_audience_reach_multiplier(ceo_art) >= 1.5
 
+
+def test_shorts_creator_skill_loaded_and_referenced():
+    import gemini_script
+
+    assert os.path.exists(gemini_script.SHORTS_CREATOR_SKILL_PATH)
+    skill_text = gemini_script._load_shorts_creator_skill()
+    assert "English Edutainment Shorts Creator" in skill_text
+    assert "Step 1: Hook & Angle Selection" in skill_text
+    assert not skill_text.startswith("---")
+
+
