@@ -735,6 +735,33 @@ def build_research_brief(story: Dict, topic_intel: Dict) -> Dict[str, Any]:
     }
 
 
+_IG_SKILL_CACHE: Optional[str] = None
+
+
+def _load_instagram_optimizer_skill() -> str:
+    """Load `.agents/skills/instagram-content-optimizer/SKILL.md` for carousel prompt guidance."""
+    global _IG_SKILL_CACHE
+    if _IG_SKILL_CACHE is not None:
+        return _IG_SKILL_CACHE
+    skill_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        ".agents", "skills", "instagram-content-optimizer", "SKILL.md",
+    )
+    try:
+        if os.path.exists(skill_path):
+            raw = open(skill_path, "r", encoding="utf-8").read().strip()
+            if raw.startswith("---"):
+                parts = raw.split("---", 2)
+                if len(parts) == 3:
+                    raw = parts[2].strip()
+            _IG_SKILL_CACHE = raw
+            return _IG_SKILL_CACHE
+    except Exception:
+        pass
+    _IG_SKILL_CACHE = ""
+    return ""
+
+
 def build_carousel_prompt(
     story: Dict,
     topic_intel: Dict,
@@ -788,7 +815,14 @@ def build_carousel_prompt(
     if research_brief["unspecified_aspects"]:
         unspecified_warning = "\nDO NOT FABRICATE:\n" + "\n".join(f"• {u}" for u in research_brief["unspecified_aspects"])
 
+    ig_skill_text = _load_instagram_optimizer_skill()
+    ig_skill_block = (
+        f"\nINSTAGRAM CONTENT OPTIMIZER SKILL GUIDELINES:\n{ig_skill_text}\n"
+        if ig_skill_text else ""
+    )
+
     return f"""You are an elite developer educator and tech visual designer creating high-engagement Instagram educational carousels for @vijayakumarj_ai (daily AI & engineering updates for software engineers, tech leads, and AI practitioners).
+{ig_skill_block}
 
 TOPIC INTELLIGENCE:
 • Topic Type: {topic_type.upper()} ({archetype['name']})

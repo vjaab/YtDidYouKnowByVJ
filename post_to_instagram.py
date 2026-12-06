@@ -6,6 +6,7 @@ Supports both single image posts and multi-image carousels.
 """
 
 import os
+import re
 import sys
 import argparse
 import requests
@@ -59,6 +60,72 @@ def upload_single_image_to_instagram(image_path: str, caption: str):
     return True, published_id
 
 
+IG_MAX_CAPTION_CHARS = 2200
+IG_FOLD_CHARS = 125
+
+_YT_TO_IG_CTA_PATTERNS = [
+    (re.compile(r"\blink\s+in\s+(?:the\s+)?pinned\s+comment\b", re.IGNORECASE), "save this post and comment below"),
+    (re.compile(r"\bpinned\s+comment\b", re.IGNORECASE), "comments below"),
+    (re.compile(r"\bsubscribe\s+to\s+(?:my|the|our)\s+channel\b", re.IGNORECASE), "follow for daily AI & tech updates"),
+    (re.compile(r"\bhit\s+the\s+(?:notification\s+)?bell\b", re.IGNORECASE), "save this post for later"),
+]
+_SCRIPT_ARTIFACT_RE = re.compile(r"\[(?:pause|beat|cut|zoom|break|continue)\]|\((?:pause|beat|break|continue)\)", re.IGNORECASE)
+
+
+def lint_instagram_caption(caption: str, post_type: str = "carousel") -> str:
+    """
+    Apply Instagram Content Optimizer caption linting rules before publishing:
+    - Removes script stage artifacts and YouTube-only CTA phrasing
+    - Keeps Line 1 crisp above Instagram's ~125-char '...more' fold with a blank line after it
+    - Collapses excessive blank lines and enforces the 2,200-char Instagram cap
+    """
+    if not caption or not caption.strip():
+        return ""
+
+    text = caption.replace("\r\n", "\n").replace("\r", "\n").strip()
+    text = _SCRIPT_ARTIFACT_RE.sub("", text)
+
+    for pattern, replacement in _YT_TO_IG_CTA_PATTERNS:
+        text = pattern.sub(replacement, text)
+
+    # Clean up excessive spacing and collapse multi-blank lines
+    lines = [re.sub(r"[ \t]{2,}", " ", ln).strip() for ln in text.split("\n")]
+    while lines and not lines[0]:
+        lines.pop(0)
+    while lines and not lines[-1]:
+        lines.pop()
+
+    if not lines:
+        return ""
+
+    # Optimize Line 1 for the ~125-char "...more" preview fold
+    first_line = lines[0]
+    rest_lines = lines[1:]
+
+    if len(first_line) > IG_FOLD_CHARS:
+        # Split cleanly at the first sentence boundary within the fold if available
+        m = re.search(r"^(.{20,120}?[.!?])(?:\s+)(.+)$", first_line)
+        if m:
+            first_line = m.group(1).strip()
+            remainder = m.group(2).strip()
+            rest_lines = ([remainder, ""] if rest_lines and rest_lines[0] else [remainder]) + rest_lines
+
+    # Ensure breathing room right after the above-the-fold hook
+    if rest_lines and rest_lines[0] != "":
+        rebuilt = [first_line, ""] + rest_lines
+    else:
+        rebuilt = [first_line] + rest_lines
+
+    cleaned = "\n".join(rebuilt)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+
+    if len(cleaned) > IG_MAX_CAPTION_CHARS:
+        cutoff = cleaned[: IG_MAX_CAPTION_CHARS - 1].rfind(" ")
+        cleaned = (cleaned[:cutoff] if cutoff > 100 else cleaned[: IG_MAX_CAPTION_CHARS - 1]).rstrip() + "…"
+
+    return cleaned
+
+
 def post_to_instagram(image_path: str, caption: str) -> str:
     """Post single image, video reel, or multi-image carousel to Instagram.
     
@@ -67,6 +134,12 @@ def post_to_instagram(image_path: str, caption: str) -> str:
     paths = [p.strip() for p in image_path.split(",") if p.strip()]
     if not paths:
         raise ValueError("No images or videos provided for Instagram post")
+
+    post_kind = (
+        "carousel" if len(paths) > 1
+        else ("reel" if Path(paths[0]).suffix.lower() in [".mp4", ".mov", ".m4v"] else "image")
+    )
+    caption = lint_instagram_caption(caption, post_type=post_kind)
     
     if len(paths) > 1:
         print(f"📸 Posting CAROUSEL to Instagram: {len(paths)} images")
