@@ -1437,8 +1437,42 @@ def fetch_chunk_visual(chunk, script_data, topic_context="", global_style_guide=
             chunk["relevance_score"] = 10
             chunk["source"] = f"Veo ({visual_mode})"
             return chunk
-            
-        # Fallback to Imagen if Veo fails
+
+        # Agnes Video Generator (lcy362/agnes-video-generator): free 4-12s 720p watermark-free AI clips on CPU
+        try:
+            from shorts_visual_engines import generate_agnes_video_clip, fetch_moneyprinter_vertical_clip
+
+            agnes_path = generate_agnes_video_clip(
+                prompt=custom_video_prompt,
+                output_path=video_out,
+                duration_sec=max(4, min(12, int(round(dur or 5)))),
+                aspect_ratio=orientation,
+            )
+            if agnes_path:
+                chunk["visual_path"] = agnes_path
+                chunk["visual_type"] = "video"
+                chunk["relevance_score"] = 9
+                chunk["source"] = f"Agnes ({visual_mode})"
+                return chunk
+
+            # MoneyPrinterTurbo-style scene-split vertical 9:16 stock video fetcher (Pexels/Pixabay on CPU)
+            if not is_longform:
+                mpt_path, mpt_source = fetch_moneyprinter_vertical_clip(
+                    chunk_text=text,
+                    output_path=video_out,
+                    duration_sec=max(2.0, float(dur or 3.0)),
+                    topic_context=topic_context,
+                )
+                if mpt_path:
+                    chunk["visual_path"] = mpt_path
+                    chunk["visual_type"] = "video"
+                    chunk["relevance_score"] = 8
+                    chunk["source"] = mpt_source or f"MoneyPrinterTurbo ({visual_mode})"
+                    return chunk
+        except Exception as engine_err:
+            print(f"Chunk {cid} -> Agnes/MoneyPrinterTurbo step skipped: {engine_err}")
+
+        # Fallback to Imagen if Veo/Agnes/MoneyPrinterTurbo did not produce a clip
         print(f"Chunk {cid} -> Veo failed, falling back to Imagen")
         custom_img_prompt = generate_premium_prompt_via_gemini(
             chunk_text=text,

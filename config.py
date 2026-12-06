@@ -234,8 +234,19 @@ ENABLE_DYNAMIC_BGM_CURVE = True   # BGM energy follows Hook→Body→Payoff→CT
 ENABLE_LAYOUT_VARIATION = True    # Enable deterministic layout variety per video
 FORCE_LAYOUT_TYPE = ""            # Force specific layout: "split_screen", "hero_center", "asymmetric", etc.
 TRENDING_NICHE_BIAS = 0.15         # 0=prefer broad topics, 1=prefer niche topics
-SHORTS_RENDER_ENGINE = os.getenv("SHORTS_RENDER_ENGINE", "hybrid")  # hybrid (Hyperframes + Remotion) | moviepy
+SHORTS_RENDER_ENGINE = os.getenv("SHORTS_RENDER_ENGINE", "hybrid")  # hybrid (Hyperframes + Remotion) | moneyprinter | moviepy
 SHORTS_AVATAR_VISIBLE_SEC = float(os.getenv("SHORTS_AVATAR_VISIBLE_SEC", "5.0"))  # Avatar is on screen for only this many seconds per Short
+
+# Agnes Video Generator (lcy362/agnes-video-generator / Agnes AI API — 4-12s 720p clips, zero GPU)
+ENABLE_AGNES_VIDEO_GEN = os.getenv("ENABLE_AGNES_VIDEO_GEN", "1") == "1"
+AGNES_API_KEY = os.getenv("AGNES_API_KEY", "")
+AGNES_API_BASE_URL = os.getenv("AGNES_API_BASE_URL", "https://apihub.agnes-ai.com/v1")
+AGNES_VIDEO_MODEL = os.getenv("AGNES_VIDEO_MODEL", "agnes-video-2.5")
+AGNES_LOCAL_URL = os.getenv("AGNES_LOCAL_URL", "")
+
+# MoneyPrinterTurbo (harry0703/MoneyPrinterTurbo — vertical 9:16 stock video & CPU render)
+ENABLE_MONEYPRINTER_TURBO = os.getenv("ENABLE_MONEYPRINTER_TURBO", "1") == "1"
+MONEYPRINTER_API_URL = os.getenv("MONEYPRINTER_API_URL", "")
 
 # Cloudflare Workers AI
 CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN", "")

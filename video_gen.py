@@ -9593,9 +9593,23 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
                     except Exception:
                         pass
                     return hybrid_out
-                print("⚠️ Hybrid Hyperframes + Remotion render returned None; falling back to MoviePy...")
+                print("⚠️ Hybrid Hyperframes + Remotion render returned None; checking MoneyPrinterTurbo / MoviePy fallback...")
             except Exception as hybrid_err:
-                print(f"⚠️ Hybrid Hyperframes + Remotion render failed ({hybrid_err}); falling back to MoviePy...")
+                print(f"⚠️ Hybrid Hyperframes + Remotion render failed ({hybrid_err}); checking MoneyPrinterTurbo / MoviePy fallback...")
+
+        if render_engine in ("moneyprinter", "hybrid", "hyperframes+remotion", "hyperframes", "remotion"):
+            try:
+                from shorts_visual_engines import render_shorts_via_moneyprinter_api
+
+                mpt_out = render_shorts_via_moneyprinter_api(script_json=script_json, output_path=output_path)
+                if mpt_out and os.path.exists(mpt_out) and os.path.getsize(mpt_out) > 0:
+                    try:
+                        audio.close()
+                    except Exception:
+                        pass
+                    return mpt_out
+            except Exception as mpt_err:
+                print(f"⚠️ MoneyPrinterTurbo API fallback skipped ({mpt_err}); continuing with MoviePy...")
 
     # ── SAFE ZONE CALCULATOR ──────────────────────────────────────────────────
     # Initialize early so all overlay systems can use it

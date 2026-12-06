@@ -171,6 +171,8 @@ jobs:
           if [ ! -z "${{ secrets.FB_PAGE_ID }}" ]; then echo "FB_PAGE_ID=${{ secrets.FB_PAGE_ID }}" >> .env; fi
           if [ ! -z "${{ secrets.FB_PAGE_ACCESS_TOKEN }}" ]; then echo "FB_PAGE_ACCESS_TOKEN=${{ secrets.FB_PAGE_ACCESS_TOKEN }}" >> .env; fi
           if [ ! -z "${{ secrets.FB_GROUP_IDS }}" ]; then echo "FB_GROUP_IDS=${{ secrets.FB_GROUP_IDS }}" >> .env; fi
+          if [ ! -z "${{ secrets.AGNES_API_KEY }}" ]; then echo "AGNES_API_KEY=${{ secrets.AGNES_API_KEY }}" >> .env; fi
+          if [ ! -z "${{ secrets.MONEYPRINTER_API_URL }}" ]; then echo "MONEYPRINTER_API_URL=${{ secrets.MONEYPRINTER_API_URL }}" >> .env; fi
 
       - name: Setup YouTube Auth Files
         env:
@@ -210,6 +212,8 @@ jobs:
           CI_LITE: "1"
           SHORTS_RENDER_ENGINE: "hybrid"
           HYPERFRAMES_TELEMETRY: "0"
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          MONEYPRINTER_API_URL: ${{ secrets.MONEYPRINTER_API_URL }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           TOPIC_TYPE: ${{ github.event.inputs.topic_type }}
           TOPIC_SOURCE: ${{ github.event.inputs.topic_source }}

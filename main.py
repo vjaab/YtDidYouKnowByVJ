@@ -1070,7 +1070,7 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
     def is_valid_engagement_source(source):
         if not source:
             return False
-        valid_keywords = ["Veo", "Imagen", "Screenshot", "HuggingFace", "Cloudflare", "Pollinations", "Nano-Scene", "Pexels"]
+        valid_keywords = ["Veo", "Agnes", "MoneyPrinterTurbo", "Imagen", "Screenshot", "HuggingFace", "Cloudflare", "Pollinations", "Nano-Scene", "Pexels", "Pixabay"]
         return any(k in source for k in valid_keywords)
 
     gen_success = sum(1 for c in chunks if c.get("visual_path") and is_valid_engagement_source(c.get("source")))
