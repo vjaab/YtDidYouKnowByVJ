@@ -1516,26 +1516,31 @@
           },
           "C": {
             "views": 43,
-            "retention": 0.5,
+            "retention": 0.3333333333333333,
             "engagement": 0.0,
-            "swipe_away_rate": 0.5,
-            "avg_view_percentage": 60.95,
-            "count": 2,
+            "swipe_away_rate": 0.3333333333333333,
+            "avg_view_percentage": 40.63333333333333,
+            "count": 3,
             "hook_texts": [
               {
                 "text": "This open weight AI transforms images in seconds.",
                 "video_id": "XcSzHI1hZVA",
                 "recorded_at": "2026-10-25T18:39:53.598828"
+              },
+              {
+                "text": "This hidden setting stops Outlook cloud uploads.",
+                "video_id": "0Hh9AL2lb2o",
+                "recorded_at": "2026-12-06T17:45:49.516381"
               }
             ]
           }
         },
         "total_views": 308,
-        "total_videos": 6,
-        "avg_retention": 0.2848290598290598,
-        "avg_engagement": 0.005376344086021505,
-        "avg_swipe_away": 0.37551666666666667,
-        "avg_view_percentage": 32.765
+        "total_videos": 7,
+        "avg_retention": 0.24413919413919413,
+        "avg_engagement": 0.004608294930875576,
+        "avg_swipe_away": 0.32187142857142853,
+        "avg_view_percentage": 28.084285714285716
       },
       "curiosity_gap": {
         "variants": {
@@ -2001,11 +2006,11 @@
     },
     "result_first": {
       "views": 1551,
-      "retention": 0.202493386351769,
-      "engagement": 0.005250993180736583,
-      "count": 45,
-      "swipe_away_rate": 0.30282222222222216,
-      "avg_view_percentage": 21.37044444444445
+      "retention": 0.19809135621368706,
+      "engagement": 0.005136841155068396,
+      "count": 46,
+      "swipe_away_rate": 0.29623913043478256,
+      "avg_view_percentage": 20.905869565217394
     },
     "stat_contradiction": {
       "views": 273,
@@ -2032,5 +2037,5 @@
       "avg_view_percentage": 39.66279069767441
     }
   },
-  "last_updated": "2026-12-05T22:52:10.124896"
+  "last_updated": "2026-12-06T17:45:49.516406"
 }

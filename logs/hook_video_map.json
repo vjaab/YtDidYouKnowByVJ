@@ -2322,5 +2322,15 @@
     "title": "The 2018 Ghost Score AI Glitch \ud83e\udd2b",
     "uploaded_at": "2026-12-05T22:52:10.128310",
     "synced": false
+  },
+  "0Hh9AL2lb2o": {
+    "video_id": "0Hh9AL2lb2o",
+    "hook_pattern": "result_first",
+    "hook_variant": "C",
+    "hook_text": "This hidden setting stops Outlook cloud uploads.",
+    "category": "AI & Tech Tools",
+    "title": "The Outlook Privacy Trap Nobody Talks About \ud83e\udd2b",
+    "uploaded_at": "2026-12-06T17:45:49.518787",
+    "synced": false
   }
 }
