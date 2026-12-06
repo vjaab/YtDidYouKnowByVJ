@@ -29,6 +29,13 @@ RSS_FEEDS = [
     "https://arstechnica.com/tag/ai/feed/",
     "https://www.engadget.com/rss/",
     "https://www.technologyreview.com/feed/",
+    "https://www.zdnet.com/news/rss.xml",
+
+    # Cyber Attacks, Data Breaches & Security News
+    "https://feeds.feedburner.com/TheHackersNews",
+    "https://www.bleepingcomputer.com/feed/",
+    "https://krebsonsecurity.com/feed/",
+    "https://techcrunch.com/category/security/feed/",
     
     # AI Research, Models & Papers
     "https://openai.com/blog/rss/",
@@ -76,11 +83,11 @@ def fetch_trending_from_newsapi():
         from_date = (datetime.now(timezone.utc) - timedelta(hours=48)).strftime("%Y-%m-%dT%H:%M:%SZ")
         url = (
             f"https://newsapi.org/v2/everything?"
-            f"q=(\"tech tips\" OR \"hidden features\" OR \"AI tool\" OR \"iPhone\" OR \"Android\" OR \"privacy\")&"
+            f"q=(\"cyber attack\" OR \"ransomware\" OR \"data breach\" OR \"tech upgrade\" OR \"tech CEO\" OR \"AI regulation\" OR \"Apple\" OR \"Google\" OR \"Microsoft\" OR \"NVIDIA\" OR \"OpenAI\" OR \"iPhone\" OR \"Android\")&"
             f"from={from_date}&"
             f"sortBy=popularity&"
             f"language=en&"
-            f"pageSize=20&"
+            f"pageSize=25&"
             f"apiKey={NEWS_API_KEY}"
         )
         response = requests.get(url, timeout=25)
@@ -245,6 +252,60 @@ def fetch_tech_news(hours=24):
 def fetch_ai_tools(hours=24):
     print("=== FETCH LATEST AI TOOLS & PRODUCTS ===")
     return _fetch_rss(TOOL_RSS_FEEDS, "tools", hours=hours)
+
+
+def fetch_global_tech_news_google_rss(max_per_query=4):
+    """
+    Fetches broad generic tech news via Google News RSS (no API key required) covering:
+    - Tech upgrades (OS, smartphone, chip/hardware releases)
+    - Cyber attacks (ransomware, zero-days, major data breaches)
+    - World impacts of new tech (regulation, jobs, energy, geopolitics)
+    - Top tech company news (Apple, Google, Microsoft, NVIDIA, Meta, Amazon, OpenAI, Tesla)
+    - Tech CEO news (Jensen Huang, Sam Altman, Tim Cook, Sundar Pichai, Satya Nadella, Mark Zuckerberg, Elon Musk)
+    """
+    queries = [
+        ("tech_upgrades", "iOS OR Android OR Windows OR chip OR hardware upgrade technology"),
+        ("cyber_attacks", "\"cyber attack\" OR ransomware OR \"data breach\" OR \"zero-day\" hack"),
+        ("world_tech_impact", "\"new technology\" OR \"AI impact\" jobs OR economy OR regulation OR power grid global"),
+        ("top_tech_companies", "Apple OR Google OR Microsoft OR NVIDIA OR Meta OR Amazon OR OpenAI OR Tesla tech announcement"),
+        ("tech_ceo_news", "\"Jensen Huang\" OR \"Sam Altman\" OR \"Tim Cook\" OR \"Sundar Pichai\" OR \"Satya Nadella\" OR \"Mark Zuckerberg\" OR \"Elon Musk\" tech"),
+    ]
+    articles = []
+    seen_urls = set()
+    for pillar, q in queries:
+        try:
+            url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-US&gl=US&ceid=US:en"
+            req = urllib.request.Request(url, headers={"User-Agent": random.choice(USER_AGENTS)})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            added = 0
+            for item in root.findall(".//item"):
+                if added >= max_per_query:
+                    break
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub_date = (item.findtext("pubDate") or "").strip()
+                source_el = item.find("source")
+                source_name = (source_el.text.strip() if source_el is not None and source_el.text else "Google Tech News")
+                if not title or not link or link in seen_urls:
+                    continue
+                seen_urls.add(link)
+                articles.append({
+                    "title": title,
+                    "description": f"[{pillar.replace('_', ' ').title()}] {title} (via {source_name})",
+                    "source": {"name": source_name},
+                    "url": link,
+                    "urlToImage": "",
+                    "publishedAt": pub_date or datetime.now(timezone.utc).isoformat(),
+                    "type": "tech_news",
+                    "_news_pillar": pillar,
+                })
+                added += 1
+        except Exception as e:
+            print(f"  ⚠️ Google Tech News RSS failed for {pillar}: {e}")
+    print(f"✅ Global Tech News (Google RSS): Fetched {len(articles)} articles across upgrades, cyber attacks, world impact, companies & CEOs.")
+    return articles
 
 def fetch_reddit_news(hours=24):
     """Fetches trending tech/AI news from specified subreddits."""

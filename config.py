@@ -185,11 +185,31 @@ TARGET_AUDIO_DURATION = (15, 35) # Shorter Shorts = higher completion rates = mo
 
 # Global Feature Flags
 ENABLE_LONGFORM = False
-ENABLE_TRENDING_ENGINE = True    # Phase 1: YouTube/Reddit/GitHub trending aggregation
-TRENDING_SOURCES = ["github", "medium", "huggingface_hub"]
+ENABLE_TRENDING_ENGINE = True    # Phase 1: Multi-source generic tech aggregation
+GENERIC_TECH_MODE = os.getenv("GENERIC_TECH_MODE", "1") == "1"
+TRENDING_SOURCES = [
+    "tech_news",
+    "google_trends",
+    "hackernews",
+    "youtube",
+    "youtube_outliers",
+    "reddit",
+    "github",
+    "medium",
+    "huggingface_hub",
+]
 
-# Sequential topic source rotation for shorts pipeline: github -> medium -> huggingface_hub
-SOURCE_SEQUENCE = ["github", "medium", "huggingface_hub"]
+# Topic source rotation across broad tech channels (or 'all' when GENERIC_TECH_MODE is enabled)
+SOURCE_SEQUENCE = [
+    "tech_news",
+    "google_trends",
+    "hackernews",
+    "reddit",
+    "youtube",
+    "github",
+    "medium",
+    "huggingface_hub",
+]
 SOURCE_TRACKER_FILE = os.path.join(os.path.dirname(__file__), "source_tracker.json")
 
 # Source rotation config - ensures each source gets periodic representation
@@ -214,6 +234,8 @@ ENABLE_DYNAMIC_BGM_CURVE = True   # BGM energy follows Hook→Body→Payoff→CT
 ENABLE_LAYOUT_VARIATION = True    # Enable deterministic layout variety per video
 FORCE_LAYOUT_TYPE = ""            # Force specific layout: "split_screen", "hero_center", "asymmetric", etc.
 TRENDING_NICHE_BIAS = 0.15         # 0=prefer broad topics, 1=prefer niche topics
+SHORTS_RENDER_ENGINE = os.getenv("SHORTS_RENDER_ENGINE", "hybrid")  # hybrid (Hyperframes + Remotion) | moviepy
+SHORTS_AVATAR_VISIBLE_SEC = float(os.getenv("SHORTS_AVATAR_VISIBLE_SEC", "5.0"))  # Avatar is on screen for only this many seconds per Short
 
 # Cloudflare Workers AI
 CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN", "")

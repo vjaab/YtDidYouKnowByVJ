@@ -918,7 +918,21 @@ def fetch_google_trending_tech(target_country="US", category="AI & Tech Tools"):
     Filters by category-specific whitelist.
     """
     signals = CATEGORY_SIGNALS.get(category, CATEGORY_SIGNALS["AI & Tech Tools"])
-    whitelist = signals.get("google_trends_whitelist", {'ai', 'open-source', 'github', 'ios', 'android', 'nvidia', 'code', 'tool', 'software', 'chatgpt', 'dev', 'leak', 'hack'})
+    general_tech_whitelist = {
+        'ai', 'tech', 'apple', 'iphone', 'ipad', 'mac', 'macbook', 'ios',
+        'android', 'google', 'pixel', 'samsung', 'galaxy', 'microsoft', 'windows',
+        'nvidia', 'amd', 'intel', 'qualcomm', 'chip', 'cpu', 'gpu', 'hardware',
+        'software', 'app', 'browser', 'chrome', 'safari', 'firefox', 'whatsapp',
+        'instagram', 'youtube', 'tiktok', 'openai', 'chatgpt', 'gemini', 'claude',
+        'security', 'privacy', 'cyber', 'cyberattack', 'ransomware', 'breach', 'zero-day',
+        'hack', 'leak', 'outage', 'bug', 'upgrade', 'update', 'feature', 'gadget',
+        'smartphone', 'laptop', 'battery', 'wifi', 'bluetooth', 'cloud', 'linux', 'github',
+        'open-source', 'robot', 'drone', 'ev', 'tesla', 'spacex', 'starlink', 'vr', 'ar',
+        'smartwatch', 'ceo', 'altman', 'pichai', 'nadella', 'huang', 'cook', 'zuckerberg',
+        'musk', 'amodei', 'tsmc', 'meta', 'amazon', 'oracle', 'regulation', 'antitrust',
+        'layoffs', 'datacenter', 'semiconductor', 'quantum',
+    }
+    whitelist = set(signals.get("google_trends_whitelist", set())) | general_tech_whitelist
     
     print(f"📈 Fetching daily trends from Google Trends RSS for geo={target_country}, category='{category}'...")
     url = f"https://trends.google.com/trending/rss?geo={target_country}"
@@ -1231,9 +1245,15 @@ def fetch_hacker_news_trending(category="AI & Tech Tools"):
     Filters by category-specific keywords.
     """
     signals = CATEGORY_SIGNALS.get(category, CATEGORY_SIGNALS["AI & Tech Tools"])
-    ai_keywords = signals.get("hn_keywords", ['ai', 'llm', 'gpt', 'llama', 'claude', 'deepseek', 'agent', 'mcp',
-        'transformer', 'quantization', 'gpu', 'inference', 'vllm', 'compiler',
-        'rust', 'python', 'c++', 'benchmark', 'model', 'dataset', 'arxiv'])
+    general_hn_keywords = [
+        'ai', 'llm', 'gpt', 'claude', 'gemini', 'tech', 'apple', 'google', 'microsoft',
+        'linux', 'windows', 'android', 'ios', 'iphone', 'browser', 'chrome', 'firefox',
+        'security', 'privacy', 'vulnerability', 'breach', 'outage', 'hardware', 'chip',
+        'nvidia', 'amd', 'cpu', 'gpu', 'cloud', 'aws', 'open-source', 'open source',
+        'software', 'database', 'web', 'rust', 'python', 'javascript', 'network',
+        'wifi', 'usb', 'battery', 'satellite', 'robot', 'compiler', 'terminal',
+    ]
+    ai_keywords = list(dict.fromkeys(list(signals.get("hn_keywords", [])) + general_hn_keywords))
     
     print(f"🧡 Fetching top discussions from Hacker News for category='{category}'...")
     articles = []
@@ -1256,7 +1276,7 @@ def fetch_hacker_news_trending(category="AI & Tech Tools"):
                         comments = data.get("descendants", 0)
                         
                         title_lower = title.lower()
-                        if any(kw in title_lower for kw in ai_keywords):
+                        if score >= 120 or any(kw in title_lower for kw in ai_keywords):
                             articles.append({
                                 "title": f"Hacker News: {title}",
                                 "description": f"🧡 {score} points | 💬 {comments} comments | HN URL: https://news.ycombinator.com/item?id={item_id}",
@@ -1815,8 +1835,22 @@ def compute_engagement_score(article):
         elif likes >= 10 or downloads >= 200: score += 12
         else: score += 8
 
+    elif art_type in ["tech_news", "tools", "research"]:
+        score += 35
+        if article.get("urlToImage"):
+            score += 8
+        title_desc = (article.get("title", "") + " " + article.get("description", "")).lower()
+        if any(kw in title_desc for kw in [
+            "apple", "google", "microsoft", "nvidia", "meta", "amazon", "openai", "tesla", "tsmc",
+            "iphone", "android", "windows", "ai", "security", "privacy", "cyber", "cyberattack",
+            "ransomware", "breach", "zero-day", "upgrade", "update", "launch", "feature", "battery",
+            "chip", "ceo", "jensen huang", "sam altman", "tim cook", "sundar pichai", "satya nadella",
+            "mark zuckerberg", "elon musk", "global", "world", "regulation", "layoffs", "energy",
+        ]):
+            score += 12
+
     elif art_type == "trending":
-        score += 15
+        score += 25
     
     else:
         score += 5
@@ -1861,19 +1895,24 @@ def compute_audience_reach_multiplier(article: dict) -> float:
 
     multiplier = 1.0
 
-    # 2. Consumer tech & brands boost
+    # 2. Consumer tech, top tech companies & tech CEOs boost
     consumer_brands = [
-        "iphone", "android", "apple", "google", "samsung", "windows", "mac", "macbook",
+        "iphone", "android", "apple", "google", "samsung", "microsoft", "windows", "mac", "macbook",
         "whatsapp", "chrome", "instagram", "youtube", "tiktok", "gmail", "netflix",
-        "chatgpt", "gemini", "claude", "deepseek", "copilot", "openai"
+        "chatgpt", "gemini", "claude", "deepseek", "copilot", "openai", "anthropic",
+        "nvidia", "meta", "amazon", "tesla", "spacex", "starlink", "tsmc", "intel", "amd",
+        "sam altman", "sundar pichai", "satya nadella", "jensen huang", "tim cook",
+        "mark zuckerberg", "elon musk", "dario amodei", "lisa su", "tech ceo",
     ]
     if any(kw in full_text for kw in consumer_brands):
         multiplier += 0.35
 
-    # 3. Everyday hardware & settings
+    # 3. Everyday hardware, upgrades, cyber attacks & world tech impact
     consumer_hardware = [
         "phone", "smartphone", "battery", "camera", "charger", "charging", "wifi", "bluetooth",
-        "screen", "storage", "laptop", "pc", "headphones", "smartwatch", "tv"
+        "screen", "storage", "laptop", "pc", "headphones", "smartwatch", "tv",
+        "upgrade", "cyber attack", "cyberattack", "ransomware", "data breach", "zero-day",
+        "world impact", "global impact", "regulation", "antitrust", "layoffs", "power grid",
     ]
     if any(kw in full_text for kw in consumer_hardware):
         multiplier += 0.25
@@ -1957,6 +1996,53 @@ def record_source_usage(source_name, articles_count):
     save_rotation_state(state)
 
 
+def fetch_general_tech_news(category="AI & Tech Tools"):
+    """
+    Aggregates broad generic tech news & product updates across major tech publications
+    (The Verge, TechCrunch, Ars Technica, Wired, CNET, BleepingComputer, The Hacker News,
+    9to5Mac, 9to5Google, XDA, NewsAPI, and Google Tech News RSS for upgrades, cyber attacks,
+    world tech impacts, top tech companies, and tech CEOs).
+    """
+    articles = []
+    try:
+        from fetch_research_papers import (
+            fetch_tech_news,
+            fetch_ai_tools,
+            fetch_trending_from_newsapi,
+            fetch_global_tech_news_google_rss,
+        )
+
+        for art in fetch_global_tech_news_google_rss() or []:
+            item = dict(art)
+            item["type"] = "tech_news"
+            articles.append(item)
+        for art in fetch_tech_news(hours=48) or []:
+            item = dict(art)
+            item["type"] = "tech_news"
+            articles.append(item)
+        for art in fetch_ai_tools(hours=48) or []:
+            item = dict(art)
+            item["type"] = "tech_news"
+            articles.append(item)
+        for art in fetch_trending_from_newsapi() or []:
+            item = dict(art)
+            item["type"] = "tech_news"
+            articles.append(item)
+    except Exception as e:
+        print(f"  ⚠️ General tech news fetch error: {e}")
+
+    # Deduplicate by URL/title while preserving order
+    seen = set()
+    deduped = []
+    for art in articles:
+        key = (art.get("url") or art.get("title") or "").strip().lower()
+        if key and key not in seen:
+            seen.add(key)
+            deduped.append(art)
+    print(f"✅ General Tech News: Aggregated {len(deduped)} articles across tech sites.")
+    return deduped
+
+
 def fetch_all_trending_signals(target_country="US", category="AI & Tech Tools", sources=None, active_source=None):
     """
     Master aggregator: fetches from all trending sources and returns
@@ -1979,37 +2065,37 @@ def fetch_all_trending_signals(target_country="US", category="AI & Tech Tools", 
     else:
         sources = list(sources)
         
-    # If active_source is provided, reorder so active_source is queried first
-    if active_source:
-        active_norm = active_source.lower()
-        if active_norm in sources:
-            sources.remove(active_norm)
-            sources.insert(0, active_norm)
-        elif active_norm in ["github", "medium", "huggingface_hub"]:
-            sources.insert(0, active_norm)
-    
-    # Load rotation state for priority boosting
-    rotation_state = load_rotation_state() if SOURCE_ROTATION_ENABLED else {"source_history": [], "video_count": 0}
-    
-    print(f"\n🔥 === TRENDING ENGINE: Fetching Multi-Platform Signals for region={target_country}, category='{category}', sources={sources} (active_source={active_source}) === 🔥")
-    if SOURCE_ROTATION_ENABLED:
-        print(f"🔄 Source Rotation: ENABLED (window={SOURCE_ROTATION_WINDOW}, min_per_source={MIN_ARTICLES_PER_SOURCE})")
-    
-    # Define source fetchers in priority order (matching TRENDING_SOURCES config)
+    # Define source fetchers across broad generic tech publications and platforms
     source_fetchers = [
+        ("tech_news", lambda: fetch_general_tech_news(category)),
+        ("google_trends", lambda: fetch_google_trending_tech(target_country, category)),
+        ("hackernews", lambda: fetch_hacker_news_trending(category)),
+        ("youtube", lambda: fetch_youtube_trending_shorts(target_country, category)),
+        ("youtube_outliers", lambda: fetch_youtube_outlier_trends(target_country, category)),
+        ("youtube_popular", lambda: fetch_youtube_most_popular(target_country, category)),
+        ("reddit", lambda: fetch_reddit_hot_ai(category)),
         ("github", lambda: fetch_github_trending_ai(category)),
         ("medium", lambda: fetch_medium_rss(category)),
         ("huggingface_hub", lambda: fetch_huggingface_hub_trending(category)),
         ("arxiv", lambda: fetch_arxiv_ai_papers(category)),
-        ("youtube", lambda: fetch_youtube_trending_shorts(target_country, category)),
-        ("hackernews", lambda: fetch_hacker_news_trending(category)),
         ("huggingface", lambda: fetch_huggingface_trending(category)),
-        ("google_trends", lambda: fetch_google_trending_tech(target_country, category)),
-        ("youtube_outliers", lambda: fetch_youtube_outlier_trends(target_country, category)),
-        ("youtube_popular", lambda: fetch_youtube_most_popular(target_country, category)),
-        ("reddit", lambda: fetch_reddit_hot_ai(category)),
     ]
+    available_source_names = {name for name, _ in source_fetchers}
+
+    # If active_source is provided (and not 'all'/'auto'), reorder so active_source is queried first
+    if active_source and active_source.lower() not in ("all", "auto"):
+        active_norm = active_source.lower()
+        if active_norm in sources:
+            sources.remove(active_norm)
+            sources.insert(0, active_norm)
+        elif active_norm in available_source_names:
+            sources.insert(0, active_norm)
     
+    rotation_state = load_rotation_state() if SOURCE_ROTATION_ENABLED else {"source_history": [], "video_count": 0}
+    print(f"\n🔥 === TRENDING ENGINE: Fetching Multi-Platform Signals for region={target_country}, category='{category}', sources={sources} (active_source={active_source}) === 🔥")
+    if SOURCE_ROTATION_ENABLED:
+        print(f"🔄 Source Rotation: ENABLED (window={SOURCE_ROTATION_WINDOW}, min_per_source={MIN_ARTICLES_PER_SOURCE})")
+
     all_articles = []
     source_stats = {}
     

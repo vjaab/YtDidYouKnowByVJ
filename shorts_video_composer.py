@@ -1,0 +1,573 @@
+# -*- coding: utf-8 -*-
+"""
+shorts_video_composer.py — Hybrid Hyperframes + Remotion Shorts Renderer.
+
+Stage 1 (Hyperframes): Renders deterministic HTML/CSS/GSAP motion overlays
+(hook banner, timed stat/infographic/quiz cards, CTA end-card) into transparent
+VP9 WebM clips.
+
+Stage 2 (Remotion): Composes the final 1080x1920 30fps MP4 with chunk-synced
+B-roll, Ken Burns motion, snap-zoom pattern interrupts, evidence screenshots,
+Frame-0-delayed talking-head avatar PiP, word-synced kinetic captions, HUD,
+mastered audio, and the Hyperframes transparent WebM layers.
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import time
+from datetime import datetime
+from typing import Any, Dict, List, Optional
+
+from config import ASSETS_DIR, BASE_DIR, BGM_VOLUME, MUSIC_DIR, OUTPUT_DIR, SHORTS_AVATAR_VISIBLE_SEC
+
+SHORTS_STUDIO_DIR = os.path.join(BASE_DIR, "shorts_studio")
+RENDER_SHORTS_SCRIPT = os.path.join(SHORTS_STUDIO_DIR, "scripts", "render_shorts.mjs")
+
+CAPTION_STYLES_BY_WEEKDAY = [
+    "neon_glow",   # Monday
+    "typewriter",  # Tuesday
+    "bounce",      # Wednesday
+    "gradient",    # Thursday
+    "glitch",      # Friday
+    "minimal",     # Saturday
+    "comic",       # Sunday
+]
+
+EXCLUDED_SHORTS_DIAGRAMS = {
+    "flowchart",
+    "architecture",
+    "pipeline",
+    "data_flow",
+    "cluster_diagram",
+    "container_diagram",
+    "branch_diagram",
+    "ci_cd_pipeline",
+    "attack_defense_flow",
+    "service_architecture",
+    "process",
+    "slide",
+    "comparison",
+}
+
+CHUNK_TRANSITIONS = ["zoom", "slide_r", "slide_l", "slide_t", "morph", "glitch"]
+
+
+def is_hybrid_renderer_ready() -> bool:
+    """Return True if Node, render_shorts.mjs, Hyperframes, and Remotion are installed."""
+    if not shutil.which("node"):
+        return False
+    if not os.path.exists(RENDER_SHORTS_SCRIPT):
+        return False
+    hf_bin = os.path.join(SHORTS_STUDIO_DIR, "node_modules", ".bin", "hyperframes")
+    remotion_pkg = os.path.join(SHORTS_STUDIO_DIR, "node_modules", "remotion")
+    return os.path.exists(hf_bin) and os.path.exists(remotion_pkg)
+
+
+def _normalize_hex(color_val: Any, default: str = "#00E5FF") -> str:
+    if isinstance(color_val, str):
+        cleaned = color_val.strip()
+        if re.fullmatch(r"#?[0-9A-Fa-f]{6}", cleaned):
+            return cleaned if cleaned.startswith("#") else f"#{cleaned}"
+    if isinstance(color_val, (tuple, list)) and len(color_val) >= 3:
+        r, g, b = [max(0, min(255, int(c))) for c in color_val[:3]]
+        return f"#{r:02X}{g:02X}{b:02X}"
+    return default
+
+
+def _get_audio_duration(audio_path: str) -> float:
+    """Measure audio duration using moviepy or wave/ffprobe."""
+    try:
+        from moviepy import AudioFileClip
+
+        clip = AudioFileClip(audio_path)
+        dur = float(clip.duration or 0.0)
+        clip.close()
+        if dur > 0:
+            return dur
+    except Exception:
+        pass
+
+    ffprobe = shutil.which("ffprobe")
+    if ffprobe:
+        try:
+            res = subprocess.run(
+                [
+                    ffprobe,
+                    "-v",
+                    "error",
+                    "-show_entries",
+                    "format=duration",
+                    "-of",
+                    "default=noprint_wrappers=1:nokey=1",
+                    audio_path,
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                return float(res.stdout.strip())
+        except Exception:
+            pass
+    return 0.0
+
+
+def _mix_mastered_audio(
+    audio_path: str,
+    audio_duration: float,
+    script_json: Dict[str, Any],
+    chunks: List[Dict[str, Any]],
+    out_wav_path: str,
+) -> str:
+    """Mix narration with topic-aware BGM & kinetic SFX using existing audio mixer."""
+    try:
+        from music_fetcher import select_music_for_topic
+        from video_gen import TOGGLE_FLIP_OFFSET_SEC, _mix_and_master_audio
+
+        headline = script_json.get("original_news_headline", script_json.get("title", ""))
+        category = script_json.get("category", "")
+        topic_type = script_json.get("topic_type", "")
+        bgm_path = select_music_for_topic(headline, category=category, topic_type=topic_type)
+        if not bgm_path or not os.path.exists(bgm_path):
+            fallback_bgm = os.path.join(MUSIC_DIR, "modern_tech.mp3")
+            bgm_path = fallback_bgm if os.path.exists(fallback_bgm) else None
+
+        sfx_cues = list(script_json.get("sfx_cues", []))
+        last_whoosh = -5.0
+        for c in chunks:
+            start_t = float(c.get("start", 0.0))
+            if start_t - last_whoosh >= 2.0 and start_t < audio_duration:
+                sfx_cues.append({"type": "woosh", "timestamp": start_t})
+                last_whoosh = start_t
+            if c.get("is_setting_chunk"):
+                toggle_t = start_t + TOGGLE_FLIP_OFFSET_SEC
+                if toggle_t < audio_duration:
+                    sfx_cues.append({"type": "pop", "timestamp": toggle_t})
+            if c.get("has_infographic") and c.get("infographic_type") and start_t < audio_duration:
+                sfx_cues.append({"type": "pop", "timestamp": start_t})
+
+        narrative_fmt = script_json.get("narrative_format", "")
+        if narrative_fmt == "MYTH_BUSTER":
+            sfx_cues.append({"type": "glitch", "timestamp": 0.2})
+            if audio_duration > 7.5:
+                sfx_cues.append({"type": "pop", "timestamp": 7.0})
+        elif narrative_fmt == "PAUSE_AND_GUESS":
+            sfx_cues.append({"type": "woosh", "timestamp": 4.0})
+            if audio_duration > 8.0:
+                sfx_cues.append({"type": "pop", "timestamp": 7.5})
+        elif narrative_fmt == "SPEEDRUN":
+            sfx_cues.append({"type": "woosh", "timestamp": 0.2})
+
+        _mix_and_master_audio(
+            voice_path=audio_path,
+            bgm_path=bgm_path,
+            sfx_cues=sfx_cues,
+            chunks=chunks,
+            retention_hooks=script_json.get("retention_cues", []),
+            output_duration=audio_duration,
+            bgm_volume_config=BGM_VOLUME,
+            output_path=out_wav_path,
+            fact_timestamps=script_json.get("fact_timestamps", []),
+            retention_map=script_json.get("retention_map", {}),
+        )
+        if os.path.exists(out_wav_path) and os.path.getsize(out_wav_path) > 0:
+            return out_wav_path
+    except Exception as exc:
+        print(f"⚠️ [Hybrid Shorts] Audio mastering fallback to raw voiceover: {exc}")
+
+    return audio_path
+
+
+def _extract_hyperframes_cards(
+    script_json: Dict[str, Any],
+    chunks: List[Dict[str, Any]],
+    audio_duration: float,
+) -> List[Dict[str, Any]]:
+    """Collect up to 4 high-signal motion cards for Hyperframes transparent overlay rendering."""
+    cards: List[Dict[str, Any]] = []
+    max_cards = 4
+
+    # 1. Key stat callout from script
+    key_stat = (script_json.get("key_stat") or "").strip()
+    key_stat_ts = float(script_json.get("key_stat_timestamp") or 0.0)
+    if key_stat and 3.0 <= key_stat_ts < audio_duration - 2.0:
+        m = re.match(r"([\d\.,]+[%BMKx+]*)\s*(.*)", key_stat)
+        if m:
+            val, lbl = m.groups()
+            cards.append(
+                {
+                    "kind": "stat",
+                    "badge": "KEY STAT",
+                    "headline": val,
+                    "subtext": lbl.strip() or "Verified Benchmark",
+                    "startSec": key_stat_ts,
+                    "duration": 2.6,
+                }
+            )
+        else:
+            cards.append(
+                {
+                    "kind": "stat",
+                    "badge": "KEY INSIGHT",
+                    "headline": key_stat[:36],
+                    "subtext": "",
+                    "startSec": key_stat_ts,
+                    "duration": 2.6,
+                }
+            )
+
+    # 2. Metric popups
+    for mp in script_json.get("metric_popups", []):
+        if len(cards) >= max_cards:
+            break
+        ts_val = float(mp.get("timestamp", 0.0))
+        val = str(mp.get("value") or mp.get("text") or "").strip()
+        lbl = str(mp.get("label") or "Metric").strip()
+        if val and 3.0 < ts_val < audio_duration - 2.2:
+            cards.append(
+                {
+                    "kind": "stat",
+                    "badge": "BENCHMARK",
+                    "headline": val[:28],
+                    "subtext": lbl[:80],
+                    "startSec": ts_val,
+                    "duration": 2.5,
+                }
+            )
+
+    # 3. Chunk infographics (filtering out heavy diagrams excluded from Shorts)
+    for chunk in chunks:
+        if len(cards) >= max_cards:
+            break
+        if not (chunk.get("has_infographic") and chunk.get("infographic_type")):
+            continue
+        itype = str(chunk.get("infographic_type", "")).lower()
+        if itype in EXCLUDED_SHORTS_DIAGRAMS:
+            continue
+        start_t = float(chunk.get("start", 0.0))
+        if start_t < 3.0 or start_t >= audio_duration - 2.0:
+            continue
+        idata = chunk.get("infographic_data") or {}
+        if itype == "quiz_options":
+            opts = idata.get("options") or [
+                idata.get("option_a", "Option A"),
+                idata.get("option_b", "Option B"),
+                idata.get("option_c", "Option C"),
+            ]
+            cards.append(
+                {
+                    "kind": "quiz_options",
+                    "badge": "QUICK QUIZ",
+                    "options": [str(o)[:64] for o in opts if o][:3],
+                    "startSec": start_t,
+                    "duration": max(2.2, min(3.5, float(chunk.get("duration", 2.8)))),
+                }
+            )
+        elif itype == "definition":
+            cards.append(
+                {
+                    "kind": "stat",
+                    "badge": "CONCEPT",
+                    "headline": str(idata.get("term", ""))[:32],
+                    "subtext": str(idata.get("definition", ""))[:100],
+                    "startSec": start_t,
+                    "duration": 2.6,
+                }
+            )
+        else:
+            headline = str(
+                idata.get("stat_value")
+                or idata.get("title")
+                or idata.get("headline")
+                or chunk.get("highlight_word")
+                or ""
+            ).strip()
+            subtext = str(
+                idata.get("stat_label")
+                or idata.get("subtitle")
+                or idata.get("summary")
+                or ""
+            ).strip()
+            if headline:
+                cards.append(
+                    {
+                        "kind": "stat",
+                        "badge": itype.replace("_", " ").upper()[:18],
+                        "headline": headline[:36],
+                        "subtext": subtext[:96],
+                        "startSec": start_t,
+                        "duration": 2.5,
+                    }
+                )
+
+    return cards
+
+
+def _resolve_avatar_config(
+    script_json: Dict[str, Any],
+    layout: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Resolve avatar asset and safe-zone geometry with Frame 0 delay (2.2s)."""
+    if script_json.get("skip_avatar", False):
+        return {"absPath": None, "startSec": 2.2, "durationSec": SHORTS_AVATAR_VISIBLE_SEC}
+
+    candidates = [
+        script_json.get("kaggle_lipsync_path"),
+        script_json.get("lipsync_face_path"),
+        os.path.join(ASSETS_DIR, "video", "Firefly_video_final.mp4"),
+    ]
+    avatar_path = next((p for p in candidates if p and os.path.exists(p)), None)
+    if not avatar_path:
+        return {"absPath": None, "startSec": 2.2, "durationSec": SHORTS_AVATAR_VISIBLE_SEC}
+
+    layout_type = layout.get("layout_type", "asymmetric")
+    circular = layout_type in {"split_screen", "hero_center", "corner_cycling", "top_center", "side_strip"}
+    if layout_type == "split_screen":
+        x, y, w, h = 760, 210, 270, 270
+    elif layout_type == "hero_center":
+        x, y, w, h = 44, 1210, 270, 270
+    elif layout_type in {"side_strip", "top_center"}:
+        x, y, w, h = 36, 760, 250, 250
+    else:
+        x, y, w, h = 752, 1180, 280, 340
+        circular = False
+
+    return {
+        "absPath": os.path.abspath(avatar_path),
+        "startSec": 2.2,
+        "durationSec": SHORTS_AVATAR_VISIBLE_SEC,
+        "layoutType": layout_type,
+        "x": x,
+        "y": y,
+        "width": w,
+        "height": h,
+        "circular": circular,
+    }
+
+
+def build_shorts_job_payload(
+    audio_path: str,
+    mastered_audio_path: str,
+    audio_duration: float,
+    script_json: Dict[str, Any],
+    chunks: List[Dict[str, Any]],
+    output_path: str,
+    layout: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Build the JSON specification consumed by Hyperframes + Remotion."""
+    layout = layout or {}
+    color_theme = script_json.get("color_theme", {})
+    accent_hex = _normalize_hex(color_theme.get("accent"), "#00E5FF")
+    bg_hex = _normalize_hex(color_theme.get("background"), "#0F111A")
+
+    # Screenshot intervals (mirrors Shorts behavior in video_gen.py)
+    screenshots: List[Dict[str, Any]] = []
+    main_ss = script_json.get("screenshot_path")
+    if main_ss and os.path.exists(main_ss):
+        ss_start = 4.0
+        ss_end = min(12.0, audio_duration - 2.0)
+        if ss_end - ss_start >= 1.0:
+            screenshots.append(
+                {
+                    "absPath": os.path.abspath(main_ss),
+                    "startSec": ss_start,
+                    "endSec": ss_end,
+                    "isGithubReadme": False,
+                }
+            )
+    ev_ss = script_json.get("evidence_screenshot_path")
+    if ev_ss and os.path.exists(ev_ss):
+        ev_start = 28.0
+        max_dur = 12.0 if script_json.get("is_github_readme") else 6.0
+        ev_end = min(ev_start + max_dur, audio_duration)
+        if ev_end - ev_start >= 1.0:
+            screenshots.append(
+                {
+                    "absPath": os.path.abspath(ev_ss),
+                    "startSec": ev_start,
+                    "endSec": ev_end,
+                    "isGithubReadme": bool(script_json.get("is_github_readme")),
+                }
+            )
+
+    # Chunks payload
+    job_chunks: List[Dict[str, Any]] = []
+    for i, ch in enumerate(chunks):
+        vp = ch.get("visual_path")
+        if not vp or not os.path.exists(vp):
+            continue
+        start_t = float(ch.get("start", 0.0))
+        end_t = float(ch.get("end", start_t + 1.5))
+        if end_t <= start_t:
+            end_t = start_t + 1.0
+        words = [
+            {
+                "word": str(w.get("word", "")),
+                "start": float(w.get("start", start_t)),
+                "end": float(w.get("end", end_t)),
+            }
+            for w in (ch.get("words") or [])
+            if str(w.get("word", "")).strip()
+        ]
+        media_type = "video" if vp.lower().endswith((".mp4", ".mov", ".webm")) else "image"
+        job_chunks.append(
+            {
+                "chunkId": int(ch.get("chunk_id", i + 1)),
+                "text": str(ch.get("text", "")),
+                "start": start_t,
+                "end": end_t,
+                "duration": end_t - start_t,
+                "mediaAbsPath": os.path.abspath(vp),
+                "mediaType": media_type,
+                "transition": CHUNK_TRANSITIONS[i % len(CHUNK_TRANSITIONS)],
+                "words": words,
+            }
+        )
+
+    # 2.2s snap-zoom pattern interrupts
+    snap_zooms: List[float] = []
+    t_sz = 2.2
+    while t_sz < audio_duration - 1.0:
+        snap_zooms.append(round(t_sz, 2))
+        t_sz += 2.2
+
+    topic = script_json.get("topic") or script_json.get("sub_category") or "AI"
+    cta_template = layout.get("cta_headline_template", "Master {topic} on Telegram")
+    cta_headline = cta_template.format(topic=topic)
+    cta_desc = layout.get("cta_description", "Daily AI breakdowns, prompts & repos")
+    cta_pill_hex = _normalize_hex(layout.get("cta_pill_color"), accent_hex)
+
+    brand_img = os.path.join(ASSETS_DIR, "branding", "tele_brand2.jpg")
+    pop_sfx = os.path.join(ASSETS_DIR, "sfx", "pop.wav")
+
+    return {
+        "title": script_json.get("title", "Tech News"),
+        "hookText": script_json.get("hook_text") or script_json.get("hook") or script_json.get("title", "Tech News"),
+        "subCategory": script_json.get("sub_category", "AI & Tech Tools"),
+        "brandHandle": "@vjtechtips",
+        "accentHex": accent_hex,
+        "backgroundHex": bg_hex,
+        "audioDurationSec": round(audio_duration, 3),
+        "masteredAudioAbsPath": os.path.abspath(mastered_audio_path),
+        "ctaPopSfxAbsPath": os.path.abspath(pop_sfx) if os.path.exists(pop_sfx) else None,
+        "brandImageAbsPath": os.path.abspath(brand_img) if os.path.exists(brand_img) else None,
+        "fps": 30,
+        "width": 1080,
+        "height": 1920,
+        "outputPath": os.path.abspath(output_path),
+        "chunks": job_chunks,
+        "screenshots": screenshots,
+        "avatar": _resolve_avatar_config(script_json, layout),
+        "captionStyle": CAPTION_STYLES_BY_WEEKDAY[datetime.now().weekday()],
+        "enableHookOverlay": os.environ.get("ENABLE_HOOK_OVERLAY", "1") == "1",
+        "enableLaserBar": bool(script_json.get("enable_laser_bar", True))
+        and os.environ.get("ENABLE_LASER_PROGRESS_BAR", "1") == "1",
+        "enablePersistentHeader": os.environ.get("ENABLE_PERSISTENT_HEADER", "1") == "1",
+        "enableCtaEndcard": os.environ.get("ENABLE_CTA_ENDCARD", "1") == "1",
+        "narrativeFormat": script_json.get("narrative_format", ""),
+        "snapZoomTimestamps": snap_zooms,
+        "retentionCues": [
+            {
+                "timestamp": float(c.get("timestamp", 0)),
+                "effect": str(c.get("effect", "")),
+            }
+            for c in (script_json.get("retention_cues") or [])
+        ],
+        "hyperframesCards": _extract_hyperframes_cards(script_json, chunks, audio_duration),
+        "ctaHeadline": cta_headline,
+        "ctaDescription": cta_desc,
+        "ctaPillHex": cta_pill_hex,
+    }
+
+
+def render_shorts_with_hyperframes_and_remotion(
+    audio_path: str,
+    script_json: Dict[str, Any],
+    chunks: List[Dict[str, Any]],
+    output_path: Optional[str] = None,
+    layout: Optional[Dict[str, Any]] = None,
+) -> Optional[str]:
+    """
+    Execute the Hybrid Hyperframes + Remotion Shorts render pipeline.
+    Returns output MP4 path on success, or None if unavailable/failed so caller
+    can fall back to MoviePy cleanly.
+    """
+    if not is_hybrid_renderer_ready():
+        print("⚠️ [Hybrid Shorts] Node/Hyperframes/Remotion not ready; skipping hybrid renderer.")
+        return None
+
+    if not audio_path or not os.path.exists(audio_path):
+        print(f"⚠️ [Hybrid Shorts] Missing audio file: {audio_path}")
+        return None
+
+    audio_duration = _get_audio_duration(audio_path)
+    if audio_duration <= 0:
+        print(f"⚠️ [Hybrid Shorts] Invalid audio duration for {audio_path}")
+        return None
+
+    today = datetime.now().strftime("%Y-%m-%d")
+    if output_path is None:
+        output_path = os.path.join(OUTPUT_DIR, f"video_{today}.mp4")
+
+    job_dir = os.path.join(OUTPUT_DIR, f"_shorts_hybrid_{int(time.time() * 1000)}")
+    os.makedirs(job_dir, exist_ok=True)
+    mastered_wav = os.path.join(job_dir, "master_soundtrack.wav")
+
+    try:
+        mastered_audio_path = _mix_mastered_audio(
+            audio_path=audio_path,
+            audio_duration=audio_duration,
+            script_json=script_json,
+            chunks=chunks,
+            out_wav_path=mastered_wav,
+        )
+
+        job_payload = build_shorts_job_payload(
+            audio_path=audio_path,
+            mastered_audio_path=mastered_audio_path,
+            audio_duration=audio_duration,
+            script_json=script_json,
+            chunks=chunks,
+            output_path=output_path,
+            layout=layout,
+        )
+
+        if not job_payload["chunks"]:
+            print("⚠️ [Hybrid Shorts] No valid chunk visual assets found.")
+            return None
+
+        job_json_path = os.path.join(job_dir, "job.json")
+        with open(job_json_path, "w", encoding="utf-8") as f:
+            json.dump(job_payload, f, indent=2)
+
+        timeout_sec = int(os.environ.get("SHORTS_HYBRID_TIMEOUT_SEC", "600"))
+        print(
+            f"🚀 [Hybrid Shorts] Launching Hyperframes + Remotion render "
+            f"({audio_duration:.1f}s, {len(job_payload['chunks'])} chunks, "
+            f"{len(job_payload['hyperframesCards'])} Hyperframes cards)..."
+        )
+        proc = subprocess.run(
+            ["node", RENDER_SHORTS_SCRIPT, "--job", job_json_path],
+            cwd=SHORTS_STUDIO_DIR,
+            timeout=timeout_sec,
+        )
+        if proc.returncode != 0:
+            print(f"❌ [Hybrid Shorts] Node renderer exited with code {proc.returncode}")
+            return None
+
+        if os.path.exists(output_path) and os.path.getsize(output_path) > 0:
+            size_mb = os.path.getsize(output_path) / (1024 * 1024)
+            print(f"✅ [Hybrid Shorts] Render succeeded: {output_path} ({size_mb:.1f} MB)")
+            return output_path
+
+        print(f"❌ [Hybrid Shorts] Output missing or empty: {output_path}")
+        return None
+    except Exception as exc:
+        print(f"❌ [Hybrid Shorts] Render exception: {exc}")
+        return None
+    finally:
+        if os.environ.get("KEEP_SHORTS_JOB_DIR", "0") != "1":
+            shutil.rmtree(job_dir, ignore_errors=True)

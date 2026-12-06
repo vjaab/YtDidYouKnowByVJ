@@ -28,10 +28,13 @@ class TestSequentialSourceRotation(unittest.TestCase):
         self.test_dir.cleanup()
 
     def test_source_sequence_configuration(self):
-        self.assertEqual(SOURCE_SEQUENCE, ["github", "medium", "huggingface_hub"])
+        self.assertIn("tech_news", SOURCE_SEQUENCE)
+        self.assertIn("google_trends", SOURCE_SEQUENCE)
+        self.assertIn("hackernews", SOURCE_SEQUENCE)
         self.assertIn("github", TRENDING_SOURCES)
         self.assertIn("medium", TRENDING_SOURCES)
         self.assertIn("huggingface_hub", TRENDING_SOURCES)
+        self.assertIn("tech_news", TRENDING_SOURCES)
 
     def test_detect_source_from_url(self):
         self.assertEqual(detect_source_from_url("https://github.com/torvalds/linux"), "github")
@@ -40,40 +43,29 @@ class TestSequentialSourceRotation(unittest.TestCase):
         self.assertEqual(detect_source_from_url("https://towardsdev.com/tools-for-devs"), "medium")
         self.assertEqual(detect_source_from_url("https://huggingface.co/models/deepseek-ai"), "huggingface_hub")
         self.assertEqual(detect_source_from_url("https://huggingface.co/datasets/wikipedia"), "huggingface_hub")
-        self.assertIsNone(detect_source_from_url("https://example.com/other-news"))
+        self.assertEqual(detect_source_from_url("https://news.ycombinator.com/item?id=123"), "hackernews")
+        self.assertEqual(detect_source_from_url("https://www.theverge.com/2026/tech-update"), "tech_news")
+        self.assertIsNone(detect_source_from_url(""))
 
-    def test_cold_start_defaults_to_github(self):
+    def test_cold_start_defaults_to_first_source(self):
         next_source = get_next_topic_source(tracker_file=self.tracker_file, state_file=self.state_file)
-        self.assertEqual(next_source, "github")
+        self.assertEqual(next_source, SOURCE_SEQUENCE[0])
 
     def test_sequential_rotation_cycle(self):
-        # 1. Start from empty -> next is github
-        src1 = get_next_topic_source(tracker_file=self.tracker_file, state_file=self.state_file)
-        self.assertEqual(src1, "github")
+        seen = []
+        for expected in SOURCE_SEQUENCE:
+            nxt = get_next_topic_source(tracker_file=self.tracker_file, state_file=self.state_file)
+            self.assertEqual(nxt, expected)
+            seen.append(nxt)
+            record_topic_source(nxt, state_file=self.state_file)
 
-        # Record github in state file
-        record_topic_source("github", state_file=self.state_file)
-
-        # 2. After github -> next should be medium
-        src2 = get_next_topic_source(tracker_file=self.tracker_file, state_file=self.state_file)
-        self.assertEqual(src2, "medium")
-
-        # Record medium in state file
-        record_topic_source("medium", state_file=self.state_file)
-
-        # 3. After medium -> next should be huggingface_hub
-        src3 = get_next_topic_source(tracker_file=self.tracker_file, state_file=self.state_file)
-        self.assertEqual(src3, "huggingface_hub")
-
-        # Record huggingface_hub in state file
-        record_topic_source("huggingface_hub", state_file=self.state_file)
-
-        # 4. After huggingface_hub -> wraps around to github
-        src4 = get_next_topic_source(tracker_file=self.tracker_file, state_file=self.state_file)
-        self.assertEqual(src4, "github")
+        # Wraps back around to the first source
+        wrapped = get_next_topic_source(tracker_file=self.tracker_file, state_file=self.state_file)
+        self.assertEqual(wrapped, SOURCE_SEQUENCE[0])
+        self.assertEqual(seen, SOURCE_SEQUENCE)
 
     def test_rotation_from_news_log_history(self):
-        # Simulate an existing news_log.json with huggingface_hub as last entry
+        last_src = SOURCE_SEQUENCE[-1]
         initial_tracker = {
             "used_titles": [],
             "history": [
@@ -84,25 +76,19 @@ class TestSequentialSourceRotation(unittest.TestCase):
                     "topic_source": "github"
                 },
                 {
-                    "date": "2026-09-21",
-                    "title": "Medium Tech Article",
-                    "news_source_url": "https://medium.com/@dev/post",
-                    "topic_source": "medium"
-                },
-                {
                     "date": "2026-09-22",
-                    "title": "HF Model Launch",
-                    "news_source_url": "https://huggingface.co/org/model",
-                    "topic_source": "huggingface_hub"
+                    "title": "Latest Tech Story",
+                    "news_source_url": "https://www.theverge.com/story",
+                    "topic_source": last_src
                 }
             ]
         }
         with open(self.tracker_file, "w") as f:
             json.dump(initial_tracker, f)
 
-        # State file doesn't exist yet, should infer from history that last was huggingface_hub -> next is github
+        # State file doesn't exist yet, should infer from history and wrap to SOURCE_SEQUENCE[0]
         next_source = get_next_topic_source(tracker_file=self.tracker_file, state_file=self.state_file)
-        self.assertEqual(next_source, "github")
+        self.assertEqual(next_source, SOURCE_SEQUENCE[0])
 
     def test_record_story_stores_topic_source(self):
         record_story(

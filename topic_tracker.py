@@ -6,7 +6,7 @@ from config import TRACKER_FILE
 try:
     from config import SOURCE_SEQUENCE, SOURCE_TRACKER_FILE
 except ImportError:
-    SOURCE_SEQUENCE = ["github", "medium", "huggingface_hub"]
+    SOURCE_SEQUENCE = ["tech_news", "google_trends", "hackernews", "reddit", "youtube", "github", "medium", "huggingface_hub"]
     SOURCE_TRACKER_FILE = os.path.join(os.path.dirname(__file__), "source_tracker.json")
 
 def load_tracker(tracker_file=TRACKER_FILE):
@@ -422,12 +422,12 @@ def get_next_avatar(intro_videos, tracker_file=TRACKER_FILE):
         return sorted_videos[0]
 
 
-# ── SEQUENTIAL TOPIC SOURCE ROTATION (github -> medium -> huggingface_hub) ────
+# ── MULTI-SOURCE TOPIC SOURCE DETECTION & ROTATION ────────────────────────────
 
 def detect_source_from_url(url):
     """
     Infers the topic source platform from a given URL.
-    Returns: 'github', 'medium', 'huggingface_hub', or None.
+    Supports broad tech sites as well as GitHub, Medium, and Hugging Face.
     """
     if not url:
         return None
@@ -438,7 +438,15 @@ def detect_source_from_url(url):
         return "medium"
     if "huggingface.co" in url_lower:
         return "huggingface_hub"
-    return None
+    if "news.ycombinator.com" in url_lower:
+        return "hackernews"
+    if "reddit.com" in url_lower:
+        return "reddit"
+    if "youtube.com" in url_lower or "youtu.be" in url_lower:
+        return "youtube"
+    if "trends.google.com" in url_lower:
+        return "google_trends"
+    return "tech_news"
 
 
 def get_next_topic_source(tracker_file=TRACKER_FILE, state_file=SOURCE_TRACKER_FILE):
@@ -482,7 +490,7 @@ def get_next_topic_source(tracker_file=TRACKER_FILE, state_file=SOURCE_TRACKER_F
     effective_last = history_last_source or last_source
     
     if not effective_last or effective_last not in SOURCE_SEQUENCE:
-        return SOURCE_SEQUENCE[0]  # Start with "github"
+        return SOURCE_SEQUENCE[0]
         
     try:
         idx = SOURCE_SEQUENCE.index(effective_last)

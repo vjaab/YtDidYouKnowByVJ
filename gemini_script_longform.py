@@ -710,8 +710,11 @@ class ChapteredScriptEngine:
 
         # Enrich with live search
         search_text, search_links = self._call_gemini_search(
-            "What are the top trending AI breakthroughs, open-source releases, major tech announcements, "
-            "or developer tool launches in the last 48 hours? Include GitHub trending repos and technical details."
+            "What are the top trending tech updates in the last 48 hours across reputable tech news sites: "
+            "major tech upgrades (iOS, Android, Windows, chips, gadgets), cyber attacks or data breaches, "
+            "world impacts of new technology (regulation, economy, jobs, energy), top tech company news "
+            "(Apple, Google, Microsoft, NVIDIA, Meta, Amazon, OpenAI, Tesla), or tech CEO news "
+            "(Jensen Huang, Sam Altman, Tim Cook, Sundar Pichai, Satya Nadella, Mark Zuckerberg, Elon Musk)?"
         )
         enriched_context = self.news_context
         if search_text:

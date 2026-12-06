@@ -28,10 +28,16 @@ on:
           - interview_questions
         default: auto
       topic_source:
-        description: 'Trending topic source rotation (github, medium, huggingface_hub)'
+        description: 'Topic source selection (auto = all generic tech sites & feeds)'
         type: choice
         options:
           - auto
+          - all
+          - tech_news
+          - google_trends
+          - hackernews
+          - youtube
+          - reddit
           - github
           - medium
           - huggingface_hub
@@ -68,6 +74,18 @@ jobs:
         with:
           python-version: '3.11'
           cache: 'pip'
+
+      - name: Set up Node.js (Hyperframes + Remotion)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'shorts_studio/package-lock.json'
+
+      - name: Install Shorts Studio Node Dependencies (Hyperframes + Remotion)
+        run: |
+          npm ci --prefix shorts_studio
+          npx --prefix shorts_studio remotion browser ensure || true
 
       - name: Install System Dependencies
         run: |
@@ -190,6 +208,8 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ORT_LOG_LEVEL: ERROR
           CI_LITE: "1"
+          SHORTS_RENDER_ENGINE: "hybrid"
+          HYPERFRAMES_TELEMETRY: "0"
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           TOPIC_TYPE: ${{ github.event.inputs.topic_type }}
           TOPIC_SOURCE: ${{ github.event.inputs.topic_source }}

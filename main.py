@@ -42,9 +42,9 @@ import traceback
 import json
 from datetime import datetime
 
-from config import TARGET_AUDIO_DURATION, MAX_RETRY_ATTEMPTS, LOGS_DIR, OUTPUT_DIR, GEMINI_API_KEY, ENABLE_TRENDING_ENGINE, TRENDING_SOURCES, TRACKER_FILE, DISABLE_ENTITY_TAGS
+from config import TARGET_AUDIO_DURATION, MAX_RETRY_ATTEMPTS, LOGS_DIR, OUTPUT_DIR, GEMINI_API_KEY, ENABLE_TRENDING_ENGINE, TRENDING_SOURCES, TRACKER_FILE, DISABLE_ENTITY_TAGS, GENERIC_TECH_MODE
 from fetch_research_papers import fetch_tech_news, fetch_ai_tools
-from topic_tracker import record_story, update_youtube_url, update_facebook_post_id, get_next_topic_type_by_ratio, get_next_target_country, get_next_avatar, get_next_topic_source
+from topic_tracker import record_story, update_youtube_url, update_facebook_post_id, get_next_topic_type_by_ratio, get_next_target_country, get_next_avatar, get_next_topic_source, detect_source_from_url
 from gemini_script import pick_and_generate_script
 from ecosystem_logic import get_slot_info, get_series_identity, get_next_slot, get_narrative_format
 from audio_gen import generate_voiceover, clean_tts_text
@@ -571,14 +571,17 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
         topic_type = get_next_topic_type_by_ratio()
     target_country = get_next_target_country()
 
-    # ── Sequential Topic Source Rotation (github -> medium -> huggingface_hub) ──
+    # ── Broad Multi-Source Generic Tech Mode (not locked to specific sites) ──
     if not topic_source or topic_source == "auto":
-        target_source = get_next_topic_source()
+        target_source = "all" if GENERIC_TECH_MODE else get_next_topic_source()
     else:
         target_source = topic_source.lower()
-        
-    log_message(f"=== STARTING DAILY AI PIPELINE ({topic_type.upper()}) | COUNTRY: {target_country} | SOURCE: {target_source.upper()} ===")
-    log_message(f"🔄 Sequential Topic Source: Active='{target_source.upper()}' (Rotation: github → medium → huggingface_hub)")
+
+    log_message(f"=== STARTING DAILY TECH PIPELINE ({topic_type.upper()}) | COUNTRY: {target_country} | SOURCE: {target_source.upper()} ===")
+    if target_source == "all":
+        log_message(f"🌐 Generic Tech Mode: Aggregating across ALL tech sources ({', '.join(TRENDING_SOURCES)})")
+    else:
+        log_message(f"🎯 Targeted Topic Source: Active='{target_source.upper()}'")
 
     # ── Clean output folder before starting ───────────────────────────────────
     if os.path.exists(OUTPUT_DIR):
@@ -613,10 +616,12 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
     log_message(f"STEP 2: Fetching articles (RSS + Trending Engine)...")
     rss_articles = []
     try:
-        # Build ordered sources starting with the target sequential source
-        ordered_sources = [target_source] + [s for s in TRENDING_SOURCES if s != target_source]
-        
-        # ── TRENDING ENGINE: Sequential source priority (github -> medium -> huggingface_hub) ──
+        # Build ordered sources (evaluate all sources equally when target_source == "all")
+        if target_source == "all":
+            ordered_sources = list(TRENDING_SOURCES)
+        else:
+            ordered_sources = [target_source] + [s for s in TRENDING_SOURCES if s != target_source]
+
         trending_articles = []
         if ENABLE_TRENDING_ENGINE:
             try:
@@ -1015,6 +1020,11 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
     
     student_vector = script_data.get("topic_category") if (topic_type == "student" or (isinstance(script_data.get("topic_category"), str) and script_data.get("topic_category", "").startswith("student"))) else None
     dyk_vector = script_data.get("topic_category") if topic_type == "did_you_know" else None
+    resolved_topic_source = (
+        detect_source_from_url(script_data.get("original_news_url")) or "tech_news"
+        if target_source == "all"
+        else target_source
+    )
     record_story(
         title, script_data.get("original_news_headline"),
         subcat, companies, keywords, breaking_level,
@@ -1023,7 +1033,7 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
         avatar_used=script_data.get("lipsync_face_path"),
         student_vector=student_vector,
         dyk_vector=dyk_vector,
-        topic_source=target_source
+        topic_source=resolved_topic_source
     )
 
     # ── STEP 5: Build Visual Chunks ───────────────────────────────────────────
@@ -1532,7 +1542,25 @@ if __name__ == "__main__":
     parser.add_argument("--now", action="store_true", help="Run pipeline immediately.")
     parser.add_argument("--type", type=str, choices=["auto", "did_you_know", "research", "tools", "news", "tech_trends", "vaibhav", "interview_questions", "student"], default="auto", help="Content type mapped to the schedule")
     parser.add_argument("--dry-run", action="store_true", help="Run without uploading to YouTube/X.com/Telegram.")
-    parser.add_argument("--source", type=str, choices=["auto", "github", "medium", "huggingface_hub"], default="auto", help="Trending source rotation: github, medium, huggingface_hub")
+    parser.add_argument(
+        "--source",
+        type=str,
+        choices=[
+            "auto",
+            "all",
+            "tech_news",
+            "google_trends",
+            "hackernews",
+            "youtube",
+            "youtube_outliers",
+            "reddit",
+            "github",
+            "medium",
+            "huggingface_hub",
+        ],
+        default="auto",
+        help="Topic source selection (auto aggregates all generic tech sources)",
+    )
     parser.add_argument("--ai-flag", default="true", help="Altered/Synthetic content disclosure (default: true)")
     args = parser.parse_args()
 

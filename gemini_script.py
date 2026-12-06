@@ -864,40 +864,28 @@ def _pick_and_generate_script_attempt(articles=None, extra_instruction="", force
             articles = list(articles)
             
             source_type_map = {
+                "tech_news": ["tech_news", "trending", "tools", "research"],
+                "google_trends": ["google_trends"],
+                "hackernews": ["hacker_news"],
+                "youtube": ["youtube_trending", "youtube_outliers", "youtube_popular"],
+                "reddit": ["reddit_trending"],
                 "github": ["github_trending"],
                 "medium": ["medium_rss"],
-                "huggingface_hub": ["huggingface_hub_model", "huggingface_hub_dataset", "huggingface_trending"]
+                "huggingface_hub": ["huggingface_hub_model", "huggingface_hub_dataset", "huggingface_trending"],
             }
-            
-            if target_source and target_source.lower() in source_type_map:
-                tgt = target_source.lower()
-                target_types = source_type_map[tgt]
+
+            tgt_norm = (target_source or "").strip().lower()
+            if tgt_norm and tgt_norm not in ("all", "auto") and tgt_norm in source_type_map:
+                target_types = source_type_map[tgt_norm]
                 target_candidates = [art for art in articles if art.get("type") in target_types]
                 fallback_candidates = [art for art in articles if art.get("type") not in target_types]
                 if target_candidates:
-                    print(f"🎯 Target Source '{tgt}': Prioritizing {len(target_candidates)} candidates (with {len(fallback_candidates)} fallbacks).")
+                    print(f"🎯 Target Source '{tgt_norm}': Prioritizing {len(target_candidates)} candidates (with {len(fallback_candidates)} broad tech fallbacks).")
                     articles = target_candidates + fallback_candidates
                 else:
-                    print(f"⚠️ Target Source '{tgt}': No candidates found, falling back to all available sources.")
-                    extra_instruction += f"\n⚠️ PIPELINE FALLBACK: No unique '{tgt}' candidates found, using fallback topics.\n"
+                    print(f"⚠️ Target Source '{tgt_norm}': No candidates found, using all broad tech sources.")
             else:
-                # Prioritize open-source GitHub repositories, Medium RSS articles, and Hugging Face Hub models/datasets
-                tech_candidates = [
-                    art for art in articles 
-                    if art.get("type") in [
-                        "github_trending", "medium_rss", "huggingface_hub_model", 
-                        "huggingface_hub_dataset", "huggingface_trending"
-                    ]
-                ]
-                if tech_candidates:
-                    articles = tech_candidates
-                    gh_count = sum(1 for a in articles if a.get("type") == "github_trending")
-                    med_count = sum(1 for a in articles if a.get("type") == "medium_rss")
-                    hf_count = sum(1 for a in articles if "huggingface" in (a.get("type") or ""))
-                    print(f"📡 Filtered candidates to {gh_count} GitHub repos, {med_count} Medium articles, and {hf_count} Hugging Face items.")
-                else:
-                    print("⚠️ PIPELINE FALLBACK: No unique GitHub, Medium, or Hugging Face candidates found, using general topics.")
-                    extra_instruction += "\n⚠️ PIPELINE FALLBACK: No unique GitHub, Medium, or Hugging Face candidates found, using general topics. PRIORITIZE open-source or developer tools if possible.\n"
+                print(f"🌐 Generic Tech Mode: Evaluating all {len(articles)} candidates across all tech sites and feeds.")
             
             print(f"📡 STEP 0: Scoring {len(articles)} articles for viral potential (engagement-weighted)...")
             
@@ -980,8 +968,13 @@ def _pick_and_generate_script_attempt(articles=None, extra_instruction="", force
                 controversy_keywords = ["wrong", "lie", "fake", "scam", "caught", "secretly", "hidden", "nobody", "shocking",
                                         "insane", "crazy", "terrifying", "scary", "devastating", "myth", "truth", "actually"]
                 keyword_score += sum(12 for kw in controversy_keywords if kw in title_lower)
-                big_names = ["google", "apple", "iphone", "android", "samsung", "openai", "meta", "microsoft", "windows",
-                             "chrome", "whatsapp", "instagram", "tiktok", "nvidia", "tesla", "amazon", "chatgpt"]
+                big_names = [
+                    "google", "apple", "iphone", "android", "samsung", "openai", "meta", "microsoft", "windows",
+                    "chrome", "whatsapp", "instagram", "tiktok", "nvidia", "tesla", "amazon", "chatgpt",
+                    "anthropic", "tsmc", "intel", "amd", "spacex", "starlink", "oracle",
+                    "sam altman", "sundar pichai", "satya nadella", "jensen huang", "tim cook",
+                    "mark zuckerberg", "elon musk", "dario amodei", "lisa su", "ceo",
+                ]
                 keyword_score += sum(8 for name in big_names if name in title_lower)
                 
                 # B. Source Engagement Score (NEW: from trending engine)
@@ -1057,11 +1050,16 @@ def _pick_and_generate_script_attempt(articles=None, extra_instruction="", force
                     if art.get("type") in ["tools", "github_trending", "medium_rss", "youtube_trending", "huggingface_hub_model", "huggingface_hub_dataset"]:
                         type_score += 25
                 elif topic_type == "news":
-                    news_keywords = ["hidden", "secret", "feature", "setting", "trick", "hack", "tip", "iphone", "android",
-                                     "privacy", "tracking", "battery", "speed", "myth", "wrong", "mistake", "stop",
-                                     "breaking", "scandal", "warns", "dangerous", "scary", "free"]
+                    news_keywords = [
+                        "hidden", "secret", "feature", "setting", "trick", "hack", "tip", "iphone", "android",
+                        "privacy", "tracking", "battery", "speed", "myth", "wrong", "mistake", "stop",
+                        "breaking", "scandal", "warns", "dangerous", "scary", "free",
+                        "upgrade", "update", "cyber attack", "cyberattack", "ransomware", "data breach",
+                        "zero-day", "outage", "ceo", "global", "world", "regulation", "layoffs", "billion",
+                        "apple", "google", "microsoft", "nvidia", "meta", "amazon", "openai", "tesla",
+                    ]
                     type_score += sum(15 for kw in news_keywords if kw in title_lower)
-                    if art.get("type") in ["trending", "medium_rss", "youtube_trending", "reddit_trending", "huggingface_hub_model"]:
+                    if art.get("type") in ["tech_news", "trending", "google_trends", "hacker_news", "medium_rss", "youtube_trending", "reddit_trending", "huggingface_hub_model"]:
                         type_score += 25
                 elif topic_type == "research":
                     # Research now means "educational tech facts" and cutting-edge open weights
@@ -1103,19 +1101,17 @@ def _pick_and_generate_script_attempt(articles=None, extra_instruction="", force
 
                 if is_viral_category:
                     hot_score += 150.0  # Massive score boost to prioritize this topic
-                if art.get("type") == "github_trending":
-                    hot_score += 35.0  # Balanced boost for GitHub trending repos
-                    hot_score += art.get("_relevance_score", 0)
-                elif art.get("type") == "medium_rss":
-                    hot_score += 35.0
+                if art.get("type") in ["tech_news", "google_trends", "youtube_outliers", "hacker_news"]:
+                    hot_score += 25.0  # Broad consumer & industry tech news gets equal footing
+                elif art.get("type") in ["github_trending", "medium_rss"]:
+                    hot_score += 20.0 + art.get("_relevance_score", 0)
                 elif art.get("type") in ["huggingface_hub_model", "huggingface_hub_dataset", "huggingface_trending"]:
-                    hot_score += 25.0
-                    hot_score += art.get("_relevance_score", 0)
-                
-                # Sequential rotation boost: boost articles matching target_source
-                if target_source and target_source.lower() in source_type_map:
-                    if art.get("type") in source_type_map[target_source.lower()]:
-                        hot_score += 30.0
+                    hot_score += 15.0 + art.get("_relevance_score", 0)
+
+                # Explicit source priority boost only when a specific source is targeted
+                if tgt_norm and tgt_norm not in ("all", "auto") and tgt_norm in source_type_map:
+                    if art.get("type") in source_type_map[tgt_norm]:
+                        hot_score += 25.0
 
                 # ── AUDIENCE REACH MULTIPLIER (Mass-Appeal Gate) ──
                 # Boosts everyday consumer tech & secrets (1.35x-1.8x), penalizes niche dev jargon (0.35x)
@@ -1177,15 +1173,16 @@ def _pick_and_generate_script_attempt(articles=None, extra_instruction="", force
                     print(f"🔥 Selected article type is '{top.get('type')}'. Switching topic_type to 'tech_trends' to apply 3-part Shorts Formula.")
                     topic_type = "tech_trends"
                 
-                # Visual Strategy: All shorts topics - no diagrams, no code snippets, no terminal outputs
+                # Visual Strategy: adapt to the selected story's real source without locking to a single site
                 top_source = top.get("_source_name", "") if top else ""
                 top_type = top.get("type", "") if top else ""
-                if top_source == "huggingface_hub" or "huggingface" in top_type:
-                    extra_instruction += "\n\nVISUAL STRATEGY: This topic is from Hugging Face Hub. You MAY include flowcharts, architecture diagrams, or pipeline diagrams in subtitle_chunks where appropriate to explain model architectures, training pipelines, or data flows. Set 'has_infographic': true and 'infographic_type': 'flowchart' for relevant chunks."
-                elif top_source == "medium" or top_type == "medium_rss":
-                    extra_instruction += "\n\nVISUAL STRATEGY: This topic is from Medium. Use article UI screenshots, key takeaways, and conceptual tech illustrations. Set 'has_infographic': false for all chunks. Do NOT use code snippets, terminal outputs, screen recordings, or whiteboard-style explanations."
+                top_url = (top.get("url", "") if top else "").lower()
+                if top_source == "huggingface_hub" or "huggingface" in top_type or "huggingface.co" in top_url:
+                    extra_instruction += "\n\nVISUAL STRATEGY: This topic is from Hugging Face. Use clean stat/definition callouts and conceptual visuals. Set 'has_infographic': true where appropriate."
+                elif top_source == "github" or top_type == "github_trending" or "github.com" in top_url:
+                    extra_instruction += "\n\nVISUAL STRATEGY: This topic references a GitHub repository. Use the repository UI screenshot alongside conceptual visuals. Do NOT use code snippets, terminal outputs, screen recordings, or whiteboard-style explanations."
                 else:
-                    extra_instruction += "\n\nVISUAL STRATEGY: This topic is from GitHub. Do NOT include flowcharts, architecture diagrams, pipeline diagrams, or any diagram-type infographics in subtitle_chunks. Set 'has_infographic': false for all chunks. Use GitHub UI screenshots only. Do NOT use code snippets, terminal outputs, screen recordings, or whiteboard-style explanations."
+                    extra_instruction += "\n\nVISUAL STRATEGY: Use the verified article/news UI screenshot, key takeaways, stat callouts, and conceptual tech illustrations. Do NOT use code snippets, terminal outputs, screen recordings, or whiteboard-style explanations."
                 
                 # For ALL shorts topics: No code snippets, no terminal outputs, no screen recordings
                 extra_instruction += "\n\nUNIVERSAL SHORTS VISUAL CONSTRAINT: This is a SHORTS video. Do NOT include code_snippets, terminal outputs, screen recordings, or architecture_diagrams in the script JSON. Visual types allowed: Video, AI Image, GitHub UI, Side-by-side Comparison, Infographic (stat/definition/comparison only). NO 'Code Snippet', NO 'Terminal Output', NO 'Screen Recording', NO 'Flowchart', NO 'Architecture Diagram'."
@@ -1233,11 +1230,14 @@ def _pick_and_generate_script_attempt(articles=None, extra_instruction="", force
                 )
             else:
                 search_subject = hot_topic_str if hot_topic_str else f"{category}"
-                print(f"🔍 STEP 1: Using Gemini Search for '{search_subject}'...")
+                print(f"🔍 STEP 1: Using Gemini Search for broad tech updates: '{search_subject}'...")
                 search_query = (
-                    f"Find the most viral, trending open-source projects or active GitHub repositories related to: {search_subject}. "
-                    "PRIORITIZE finding stories about breakout GitHub repositories, innovative developer tools, local models, "
-                    "AI agents, developer hacks, or open-source software packages. Provide the full repository name (owner/repo) and description."
+                    f"Find the most impactful, widely relevant tech news update from the last 48 hours related to: {search_subject}. "
+                    "Cover broad technology news across ANY reputable source: major tech upgrades (iOS, Android, Windows, hardware, chips), "
+                    "cyber attacks & data breaches (ransomware, zero-days), world impacts of new tech (regulation, jobs, economy, power grid, geopolitics), "
+                    "top tech company news (Apple, Google, Microsoft, NVIDIA, Meta, Amazon, OpenAI, Tesla), or tech CEO news (Jensen Huang, Sam Altman, "
+                    "Tim Cook, Sundar Pichai, Satya Nadella, Mark Zuckerberg, Elon Musk). "
+                    "Provide a clear headline, specific facts/numbers, and a direct source article URL."
                 )
             
             try:
@@ -1281,7 +1281,7 @@ def _pick_and_generate_script_attempt(articles=None, extra_instruction="", force
     if topic_type == "tools":
         content_desc = "viral AI tools, money-making side hustles, productivity hacks, and free apps that appeal to EVERYONE"
     elif topic_type == "news":
-        content_desc = "fascinating tech facts, AI industry shifts, motivation and success stories, and viral tech updates"
+        content_desc = "major tech upgrades, cyber attacks & breaches, world impacts of new tech, top tech company news, tech CEO announcements, and viral tech updates"
     elif topic_type == "did_you_know":
         content_desc = "mind-blowing 'Did You Know' tech secrets, bizarre hardware realities, AI mysteries, and everyday device phenomena"
     elif topic_type == "tech_trends":
@@ -1551,7 +1551,7 @@ def _pick_and_generate_script_attempt(articles=None, extra_instruction="", force
                 f"PRIMARY CATEGORY: {category}\n"
                 f"{series_instruction}"
                 "SELECTION FILTERS:\n"
-                "1. PRIORITIZE: Privacy warnings, security scares, tech myths being debunked, common mistakes everyone makes. Must make the viewer feel PERSONALLY at risk or enlightened.\n"
+                "1. PRIORITIZE: Major tech upgrades (OS/device/chip releases), cyber attacks & data breaches, world impacts of new tech (jobs, economy, regulation, energy), top tech company moves (Apple, Google, Microsoft, NVIDIA, Meta, Amazon, OpenAI, Tesla), tech CEO announcements, and everyday privacy/security warnings. Must make the viewer feel PERSONALLY impacted or informed.\n"
                 "2. Must be understandable by ANYONE: no jargon, no technical terms without simple analogies.\n"
                 "3. MUST be explainable in exactly <35s (approx 65-85 words total). Strict 35s limit. SHORTER = MORE VIEWS.\n"
                 "4. 4-PART ARCHITECTURE: Hook (0-1.5s) -> Setup (2-5s) -> Proof (5-25s) -> Incentive CTA (25-30s) -> Loop Bridge (30-35s) -> CTA (35s).\n"

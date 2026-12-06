@@ -9568,6 +9568,35 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
 
     chunks = _sync_checks(chunks, audio_duration)
 
+    # ── HYBRID HYPERFRAMES + REMOTION SHORTS RENDERER ─────────────────────────
+    if not is_longform:
+        try:
+            from config import SHORTS_RENDER_ENGINE
+        except Exception:
+            SHORTS_RENDER_ENGINE = "hybrid"
+        render_engine = os.environ.get("SHORTS_RENDER_ENGINE", SHORTS_RENDER_ENGINE).strip().lower()
+        if render_engine in ("hybrid", "hyperframes+remotion", "hyperframes", "remotion"):
+            try:
+                from shorts_video_composer import render_shorts_with_hyperframes_and_remotion
+
+                print("✨ Attempting Hybrid Hyperframes + Remotion Shorts render...")
+                hybrid_out = render_shorts_with_hyperframes_and_remotion(
+                    audio_path=audio_path,
+                    script_json=script_json,
+                    chunks=chunks,
+                    output_path=output_path,
+                    layout=layout,
+                )
+                if hybrid_out and os.path.exists(hybrid_out) and os.path.getsize(hybrid_out) > 0:
+                    try:
+                        audio.close()
+                    except Exception:
+                        pass
+                    return hybrid_out
+                print("⚠️ Hybrid Hyperframes + Remotion render returned None; falling back to MoviePy...")
+            except Exception as hybrid_err:
+                print(f"⚠️ Hybrid Hyperframes + Remotion render failed ({hybrid_err}); falling back to MoviePy...")
+
     # ── SAFE ZONE CALCULATOR ──────────────────────────────────────────────────
     # Initialize early so all overlay systems can use it
     safe_zones = SafeZoneCalculator(FRAME_W, FRAME_H, layout, is_longform)
@@ -10496,6 +10525,15 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
             # full visual hook b-roll and kinetic hook overlay without the avatar PiP blocking the view. The host fades in with smooth crossfade.
             avatar_start_time = 2.2 if not is_longform else 2.5
             avatar_pip = avatar_clip.with_position(pip_position).with_start(avatar_start_time).with_effects([vfx.CrossFadeIn(0.4 if not is_longform else 0.5)])
+            if not is_longform:
+                # Shorts: avatar is visible for only SHORTS_AVATAR_VISIBLE_SEC seconds in total
+                try:
+                    from config import SHORTS_AVATAR_VISIBLE_SEC
+                except Exception:
+                    SHORTS_AVATAR_VISIBLE_SEC = 5.0
+                avatar_visible = max(0.5, min(SHORTS_AVATAR_VISIBLE_SEC, audio_duration - avatar_start_time))
+                avatar_pip = avatar_pip.with_duration(avatar_visible).with_effects([vfx.CrossFadeOut(0.3)])
+                print(f"   👤 Shorts avatar limited to {avatar_visible:.1f}s ({avatar_start_time:.1f}s → {avatar_start_time + avatar_visible:.1f}s)")
 
     # ── CO-HOST GADGET MASCOT COMPANION (Option 1 Duo) ─────────────────
     enable_cohost = script_json.get("enable_cohost", True) and (os.environ.get("ENABLE_COHOST", "1") == "1")
@@ -10975,15 +11013,8 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
             log_type = "GitHub README" if is_github_readme else "Evidence"
             print(f"   📸 {log_type} screenshot clip added ({evidence_clips[0].duration:.1f}s)")
             
-            # For shorts: add avatar overlay on top of evidence screenshot after 20 seconds
-            if not is_longform and avatar_pip:
-                avatar_overlay_start = 20.0
-                if avatar_overlay_start < audio_duration:
-                    # Create a copy of avatar_pip that starts at 20s
-                    avatar_overlay = avatar_pip.with_start(avatar_overlay_start)
-                    # Position it on top of evidence screenshot (centered, smaller)
-                    base_layers.append(avatar_overlay)
-                    print(f"   👤 Avatar overlay on evidence screenshot from {avatar_overlay_start}s")
+            # Shorts: no second avatar appearance (avatar is capped at a single 5s window)
+            pass
     
     # Add overlays
     base_layers.append(gradient)
@@ -10999,9 +11030,19 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
 
     # Add presenter drop shadow and neon rim glow BEFORE avatar (renders behind)
     if avatar_pip and hasattr(avatar_pip, 'clip') and hasattr(avatar_pip.clip, 'shadow_clip'):
-        base_layers.append(avatar_pip.clip.shadow_clip.with_position(pip_position).with_start(0))
+        sh_clip = avatar_pip.clip.shadow_clip.with_position(pip_position)
+        if not is_longform:
+            sh_clip = sh_clip.with_start(avatar_pip.start).with_duration(avatar_pip.duration)
+        else:
+            sh_clip = sh_clip.with_start(0)
+        base_layers.append(sh_clip)
     if avatar_pip and hasattr(avatar_pip, 'clip') and hasattr(avatar_pip.clip, 'rim_clip'):
-        base_layers.append(avatar_pip.clip.rim_clip.with_position(pip_position).with_start(0))
+        rm_clip = avatar_pip.clip.rim_clip.with_position(pip_position)
+        if not is_longform:
+            rm_clip = rm_clip.with_start(avatar_pip.start).with_duration(avatar_pip.duration)
+        else:
+            rm_clip = rm_clip.with_start(0)
+        base_layers.append(rm_clip)
     if avatar_pip: base_layers.append(avatar_pip)
     base_layers.extend(longform_badge_clips)
     
@@ -11072,6 +11113,9 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
         # IMPROVEMENT #1: Glow ring behind avatar PiP
         if ring_clip is not None:
             positioned_ring = ring_clip.with_position(ring_position).with_start(0)
+            if not is_longform and avatar_pip is not None:
+                # Keep the glow ring in sync with the 5s avatar window
+                positioned_ring = positioned_ring.with_start(avatar_pip.start).with_duration(avatar_pip.duration)
             # Insert ring BEFORE avatar in the layer stack (so it renders behind)
             # Find avatar_pip index and insert ring before it
             # Find index using identity check to avoid MoviePy's buggy Clip.__eq__

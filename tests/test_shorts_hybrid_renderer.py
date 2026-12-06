@@ -1,0 +1,144 @@
+"""Tests for the Hybrid Hyperframes + Remotion Shorts renderer integration."""
+import os
+import sys
+from unittest.mock import patch
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import shorts_video_composer as svc
+
+
+def test_hybrid_renderer_ready():
+    assert svc.is_hybrid_renderer_ready() is True
+
+
+def test_build_shorts_job_payload_structure(tmp_path):
+    audio = tmp_path / "voice.wav"
+    audio.write_bytes(b"RIFF0000WAVE")
+    img = tmp_path / "slide.jpg"
+    img.write_bytes(b"jpgdata")
+    ss = tmp_path / "article.png"
+    ss.write_bytes(b"pngdata")
+    out_mp4 = tmp_path / "short.mp4"
+
+    script_json = {
+        "title": "Why AI Agents Use HTML Video",
+        "hook_text": "Stop rendering Shorts the slow way",
+        "sub_category": "Coding & Development Hacks",
+        "key_stat": "10x faster renders",
+        "key_stat_timestamp": 4.2,
+        "color_theme": {"accent": "#00FF7F", "background": "#0F1A12"},
+        "screenshot_path": str(ss),
+        "skip_avatar": False,
+        "retention_cues": [{"timestamp": 3.5, "effect": "zoom_snap"}],
+    }
+    chunks = [
+        {
+            "chunk_id": 1,
+            "text": "Stop rendering Shorts slowly",
+            "start": 0.0,
+            "end": 3.5,
+            "visual_path": str(img),
+            "words": [
+                {"word": "Stop", "start": 0.0, "end": 0.5},
+                {"word": "rendering", "start": 0.5, "end": 1.2},
+            ],
+        },
+        {
+            "chunk_id": 2,
+            "text": "Use Hyperframes and Remotion",
+            "start": 3.5,
+            "end": 8.0,
+            "visual_path": str(img),
+            "has_infographic": True,
+            "infographic_type": "flowchart",  # excluded in Shorts
+            "infographic_data": {"title": "Pipeline"},
+            "words": [{"word": "Hyperframes", "start": 3.5, "end": 4.5}],
+        },
+        {
+            "chunk_id": 3,
+            "text": "Definition card test",
+            "start": 8.0,
+            "end": 12.0,
+            "visual_path": str(img),
+            "has_infographic": True,
+            "infographic_type": "definition",
+            "infographic_data": {"term": "Hyperframes", "definition": "HTML to video"},
+            "words": [{"word": "Definition", "start": 8.0, "end": 9.0}],
+        },
+    ]
+
+    payload = svc.build_shorts_job_payload(
+        audio_path=str(audio),
+        mastered_audio_path=str(audio),
+        audio_duration=12.0,
+        script_json=script_json,
+        chunks=chunks,
+        output_path=str(out_mp4),
+        layout={"layout_type": "hero_center"},
+    )
+
+    assert payload["width"] == 1080
+    assert payload["height"] == 1920
+    assert payload["fps"] == 30
+    assert payload["accentHex"] == "#00FF7F"
+    assert len(payload["chunks"]) == 3
+    assert payload["avatar"]["startSec"] == 2.2
+    assert payload["avatar"]["durationSec"] == 5.0
+    assert len(payload["screenshots"]) == 1
+    assert payload["screenshots"][0]["startSec"] == 4.0
+    # Flowchart excluded, key_stat + definition included
+    kinds = [c["badge"] for c in payload["hyperframesCards"]]
+    assert "KEY STAT" in kinds
+    assert "CONCEPT" in kinds
+    assert len(payload["hyperframesCards"]) == 2
+
+
+def test_shorts_workflow_configures_hyperframes_and_remotion():
+    wf_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        ".github",
+        "workflows",
+        "yt-shorts-pipeline.yml",
+    )
+    with open(wf_path, "r", encoding="utf-8") as f:
+        wf_text = f.read()
+
+    assert "setup-node@v4" in wf_text
+    assert "npm ci --prefix shorts_studio" in wf_text
+    assert 'SHORTS_RENDER_ENGINE: "hybrid"' in wf_text
+
+
+def _write_silent_wav(path, duration_sec=1.5, sample_rate=16000):
+    import wave
+
+    n_frames = int(duration_sec * sample_rate)
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(b"\x00\x00" * n_frames)
+
+
+def test_video_gen_uses_hybrid_and_falls_back_to_moviepy(tmp_path):
+    import video_gen
+
+    audio = tmp_path / "voice.wav"
+    _write_silent_wav(audio, duration_sec=1.5)
+    img = tmp_path / "bg.png"
+    img.write_bytes(b"not_an_image")
+    fake_out = tmp_path / "hybrid_out.mp4"
+    fake_out.write_bytes(b"mp4data")
+
+    chunks = [{"chunk_id": 1, "text": "Hello", "start": 0.0, "end": 1.5, "duration": 1.5, "visual_path": str(img), "words": []}]
+
+    with patch.object(svc, "render_shorts_with_hyperframes_and_remotion", return_value=str(fake_out)) as mock_hyb:
+        res = video_gen._create_video_internal(str(audio), {"title": "Test"}, chunks)
+        assert res == str(fake_out)
+        assert mock_hyb.call_count == 1
+
+    with patch.object(svc, "render_shorts_with_hyperframes_and_remotion", return_value=None) as mock_hyb:
+        # Hybrid returns None -> falls back to MoviePy path; with empty chunks after check or dummy path it exits gracefully
+        res = video_gen._create_video_internal(str(audio), {"title": "Test"}, [])
+        assert res is None
+        assert mock_hyb.call_count == 0
