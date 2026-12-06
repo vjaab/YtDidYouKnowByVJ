@@ -1298,7 +1298,8 @@
         "How Automatic Doors See You Coming: The Sensor Architecture",
         "Did You Know Outlook Clones Your Inbox? \ud83e\udd2f",
         "How to stop Outlook from syncing your personal data to Microsoft Cloud",
-        "How Microwave Ovens Heat Food from Within"
+        "How Microwave Ovens Heat Food from Within",
+        "How Invisible Light Opens Hotel Doors"
     ],
     "used_keywords": [
         "Mythos",
@@ -3164,24 +3165,24 @@
         "Threads Post": 52,
         "AI Engineering": 1,
         "AI Models & Security": 1,
-        "Rejected Non-Accurate Concept": 7,
+        "Rejected Non-Accurate Concept": 8,
         "Software Engineering": 1,
         "AI News": 98,
         "AI Benchmark Showdowns": 1
     },
     "last_7_days_stories": [
-        "The Vanishing Fireball: Solving Doom in a JAX World Model (and Debugging a 2018 Ghost Score)",
         "How Shazam Recognizes Songs Instantly",
         "How Touchless Elevator Buttons Actually Work Under the Hood",
         "How Touchless Elevator Buttons Actually Work Under the Hood",
         "How Automatic Doors See You Coming: The Sensor Architecture",
         "How to stop Outlook from syncing your personal data to Microsoft Cloud",
-        "How Microwave Ovens Heat Food from Within"
+        "How Microwave Ovens Heat Food from Within",
+        "How Invisible Light Opens Hotel Doors"
     ],
     "last_3_days_subcategories": [
-        "Did You Know Fact",
         "AI & Tech Tools",
-        "Did You Know Fact"
+        "Did You Know Fact",
+        "Rejected Non-Accurate Concept"
     ],
     "last_3_days_companies": [
         "Infisical",
@@ -3190,7 +3191,7 @@
         "Nvidia",
         "Microsoft"
     ],
-    "total_uploaded": 940,
+    "total_uploaded": 941,
     "last_upload": "2026-12-06",
     "history": [
         {
@@ -23908,6 +23909,22 @@
             "keywords": [
                 "did you know"
             ],
+            "breaking_news_level": "normal",
+            "voice_used": "system",
+            "youtube_url": "",
+            "facebook_post_id": null,
+            "news_source_url": "",
+            "target_country": "US",
+            "avatar_used": null,
+            "topic_type": "instagram_carousel"
+        },
+        {
+            "date": "2026-12-06",
+            "title": "How Invisible Light Opens Hotel Doors",
+            "news_headline": "How Invisible Light Opens Hotel Doors",
+            "sub_category": "Rejected Non-Accurate Concept",
+            "companies": [],
+            "keywords": [],
             "breaking_news_level": "normal",
             "voice_used": "system",
             "youtube_url": "",

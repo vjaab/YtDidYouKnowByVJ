@@ -1,0 +1,23 @@
+{
+  "topic": "I gave Claude a $100 drone and instructions",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 4,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_I_gave_Claude_a_100_drone_and__01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_I_gave_Claude_a_100_drone_and__02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_I_gave_Claude_a_100_drone_and__03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_I_gave_Claude_a_100_drone_and__04_1080x1350.jpg"
+  ],
+  "facebook_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_i_gave_claude_a_$100_drone_and_instructions_01.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_i_gave_claude_a_$100_drone_and_instructions_02.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_i_gave_claude_a_$100_drone_and_instructions_03.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_i_gave_claude_a_$100_drone_and_instructions_04.jpg"
+  ],
+  "caption": "I gave Claude a $100 drone and instructions\n\nA developer successfully integrated Anthropic's Claude with physical drone hardware using natural language instructions, demonstrating the expanding frontier of physical computing and autonomous AI agents.\n\n\ud83d\udcc5 06 Dec 2026 | Source: Hacker News\n\nWhat's your take \u2014 would you use this in your workflow? Drop a comment below!\n\n#MachineLearning #DeepLearning #AI\n\n\ud83d\udc49 Share this with your friends and family so they stay informed & safe!\n\ud83d\udcac Drop your reaction below!",
+  "hashtags": "#MachineLearning #DeepLearning #AI #ArtificialIntelligence #LLM #GenerativeAI #RAG #LangChain #PyTorch #TensorFlow #HuggingFace #MLOps #DataScience #Tech #Technology",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_i_gave_claude_a_$100_drone_and_instructions.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_i_gave_claude_a_$100_drone_and_instructions.json",
+  "generated_at": "2026-12-06T20:27:18.334367+00:00"
+}
