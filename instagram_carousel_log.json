@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Worker 755: Inside the LLM Subagent Terminal Game",
     "ChatGPT in Education: Delegate vs. Own",
     "Why AI Coding Agents Slow Down & 5 Caching Fixes",
     "The Rise of AI Debt: Beyond Technical Debt",
@@ -99,10 +98,10 @@
     "How Traffic Cameras Read Plates at 100 MPH",
     "How Your Voice Travels Across Oceans in Seconds",
     "How Shazam Recognizes Songs Instantly",
-    "How Touchless Elevator Buttons Actually Work Under the Hood"
+    "How Touchless Elevator Buttons Actually Work Under the Hood",
+    "How Automatic Doors See You Coming: The Sensor Architecture"
   ],
   "used_keywords": [
-    "language understanding",
     "chatbots",
     "did you know",
     "flash memory",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Worker 755: Inside the LLM Subagent Terminal Game",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-16T23:51:41.191742+00:00"
-    },
     {
       "title": "ChatGPT in Education: Delegate vs. Own",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-06T13:27:24.679833+00:00"
+    },
+    {
+      "title": "How Automatic Doors See You Coming: The Sensor Architecture",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-06T14:48:59.314283+00:00"
     }
   ]
 }

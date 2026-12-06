@@ -1,0 +1,165 @@
+{
+  "headline": "How Automatic Doors See You Coming: The Sensor Architecture",
+  "summary": "Automatic doors rely on clever physics and embedded event-driven systems to detect approaching humans while preventing collisions with stationary bystanders. Here is the architectural breakdown of how microwave radar and infrared curtains work together.",
+  "source": "Automatic Door Manufacturers Association Physics Guide",
+  "source_url": "",
+  "date": "06 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "How Do Automatic Doors Never Crush You?",
+      "subtitle": "The invisible real-time sensing architecture guarding every entrance.",
+      "body": "Opening a motorized glass door for a fast-walking pedestrian while never closing on someone standing completely still is a complex embedded challenge.",
+      "deep_dive": "Simple tripwires fail because they cannot track direction or stationary presence. Safe automation requires multi-zone sensor fusion.",
+      "key_fact": "Doors use dual distinct sensing mechanisms: motion tracking for approach and optical presence detection for the threshold.",
+      "why_it_matters": "Demonstrates how event-driven edge systems handle real-world physical safety without high-power compute."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "Two Senses Working in Harmony",
+      "body": "Modern doors pair Doppler radar to sense incoming velocity with optical light curtains to monitor the danger zone.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Approach Detection",
+          "desc": "Microwave pulses broadcast forward to spot moving targets approaching the doorway."
+        },
+        {
+          "step": "2",
+          "title": "Threshold Defense",
+          "desc": "Infrared beams project down into the door swing path to spot static obstacles."
+        },
+        {
+          "step": "3",
+          "title": "Coordinated Actuation",
+          "desc": "The motor controller opens if motion is seen and refuses to close if threshold beams break."
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "The Doppler Shift Trigger",
+      "body": "Microwave motion sensors rely on the Doppler effect\u2014the exact same physics that alters a passing siren's pitch.",
+      "input": "Continuous high-frequency microwave radio waves emitted toward approaching pedestrians.",
+      "processing": "Waves reflect off moving bodies. Frequency shifts proportionally to walking speed, tripping an analog comparator.",
+      "output": "Trigger signal sent to door controller; motor engages to open panels ahead of arrival."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Microwave Radar vs. Active Infrared",
+      "body": "Neither sensor alone provides full safety; each solves what the other inherently misses.",
+      "left_title": "Microwave Doppler (Motion)",
+      "left_items": [
+        "Detects velocity and approach trajectory",
+        "Broad coverage area ahead of doors",
+        "Completely blind to motionless obstacles"
+      ],
+      "right_title": "Active Infrared (Presence)",
+      "right_items": [
+        "Detects static objects and children",
+        "Tightly focused vertical safety curtains",
+        "Susceptible to optical dirt and direct sunlight"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "role": "common_antipattern",
+      "layout_type": "common_mistake",
+      "eyebrow": "AVOID THIS MISTAKE",
+      "title": "The Stationary Standstill Flaw",
+      "body": "Relying on a single sensor type creates fatal safety blind spots in real-world environments.",
+      "antipattern_title": "Naive Doppler-Only Setup",
+      "antipattern_items": [
+        "Door triggers purely on incoming movement",
+        "Person stops inside doorway to tie their shoe",
+        "Doppler sensor reports zero motion and door crushes user"
+      ],
+      "solution_title": "Multi-Zone Sensor Fusion",
+      "solution_items": [
+        "Independent presence curtain monitors the threshold",
+        "Hardware interlock blocks close commands while occupied",
+        "Failsafe defaults to open on sensor power loss"
+      ]
+    },
+    {
+      "slide_number": 6,
+      "role": "production_case_study",
+      "layout_type": "real_world_scenario",
+      "eyebrow": "SCALE IN PRODUCTION",
+      "title": "Airport Terminals: Extreme Concurrency",
+      "body": "Handling continuous bidirectional foot traffic while preserving internal climate control.",
+      "scenario": "High-traffic airport sliding doors facing thousands of travelers per hour.",
+      "challenge": "Preventing phantom openings from parallel traffic while never delaying head-on runners.",
+      "solution": "Directional planar antenna arrays filter out lateral movement and only trigger on forward-vector motion vectors.",
+      "result": "Reliable hands-free throughput with minimized HVAC loss and zero passenger impacts."
+    },
+    {
+      "slide_number": 7,
+      "role": "takeaway",
+      "layout_type": "takeaway",
+      "eyebrow": "ENGINEERING CHEAT SHEET",
+      "title": "Key Engineering Takeaways",
+      "body": "System design lessons from physical embedded systems apply directly to distributed software.",
+      "takeaways": [
+        "Pair velocity-based triggers with state-based presence checks.",
+        "Implement hardware-level interlocks for critical safety paths.",
+        "Design systems to fail open rather than fail closed."
+      ],
+      "cta": "Follow @vijayakumarj_ai for daily engineering architecture insights."
+    }
+  ],
+  "_model_used": "gemini-3.8-flash",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "Automatic Door Manufacturers Association",
+    "content_depth": "moderate",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "hardware_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "How Automatic Doors See You Coming",
+    "hook": "Did You Know automatic doors use invisible radar just like police speed guns to see you coming \ud83d\udeaa\u26a1?",
+    "headline": "The Hidden Radar Beam Watching Over Every Store Entrance",
+    "fact_summary": "Those sliding grocery store doors do not actually feel your footsteps. They constantly beam out invisible microwaves\u2014the exact same technology used by police to catch speeding cars\u2014and listen for the echo bouncing back off your moving body.",
+    "source": "Automatic Door Manufacturers Association Physics Guide",
+    "news_source_url": "",
+    "keywords": [
+      "automatic doors",
+      "radar technology",
+      "sensors",
+      "did you know"
+    ],
+    "vector": "bizarre_tech_history"
+  }
+}
