@@ -376,9 +376,9 @@ def main():
     elif args.platform == "facebook":
         target_slide_count = 4
     elif args.platform == "instagram":
-        target_slide_count = 7
+        target_slide_count = 5
     else:
-        target_slide_count = 6
+        target_slide_count = 5
 
     # Load hashtags
     hashtags = ""

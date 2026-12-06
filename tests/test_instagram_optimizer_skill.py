@@ -48,6 +48,8 @@ def test_instagram_skill_injected_into_carousel_prompt():
     prompt = anc.build_carousel_prompt(story, topic_intel, research_brief, archetype, slide_count=1)
     assert "INSTAGRAM CONTENT OPTIMIZER SKILL GUIDELINES" in prompt
     assert "125-Character Fold Rule" in prompt
+    assert "strictly under 22 words" in prompt
+    assert "Deep contextual paragraph" not in prompt
 
 
 def test_lint_instagram_caption_cleans_yt_cta_and_fold():

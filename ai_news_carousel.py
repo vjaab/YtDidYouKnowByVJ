@@ -886,12 +886,12 @@ Output strictly valid JSON with this structure (no markdown wrapping outside jso
       "role": "{archetype['narrative_roles'][0]['role']}",
       "layout_type": "{archetype['narrative_roles'][0]['layout']}",
       "eyebrow": "CATEGORY OR ENTITY BADGE",
-      "title": "Clear, informative hook title",
-      "subtitle": "Concrete one-sentence capability statement",
-      "body": "2-3 sentences providing context and the core question answered in this carousel",
-      "deep_dive": "Deep contextual paragraph providing rich technical background",
-      "key_fact": "Single most important verified takeaway of this slide",
-      "why_it_matters": "Immediate engineering or architecture impact"
+      "title": "Clear, punchy hook title (under 8 words)",
+      "subtitle": "Concrete one-line statement (under 14 words)",
+      "body": "1-2 crisp sentences (strictly under 22 words) delivering one clear idea",
+      "deep_dive": "Optional 1-sentence technical note (under 18 words); keep concise for mobile",
+      "key_fact": "Single verified takeaway (under 15 words)",
+      "why_it_matters": "1 concise impact line (under 15 words)"
     }}
   ]
 }}
@@ -991,10 +991,10 @@ def generate_carousel_json(story: Dict, min_slides: int = 5, max_slides: int = 8
     topic_type = topic_intel.get("topic_type", "model_release")
     archetype = CONTENT_ARCHETYPES.get(topic_type, CONTENT_ARCHETYPES["model_release"])
     
-    # Step 2: Determine dynamic slide count
-    min_s, max_s = archetype.get("slide_range", (min_slides, max_slides))
-    desired_slides = topic_intel.get("recommended_slide_count", archetype.get("default_slide_count", 7))
-    desired_slides = max(min_s, min(desired_slides, max_s))
+    # Step 2: Determine dynamic slide count (always honor caller's platform min/max bounds)
+    _, arch_max = archetype.get("slide_range", (min_slides, max_slides))
+    desired_slides = topic_intel.get("recommended_slide_count", archetype.get("default_slide_count", max_slides))
+    desired_slides = max(min_slides, min(desired_slides, max_slides, arch_max))
     
     # Step 3: Extract structured research brief
     research_brief = build_research_brief(story, topic_intel)
