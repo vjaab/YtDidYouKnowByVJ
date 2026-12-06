@@ -800,9 +800,22 @@ def sanitize_script_for_tts(text):
     for pattern in meta_patterns:
         cleaned = re.sub(pattern, ' ', cleaned)
     
-    # 3. Remove stage directions in brackets/parens: [pause], (beat), [dramatic tone]
-    cleaned = re.sub(r'\[\s*(pause|beat|silence|breathe|dramatic|softly|loudly|whisper|slowly|quickly|emphasis|transition|cut)\s*[^\]]*\]', ' ', cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r'\(\s*(pause|beat|silence|breathe|dramatic|softly|loudly|whisper|slowly|quickly|emphasis|transition)\s*[^)]*\)', ' ', cleaned, flags=re.IGNORECASE)
+    # 3. Remove stage directions & Shorts visual cues in brackets/parens:
+    #    [pause], (beat), [B-ROLL / SCREEN RECORDING], [ON-SCREEN TEXT], [CUT / ZOOM]
+    cleaned = re.sub(
+        r'\[\s*(pause|beat|silence|breathe|dramatic|softly|loudly|whisper|slowly|quickly|emphasis|transition|cut|b-roll|screen\s*recording|on-screen\s*text|zoom|visual|sfx|music)\b[^\]]*\]',
+        ' ',
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r'\(\s*(pause|beat|silence|breathe|dramatic|softly|loudly|whisper|slowly|quickly|emphasis|transition|cut|b-roll|on-screen|zoom)\b[^)]*\)',
+        ' ',
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    # Remove leaked timestamp prefixes like "0:00 - 0:04 |" or "00:12 -"
+    cleaned = re.sub(r'(?m)^\s*\d{1,2}:\d{2}\s*(?:[-–—to]+\s*\d{1,2}:\d{2})?\s*[\|:\-]*\s*', '', cleaned)
     
     # 4. Remove scene/section labels that shouldn't be spoken
     cleaned = re.sub(r'(?i)^\s*(HOOK|PROBLEM|SOLUTION|CTA|OUTRO|INTRO|SCENE|PART)\s*[:\-]\s*', '', cleaned, flags=re.MULTILINE)
@@ -850,11 +863,57 @@ def sanitize_script_for_tts(text):
 # ─────────────────────────────────────────────────────────────────────────────
 # PUBLIC ENTRY POINT
 # ─────────────────────────────────────────────────────────────────────────────
-def clean_tts_text(text, phonetic=True, custom_phonetic_map=None):
+# Minimal, high-precision phonetic map specifically for ElevenLabs neural voices.
+# ElevenLabs already pronounces standard English words and major brands (Claude, Apple,
+# NVIDIA, Python, Docker, GitHub, million, billion, infrastructure, etc.) accurately;
+# hyphenating normal words causes stuttering and robotic artifacts.
+ELEVENLABS_PHONETIC_DICT = {
+    "VJ": "Vee Jay",
+    "GGUF": "G G U F",
+    "vLLM": "V L L M",
+    "SGLang": "S G Lang",
+    "NGINX": "Engine X",
+    "kubectl": "kube control",
+    "PyTorch": "Pie Torch",
+    "CUDA": "Coo-da",
+    "VRAM": "Vee Ram",
+    "LoRA": "Low-rah",
+    "QLoRA": "Cue Low-rah",
+    "RLHF": "R L H F",
+    "CI/CD": "C I C D",
+    "OAuth": "Oh Auth",
+    "LaTeX": "Lay tech",
+    "SQLite": "S Q Lite",
+    "PostgreSQL": "Post gres",
+    "Qwen": "Chwen",
+    "Xiaomi": "Shao mee",
+    "Huawei": "Wah way",
+    "MCP": "M C P",
+    "RAG": "Rag",
+    "GUI": "G U I",
+    "CLI": "C L I",
+    "SDK": "S D K",
+    "API": "A P I",
+    "APIs": "A P I's",
+    "LLM": "L L M",
+    "LLMs": "L L M's",
+    "AGI": "A G I",
+    "GPU": "G P U",
+    "GPUs": "G P U's",
+    "CPU": "C P U",
+    "CPUs": "C P U's",
+    "TPU": "T P U",
+    "WiFi": "Wi-Fi",
+}
+
+
+def clean_tts_text(text, phonetic=True, custom_phonetic_map=None, engine="elevenlabs"):
     """
     Strips out AI meta-instructions and fixes pronunciation issues.
-    If phonetic=True, it replaces difficult words with phonetic spellings.
-    Implements Phase 1: Text Script Pre-processing & Cleanup rules.
+    - When engine="elevenlabs" (default): preserves natural English spelling and only
+      applies high-precision tech acronym/name fixes (ELEVENLABS_PHONETIC_DICT) so the
+      cloned voice never stutters on hyphenated syllable fragments.
+    - When engine="f5": applies the full F5-TTS phonetic dictionary and syllable helpers.
     """
     if not text: return ""
     
@@ -864,8 +923,8 @@ def clean_tts_text(text, phonetic=True, custom_phonetic_map=None):
     # ── PHASE 0.5: TRANSITIONS & GRAMMAR CLEANUP ───────────────────────────
     # 1. Replace settings path chevrons/arrows with a natural spoken transition
     # Matches '->', '=>', '→', '>>', '›', '»', or single '>'
-    cleaned = re.sub(r'\s*(?:->|=>|→|>\s*>|›|»)\s*', ' ... then ', cleaned)
-    cleaned = re.sub(r'\s*>\s*', ' ... then ', cleaned)
+    cleaned = re.sub(r'\s*(?:->|=>|→|>\s*>|›|»)\s*', ', then ', cleaned)
+    cleaned = re.sub(r'\s*>\s*', ', then ', cleaned)
 
     # 2. Fix common grammar/stutter patterns in generated script text
     cleaned = re.sub(r'\bprivacy vulnerable\b', 'privacy vulnerability', cleaned, flags=re.IGNORECASE)
@@ -892,98 +951,51 @@ def clean_tts_text(text, phonetic=True, custom_phonetic_map=None):
     
     # Standalone hyphens
     cleaned = re.sub(r'\n\s*-\s*', '\n ', cleaned)
-    cleaned = re.sub(r'\s+-\s+', ' , ', cleaned)
+    cleaned = re.sub(r'\s+-\s+', ', ', cleaned)
     
-    # 3. ENFORCE PHRASING PAUSES & EMPHASIS (Phase 2 Rule 1) - Text-level markers
-    # Must run BEFORE phonetic processing to catch urgency words in original form
-    cleaned = _enforce_phrasing_pauses(cleaned)
-    
-    # 4. EXPAND FILE EXTENSIONS TO PHONETICS (Phase 1 Rule 1)
+    # 3. EXPAND FILE EXTENSIONS TO PHONETICS (Phase 1 Rule 1)
     cleaned = _expand_file_extensions(cleaned)
     
-    # 5. CLEAN NUMERIC & VERSION RESOLUTION (Phase 1 Rule 2)
+    # 4. CLEAN NUMERIC & VERSION RESOLUTION (Phase 1 Rule 2 — skips currency/percentages/units)
     cleaned = _expand_version_numbers(cleaned)
     
-    # 6. RE-FORMAT REPO & TECH TERMINOLOGY (Phase 1 Rule 3)
-    cleaned = _reformat_tech_terminology(cleaned)
-    
-    # 7. Phonetic Cleanups for Clarity (TECH TERMS ONLY)
+    # 5. Phonetic Cleanups for Clarity
     if phonetic:
-        # Merge global dictionary and custom Gemini map
-        full_map = PHONETIC_DICT.copy()
-        if custom_phonetic_map:
-            full_map.update(custom_phonetic_map)
-
-        # NOTE: pronunciation_fixes for common English words ("automatically" → "aw-to-mat-ik-lee")
-        # has been REMOVED. ElevenLabs/Edge-TTS already pronounce these correctly, and the
-        # hyphenated forms were rendering literally in captions ("aw-to-mat-ik-lee uncovers").
-        # Only tech-specific terms from PHONETIC_DICT are kept (NVIDIA, GGUF, vLLM, etc.).
-        
-        # Filter: Skip common English words that TTS engines already handle correctly.
-        # Only apply phonetics to: brand names, acronyms, tech jargon, foreign terms,
-        # and genuinely tricky words that TTS consistently mispronounces.
-        _COMMON_ENGLISH_SKIP = {
-            # -ly adverbs that TTS handles fine
-            "locally", "virtually", "globally", "technically", "theoretically",
-            "specifically", "artificially", "automatically", "dramatically",
-            "systematically", "practically", "effectively", "relatively",
-            "literally", "obviously", "certainly", "immediately", "simultaneously",
-            "substantially", "significantly", "considerably", "remarkably",
-            "fundamentally", "essentially", "explicitly", "implicitly",
-            "intrinsically", "extrinsically", "synchronously", "asynchronously",
-            "basically", "probably", "actually", "naturally", "generally",
-            "especially", "definitely", "particularly", "temporarily",
-            "extraordinarily", "consequently", "subsequently", "ultimately",
-            "historically", "empirically", "statistically", "hypothetically",
-            "figuratively", "potentially", "successfully", "inevitably",
-            # Common nouns/adjectives TTS handles fine
-            "vulnerability", "vulnerabilities", "comfortable", "vegetable",
-            "chocolate", "interesting", "different", "temperature", "restaurant",
-            "necessary", "laboratory", "category", "environment", "government",
-            "development", "industry", "innovation", "analysis", "strategy",
-            "comprehensive", "revolutionary", "transformative", "groundbreaking",
-            "unprecedented", "sophisticated", "uncomplicated", "incredible",
-            "incredibly", "accessible", "accessibility", "relevant",
-            "significant", "remarkable", "available", "availability",
-            "reliability", "scalability", "infrastructure", "implementation",
-            "configuration", "optimization", "architecture", "architectural",
-            "perspective", "perspectives", "resilience", "compliance",
-            # Common words TTS handles fine 
-            "fact", "facts", "way", "ways", "only", "says", "said",
-            "iron", "often", "listen", "height", "month", "months",
-            "island", "islands", "subtle", "subtly", "debt", "doubt",
-            "receipt", "salmon", "almond", "Wednesday", "February",
-            "writer", "officer", "market", "analyst", "analysts",
-            "specific", "prioritize", "distributed", "parallel",
-            "concurrency", "orchestration", "technical",
-            # Heteronyms that could change meaning if replaced
-            "read", "lead", "live", "content", "present", "record",
-            "object", "produce", "project", "estimate", "conduct",
-            # Common "-tion" words
-            "standardization", "modernization", "digitalization",
-            "pronunciation", "instantaneous", "instantaneously", "instantly",
-        }
-        
-        filtered_map = {
-            word: replacement 
-            for word, replacement in full_map.items() 
-            if word.lower() not in _COMMON_ENGLISH_SKIP
-        }
-
-        # Sort keys by word count and length descending to apply longer match first
-        sorted_keys = sorted(filtered_map.keys(), key=lambda k: (len(k.split()), len(k)), reverse=True)
-        for word in sorted_keys:
-            pattern = r'\b' + re.escape(word) + r'\b'
-            cleaned = re.sub(pattern, filtered_map[word], cleaned, flags=re.IGNORECASE)
-
-        # 8. Auto-detect remaining hard words via g2p_en (neural G2P fallback)
-        try:
-            auto_corrections = auto_detect_hard_words(cleaned)
-            for word, respelling in auto_corrections.items():
+        use_neural_clean_mode = (engine or "elevenlabs").lower() in ("elevenlabs", "cloud", "edge")
+        if use_neural_clean_mode:
+            # Keep natural English intact; only normalize tricky tech acronyms/foreign names
+            full_map = ELEVENLABS_PHONETIC_DICT.copy()
+            if custom_phonetic_map:
+                # Filter out hyphen-chopped common English words from LLM custom maps
+                for k, v in custom_phonetic_map.items():
+                    if not k or not v:
+                        continue
+                    # Reject entries that chop ordinary lowercase English words into 3+ hyphen chunks
+                    if k.islower() and v.count("-") >= 2:
+                        continue
+                    full_map[k] = v
+            sorted_keys = sorted(full_map.keys(), key=lambda k: (len(k.split()), len(k)), reverse=True)
+            for word in sorted_keys:
                 pattern = r'\b' + re.escape(word) + r'\b'
-                cleaned = re.sub(pattern, respelling, cleaned, flags=re.IGNORECASE)
-        except Exception as e:
-            print(f"g2p_en auto-detection skipped: {e}")
+                cleaned = re.sub(pattern, full_map[word], cleaned, flags=re.IGNORECASE)
+        else:
+            # Legacy F5-TTS mode: phrasing pauses + syllable breaks + full phonetic dict
+            cleaned = _enforce_phrasing_pauses(cleaned)
+            cleaned = _reformat_tech_terminology(cleaned)
+            full_map = PHONETIC_DICT.copy()
+            if custom_phonetic_map:
+                full_map.update(custom_phonetic_map)
+            sorted_keys = sorted(full_map.keys(), key=lambda k: (len(k.split()), len(k)), reverse=True)
+            for word in sorted_keys:
+                pattern = r'\b' + re.escape(word) + r'\b'
+                cleaned = re.sub(pattern, full_map[word], cleaned, flags=re.IGNORECASE)
+            try:
+                auto_corrections = auto_detect_hard_words(cleaned)
+                for word, respelling in auto_corrections.items():
+                    pattern = r'\b' + re.escape(word) + r'\b'
+                    cleaned = re.sub(pattern, respelling, cleaned, flags=re.IGNORECASE)
+            except Exception as e:
+                print(f"g2p_en auto-detection skipped: {e}")
     else:
         # Non-phonetic (Subtitle) Spell Correction
         corrections = {
@@ -1094,9 +1106,9 @@ def _expand_version_numbers(text):
                 words.append(part)
         return ' point '.join(words)
     
-    # Pattern: version numbers with 2+ dot-separated parts, optionally prefixed with v/version
-    # Matches: 1.0, 26.5.2, v1.2.3, version 2.0, etc.
-    version_pattern = r'\b(?:v|version\s+)?\d+(?:\.\d+){1,3}\b'
+    # Match true version strings (e.g. v2.5, version 3.1, 26.5.2) without touching
+    # currency ($3.99), percentages (99.9%), or abbreviated metrics (4.6B, 2.5x).
+    version_pattern = r'(?<![\$€£¥])(?:\b(?:v|version\s+)\d+(?:\.\d+){1,3}\b|\b\d+\.\d+\.\d+(?:\.\d+)?\b)(?![%BMKmbkx])'
     text = re.sub(version_pattern, version_to_words, text, flags=re.IGNORECASE)
     
     # Also handle standalone decimal numbers that look like versions (e.g., "Python 3.11")
@@ -1682,9 +1694,9 @@ def _generate_elevenlabs(text, output_path):
             "text": text,
             "model_id": "eleven_turbo_v2_5",
             "voice_settings": {
-                "stability": 0.25,        # Slightly lower for more natural variation
-                "similarity_boost": 0.85,
-                "style": 0.4,             # Higher for more expressive delivery
+                "stability": 0.52,        # Balanced stability for crisp cloned-voice pronunciation
+                "similarity_boost": 0.80,
+                "style": 0.18,            # Natural expressiveness without slurring or accent drift
                 "use_speaker_boost": True
             }
         }
@@ -1741,10 +1753,11 @@ class AudioAuditEngine:
               "fix_hints": {{"word": "new_phonetic_spelling"}}
             }}"""
 
+            audio_mime = "audio/mpeg" if str(audio_path).lower().endswith(".mp3") else "audio/wav"
             response = self.client.models.generate_content(
                 model=GEMINI_FLASH_MODEL,
                 contents=[
-                    types.Part.from_bytes(data=audio_data, mime_type='audio/wav'),
+                    types.Part.from_bytes(data=audio_data, mime_type=audio_mime),
                     prompt
                 ]
             )
@@ -1770,15 +1783,14 @@ def generate_voiceover(text, custom_phonetic_map=None, api_key=None):
     max_iters = 1 # Start with 1 audit pass for production safety
     
     while iterations <= max_iters:
-        # 1. ACT: Generate Audio
-        text_to_speak = clean_tts_text(text, phonetic=True, custom_phonetic_map=current_phonetic_map)
-        # Pre-TTS symbol sanitization to prevent glitchy artifacts
+        # 1. ACT: Generate Audio (clean neural mode for ElevenLabs — no F5 hyphen mangling)
+        text_to_speak = clean_tts_text(
+            text,
+            phonetic=True,
+            custom_phonetic_map=current_phonetic_map,
+            engine="elevenlabs",
+        )
         text_to_speak = _sanitize_tts_symbols(text_to_speak)
-        # Apply enhanced phrasing pauses and prosody markers
-        text_to_speak = _enforce_phrasing_pauses(text_to_speak)
-        text_to_speak = _enhance_tts_prosody(text_to_speak)
-        
-        # Strip SSML tags for ElevenLabs (turbo v2.5 doesn't support <break> tags)
         text_to_speak = _strip_ssml_for_elevenlabs(text_to_speak)
         
         print(f"🎙️ [AUDIO LOOP] Act: Generating iteration {iterations}...")

@@ -2086,12 +2086,7 @@ def _pick_and_generate_script_attempt(articles=None, extra_instruction="", force
         "     - process -> {\"steps\": [\"Fetch\", \"Embed\", \"Retrieve\", \"Generate\"]}\n"
         "     - flowchart -> {\"steps\": [\"Step A\", \"Step B\", \"Step C\"]}\n"
         "   If no infographic is needed, set `\"has_infographic\": false`, `\"infographic_type\": null`, and `\"infographic_data\": null`.\n"
-        "3. CALL TO ACTION (CTA) ALIGNMENT: The final sentence/chunk of the script MUST explicitly use one of these rotating CTA options to perfectly match the visual on-screen 'Link in Bio' card:\n"
-        "   - 'Check the link in my bio to get the full tool.'\n"
-        "   - 'Grab the full breakdown at the link in my bio.'\n"
-        "   - 'Head to the link in my bio to try it yourself.'\n"
-        "   - 'Find the direct link in my bio.'\n"
-        "   Avoid asking viewers to 'comment below' in the audio track."
+        "3. ENDING ALIGNMENT: Finish cleanly with a tight loop-friendly closing sentence or a single short, natural CTA (never stack multiple CTAs or repeat the hook after the closing line). Avoid asking viewers to 'comment below' in the audio track unless it is a quiz."
     )
     selection_instruction += retention_instructions
 
@@ -2123,7 +2118,13 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
         shorts_skill_text = _load_shorts_creator_skill()
         if shorts_skill_text:
             selection_instruction += (
-                "\n\n─── SHORTS CREATOR SKILL PLAYBOOK (APPLY TO HOOK, PACING, VISUAL CUES & METADATA) ───\n"
+                "\n\n─── SHORTS CREATOR SKILL PLAYBOOK (VOICE, HOOKS & PACKAGING) ───\n"
+                "Apply the conversational English tone, 0-3s hook styles (Resource / Mistake / Story-Stakes), "
+                "scannable value delivery, and SEO metadata standards from the skill below.\n"
+                "CRITICAL JSON & TTS PRECEDENCE RULES:\n"
+                "- Return ONLY the exact JSON schema requested below (never Markdown sections).\n"
+                "- Keep the spoken 'script' field to 55-75 words (~22-32s) of pure speakable English prose.\n"
+                "- NEVER put bracketed cues ([B-ROLL], [ON-SCREEN TEXT], [CUT / ZOOM]) or timestamps (0:00-0:04) inside 'script' or 'subtitle_chunks[].text'; place visual cues in 'subtitle_chunks[].nano_visual_prompt' instead.\n\n"
                 f"{shorts_skill_text}\n"
             )
 
@@ -2134,14 +2135,58 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
         script_data["narrative_format"] = narrative_format if 'narrative_format' in locals() else "SOLO_EXPLAINER"
         script_data["series_name"] = series_name
         script_data["series_episode"] = series_episode
-        # ── Post-generation sanitization: strip LLM artifacts from script text ──
+        # ── Post-generation sanitization & schema validation ──
+        from audio_gen import sanitize_script_for_tts
+        if not script_data.get("script"):
+            # Recover spoken script if the model split it across section fields
+            parts = [
+                script_data.get("hook_script", ""),
+                script_data.get("problem_context", ""),
+                script_data.get("solution_tech", ""),
+                script_data.get("retention_loop", ""),
+                script_data.get("outro_cta", ""),
+            ]
+            recovered = " ".join(str(p).strip() for p in parts if str(p).strip()).strip()
+            if recovered:
+                script_data["script"] = recovered
+                print(f"🔧 Recovered missing 'script' field from section parts ({len(recovered.split())} words).")
+
         if script_data.get("script"):
-            from audio_gen import sanitize_script_for_tts
             original_script = script_data["script"]
             sanitized_script = sanitize_script_for_tts(original_script)
             if sanitized_script != original_script:
                 print(f"🧹 Script sanitized: removed {len(original_script) - len(sanitized_script)} chars of LLM artifacts.")
                 script_data["script"] = sanitized_script
+
+        # Sanitize subtitle_chunks text and auto-build chunks if missing
+        raw_sub_chunks = script_data.get("subtitle_chunks")
+        if isinstance(raw_sub_chunks, list) and raw_sub_chunks:
+            cleaned_chunks = []
+            for idx_sc, sc in enumerate(raw_sub_chunks):
+                if isinstance(sc, dict) and sc.get("text"):
+                    sc_copy = dict(sc)
+                    sc_copy["text"] = sanitize_script_for_tts(str(sc_copy["text"]))
+                    if sc_copy["text"]:
+                        sc_copy["chunk_id"] = idx_sc + 1
+                        cleaned_chunks.append(sc_copy)
+            script_data["subtitle_chunks"] = cleaned_chunks
+
+        if (not script_data.get("subtitle_chunks")) and script_data.get("script"):
+            import re as _re
+            sentences = [s.strip() for s in _re.split(r'(?<=[.!?])\s+', script_data["script"]) if s.strip()]
+            script_data["subtitle_chunks"] = [
+                {
+                    "chunk_id": idx_s + 1,
+                    "text": sent,
+                    "visual_type": "AI Image",
+                    "nano_visual_prompt": f"Cinematic 9:16 vertical tech visual illustrating: {sent[:120]}, photorealistic, high contrast, no text overlays.",
+                }
+                for idx_s, sent in enumerate(sentences)
+            ]
+            print(f"🔧 Synthesized {len(script_data['subtitle_chunks'])} fallback subtitle_chunks from script.")
+
+        if not script_data.get("hook_text") and script_data.get("script"):
+            script_data["hook_text"] = " ".join(script_data["script"].split()[:8])
         
         # ── YPP COMPLIANCE: Store Editorial Perspective in script_data ──
         if original_headline:
@@ -2892,6 +2937,23 @@ class MultiAgentGenerationEngine:
             schema_requirements=refined_requirements
         )
         final_script = self._call_gemini(humanizer_prompt, model=GEMINI_PRO_MODEL)
+        if not final_script and optimized and optimized.get("optimized_script"):
+            print("⚠️ [AGENT 5] Humanizer JSON failed; recovering cleanly from Agent 4 optimized script.")
+            opt_text = str(optimized.get("optimized_script", "")).strip()
+            final_script = {
+                "title": selected_headline[:60],
+                "title_options": [selected_headline[:60]],
+                "description": selected_headline,
+                "script": opt_text,
+                "hook_text": hook_text or " ".join(opt_text.split()[:8]),
+                "original_news_headline": selected_headline,
+                "original_news_url": selected_url,
+                "sub_category": self.category,
+                "keywords": [self.category, "Tech News"],
+                "hashtags": ["#TechNews", "#Technology", "#Shorts"],
+                "phonetic_pronunciation_map": {},
+                "subtitle_chunks": [],
+            }
         
         if final_script:
             # Final safety check: ensure the headline/url are set correctly in the final object
