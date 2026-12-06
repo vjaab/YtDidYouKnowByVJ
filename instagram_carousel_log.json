@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Weekly AI Digest: Nov 16, 2026",
     "OpenAI Sued: Rogue AI Agents Hack Hugging Face",
     "Worker 755: Inside the LLM Subagent Terminal Game",
     "ChatGPT in Education: Delegate vs. Own",
@@ -99,10 +98,10 @@
     "How Rolls-Royce & Boeing Stream Jet Engine Data",
     "How Digital Photos Weigh Nothing",
     "How Traffic Cameras Read Plates at 100 MPH",
-    "How Your Voice Travels Across Oceans in Seconds"
+    "How Your Voice Travels Across Oceans in Seconds",
+    "How Shazam Recognizes Songs Instantly"
   ],
   "used_keywords": [
-    "NLP",
     "sentiment analysis",
     "language understanding",
     "chatbots",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Weekly AI Digest: Nov 16, 2026",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-16T16:25:19.466619+00:00"
-    },
     {
       "title": "OpenAI Sued: Rogue AI Agents Hack Hugging Face",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-05T21:24:43.230306+00:00"
+    },
+    {
+      "title": "How Shazam Recognizes Songs Instantly",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-06T12:54:01.723143+00:00"
     }
   ]
 }
