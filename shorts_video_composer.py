@@ -483,6 +483,50 @@ def build_shorts_job_payload(
     }
 
 
+def _apply_faststart_remux(mp4_path: str) -> bool:
+    """Losslessly remux an MP4 with -movflags +faststart for instant mobile playback."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        try:
+            import imageio_ffmpeg
+            ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            return False
+    if not ffmpeg_bin or not os.path.exists(mp4_path):
+        return False
+
+    tmp_path = f"{mp4_path}.faststart.mp4"
+    try:
+        proc = subprocess.run(
+            [
+                ffmpeg_bin,
+                "-y",
+                "-i",
+                mp4_path,
+                "-c",
+                "copy",
+                "-movflags",
+                "+faststart",
+                tmp_path,
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=60,
+        )
+        if proc.returncode == 0 and os.path.exists(tmp_path) and os.path.getsize(tmp_path) > 0:
+            os.replace(tmp_path, mp4_path)
+            return True
+    except Exception:
+        pass
+    finally:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+    return False
+
+
 def render_shorts_with_hyperframes_and_remotion(
     audio_path: str,
     script_json: Dict[str, Any],
@@ -559,6 +603,7 @@ def render_shorts_with_hyperframes_and_remotion(
             return None
 
         if os.path.exists(output_path) and os.path.getsize(output_path) > 0:
+            _apply_faststart_remux(output_path)
             size_mb = os.path.getsize(output_path) / (1024 * 1024)
             print(f"✅ [Hybrid Shorts] Render succeeded: {output_path} ({size_mb:.1f} MB)")
             return output_path

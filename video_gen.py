@@ -11893,7 +11893,8 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
     try:
         final.write_videofile(
             output_path, fps=30, codec="libx264", audio_codec="aac",
-            threads=thread_count, preset=preset, ffmpeg_params=["-pix_fmt", "yuv420p"]
+            threads=thread_count, preset=preset,
+            ffmpeg_params=["-pix_fmt", "yuv420p", "-movflags", "+faststart"]
         )
     except Exception as e:
         print(f"❌ Video write failed: {e}")
@@ -11903,7 +11904,8 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
             gc.collect()
             final.write_videofile(
                 output_path, fps=30, codec="libx264", audio_codec="aac",
-                threads=1, preset="ultrafast", ffmpeg_params=["-pix_fmt", "yuv420p"]
+                threads=1, preset="ultrafast",
+                ffmpeg_params=["-pix_fmt", "yuv420p", "-movflags", "+faststart"]
             )
         else:
             raise

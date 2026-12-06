@@ -122,3 +122,108 @@ def test_pexels_fetcher_uses_agnes_then_moneyprinter_on_veo_failure(tmp_path):
         assert res2["visual_path"] == str(fake_clip)
         assert res2["visual_type"] == "video"
         assert "MoneyPrinterTurbo" in res2["source"]
+
+
+def test_fetch_moneyprinter_ab_mid_scene_cut(tmp_path):
+    out_mp4 = tmp_path / "mpt_ab.mp4"
+    sve._USED_MPT_VIDEO_URLS.clear()
+
+    search_resp = MagicMock(status_code=200)
+    search_resp.json.return_value = {
+        "videos": [
+            {
+                "duration": 6,
+                "video_files": [
+                    {"width": 1080, "height": 1920, "link": "https://pexels.test/ab_clip_1.mp4"},
+                ],
+            },
+            {
+                "duration": 6,
+                "video_files": [
+                    {"width": 1080, "height": 1920, "link": "https://pexels.test/ab_clip_2.mp4"},
+                ],
+            },
+        ]
+    }
+    dl_resp_a = MagicMock(status_code=200)
+    dl_resp_a.iter_content.return_value = [b"A" * 16384]
+    dl_resp_b = MagicMock(status_code=200)
+    dl_resp_b.iter_content.return_value = [b"B" * 16384]
+
+    def fake_stitch(clip_a, clip_b, output_path, total_duration):
+        assert os.path.exists(clip_a)
+        assert os.path.exists(clip_b)
+        assert clip_a != clip_b
+        assert total_duration == 5.0
+        with open(output_path, "wb") as f:
+            f.write(b"S" * 16384)
+        return output_path
+
+    with patch.dict(os.environ, {"PEXELS_API_KEY": "mock-pexels-key", "ENABLE_AB_STOCK_SPLIT": "1"}), \
+         patch.object(sve, "ENABLE_MONEYPRINTER_TURBO", True), \
+         patch.object(sve.requests, "get", side_effect=[search_resp, dl_resp_a, search_resp, dl_resp_b]), \
+         patch.object(sve, "_stitch_ab_vertical_clips", side_effect=fake_stitch):
+        path, source = sve.fetch_moneyprinter_vertical_clip(
+            "AI datacenter cooling breakthroughs",
+            str(out_mp4),
+            duration_sec=5.0,
+        )
+
+    assert path == str(out_mp4)
+    assert source and "MoneyPrinterTurbo A/B" in source
+    assert out_mp4.exists() and out_mp4.stat().st_size > 10_000
+    assert not (tmp_path / "mpt_ab.mp4.ab_0.mp4").exists()
+    assert not (tmp_path / "mpt_ab.mp4.ab_1.mp4").exists()
+
+
+def test_stitch_ab_vertical_clips_passes_faststart(tmp_path):
+    clip_a = tmp_path / "a.mp4"
+    clip_b = tmp_path / "b.mp4"
+    out_mp4 = tmp_path / "stitched.mp4"
+    clip_a.write_bytes(b"A" * 16384)
+    clip_b.write_bytes(b"B" * 16384)
+
+    captured_cmd = []
+
+    def fake_run(cmd, **kwargs):
+        captured_cmd.extend(cmd)
+        out_mp4.write_bytes(b"Z" * 16384)
+        return MagicMock(returncode=0)
+
+    with patch.object(sve, "_resolve_ffmpeg_bin", return_value="/usr/bin/ffmpeg"), \
+         patch.object(sve.subprocess, "run", side_effect=fake_run):
+        res = sve._stitch_ab_vertical_clips(str(clip_a), str(clip_b), str(out_mp4), 4.8)
+
+    assert res == str(out_mp4)
+    assert "-movflags" in captured_cmd
+    assert "+faststart" in captured_cmd
+    assert "yuv420p" in captured_cmd
+    assert any("trim=0:2.4" in arg and "concat=n=2" in arg for arg in captured_cmd)
+
+
+def test_faststart_configured_in_video_gen_and_composer(tmp_path):
+    import shorts_video_composer as svc
+
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(repo_root, "video_gen.py"), "r", encoding="utf-8") as f:
+        vg_src = f.read()
+    assert '"-movflags", "+faststart"' in vg_src
+
+    sample_mp4 = tmp_path / "final.mp4"
+    sample_mp4.write_bytes(b"M" * 4096)
+    captured = []
+
+    def fake_remux(cmd, **kwargs):
+        captured.extend(cmd)
+        with open(cmd[-1], "wb") as f:
+            f.write(b"F" * 4096)
+        return MagicMock(returncode=0)
+
+    with patch.object(svc.shutil, "which", return_value="/usr/bin/ffmpeg"), \
+         patch.object(svc.subprocess, "run", side_effect=fake_remux):
+        ok = svc._apply_faststart_remux(str(sample_mp4))
+
+    assert ok is True
+    assert "-c" in captured and "copy" in captured
+    assert "-movflags" in captured and "+faststart" in captured
+    assert sample_mp4.read_bytes() == b"F" * 4096

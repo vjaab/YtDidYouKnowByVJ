@@ -12,6 +12,7 @@ import os
 import re
 import time
 import shutil
+import subprocess
 import requests
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -232,15 +233,103 @@ def _pick_best_vertical_pixabay_video(
     return None
 
 
+def _resolve_ffmpeg_bin() -> Optional[str]:
+    """Resolve an available ffmpeg executable (PATH or imageio_ffmpeg)."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if ffmpeg_bin:
+        return ffmpeg_bin
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
+def _download_stock_video_file(video_url: str, dest_path: str) -> bool:
+    """Stream a stock video URL to dest_path. Returns True if non-trivial MP4 written."""
+    try:
+        dl = requests.get(video_url, stream=True, timeout=45)
+        if dl.status_code != 200:
+            return False
+        os.makedirs(os.path.dirname(os.path.abspath(dest_path)), exist_ok=True)
+        with open(dest_path, "wb") as f:
+            for b in dl.iter_content(chunk_size=65536):
+                if b:
+                    f.write(b)
+        return os.path.exists(dest_path) and os.path.getsize(dest_path) > 10_000
+    except Exception as exc:
+        print(f"  ⚠️ [MoneyPrinterTurbo] Video download failed: {exc}")
+        return False
+
+
+def _stitch_ab_vertical_clips(
+    clip_a_path: str,
+    clip_b_path: str,
+    output_path: str,
+    total_duration: float,
+) -> Optional[str]:
+    """
+    Create an A/B mid-scene cut by trimming clip_a and clip_b to half the scene
+    duration each, normalizing to 1080x1920 30fps yuv420p, and concatenating with
+    -movflags +faststart for smooth mobile playback.
+    """
+    ffmpeg_bin = _resolve_ffmpeg_bin()
+    if not ffmpeg_bin:
+        return None
+
+    half_a = round(max(1.0, total_duration / 2.0), 3)
+    half_b = round(max(1.0, total_duration - half_a), 3)
+    scale_crop = (
+        "scale=1080:1920:force_original_aspect_ratio=increase,"
+        "crop=1080:1920,fps=30,setsar=1"
+    )
+    filter_complex = (
+        f"[0:v]trim=0:{half_a},setpts=PTS-STARTPTS,{scale_crop}[va];"
+        f"[1:v]trim=0:{half_b},setpts=PTS-STARTPTS,{scale_crop}[vb];"
+        f"[va][vb]concat=n=2:v=1:a=0[vout]"
+    )
+
+    os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
+    cmd = [
+        ffmpeg_bin,
+        "-y",
+        "-i", clip_a_path,
+        "-i", clip_b_path,
+        "-filter_complex", filter_complex,
+        "-map", "[vout]",
+        "-c:v", "libx264",
+        "-preset", "ultrafast",
+        "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
+        "-an",
+        output_path,
+    ]
+    try:
+        proc = subprocess.run(
+            cmd,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=90,
+        )
+        if proc.returncode == 0 and os.path.exists(output_path) and os.path.getsize(output_path) > 10_000:
+            return output_path
+    except Exception as exc:
+        print(f"  ⚠️ [MoneyPrinterTurbo] A/B stitch failed: {exc}")
+    return None
+
+
 def fetch_moneyprinter_vertical_clip(
     chunk_text: str,
     output_path: str,
     duration_sec: float = 3.0,
     topic_context: str = "",
+    ab_split: bool = True,
 ) -> Tuple[Optional[str], Optional[str]]:
     """
     MoneyPrinterTurbo-style CPU vertical stock video fetcher.
-    Extracts scene search terms and downloads a deduplicated 9:16 Pexels/Pixabay MP4.
+    Extracts scene search terms and downloads deduplicated 9:16 Pexels/Pixabay MP4s.
+    For scenes >= 3.5s (when ab_split is enabled), fetches two distinct clips and
+    applies an A/B mid-scene cut for higher visual retention.
     Returns (output_path, source_label) or (None, None).
     """
     if not ENABLE_MONEYPRINTER_TURBO:
@@ -251,31 +340,75 @@ def fetch_moneyprinter_vertical_clip(
     if not pexels_key and not pixabay_key:
         return None, None
 
+    enable_ab = (
+        ab_split
+        and duration_sec >= 3.5
+        and os.getenv("ENABLE_AB_STOCK_SPLIT", "1").strip().lower() in ("1", "true", "yes")
+    )
+    target_clips = 2 if enable_ab else 1
+    min_clip_dur = max(1.5, duration_sec / 2.0) if enable_ab else duration_sec
+
     terms = extract_moneyprinter_scene_terms(chunk_text, topic_context=topic_context)
-    for term in terms:
-        match = _pick_best_vertical_pexels_video(term, duration_sec, pexels_key)
-        if not match:
-            match = _pick_best_vertical_pixabay_video(term, duration_sec, pixabay_key)
-        if not match:
-            continue
+    downloaded: List[Tuple[str, str]] = []
+    temp_files: List[str] = []
 
-        video_url, label = match
-        try:
-            dl = requests.get(video_url, stream=True, timeout=45)
-            if dl.status_code != 200:
-                continue
-            os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
-            with open(output_path, "wb") as f:
-                for b in dl.iter_content(chunk_size=65536):
-                    if b:
-                        f.write(b)
-            if os.path.exists(output_path) and os.path.getsize(output_path) > 10_000:
-                print(f"  ✅ [MoneyPrinterTurbo] Downloaded vertical stock video ({label}) → {output_path}")
-                return output_path, f"MoneyPrinterTurbo ({label})"
-        except Exception as exc:
-            print(f"  ⚠️ [MoneyPrinterTurbo] Video download failed: {exc}")
+    try:
+        for term in terms:
+            while len(downloaded) < target_clips:
+                match = _pick_best_vertical_pexels_video(term, min_clip_dur, pexels_key)
+                if not match:
+                    match = _pick_best_vertical_pixabay_video(term, min_clip_dur, pixabay_key)
+                if not match:
+                    break
 
-    return None, None
+                video_url, label = match
+                dest = (
+                    output_path
+                    if target_clips == 1
+                    else f"{output_path}.ab_{len(downloaded)}.mp4"
+                )
+                if _download_stock_video_file(video_url, dest):
+                    downloaded.append((dest, label))
+                    if dest != output_path:
+                        temp_files.append(dest)
+                else:
+                    break
+            if len(downloaded) >= target_clips:
+                break
+
+        if not downloaded:
+            return None, None
+
+        if len(downloaded) == 2:
+            (path_a, label_a), (path_b, label_b) = downloaded
+            stitched = _stitch_ab_vertical_clips(path_a, path_b, output_path, duration_sec)
+            if stitched:
+                print(
+                    f"  ✅ [MoneyPrinterTurbo] Created A/B mid-scene stock cut "
+                    f"({label_a} + {label_b}) → {output_path}"
+                )
+                return output_path, f"MoneyPrinterTurbo A/B ({label_a} + {label_b})"
+            # Fallback to Clip A if FFmpeg stitching failed
+            shutil.move(path_a, output_path)
+            if path_a in temp_files:
+                temp_files.remove(path_a)
+            print(f"  ✅ [MoneyPrinterTurbo] Downloaded vertical stock video ({label_a}) → {output_path}")
+            return output_path, f"MoneyPrinterTurbo ({label_a})"
+
+        path_a, label_a = downloaded[0]
+        if path_a != output_path:
+            shutil.move(path_a, output_path)
+            if path_a in temp_files:
+                temp_files.remove(path_a)
+        print(f"  ✅ [MoneyPrinterTurbo] Downloaded vertical stock video ({label_a}) → {output_path}")
+        return output_path, f"MoneyPrinterTurbo ({label_a})"
+    finally:
+        for tf in temp_files:
+            if os.path.exists(tf):
+                try:
+                    os.remove(tf)
+                except OSError:
+                    pass
 
 
 def render_shorts_via_moneyprinter_api(
