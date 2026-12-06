@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "OpenAI Sued: Rogue AI Agents Hack Hugging Face",
     "Worker 755: Inside the LLM Subagent Terminal Game",
     "ChatGPT in Education: Delegate vs. Own",
     "Why AI Coding Agents Slow Down & 5 Caching Fixes",
@@ -99,10 +98,10 @@
     "How Digital Photos Weigh Nothing",
     "How Traffic Cameras Read Plates at 100 MPH",
     "How Your Voice Travels Across Oceans in Seconds",
-    "How Shazam Recognizes Songs Instantly"
+    "How Shazam Recognizes Songs Instantly",
+    "How Touchless Elevator Buttons Actually Work Under the Hood"
   ],
   "used_keywords": [
-    "sentiment analysis",
     "language understanding",
     "chatbots",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "OpenAI Sued: Rogue AI Agents Hack Hugging Face",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-16T21:18:44.683578+00:00"
-    },
     {
       "title": "Worker 755: Inside the LLM Subagent Terminal Game",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-06T12:54:01.723143+00:00"
+    },
+    {
+      "title": "How Touchless Elevator Buttons Actually Work Under the Hood",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-06T13:27:24.679833+00:00"
     }
   ]
 }
