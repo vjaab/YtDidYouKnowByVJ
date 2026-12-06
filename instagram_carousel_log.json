@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why AI Coding Agents Slow Down & 5 Caching Fixes",
     "The Rise of AI Debt: Beyond Technical Debt",
     "Transforming Data Workflows with Claude",
     "The problem isn't ChatGPT. It's the brief.",
@@ -99,10 +98,10 @@
     "How Shazam Recognizes Songs Instantly",
     "How Touchless Elevator Buttons Actually Work Under the Hood",
     "How Automatic Doors See You Coming: The Sensor Architecture",
-    "How Microwave Ovens Heat Food from Within"
+    "How Microwave Ovens Heat Food from Within",
+    "How Your Phone Hears Your Whisper"
   ],
   "used_keywords": [
-    "did you know",
     "flash memory",
     "data storage",
     "electrons",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why AI Coding Agents Slow Down & 5 Caching Fixes",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-17T10:46:00.563258+00:00"
-    },
     {
       "title": "The Rise of AI Debt: Beyond Technical Debt",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-06T19:41:22.021328+00:00"
+    },
+    {
+      "title": "How Your Phone Hears Your Whisper",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-06T21:25:40.918485+00:00"
     }
   ]
 }

@@ -1,0 +1,122 @@
+{
+  "headline": "How Your Phone Hears Your Whisper",
+  "summary": "Discover how microscopic semiconductor plates and electrical capacitance transform invisible sound waves into crystal-clear digital signals inside your device.",
+  "source": "MEMS Microphone Physics and Semiconductor Engineering",
+  "source_url": "",
+  "date": "06 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Invisible Sound to Digital Data",
+      "subtitle": "How tiny silicon diaphragms capture the faintest whispers in noisy rooms.",
+      "body": "Sound waves are invisible fluctuations in air pressure. Translating them into clean digital streams requires microscopic engineering physics.",
+      "deep_dive": "Silicon micromachining enables mechanical sensitivity at nanoscale dimensions.",
+      "key_fact": "Microscopic physics powers daily audio capture.",
+      "why_it_matters": "Understanding hardware sensors improves modern signal processing."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Tiny Capacitor Design",
+      "subtitle": "A moving plate and a fixed plate form the core sensing mechanism.",
+      "body": "Think of a tiny drumhead next to a solid wall. When sound pushes the drumhead closer to the wall, electrical charge shifts instantly.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Acoustic Wave",
+          "desc": "Sound pressure enters the tiny port."
+        },
+        {
+          "step": "2",
+          "title": "Diaphragm Flex",
+          "desc": "Flexible silicon plate moves inward."
+        },
+        {
+          "step": "3",
+          "title": "Charge Shift",
+          "desc": "Distance change alters electrical capacitance."
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "From Pressure to Voltage",
+      "subtitle": "The precise transformation path inside the silicon chip.",
+      "body": "The physical movement of the diaphragm creates microscopic electrical variations that an onboard amplifier converts into usable voltage.",
+      "input": "Acoustic air pressure variations",
+      "processing": "Capacitance shift and signal amplification",
+      "output": "Clean analog voltage stream"
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Miniaturization vs Fidelity",
+      "subtitle": "Balancing physical constraints with audio clarity in hardware design.",
+      "body": "Designing microscopic microphones forces engineers to constantly weigh physical size against signal-to-noise ratio and power draw.",
+      "left_title": "Advantages",
+      "left_items": [
+        "Extremely compact footprint",
+        "Low power consumption",
+        "High manufacturing scalability"
+      ],
+      "right_title": "Trade-offs",
+      "right_items": [
+        "Susceptibility to thermal noise",
+        "Acoustic saturation limits",
+        "Complex packaging constraints"
+      ]
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "MEMS Microphone Physics and Semiconductor Engineering",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "embedded_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "How Your Phone Hears Your Whisper",
+    "hook": "Did You Know your phone has a tiny, microscopic drum inside it that hears your voice \ud83c\udf99\ufe0f? \ud83e\udd2f",
+    "headline": "The Invisible Microscopic Drum That Powers Every Smartphone Microphone",
+    "fact_summary": "Inside every smartphone is a microphone smaller than a grain of sand containing a flexible silicon membrane that vibrates just like a real drum when sound waves hit it. As this microscopic drum moves, it instantly turns your physical voice into digital 1s and 0s using changes in electrical voltage.",
+    "source": "MEMS Microphone Physics and Semiconductor Engineering",
+    "news_source_url": "",
+    "keywords": [
+      "smartphone microphone",
+      "mems technology",
+      "sound waves",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}
