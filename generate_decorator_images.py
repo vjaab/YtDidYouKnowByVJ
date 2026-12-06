@@ -147,14 +147,26 @@ def load_hashtags(hashtags_file: str) -> str:
             return f.read().strip()
     return ""
 
-def generate_caption(carousel: dict, hashtags: str) -> str:
+def generate_caption(carousel: dict, hashtags: str, platform: str = "both") -> str:
     """Generate caption for social media posts from carousel data."""
     headline = carousel.get("headline", "AI News Update")
     summary = carousel.get("summary", "")
     source = carousel.get("source", "Unknown")
     source_url = carousel.get("source_url", "")
     date = carousel.get("date", datetime.datetime.now().strftime("%d %b %y"))
-    
+
+    if platform == "facebook":
+        fb_tags = " ".join([t for t in hashtags.split() if t.startswith("#")][:3])
+        return f"""{headline}
+
+{summary}
+
+📅 {date} | Source: {source}
+
+What's your take — would you use this in your workflow? Drop a comment below!
+
+{fb_tags}""".strip()
+
     return f"""📰 {headline}
 
 {summary}
@@ -637,7 +649,7 @@ def main():
             if args.platform in ["both", "facebook"]:
                 fb_paths = generate_facebook_images_from_carousel(carousel, ig_paths, output_dir, strategy=strategy)
 
-            caption = generate_caption(carousel, hashtags)
+            caption = generate_caption(carousel, hashtags, platform=args.platform)
             cta = platform_cta.get(args.platform, platform_cta["both"])
             if cta.strip() not in caption:
                 caption = f"{caption}{cta}"

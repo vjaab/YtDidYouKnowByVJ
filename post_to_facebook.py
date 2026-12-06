@@ -5,6 +5,7 @@ post_to_facebook.py — Post images to Facebook Page via Graph API.
 """
 
 import os
+import re
 import sys
 import json
 import argparse
@@ -34,6 +35,91 @@ def _post_fb_with_ai_fallback(url: str, data: dict, files: dict = None, timeout:
             resp = requests.post(url, data=data_retry, files=files, timeout=timeout)
     return resp
 
+FB_MAX_HASHTAGS = 3
+
+_FB_CROSS_PLATFORM_PATTERNS = [
+    (re.compile(r"\blink\s+in\s+(?:my\s+)?bio\b", re.IGNORECASE), "drop a comment below"),
+    (re.compile(r"\blink\s+in\s+(?:the\s+)?pinned\s+comment\b", re.IGNORECASE), "drop a comment below"),
+    (re.compile(r"\bpinned\s+comment\b", re.IGNORECASE), "comments below"),
+    (re.compile(r"\bsubscribe\s+to\s+(?:my|the|our)\s+channel\b", re.IGNORECASE), "follow this page for daily tech updates"),
+    (re.compile(r"\bswipe\s+(?:left|right|→|->)\b", re.IGNORECASE), "check out the slides"),
+    (re.compile(r"\bsave\s+this\s+post\b", re.IGNORECASE), "share this with a friend"),
+]
+_FB_ARTIFACT_RE = re.compile(r"\[(?:pause|beat|cut|zoom|break|continue)\]|\((?:pause|beat|break|continue)\)", re.IGNORECASE)
+_FB_URL_LINE_RE = re.compile(r"^\s*(?:🔗\s*)?https?://\S+\s*$")
+_FB_INLINE_URL_RE = re.compile(r"https?://\S+")
+_FB_HASHTAG_RE = re.compile(r"#[A-Za-z0-9_]+")
+
+
+def lint_facebook_caption(caption: str) -> str:
+    """
+    Apply Facebook Content Optimizer rules before posting to a Facebook Page:
+    - Removes raw outbound URLs from the post body (avoids Facebook reach throttling)
+    - Replaces Instagram/YouTube-only CTA phrases with Facebook-native phrasing
+    - Strips script stage artifacts and enforces a clean hook + blank line
+    - Caps hashtags at 3 max (placed cleanly at the bottom)
+    - Adds an open-ended discussion prompt if none is present
+    """
+    if not caption or not caption.strip():
+        return ""
+
+    text = caption.replace("\r\n", "\n").replace("\r", "\n").strip()
+    text = _FB_ARTIFACT_RE.sub("", text)
+
+    for pattern, replacement in _FB_CROSS_PLATFORM_PATTERNS:
+        text = pattern.sub(replacement, text)
+
+    hashtags: list = []
+    body_lines: list = []
+
+    for raw_line in text.split("\n"):
+        ln = raw_line.strip()
+        if not ln:
+            body_lines.append("")
+            continue
+        # Drop dedicated outbound URL lines to avoid FB link-reach penalty
+        if _FB_URL_LINE_RE.match(ln):
+            continue
+        # Extract hashtags (keep at most FB_MAX_HASHTAGS at the bottom)
+        found_tags = _FB_HASHTAG_RE.findall(ln)
+        if found_tags:
+            for tag in found_tags:
+                if tag not in hashtags and len(hashtags) < FB_MAX_HASHTAGS:
+                    hashtags.append(tag)
+            ln = _FB_HASHTAG_RE.sub("", ln).strip()
+            if not ln:
+                continue
+        # Strip inline URLs cleanly
+        ln = _FB_INLINE_URL_RE.sub("", ln)
+        ln = re.sub(r"[ \t]{2,}", " ", ln).strip()
+        if ln and ln != "🔗":
+            body_lines.append(ln)
+
+    # Trim leading/trailing blank lines
+    while body_lines and not body_lines[0]:
+        body_lines.pop(0)
+    while body_lines and not body_lines[-1]:
+        body_lines.pop()
+
+    if not body_lines:
+        return " ".join(hashtags)
+
+    # Ensure visual breathing room after Line 1 hook
+    if len(body_lines) > 1 and body_lines[1] != "":
+        body_lines = [body_lines[0], ""] + body_lines[1:]
+
+    body_text = re.sub(r"\n{3,}", "\n\n", "\n".join(body_lines)).strip()
+
+    # Facebook rewards comments — ensure an open-ended discussion question exists
+    if "?" not in body_text:
+        body_text += "\n\nWhat's your take on this — real game-changer or just hype? Drop a comment below!"
+
+    if hashtags:
+        body_text = f"{body_text}\n\n{' '.join(hashtags)}"
+
+    return body_text
+
+
 def post_to_facebook(image_paths, caption: str) -> str:
     """Post single image or carousel/multi-photo post to Facebook Page feed.
 
@@ -46,6 +132,8 @@ def post_to_facebook(image_paths, caption: str) -> str:
     """
     if not FB_PAGE_ID or not FB_PAGE_ACCESS_TOKEN:
         raise ValueError("Facebook credentials not configured")
+
+    caption = lint_facebook_caption(caption)
     
     if isinstance(image_paths, str):
         if "," in image_paths:
