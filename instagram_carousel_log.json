@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "OpenAI Business Profiles: The Death of Traditional SEO",
     "Anthropic Claude 5.2 Release",
     "AI Builds Games in Minutes: Zero-Code Dev Workflow Explored",
     "Stop AI Agents From Cluttering Your Git Commits",
@@ -99,10 +98,10 @@
     "How Your Phone Hears Your Whisper",
     "How Wi-Fi Waves Bounce Around Your Home",
     "Intel Confirms Massive Hyper-Threading CPU Flaw",
-    "How Elevator Doors See Your Hands"
+    "How Elevator Doors See Your Hands",
+    "How Automatic Soap Dispensers See You"
   ],
   "used_keywords": [
-    "non-volatile",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "OpenAI Business Profiles: The Death of Traditional SEO",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-17T22:20:24.328570+00:00"
-    },
     {
       "title": "Anthropic Claude 5.2 Release",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-07T20:08:44.057487+00:00"
+    },
+    {
+      "title": "How Automatic Soap Dispensers See You",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-07T23:44:30.334897+00:00"
     }
   ]
 }

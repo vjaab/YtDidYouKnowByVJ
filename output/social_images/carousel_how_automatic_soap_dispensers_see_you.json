@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your bathroom soap dispenser has an invisible eye watching for your hands? \ud83e\udd2f",
+  "headline": "How Automatic Soap Dispensers See You",
+  "source": "Infrared Sensor Physics and Electronics Engineering",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Invisible Eye Watching \ud83d\udc41\ufe0f",
+      "bubble": "Did you know soap dispensers use an invisible eye to watch for hands?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "No Tiny Cameras \ud83d\udcf8",
+      "bubble": "It is not a real camera looking at you in the dark.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Shooting Infrared Beams \ud83d\udd26",
+      "bubble": "Then how does the machine know my hands are right there?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Bouncing Light Waves \u26a1",
+      "bubble": "It constantly shoots invisible infrared light that bounces off your skin instantly.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "excited",
+      "title": "Instant Soap Pump \ud83d\udca7",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you wave your hands under a touchless soap dispenser, it doesn't use a camera. Instead, it shoots invisible infrared light that bounces off your skin back into a tiny sensor to pump soap instantly.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour bathroom soap dispenser has an invisible eye watching for your hands!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 It does not use a real camera to spot you.\n\ud83d\udd39 It constantly shoots invisible infrared light beams.\n\ud83d\udd39 Reflected light off your skin triggers the pump instantly.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #TechFacts #Sensors #Engineering #SmartTech",
+  "vector": "ai_secrets",
+  "characters": "auto"
+}
