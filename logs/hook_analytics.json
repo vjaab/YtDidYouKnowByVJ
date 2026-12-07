@@ -1465,12 +1465,12 @@
             ]
           },
           "B": {
-            "views": 118,
-            "retention": 0.11458333333333333,
-            "engagement": 0.002824858757062147,
-            "swipe_away_rate": 0.21833333333333335,
-            "avg_view_percentage": 11.5,
-            "count": 3,
+            "views": 120,
+            "retention": 0.20221656976744184,
+            "engagement": 0.1271186440677966,
+            "swipe_away_rate": 0.292825,
+            "avg_view_percentage": 20.7175,
+            "count": 4,
             "hook_texts": [
               {
                 "text": "Stop paying for AI chat tools.",
@@ -1485,12 +1485,12 @@
             ]
           }
         },
-        "total_views": 162,
-        "total_videos": 7,
-        "avg_retention": 0.27869897959183676,
-        "avg_engagement": 0.0012106537530266344,
-        "avg_swipe_away": 0.2877,
-        "avg_view_percentage": 298.1871428571429
+        "total_views": 164,
+        "total_videos": 8,
+        "avg_retention": 0.3020011420265781,
+        "avg_engagement": 0.0635593220338983,
+        "avg_swipe_away": 0.316275,
+        "avg_view_percentage": 266.96
       },
       "result_first": {
         "variants": {
@@ -1920,26 +1920,31 @@
           },
           "C": {
             "views": 126,
-            "retention": 0.22058823529411764,
-            "engagement": 0.003968253968253968,
-            "swipe_away_rate": 0.2714,
-            "avg_view_percentage": 22.86,
-            "count": 2,
+            "retention": 0.14705882352941177,
+            "engagement": 0.0026455026455026454,
+            "swipe_away_rate": 0.1809333333333333,
+            "avg_view_percentage": 15.24,
+            "count": 3,
             "hook_texts": [
               {
                 "text": "This secret software instantly fixes Windows.",
                 "video_id": "sTbaQbEeb3c",
                 "recorded_at": "2026-11-03T17:38:17.002730"
+              },
+              {
+                "text": "Stop snooping with this hidden setting",
+                "video_id": "LIHniS-PkbE",
+                "recorded_at": "2026-12-07T22:50:31.167895"
               }
             ]
           }
         },
         "total_views": 177,
-        "total_videos": 6,
-        "avg_retention": 0.16948900772430187,
-        "avg_engagement": 0.0013227513227513227,
-        "avg_swipe_away": 0.32153333333333334,
-        "avg_view_percentage": 17.846666666666668
+        "total_videos": 7,
+        "avg_retention": 0.14527629233511588,
+        "avg_engagement": 0.0011337868480725624,
+        "avg_swipe_away": 0.2756,
+        "avg_view_percentage": 15.297142857142857
       },
       "personal_stake": {
         "variants": {
@@ -2012,20 +2017,20 @@
   },
   "global": {
     "negative_warning": {
-      "views": 808,
-      "retention": 0.1863790588310198,
-      "engagement": 0.028843312382369122,
-      "count": 46,
-      "swipe_away_rate": 0.30903260869565224,
-      "avg_view_percentage": 81.885
+      "views": 810,
+      "retention": 0.19230963798503573,
+      "engagement": 0.038867922757212334,
+      "count": 47,
+      "swipe_away_rate": 0.31344255319148945,
+      "avg_view_percentage": 81.17191489361701
     },
     "result_first": {
       "views": 1551,
-      "retention": 0.19809135621368706,
-      "engagement": 0.005136841155068396,
-      "count": 46,
-      "swipe_away_rate": 0.29623913043478256,
-      "avg_view_percentage": 20.905869565217394
+      "retention": 0.19387664650701286,
+      "engagement": 0.005027546662407367,
+      "count": 47,
+      "swipe_away_rate": 0.2899361702127659,
+      "avg_view_percentage": 20.461063829787236
     },
     "stat_contradiction": {
       "views": 273,
@@ -2052,5 +2057,5 @@
       "avg_view_percentage": 39.66279069767441
     }
   },
-  "last_updated": "2026-12-07T21:10:06.743077"
+  "last_updated": "2026-12-07T22:52:28.825961"
 }

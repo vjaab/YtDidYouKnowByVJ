@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Elite.mp3",
+      "headline": "I'm hesitant about giving my phone to strangers because I'm afraid of being scam",
+      "topic_type": "auto",
+      "timestamp": "47925208097"
+    },
+    {
       "track": "jam_Energetic_Pop.mp3",
       "headline": "I Tested Gemini's 'Auto Browse' Feature in Chrome, and Here's When It's Actually",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "GitHub Trending: colbymchenry/codegraph \u2014 Pre-indexed code knowledge graph, auto",
       "topic_type": "auto",
       "timestamp": "40094506742"
-    },
-    {
-      "track": "modern_tech.mp3",
-      "headline": "SnailSploit/Claude-Red: Curated library of offensive security skills for Claude",
-      "topic_type": "auto",
-      "timestamp": "40004651868"
     }
   ],
   "usage_counts": {
@@ -192,7 +192,7 @@
     "jam_Confidence.mp3": 3,
     "jam_Upbeat.mp3": 8,
     "modern_tech.mp3": 7,
-    "jam_Elite.mp3": 5,
+    "jam_Elite.mp3": 6,
     "jam_Energetic_Pop.mp3": 6,
     "jam_Groovy_SIX.mp3": 4,
     "jam_Energetic_Rock.mp3": 1

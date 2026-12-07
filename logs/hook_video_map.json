@@ -2349,7 +2349,21 @@
     "category": "AI & Tech Tools",
     "title": "The 2018 Ghost Score AI Glitch \ud83e\udd2b",
     "uploaded_at": "2026-12-05T22:52:10.128310",
-    "synced": false
+    "synced": true,
+    "synced_at": "2026-12-07T22:52:28.828283",
+    "last_metrics": {
+      "views": 2,
+      "avg_view_duration_sec": 20.0,
+      "avg_view_percentage": 48.37,
+      "swipe_away_rate": 0.5163,
+      "duration_sec": 43.0,
+      "retention_rate": 0.4651,
+      "engagement_rate": 0.5,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "subscribers_gained": 0
+    }
   },
   "0Hh9AL2lb2o": {
     "video_id": "0Hh9AL2lb2o",
@@ -2369,6 +2383,16 @@
     "category": "Tech Gadgets & Inventions",
     "title": "Did You Know Chrome Is Now An AI Agent? \ud83e\udd2f",
     "uploaded_at": "2026-12-07T21:08:10.205950",
+    "synced": false
+  },
+  "LIHniS-PkbE": {
+    "video_id": "LIHniS-PkbE",
+    "hook_pattern": "result_first",
+    "hook_variant": "C",
+    "hook_text": "Stop snooping with this hidden setting",
+    "category": "Tech Gadgets & Inventions",
+    "title": "Did You Know Your Phone Has A Trap Mode? \ud83e\udd2b",
+    "uploaded_at": "2026-12-07T22:50:31.170983",
     "synced": false
   }
 }
