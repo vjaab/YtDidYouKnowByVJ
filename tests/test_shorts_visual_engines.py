@@ -227,3 +227,56 @@ def test_faststart_configured_in_video_gen_and_composer(tmp_path):
     assert "-c" in captured and "copy" in captured
     assert "-movflags" in captured and "+faststart" in captured
     assert sample_mp4.read_bytes() == b"F" * 4096
+
+
+def test_pexels_prefers_1080p_over_4k():
+    sve._USED_MPT_VIDEO_URLS.clear()
+    search_resp = MagicMock(status_code=200)
+    search_resp.json.return_value = {
+        "videos": [
+            {
+                "duration": 6,
+                "video_files": [
+                    {"width": 2160, "height": 3840, "link": "https://pexels.test/4k_heavy.mp4"},
+                    {"width": 1080, "height": 1920, "link": "https://pexels.test/1080p_clean.mp4"},
+                    {"width": 720, "height": 1280, "link": "https://pexels.test/720p.mp4"},
+                ],
+            }
+        ]
+    }
+    with patch.object(sve.requests, "get", return_value=search_resp):
+        match = sve._pick_best_vertical_pexels_video("ai chips", 3.0, "mock-key")
+    assert match is not None
+    assert match[0] == "https://pexels.test/1080p_clean.mp4"
+
+
+def test_open_video_clip_safe_recovers_from_ffmpeg_stream_group_error(tmp_path):
+    import video_gen as vg
+
+    bad_mp4 = tmp_path / "chunk_15.mp4"
+    bad_mp4.write_bytes(b"X" * 16384)
+    fake_clip = MagicMock(name="sanitized_clip")
+    captured_cmd = []
+
+    def fake_run(cmd, **kwargs):
+        captured_cmd.extend(cmd)
+        with open(cmd[-1], "wb") as f:
+            f.write(b"C" * 16384)
+        return MagicMock(returncode=0)
+
+    tmcd_err = Exception(
+        "Error passing `ffmpeg -i` command output:\n"
+        "Stream group #0:0[0x2]: Track Reference:\n"
+        "Stream #0:1[0x2](eng): Data: none (tmcd / 0x64636D74), 0 kb/s"
+    )
+
+    with patch.object(vg, "VideoFileClip", side_effect=[tmcd_err, fake_clip]) as mock_vfc, \
+         patch.object(vg.shutil, "which", return_value="/usr/bin/ffmpeg"), \
+         patch.object(vg.subprocess, "run", side_effect=fake_run):
+        clip = vg._open_video_clip_safe(str(bad_mp4))
+
+    assert clip is fake_clip
+    assert mock_vfc.call_count == 2
+    assert "-map" in captured_cmd and "0:v:0" in captured_cmd
+    assert "-dn" in captured_cmd and "-an" in captured_cmd
+    assert "+faststart" in captured_cmd

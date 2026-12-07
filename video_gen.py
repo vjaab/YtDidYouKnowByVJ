@@ -103,6 +103,8 @@ import os
 import sys
 import io
 import math
+import shutil
+import subprocess
 import random
 import re
 import json
@@ -1351,6 +1353,51 @@ def build_video_clip(video_path, duration):
         return None
 
 
+def _open_video_clip_safe(video_path: str):
+    """
+    Open a video with MoviePy VideoFileClip, automatically stripping QuickTime
+    timecode (tmcd) data tracks / FFmpeg 7 'Stream group' headers if MoviePy's
+    ffmpeg_parse_infos() crashes on the raw file.
+    """
+    try:
+        return VideoFileClip(video_path)
+    except Exception as first_err:
+        err_msg = str(first_err)
+        if "ffmpeg -i" not in err_msg and "Stream group" not in err_msg and "tmcd" not in err_msg:
+            raise
+        ffmpeg_bin = shutil.which("ffmpeg")
+        if not ffmpeg_bin:
+            try:
+                ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
+            except Exception:
+                raise first_err
+        tmp_clean = f"{video_path}.clean.mp4"
+        try:
+            proc = subprocess.run(
+                [
+                    ffmpeg_bin, "-y", "-i", video_path,
+                    "-map", "0:v:0", "-c:v", "copy",
+                    "-dn", "-sn", "-an",
+                    "-movflags", "+faststart",
+                    tmp_clean,
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=30,
+            )
+            if proc.returncode == 0 and os.path.exists(tmp_clean) and os.path.getsize(tmp_clean) > 10_000:
+                os.replace(tmp_clean, video_path)
+                print(f"  🔧 Sanitized tmcd/data stream for MoviePy: {os.path.basename(video_path)}")
+                return VideoFileClip(video_path)
+        finally:
+            if os.path.exists(tmp_clean):
+                try:
+                    os.remove(tmp_clean)
+                except OSError:
+                    pass
+        raise first_err
+
+
 def _build_layout_bg_clip(vp, clip_dur, layout, chunk_idx):
     """
     Builds a composite background layer clip for a specific chunk.
@@ -1380,7 +1427,7 @@ def _build_layout_bg_clip(vp, clip_dur, layout, chunk_idx):
     
     # Load primary asset clip
     if is_video:
-        c_clip = VideoFileClip(vp).without_audio()
+        c_clip = _open_video_clip_safe(vp).without_audio()
         if c_clip.duration < clip_dur:
             c_clip = c_clip.with_effects([vfx.Loop(duration=clip_dur)])
         else:
@@ -9734,7 +9781,7 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
                     c_clip = ColorClip(size=(FRAME_W, FRAME_H), color=(15, 15, 20), duration=clip_dur)
                 elif vp.endswith(".mp4"):
                     try:
-                        c_clip = VideoFileClip(vp).without_audio()
+                        c_clip = _open_video_clip_safe(vp).without_audio()
                         if c_clip.duration < clip_dur:
                             c_clip = c_clip.with_effects([vfx.Loop(duration=clip_dur)])
                         else:
@@ -9819,6 +9866,12 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
             print("DEBUG: Entering is_longform=False (SHORTS) branch")
             # --- SHORTS PACING SYNCHRONIZED TO CHUNKS ---
             print("DEBUG: Starting SHORTS chunk loop")
+            fast_ci_fallback = (
+                (os.environ.get("CI") == "true" or os.environ.get("GITHUB_ACTIONS") == "true")
+                and len(chunks) > 20
+            )
+            if fast_ci_fallback:
+                print(f"⚡ CI fast MoviePy mode enabled ({len(chunks)} chunks) to prevent runner timeout/OOM")
             clip_cache = {}
             for i, chunk in enumerate(chunks):
                 print(f"DEBUG: Processing chunk {i}")
@@ -9846,7 +9899,7 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
                             if vp in clip_cache:
                                 c_clip = clip_cache[vp].copy()
                             else:
-                                c_clip = VideoFileClip(vp).without_audio()
+                                c_clip = _open_video_clip_safe(vp).without_audio()
                                 clip_cache[vp] = c_clip
                             
                             if c_clip.duration < clip_dur:
@@ -9904,8 +9957,9 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
                         # Apply premium cinematic color grade
                         c_clip = c_clip.image_transform(apply_tech_grade)
                         
-                        scale_factor = 1.0 + random.uniform(0.15, 0.22)
-                        c_clip = c_clip.resized(lambda t, sf=scale_factor, cd=clip_dur: 1.0 + (sf - 1.0) * (t / cd))
+                        if not fast_ci_fallback:
+                            scale_factor = 1.0 + random.uniform(0.15, 0.22)
+                            c_clip = c_clip.resized(lambda t, sf=scale_factor, cd=clip_dur: 1.0 + (sf - 1.0) * (t / cd))
                     
                     if i > 0:
                         retention_map = script_json.get("retention_map", {})
@@ -9918,7 +9972,9 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
                         else:
                             trans_type = random.choice(["zoom", "slide_r", "slide_l", "slide_t", "glitch", "morph"])
                         
-                        if trans_type == "zoom":
+                        if fast_ci_fallback:
+                            c_clip = c_clip.with_effects([vfx.CrossFadeIn(min(0.15, this_crossfade))])
+                        elif trans_type == "zoom":
                             c_clip = c_clip.with_effects([vfx.CrossFadeIn(this_crossfade)])
                             c_clip = c_clip.resized(lambda t, cf=this_crossfade: 1.25 - (0.25 * min(1, t / cf)) if t < cf else 1.0)
                         elif trans_type == "morph":
@@ -9959,7 +10015,8 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
                         dip = dip.with_start(start_t).with_effects([vfx.CrossFadeIn(0.1), vfx.CrossFadeOut(0.1)])
                         logo_clips.append(dip)
                     
-                    c_clip = _apply_handheld_shake(c_clip)
+                    if not fast_ci_fallback:
+                        c_clip = _apply_handheld_shake(c_clip)
                     
                     c_clip = c_clip.with_start(start_t)
                     bg_layer_clips.append(c_clip)

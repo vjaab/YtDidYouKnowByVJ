@@ -351,12 +351,30 @@ def _search_pexels_videos(query, chunk_duration, dynamic_params=None):
             url_slug = v.get("url", "").split("/")[-2] if "pexels.com/video/" in v.get("url", "") else query
             title = url_slug.replace("-", " ")
             
-            # Find portrait/landscape link depending on orientation
+            # Find portrait/landscape link depending on orientation (prefer <=1080p to avoid 4K OOM/timeouts)
             files = v.get("video_files", [])
             if orientation == "portrait":
-                target_files = [f for f in files if f.get("width", 0) < f.get("height", 1) and f.get("height", 0) >= 720]
+                target_files = [
+                    f for f in files
+                    if f.get("width", 0) < f.get("height", 1) and 720 <= f.get("height", 0) <= 1920
+                ]
+                if not target_files:
+                    target_files = [
+                        f for f in files
+                        if f.get("width", 0) < f.get("height", 1) and f.get("height", 0) >= 720
+                    ]
+                target_files.sort(key=lambda f: abs(1080 - f.get("width", 0)))
             else:
-                target_files = [f for f in files if f.get("width", 0) > f.get("height", 1) and f.get("width", 0) >= 1280]
+                target_files = [
+                    f for f in files
+                    if f.get("width", 0) > f.get("height", 1) and 1280 <= f.get("width", 0) <= 1920
+                ]
+                if not target_files:
+                    target_files = [
+                        f for f in files
+                        if f.get("width", 0) > f.get("height", 1) and f.get("width", 0) >= 1280
+                    ]
+                target_files.sort(key=lambda f: abs(1920 - f.get("width", 0)))
                 
             if not target_files:
                 target_files = sorted(files, key=lambda f: f.get("height", 0), reverse=True)

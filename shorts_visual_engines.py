@@ -187,7 +187,8 @@ def _pick_best_vertical_pexels_video(
                 vid.get("video_files", []),
                 key=lambda f: (
                     1 if (f.get("height", 0) > f.get("width", 0)) else 0,
-                    f.get("width", 0),
+                    1 if (720 <= f.get("width", 0) <= 1080 and f.get("height", 0) <= 1920) else 0,
+                    -abs(1080 - f.get("width", 0)),
                 ),
                 reverse=True,
             )
@@ -245,6 +246,46 @@ def _resolve_ffmpeg_bin() -> Optional[str]:
         return None
 
 
+def _sanitize_video_streams(mp4_path: str) -> bool:
+    """
+    Losslessly remux an MP4 keeping only the primary video stream (-map 0:v:0 -dn -sn -an)
+    to strip QuickTime timecode (tmcd) data tracks and FFmpeg 7 'Stream group' headers
+    that crash MoviePy's ffmpeg_parse_infos().
+    """
+    ffmpeg_bin = _resolve_ffmpeg_bin()
+    if not ffmpeg_bin or not os.path.exists(mp4_path):
+        return False
+    tmp_path = f"{mp4_path}.clean.mp4"
+    try:
+        proc = subprocess.run(
+            [
+                ffmpeg_bin,
+                "-y",
+                "-i", mp4_path,
+                "-map", "0:v:0",
+                "-c:v", "copy",
+                "-dn", "-sn", "-an",
+                "-movflags", "+faststart",
+                tmp_path,
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=30,
+        )
+        if proc.returncode == 0 and os.path.exists(tmp_path) and os.path.getsize(tmp_path) > 10_000:
+            os.replace(tmp_path, mp4_path)
+            return True
+    except Exception:
+        pass
+    finally:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+    return False
+
+
 def _download_stock_video_file(video_url: str, dest_path: str) -> bool:
     """Stream a stock video URL to dest_path. Returns True if non-trivial MP4 written."""
     try:
@@ -256,7 +297,10 @@ def _download_stock_video_file(video_url: str, dest_path: str) -> bool:
             for b in dl.iter_content(chunk_size=65536):
                 if b:
                     f.write(b)
-        return os.path.exists(dest_path) and os.path.getsize(dest_path) > 10_000
+        if os.path.exists(dest_path) and os.path.getsize(dest_path) > 10_000:
+            _sanitize_video_streams(dest_path)
+            return True
+        return False
     except Exception as exc:
         print(f"  ⚠️ [MoneyPrinterTurbo] Video download failed: {exc}")
         return False
