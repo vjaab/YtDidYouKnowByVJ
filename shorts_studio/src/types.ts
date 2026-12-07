@@ -8,7 +8,9 @@ export type MotionTemplate =
   | "terminal_code"
   | "metric_pulse"
   | "network_nodes"
-  | "kinetic_spotlight";
+  | "kinetic_spotlight"
+  | "chart_trend"
+  | "before_after";
 
 export interface ChunkItem {
   chunkId: number;

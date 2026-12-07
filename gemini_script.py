@@ -90,6 +90,41 @@ SHORTS_CREATOR_SKILL_PATH = os.path.join(
 )
 
 
+SHORTS_STORYTELLING_FLOWS = [
+    {
+        "id": "three_reasons",
+        "name": "Three Reasons",
+        "beats": "Hook with bold claim -> Reason 1 (fastest win) -> Reason 2 (hidden edge) -> Reason 3 (biggest impact) -> Sharp closing takeaway.",
+    },
+    {
+        "id": "before_vs_after",
+        "name": "Before vs. After",
+        "beats": "Hook with the painful old workflow -> Show exact friction -> Reveal the new shift/tool -> Give one concrete number or speed gain -> Actionable CTA.",
+    },
+    {
+        "id": "reading_a_graph",
+        "name": "Reading a Graph",
+        "beats": "Hook with a surprising benchmark/metric -> Put the number in plain-English context -> Explain what drove the spike -> State what changes next for viewers.",
+    },
+    {
+        "id": "trace_back",
+        "name": "Trace Back",
+        "beats": "Start at the headline outcome today -> Rewind to the root cause or hidden mechanism -> Connect the dots in 2 crisp steps -> Land the real-world consequence.",
+    },
+    {
+        "id": "myth_vs_reality",
+        "name": "Myth vs. Reality",
+        "beats": "Call out what most people assume -> Shatter it with verified evidence -> Deliver the practical truth -> End with a save/share takeaway.",
+    },
+]
+
+
+def select_shorts_storytelling_flow(run_index: int = 0) -> dict:
+    """Deterministically rotate Shorts storytelling flows across runs/days."""
+    idx = (datetime.now().timetuple().tm_yday + int(run_index or 0)) % len(SHORTS_STORYTELLING_FLOWS)
+    return SHORTS_STORYTELLING_FLOWS[idx]
+
+
 def _load_shorts_creator_skill():
     """Load the English Edutainment Shorts Creator skill instructions (without YAML frontmatter)."""
     if not os.path.exists(SHORTS_CREATOR_SKILL_PATH):
@@ -2115,6 +2150,11 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
         selection_instruction += "\n" + format_enhancement
 
     if not is_longform:
+        flow = select_shorts_storytelling_flow(run_index=run_index)
+        selection_instruction += (
+            f"\n\n─── SHORTS STORYTELLING FLOW: {flow['name'].upper()} ───\n"
+            f"Follow this narrative arc cleanly inside the 55-75 word spoken script: {flow['beats']}\n"
+        )
         shorts_skill_text = _load_shorts_creator_skill()
         if shorts_skill_text:
             selection_instruction += (

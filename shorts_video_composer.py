@@ -361,6 +361,14 @@ _MOTION_NETWORK_KEYWORDS = (
     "network", "chip", "gpu", "quantum", "security", "data", "system",
     "architecture", "satellite", "robot", "neural",
 )
+_MOTION_BEFORE_AFTER_KEYWORDS = (
+    " vs ", "versus", "instead of", "used to", "before ", "replaced",
+    "faster than", "cheaper than", "old way", "upgrade from", "switched from",
+)
+_MOTION_CHART_KEYWORDS = (
+    "growth", "surge", "benchmark", "record", "spike", "trend", "market",
+    "revenue", "adoption", "drop", "jumped", "soared", "forecast", "chart",
+)
 
 
 def assign_hyperframes_remotion_visuals(
@@ -369,12 +377,20 @@ def assign_hyperframes_remotion_visuals(
 ) -> List[Dict[str, Any]]:
     """
     Assign procedural Hyperframes + Remotion motion-graphic scene visuals to every
-    Shorts chunk (terminal_code, metric_pulse, network_nodes, kinetic_spotlight).
+    Shorts chunk (terminal_code, metric_pulse, network_nodes, kinetic_spotlight,
+    chart_trend, before_after).
     Eliminates external stock video download failures while keeping crisp 9:16 visuals.
     """
     script_json = script_json or {}
     sub_cat = str(script_json.get("sub_category") or "TECH UPDATE").upper()[:24]
-    rotation = ["kinetic_spotlight", "network_nodes", "metric_pulse", "terminal_code"]
+    rotation = [
+        "kinetic_spotlight",
+        "network_nodes",
+        "metric_pulse",
+        "terminal_code",
+        "chart_trend",
+        "before_after",
+    ]
     prev_tpl: Optional[str] = None
 
     for idx, ch in enumerate(chunks):
@@ -386,6 +402,12 @@ def assign_hyperframes_remotion_visuals(
         if idx == 0:
             tpl = "kinetic_spotlight"
             eyebrow = "BREAKING // " + sub_cat[:14]
+        elif any(k in low for k in _MOTION_BEFORE_AFTER_KEYWORDS):
+            tpl = "before_after"
+            eyebrow = "BEFORE VS AFTER"
+        elif any(k in low for k in _MOTION_CHART_KEYWORDS):
+            tpl = "chart_trend"
+            eyebrow = "TREND // BENCHMARK"
         elif metric_match and len(highlight_metric) <= 10:
             tpl = "metric_pulse"
             eyebrow = "KEY METRIC"

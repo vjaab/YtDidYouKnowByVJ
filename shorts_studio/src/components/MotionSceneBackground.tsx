@@ -479,6 +479,211 @@ const KineticSpotlightScene: React.FC<{
   );
 };
 
+const ChartTrendScene: React.FC<{
+  chunk: ChunkItem;
+  accentHex: string;
+  frame: number;
+  fps: number;
+}> = ({ chunk, accentHex, frame, fps }) => {
+  const enter = spring({ frame, fps, config: { damping: 16, stiffness: 130 } });
+  const drawProg = interpolate(frame, [2, 28], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const metric = chunk.highlightMetric || extractMetricFallback(chunk.text);
+  const headline = splitHeadlineLines(chunk.text, 26).slice(0, 2).join(" ");
+
+  const pts = [
+    { x: 60, y: 270 },
+    { x: 195, y: 245 },
+    { x: 330, y: 215 },
+    { x: 465, y: 155 },
+    { x: 600, y: 110 },
+    { x: 735, y: 55 },
+  ];
+  const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+  const areaPath = `${linePath} L 735 300 L 60 300 Z`;
+  const totalLen = 820;
+
+  return (
+    <div
+      style={{
+        width: "100%",
+        maxWidth: 870,
+        padding: "36px 34px 40px",
+        borderRadius: 32,
+        background: "linear-gradient(155deg, rgba(13,19,34,0.93), rgba(7,11,20,0.95))",
+        border: `2px solid ${accentHex}55`,
+        boxShadow: `0 26px 80px rgba(0,0,0,0.62), 0 0 42px ${accentHex}24`,
+        display: "flex",
+        flexDirection: "column",
+        gap: 22,
+        opacity: enter,
+        transform: `translateY(${interpolate(enter, [0, 1], [44, 0])}px)`,
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div
+          style={{
+            fontSize: 20,
+            fontWeight: 800,
+            letterSpacing: 3,
+            color: accentHex,
+            textTransform: "uppercase",
+          }}
+        >
+          {chunk.eyebrow || "TREND // BENCHMARK"}
+        </div>
+        <div
+          style={{
+            padding: "6px 18px",
+            borderRadius: 999,
+            background: `${accentHex}24`,
+            border: `1.5px solid ${accentHex}`,
+            color: "#FFFFFF",
+            fontSize: 22,
+            fontWeight: 900,
+          }}
+        >
+          ↗ {metric}
+        </div>
+      </div>
+
+      <svg width="100%" viewBox="0 0 790 320" style={{ overflow: "visible" }}>
+        <defs>
+          <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={accentHex} stopOpacity={0.42} />
+            <stop offset="100%" stopColor={accentHex} stopOpacity={0.0} />
+          </linearGradient>
+        </defs>
+        {[80, 150, 220, 290].map((gy) => (
+          <line key={gy} x1={40} y1={gy} x2={750} y2={gy} stroke="rgba(255,255,255,0.08)" strokeWidth={1.5} />
+        ))}
+        <path d={areaPath} fill="url(#chartFill)" opacity={drawProg} />
+        <path
+          d={linePath}
+          fill="none"
+          stroke={accentHex}
+          strokeWidth={6}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray={totalLen}
+          strokeDashoffset={totalLen * (1 - drawProg)}
+        />
+        {pts.map((p, i) => {
+          const threshold = i / (pts.length - 1);
+          const visible = drawProg >= threshold;
+          return (
+            <circle
+              key={i}
+              cx={p.x}
+              cy={p.y}
+              r={i === pts.length - 1 ? 11 : 7}
+              fill={i === pts.length - 1 ? "#FFFFFF" : accentHex}
+              stroke={accentHex}
+              strokeWidth={3}
+              opacity={visible ? 1 : 0}
+            />
+          );
+        })}
+      </svg>
+
+      <div
+        style={{
+          fontSize: 32,
+          fontWeight: 800,
+          color: "#FFFFFF",
+          lineHeight: 1.28,
+        }}
+      >
+        {headline}
+      </div>
+    </div>
+  );
+};
+
+const BeforeAfterScene: React.FC<{
+  chunk: ChunkItem;
+  accentHex: string;
+  frame: number;
+  fps: number;
+}> = ({ chunk, accentHex, frame, fps }) => {
+  const leftSpring = spring({ frame, fps, config: { damping: 16, stiffness: 130 } });
+  const rightSpring = spring({ frame: Math.max(0, frame - 6), fps, config: { damping: 15, stiffness: 140 } });
+  const words = (chunk.text || "").trim().split(/\s+/).filter(Boolean);
+  const mid = Math.max(1, Math.floor(words.length / 2));
+  const beforeText = words.slice(0, mid).join(" ") || "Legacy manual workflow";
+  const afterText = words.slice(mid).join(" ") || "Automated AI breakthrough";
+
+  return (
+    <div
+      style={{
+        width: "100%",
+        maxWidth: 870,
+        display: "flex",
+        flexDirection: "column",
+        gap: 22,
+      }}
+    >
+      <div
+        style={{
+          alignSelf: "flex-start",
+          padding: "8px 20px",
+          borderRadius: 999,
+          background: `${accentHex}22`,
+          border: `1.5px solid ${accentHex}`,
+          color: accentHex,
+          fontSize: 20,
+          fontWeight: 800,
+          letterSpacing: 3,
+          textTransform: "uppercase",
+        }}
+      >
+        {chunk.eyebrow || "BEFORE VS AFTER"}
+      </div>
+
+      {/* Before card */}
+      <div
+        style={{
+          padding: "32px 34px",
+          borderRadius: 28,
+          background: "rgba(32, 18, 24, 0.88)",
+          border: "2px solid rgba(255, 95, 86, 0.45)",
+          transform: `translateX(${interpolate(leftSpring, [0, 1], [-50, 0])}px)`,
+          opacity: leftSpring,
+        }}
+      >
+        <div style={{ fontSize: 20, fontWeight: 800, color: "#FF6B6B", letterSpacing: 2, marginBottom: 10 }}>
+          ✕ BEFORE
+        </div>
+        <div style={{ fontSize: 34, fontWeight: 700, color: "#D6C9CE", lineHeight: 1.28 }}>
+          {beforeText}
+        </div>
+      </div>
+
+      {/* After card */}
+      <div
+        style={{
+          padding: "36px 34px",
+          borderRadius: 28,
+          background: "linear-gradient(145deg, rgba(14,28,44,0.94), rgba(8,14,26,0.95))",
+          border: `2.5px solid ${accentHex}`,
+          boxShadow: `0 22px 64px rgba(0,0,0,0.6), 0 0 36px ${accentHex}30`,
+          transform: `translateX(${interpolate(rightSpring, [0, 1], [50, 0])}px)`,
+          opacity: rightSpring,
+        }}
+      >
+        <div style={{ fontSize: 20, fontWeight: 800, color: accentHex, letterSpacing: 2, marginBottom: 10 }}>
+          ✓ NOW
+        </div>
+        <div style={{ fontSize: 38, fontWeight: 900, color: "#FFFFFF", lineHeight: 1.25 }}>
+          {afterText}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
   chunk,
   index,
@@ -494,6 +699,8 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
     "network_nodes",
     "metric_pulse",
     "terminal_code",
+    "chart_trend",
+    "before_after",
   ];
   const template: MotionTemplate =
     chunk.motionTemplate || templates[index % templates.length];
@@ -546,18 +753,19 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
         }}
       />
 
-      {/* Main motion-graphic visual positioned cleanly above caption safe zone */}
+      {/* Main motion-graphic visual inside strict Shorts/Reels UI safe zone (clear of right rail x>930 & bottom UI y>1520) */}
       <div
         style={{
           position: "absolute",
-          top: 290,
+          top: 270,
           left: 0,
           right: 0,
           height: 920,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: "0 60px",
+          paddingLeft: 52,
+          paddingRight: 150,
         }}
       >
         {template === "terminal_code" ? (
@@ -566,6 +774,10 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
           <MetricPulseScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
         ) : template === "network_nodes" ? (
           <NetworkNodesScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
+        ) : template === "chart_trend" ? (
+          <ChartTrendScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
+        ) : template === "before_after" ? (
+          <BeforeAfterScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
         ) : (
           <KineticSpotlightScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
         )}

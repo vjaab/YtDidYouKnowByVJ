@@ -152,6 +152,8 @@ def test_assign_hyperframes_remotion_visuals_and_motion_payload(tmp_path):
         {"chunk_id": 2, "text": "It runs 3.5x faster on laptop GPUs.", "start": 2.5, "end": 5.0, "words": []},
         {"chunk_id": 3, "text": "Install the open source Python CLI from GitHub.", "start": 5.0, "end": 7.5, "words": []},
         {"chunk_id": 4, "text": "Zero cloud servers needed for neural inference.", "start": 7.5, "end": 10.0, "words": []},
+        {"chunk_id": 5, "text": "Developer adoption benchmark surged to a new record.", "start": 10.0, "end": 12.5, "words": []},
+        {"chunk_id": 6, "text": "Old cloud queues instead of instant local runs.", "start": 12.5, "end": 15.0, "words": []},
     ]
     assigned = svc.assign_hyperframes_remotion_visuals(chunks, {"sub_category": "AI Tools"})
     assert all(c["visual_type"] == "motion" for c in assigned)
@@ -160,16 +162,26 @@ def test_assign_hyperframes_remotion_visuals_and_motion_payload(tmp_path):
     assert assigned[1]["highlight_metric"] == "3.5X"
     assert assigned[2]["motion_template"] == "terminal_code"
     assert assigned[3]["motion_template"] == "network_nodes"
+    assert assigned[4]["motion_template"] == "chart_trend"
+    assert assigned[5]["motion_template"] == "before_after"
 
     payload = svc.build_shorts_job_payload(
         audio_path=str(audio),
         mastered_audio_path=str(audio),
-        audio_duration=10.0,
+        audio_duration=15.0,
         script_json={"title": "Local AI Runtime", "sub_category": "AI Tools"},
         chunks=assigned,
         output_path=str(tmp_path / "out.mp4"),
     )
-    assert len(payload["chunks"]) == 4
+    assert len(payload["chunks"]) == 6
     assert all(c["mediaType"] == "motion" for c in payload["chunks"])
     assert all(c["mediaAbsPath"] is None for c in payload["chunks"])
-    assert payload["chunks"][1]["motionTemplate"] == "metric_pulse"
+    assert payload["chunks"][4]["motionTemplate"] == "chart_trend"
+    assert payload["chunks"][5]["motionTemplate"] == "before_after"
+
+
+def test_shorts_storytelling_flow_rotates():
+    import gemini_script as gs
+
+    flows = [gs.select_shorts_storytelling_flow(run_index=i)["id"] for i in range(len(gs.SHORTS_STORYTELLING_FLOWS))]
+    assert len(set(flows)) == len(gs.SHORTS_STORYTELLING_FLOWS)
