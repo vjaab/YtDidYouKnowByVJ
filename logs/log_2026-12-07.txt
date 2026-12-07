@@ -1,0 +1,87 @@
+[20:30:16] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[20:30:16] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[20:30:16] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[20:30:16] STEP 1: Content Ecosystem Check -> Day: Tue, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: SPEEDRUN (Run 1/3)
+[20:30:16] STEP 2: Fetching articles (RSS + Trending Engine)...
+[20:32:14] 🔥 Trending Engine injected 598 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[20:32:15] 📈 vidIQ: Injected 8 high-signal topics.
+[20:33:22] ✅ Fetched 937 total articles (598 trending engine [all], 8 vidIQ, 234 research, 88 tools, 9 X.com).
+[20:33:22] 📚 Loaded 30 recent topics for deduplication
+[20:36:31] 🔍 Deduplication & classification: 937 → 20 candidates
+[20:36:31] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[20:36:31] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[20:45:48] Selected Headline: I Tested Gemini's 'Auto Browse' Feature in Chrome, and Here's When It's Actually Helpful
+[20:45:48] Selected URL: https://lifehacker.com/tech/i-tested-geminis-auto-browse-feature-in-chrome
+[20:45:48] Breaking Level: 9
+[20:45:48] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[20:46:22] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261207_204548.png
+[20:48:05] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261207_204622.png
+[20:48:05] STEP 4: Generating voiceover + word timestamps...
+[20:48:06] Selected Lip-Sync Template: assets/video/masterning_code.mp4 (from 41 options)
+[21:03:17] ❌ Kaggle Handover failed: [queued_timeout] Kaggle job stuck in QUEUED for 15 min (limit: 15 min). GPU likely unavailable or quota exhausted.
+[21:03:17] 🔄 Kaggle GPU unavailable. Falling back to cloud TTS (ElevenLabs/Edge)...
+[21:03:17] ⚠️ Lip-sync will be SKIPPED for this video (requires GPU).
+[21:03:37] Audio OK: 28.4s | 79 word timestamps
+[21:03:37] STEP 4.5: Reserving topic in tracker to prevent reuse on failure...
+[21:03:37] STEP 5: Grouping words into visual chunks...
+[21:03:37] Built 12 visual chunks from 79 words.
+[21:03:37] Engagement Layers Active: ['kinetic_captions', 'audio_ducking', 'camera_cuts', 'pacing_mode']
+[21:03:37] STEP 7: Generating native Hyperframes + Remotion motion-graphic visuals for Shorts...
+[21:03:37] ✅ Primary visual generator successfully created 12/12 clips/images.
+[21:03:37] STEP 7.5: Validating visual assets exist on disk...
+[21:03:37] ⚠️ Chunk 1 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 1
+[21:03:37] ⚠️ Chunk 2 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 2
+[21:03:37] ⚠️ Chunk 3 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 3
+[21:03:37] ⚠️ Chunk 4 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 4
+[21:03:37] ⚠️ Chunk 5 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 5
+[21:03:37] ⚠️ Chunk 6 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 6
+[21:03:37] ⚠️ Chunk 7 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 7
+[21:03:37] ⚠️ Chunk 8 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 8
+[21:03:37] ⚠️ Chunk 9 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 9
+[21:03:37] ⚠️ Chunk 10 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 10
+[21:03:37] ⚠️ Chunk 11 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 11
+[21:03:37] ⚠️ Chunk 12 missing visual asset: None
+[21:03:37]    → Using main screenshot as fallback for chunk 12
+[21:03:37] ✅ Validated 12/12 chunks have visual assets.
+[21:03:37] STEP 8: Rendering final video with all engagement layers...
+[21:03:37] STEP 8: Calling video renderer...
+[21:07:51] ✅ Video rendered successfully: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/video_2026-12-07.mp4 (27.7 MB)
+[21:07:51] STEP 8: Generating thumbnail...
+[21:07:59] STEP 9: Telegram upload consent removed. Proceeding to upload...
+[21:07:59] STEP 10: Uploading to YouTube...
+[21:07:59] Optimized Tags: ['Did You Know', 'Tech Facts', 'AI Agent', 'Chrome', 'Gemini', 'Rabbit R1', 'Mind Blowing', 'Google', 'Rabbit', 'Humane', 'artificial intelligence', 'AI', 'machine learning', 'how to use AI', 'AI tutorial 2026']
+[21:07:59] Optimized Hashtags: ['#Google', '#Rabbit', '#Humane', '#AIAgent', '#Chrome', '#Gemini', '#RabbitR1', '#MindBlowing', '#AI', '#Shorts']
+[21:08:10] SUCCESS: https://youtu.be/-F8G6H4Pmms
+[21:08:10] 📊 Hook analytics initialized: curiosity_gap/B
+[21:08:10] 📊 Hook-video mapping saved: -F8G6H4Pmms -> curiosity_gap/B
+[21:08:10] STEP 10c: Auto-posting Short to X.com...
+[21:08:10] WARNING: X.com posting skipped/failed: APPEND chunk #0 failed: 
+[21:08:10] STEP 10d: Auto-posting Reel to Instagram...
+[21:09:05] SUCCESS: Posted Reel to Instagram! ID: 18114491069106228
+[21:09:05] STEP 10e: Auto-posting Reel to Facebook...
+[21:09:39] SUCCESS: Posted Reel to Facebook! ID: None
+[21:09:39] STEP 10f: Auto-posting video to Telegram...
+[21:09:44] SUCCESS: Posted video to Telegram! File ID: BAACAgUAAyEGAATRKHAdAAIFFWsXIJicqJJr14RuGpc8W6RHNO-nAAIYIwACOoC5VCkQTGJMcKP0PQQ
+[21:09:44] STEP 10g: Auto-posting to Threads...
+[21:09:59] WARNING: Threads posting skipped/failed: Threads API error (HTTP 400): 
+[21:09:59] 📌 PINNED COMMENT TEMPLATE:
+
+🔔 Would you trust AI to book your flights? Or do you prefer clicking yourself?
+
+👇 Follow for more tech secrets.
+
+[21:09:59] STEP 11: Updating YouTube URL in tracker...
+[21:09:59] STEP 12: Cleaning up output folder...
+[21:09:59] === PIPELINE COMPLETED SUCCESSFULLY ===
+[21:10:00] STEP 13: Terminating leftover ffmpeg processes to prevent pipeline hang...

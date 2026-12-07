@@ -1799,12 +1799,12 @@
       "negative_warning": {
         "variants": {
           "B": {
-            "views": 20,
-            "retention": 0.11155303030303029,
-            "engagement": 0.2,
-            "swipe_away_rate": 0.28336,
-            "avg_view_percentage": 11.664,
-            "count": 5,
+            "views": 46,
+            "retention": 0.13264339826839824,
+            "engagement": 0.1794871794871795,
+            "swipe_away_rate": 0.3595,
+            "avg_view_percentage": 14.050000000000002,
+            "count": 6,
             "hook_texts": [
               {
                 "text": "Stop buying expensive smartphones right now.",
@@ -1839,12 +1839,12 @@
             ]
           }
         },
-        "total_views": 80,
-        "total_videos": 7,
-        "avg_retention": 0.12333152958152958,
-        "avg_engagement": 0.14285714285714285,
-        "avg_swipe_away": 0.30128571428571427,
-        "avg_view_percentage": 12.728571428571428
+        "total_views": 106,
+        "total_videos": 8,
+        "avg_retention": 0.13767699314574314,
+        "avg_engagement": 0.1346153846153846,
+        "avg_swipe_away": 0.35614999999999997,
+        "avg_view_percentage": 14.385000000000002
       },
       "curiosity_gap": {
         "variants": {
@@ -1872,14 +1872,29 @@
                 "recorded_at": "2026-10-27T15:41:36.991809"
               }
             ]
+          },
+          "B": {
+            "views": 0,
+            "retention": 0.0,
+            "engagement": 0.0,
+            "swipe_away_rate": 0.0,
+            "avg_view_percentage": 0.0,
+            "count": 1,
+            "hook_texts": [
+              {
+                "text": "Your Chrome browser secretly became an AI agent",
+                "video_id": "-F8G6H4Pmms",
+                "recorded_at": "2026-12-07T21:08:10.203730"
+              }
+            ]
           }
         },
         "total_views": 120,
-        "total_videos": 6,
-        "avg_retention": 0.18174603174603174,
-        "avg_engagement": 0.006944444444444444,
-        "avg_swipe_away": 0.31275000000000003,
-        "avg_view_percentage": 18.724999999999998
+        "total_videos": 7,
+        "avg_retention": 0.15578231292517006,
+        "avg_engagement": 0.005952380952380952,
+        "avg_swipe_away": 0.26807142857142857,
+        "avg_view_percentage": 16.05
       },
       "result_first": {
         "variants": {
@@ -1997,12 +2012,12 @@
   },
   "global": {
     "negative_warning": {
-      "views": 782,
-      "retention": 0.18522981040292608,
-      "engagement": 0.027774873170353393,
-      "count": 45,
-      "swipe_away_rate": 0.2994511111111112,
-      "avg_view_percentage": 83.12733333333334
+      "views": 808,
+      "retention": 0.1863790588310198,
+      "engagement": 0.028843312382369122,
+      "count": 46,
+      "swipe_away_rate": 0.30903260869565224,
+      "avg_view_percentage": 81.885
     },
     "result_first": {
       "views": 1551,
@@ -2022,11 +2037,11 @@
     },
     "curiosity_gap": {
       "views": 1149,
-      "retention": 0.1893783577461743,
-      "engagement": 0.03662434300067454,
-      "count": 45,
-      "swipe_away_rate": 0.2720622222222222,
-      "avg_view_percentage": 19.46044444444445
+      "retention": 0.1852614369256053,
+      "engagement": 0.03582816163109466,
+      "count": 46,
+      "swipe_away_rate": 0.2661478260869565,
+      "avg_view_percentage": 19.037391304347835
     },
     "personal_stake": {
       "views": 1294,
@@ -2037,5 +2052,5 @@
       "avg_view_percentage": 39.66279069767441
     }
   },
-  "last_updated": "2026-12-07T18:59:00.799584"
+  "last_updated": "2026-12-07T21:10:06.743077"
 }

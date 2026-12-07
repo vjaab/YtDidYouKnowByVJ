@@ -2325,7 +2325,21 @@
     "category": "Tech Gadgets & Inventions",
     "title": "Why Chrome Is Killing Your Certificates \u26a1",
     "uploaded_at": "2026-12-05T17:58:20.703270",
-    "synced": false
+    "synced": true,
+    "synced_at": "2026-12-07T21:10:06.744837",
+    "last_metrics": {
+      "views": 26,
+      "avg_view_duration_sec": 10.0,
+      "avg_view_percentage": 25.98,
+      "swipe_away_rate": 0.7402,
+      "duration_sec": 42.0,
+      "retention_rate": 0.2381,
+      "engagement_rate": 0.0769,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "subscribers_gained": 0
+    }
   },
   "Z5QK1vVCnBE": {
     "video_id": "Z5QK1vVCnBE",
@@ -2345,6 +2359,16 @@
     "category": "AI & Tech Tools",
     "title": "The Outlook Privacy Trap Nobody Talks About \ud83e\udd2b",
     "uploaded_at": "2026-12-06T17:45:49.518787",
+    "synced": false
+  },
+  "-F8G6H4Pmms": {
+    "video_id": "-F8G6H4Pmms",
+    "hook_pattern": "curiosity_gap",
+    "hook_variant": "B",
+    "hook_text": "Your Chrome browser secretly became an AI agent",
+    "category": "Tech Gadgets & Inventions",
+    "title": "Did You Know Chrome Is Now An AI Agent? \ud83e\udd2f",
+    "uploaded_at": "2026-12-07T21:08:10.205950",
     "synced": false
   }
 }

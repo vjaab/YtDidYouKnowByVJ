@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Energetic_Pop.mp3",
+      "headline": "I Tested Gemini's 'Auto Browse' Feature in Chrome, and Here's When It's Actually",
+      "topic_type": "auto",
+      "timestamp": "47910668207"
+    },
+    {
       "track": "jam_Upbeat.mp3",
       "headline": "How to stop Outlook from syncing your personal data to Microsoft Cloud",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "SnailSploit/Claude-Red: Curated library of offensive security skills for Claude",
       "topic_type": "auto",
       "timestamp": "40004651868"
-    },
-    {
-      "track": "jam_Inspiring_Epic_Glory.mp3",
-      "headline": "HF Trending Model: DeepSeek-V4.1-Flash-1017",
-      "topic_type": "auto",
-      "timestamp": "39833607972"
     }
   ],
   "usage_counts": {
@@ -193,7 +193,7 @@
     "jam_Upbeat.mp3": 8,
     "modern_tech.mp3": 7,
     "jam_Elite.mp3": 5,
-    "jam_Energetic_Pop.mp3": 5,
+    "jam_Energetic_Pop.mp3": 6,
     "jam_Groovy_SIX.mp3": 4,
     "jam_Energetic_Rock.mp3": 1
   }
