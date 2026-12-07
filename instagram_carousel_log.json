@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Transforming Data Workflows with Claude",
     "The problem isn't ChatGPT. It's the brief.",
     "OpenAI Business Profiles: The Death of Traditional SEO",
     "Anthropic Claude 5.2 Release",
@@ -99,10 +98,10 @@
     "How Automatic Doors See You Coming: The Sensor Architecture",
     "How Microwave Ovens Heat Food from Within",
     "How Your Phone Hears Your Whisper",
-    "How Wi-Fi Waves Bounce Around Your Home"
+    "How Wi-Fi Waves Bounce Around Your Home",
+    "Intel Confirms Massive Hyper-Threading CPU Flaw"
   ],
   "used_keywords": [
-    "data storage",
     "electrons",
     "non-volatile",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Transforming Data Workflows with Claude",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-17T19:16:33.848632+00:00"
-    },
     {
       "title": "The problem isn't ChatGPT. It's the brief.",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-07T10:38:23.287281+00:00"
+    },
+    {
+      "title": "Intel Confirms Massive Hyper-Threading CPU Flaw",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-07T11:31:33.015542+00:00"
     }
   ]
 }
