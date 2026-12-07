@@ -1,0 +1,139 @@
+{
+  "headline": "How Elevator Doors See Your Hands",
+  "summary": "Infrared light curtains create an invisible safety grid across elevator doorways. Sequential scanning and signal validation distinguish real obstructions from ambient noise, triggering fail-safe door reversal per ASME A17.1 standards.",
+  "source": "Standard Elevator Safety Mechanisms and Infrared Sensor Engineering",
+  "source_url": "",
+  "date": "07 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "The Invisible Safety Net",
+      "subtitle": "No cameras. No lidar. Just infrared beams.",
+      "body": "Elevator doors must detect a hand in milliseconds without false triggers from sunlight or dust. The solution: a curtain of pulsed infrared light.",
+      "deep_dive": "Light curtains replace mechanical safety edges with solid-state reliability.",
+      "key_fact": "Infrared beams form a dense grid across the doorway.",
+      "why_it_matters": "Prevents injuries while keeping traffic flowing."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "Scanning Like a Lighthouse",
+      "subtitle": "One emitter-receiver pair at a time.",
+      "body": "Instead of flooding the doorway, emitters pulse sequentially. Each receiver only listens for its paired emitter's specific timing window.",
+      "deep_dive": "Time-division multiplexing eliminates crosstalk between adjacent beams.",
+      "key_fact": "Sequential scanning prevents beam interference.",
+      "why_it_matters": "Enables high-density detection with minimal hardware.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Emitter pulses IR",
+          "desc": "Single diode fires coded pulse"
+        },
+        {
+          "step": "2",
+          "title": "Receiver gates open",
+          "desc": "Narrow time window matches emitter"
+        },
+        {
+          "step": "3",
+          "title": "Signal validated",
+          "desc": "Amplitude and timing verified"
+        },
+        {
+          "step": "4",
+          "title": "Next pair activates",
+          "desc": "Cycle repeats at kHz rates"
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "From Photons to Door Stop",
+      "subtitle": "Noise rejection is the real engineering.",
+      "body": "Ambient light, dust, and sensor drift create noise. The controller uses modulated pulses, synchronous detection, and multi-scan confirmation before commanding reversal.",
+      "deep_dive": "Modulation frequency filters out DC ambient light automatically.",
+      "key_fact": "Multiple consecutive blocked scans required before action.",
+      "why_it_matters": "Prevents nuisance stops from transient interference.",
+      "input": "Modulated IR pulses across doorway grid",
+      "processing": "Synchronous demodulation \u2192 threshold compare \u2192 multi-scan confirmation \u2192 safety logic",
+      "output": "Door stop/reverse command to motor controller"
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Safety vs. Availability",
+      "subtitle": "Every design choice has a cost.",
+      "body": "Denser beams catch smaller objects but increase scan time. Faster scanning reduces latency but demands tighter timing margins. Fail-safe defaults add complexity.",
+      "deep_dive": "ASME A17.1 mandates Category 2/3 PL d architecture for door protection.",
+      "key_fact": "Standards require single-fault tolerance for safety functions.",
+      "why_it_matters": "Architecture balances detection resolution, response time, and fault tolerance.",
+      "left_title": "Design Pressures",
+      "left_items": [
+        "Higher beam density \u2192 smaller object detection",
+        "Faster scan rate \u2192 lower door-hold latency",
+        "Modulation complexity \u2192 ambient immunity",
+        "Multi-scan confirm \u2192 false-positive rejection"
+      ],
+      "right_title": "System Costs",
+      "right_items": [
+        "More beams = longer full-grid cycle time",
+        "Tighter timing = stricter clock sync needs",
+        "Higher modulation = more DSP overhead",
+        "Confirmation scans = added detection delay"
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "Elevator Safety Engineering",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "embedded_engineers",
+      "iot_developers"
+    ],
+    "key_questions": [
+      "How do infrared light curtains detect obstructions in elevator doorways?",
+      "What are the emitter/receiver pairing and scanning timing mechanisms?",
+      "How does the safety controller distinguish hands from noise and ambient light?",
+      "What fail-safe behaviors are mandated by ASME A17.1 / EN 81 standards?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "How Elevator Doors See Your Hands",
+    "hook": "Did You Know invisible light beams stop elevator doors from crushing you \ud83d\uded7\u2728? \ud83e\udd2f",
+    "headline": "The Invisible Safety Shield Inside Every Elevator Door",
+    "fact_summary": "When elevator doors close, they constantly shoot invisible beams of light across the opening, much like a security laser in a spy movie. If anything breaks that invisible beam\u2014even a hand or a stray bag\u2014the elevator instantly halts and opens back up to keep you safe.",
+    "source": "Standard Elevator Safety Mechanisms and Infrared Sensor Engineering",
+    "news_source_url": "",
+    "keywords": [
+      "elevator sensors",
+      "invisible light",
+      "safety technology",
+      "did you know"
+    ],
+    "vector": "ai_secrets"
+  }
+}

@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "The problem isn't ChatGPT. It's the brief.",
     "OpenAI Business Profiles: The Death of Traditional SEO",
     "Anthropic Claude 5.2 Release",
     "AI Builds Games in Minutes: Zero-Code Dev Workflow Explored",
@@ -99,10 +98,10 @@
     "How Microwave Ovens Heat Food from Within",
     "How Your Phone Hears Your Whisper",
     "How Wi-Fi Waves Bounce Around Your Home",
-    "Intel Confirms Massive Hyper-Threading CPU Flaw"
+    "Intel Confirms Massive Hyper-Threading CPU Flaw",
+    "How Elevator Doors See Your Hands"
   ],
   "used_keywords": [
-    "electrons",
     "non-volatile",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "The problem isn't ChatGPT. It's the brief.",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-17T22:12:37.755504+00:00"
-    },
     {
       "title": "OpenAI Business Profiles: The Death of Traditional SEO",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-07T11:31:33.015542+00:00"
+    },
+    {
+      "title": "How Elevator Doors See Your Hands",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-07T20:08:44.057487+00:00"
     }
   ]
 }
