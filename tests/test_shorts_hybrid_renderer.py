@@ -185,3 +185,58 @@ def test_shorts_storytelling_flow_rotates():
 
     flows = [gs.select_shorts_storytelling_flow(run_index=i)["id"] for i in range(len(gs.SHORTS_STORYTELLING_FLOWS))]
     assert len(set(flows)) == len(gs.SHORTS_STORYTELLING_FLOWS)
+
+
+def test_visual_qa_gate_detects_blank_and_passes_valid_frames(tmp_path):
+    from unittest.mock import MagicMock
+    from PIL import Image, ImageDraw
+    import json as _json
+
+    fake_mp4 = tmp_path / "short.mp4"
+    fake_mp4.write_bytes(b"M" * 80_000)
+
+    probe_ok = MagicMock(
+        returncode=0,
+        stdout=_json.dumps({
+            "streams": [
+                {"codec_type": "video", "width": 1080, "height": 1920},
+                {"codec_type": "audio"},
+            ],
+            "format": {"duration": "24.0"},
+        }),
+    )
+
+    # Case 1: 4 distinct visually rich keyframes -> PASS
+    frame_idx = {"n": 0}
+
+    def fake_run_good(cmd, **kwargs):
+        if "ffprobe" in cmd[0]:
+            return probe_ok
+        out_png = cmd[-1]
+        img = Image.new("RGB", (180, 320), (15, 20, 40))
+        draw = ImageDraw.Draw(img)
+        n = frame_idx["n"]
+        frame_idx["n"] += 1
+        draw.rectangle([20 + n * 15, 40 + n * 20, 150, 220], fill=(0, 229, 255))
+        img.save(out_png)
+        return MagicMock(returncode=0)
+
+    with patch.object(svc.shutil, "which", side_effect=lambda b: f"/usr/bin/{b}"), \
+         patch.object(svc.subprocess, "run", side_effect=fake_run_good):
+        ok, issues = svc.verify_rendered_short_visual_qa(str(fake_mp4), expected_duration=24.0)
+    assert ok is True
+    assert issues == []
+
+    # Case 2: Solid black frames -> FAIL
+    def fake_run_black(cmd, **kwargs):
+        if "ffprobe" in cmd[0]:
+            return probe_ok
+        out_png = cmd[-1]
+        Image.new("RGB", (180, 320), (0, 0, 0)).save(out_png)
+        return MagicMock(returncode=0)
+
+    with patch.object(svc.shutil, "which", side_effect=lambda b: f"/usr/bin/{b}"), \
+         patch.object(svc.subprocess, "run", side_effect=fake_run_black):
+        ok_bad, issues_bad = svc.verify_rendered_short_visual_qa(str(fake_mp4), expected_duration=24.0)
+    assert ok_bad is False
+    assert any("blank" in msg.lower() for msg in issues_bad)

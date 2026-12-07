@@ -17,9 +17,10 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from config import ASSETS_DIR, BASE_DIR, BGM_VOLUME, MUSIC_DIR, OUTPUT_DIR, SHORTS_AVATAR_VISIBLE_SEC
 
@@ -627,6 +628,112 @@ def _apply_faststart_remux(mp4_path: str) -> bool:
     return False
 
 
+def verify_rendered_short_visual_qa(
+    mp4_path: str,
+    expected_duration: float = 0.0,
+) -> Tuple[bool, List[str]]:
+    """
+    Post-Render Visual QA Gate:
+    Extracts 4 keyframes (10%, 35%, 65%, 88%) via FFmpeg and checks for:
+      - Missing/corrupt file or missing audio/video stream
+      - Blank / solid-black / solid-color frames (low RGB std-dev)
+      - Frozen video (all sampled keyframes identical)
+    Returns (passed, issues).
+    """
+    issues: List[str] = []
+    if not mp4_path or not os.path.exists(mp4_path):
+        return False, ["Output MP4 does not exist"]
+    if os.path.getsize(mp4_path) < 50_000:
+        return False, [f"Output MP4 suspiciously small ({os.path.getsize(mp4_path)} bytes)"]
+
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        try:
+            import imageio_ffmpeg
+            ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            ffmpeg_bin = None
+    if not ffmpeg_bin:
+        return True, []
+
+    duration = float(expected_duration or 0.0)
+    ffprobe_bin = shutil.which("ffprobe")
+    if ffprobe_bin:
+        try:
+            probe = subprocess.run(
+                [
+                    ffprobe_bin, "-v", "error",
+                    "-show_entries", "stream=codec_type,width,height:format=duration",
+                    "-of", "json", mp4_path,
+                ],
+                capture_output=True, text=True, timeout=15,
+            )
+            if probe.returncode == 0 and probe.stdout.strip():
+                meta = json.loads(probe.stdout)
+                streams = meta.get("streams") or []
+                v_streams = [s for s in streams if s.get("codec_type") == "video"]
+                a_streams = [s for s in streams if s.get("codec_type") == "audio"]
+                if not v_streams:
+                    issues.append("No video stream found")
+                elif v_streams[0].get("height", 0) <= v_streams[0].get("width", 0):
+                    issues.append(
+                        f"Expected vertical 9:16 video, got {v_streams[0].get('width')}x{v_streams[0].get('height')}"
+                    )
+                if not a_streams:
+                    issues.append("No audio stream found")
+                fmt_dur = float((meta.get("format") or {}).get("duration") or 0.0)
+                if fmt_dur > 0:
+                    duration = fmt_dur
+        except Exception:
+            pass
+
+    if duration <= 0:
+        duration = 10.0
+
+    # Extract 4 keyframes across the timeline
+    sample_fracs = (0.10, 0.35, 0.65, 0.88)
+    tmp_dir = tempfile.mkdtemp(prefix="shorts_qa_")
+    frame_paths: List[str] = []
+    try:
+        for idx, frac in enumerate(sample_fracs):
+            ts = round(max(0.1, duration * frac), 2)
+            out_png = os.path.join(tmp_dir, f"frame_{idx}.png")
+            proc = subprocess.run(
+                [ffmpeg_bin, "-y", "-ss", str(ts), "-i", mp4_path, "-vframes", "1", out_png],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20,
+            )
+            if proc.returncode == 0 and os.path.exists(out_png) and os.path.getsize(out_png) > 0:
+                frame_paths.append(out_png)
+
+        if not frame_paths:
+            issues.append("FFmpeg could not extract any keyframes from rendered MP4")
+            return False, issues
+
+        try:
+            from PIL import Image, ImageStat
+
+            blank_count = 0
+            thumbs: List[bytes] = []
+            for fp in frame_paths:
+                with Image.open(fp) as im:
+                    rgb = im.convert("RGB")
+                    stat = ImageStat.Stat(rgb)
+                    if max(stat.stddev) < 4.0 or max(stat.mean) < 3.0:
+                        blank_count += 1
+                    thumbs.append(rgb.convert("L").resize((32, 32)).tobytes())
+
+            if blank_count >= 2:
+                issues.append(f"{blank_count}/{len(frame_paths)} sampled keyframes are blank or solid black")
+            if len(thumbs) >= 3 and len(set(thumbs)) == 1:
+                issues.append("All sampled keyframes are identical (frozen video)")
+        except ImportError:
+            pass
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    return len(issues) == 0, issues
+
+
 def render_shorts_with_hyperframes_and_remotion(
     audio_path: str,
     script_json: Dict[str, Any],
@@ -704,6 +811,12 @@ def render_shorts_with_hyperframes_and_remotion(
 
         if os.path.exists(output_path) and os.path.getsize(output_path) > 0:
             _apply_faststart_remux(output_path)
+            if os.environ.get("ENABLE_SHORTS_VISUAL_QA", "1").strip().lower() in ("1", "true", "yes"):
+                qa_ok, qa_issues = verify_rendered_short_visual_qa(output_path, expected_duration=audio_duration)
+                if not qa_ok:
+                    print(f"❌ [Visual QA] Failed for {output_path}: {'; '.join(qa_issues)}")
+                    return None
+                print(f"✅ [Visual QA] Passed (4 keyframes verified)")
             size_mb = os.path.getsize(output_path) / (1024 * 1024)
             print(f"✅ [Hybrid Shorts] Render succeeded: {output_path} ({size_mb:.1f} MB)")
             return output_path
