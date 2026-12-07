@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Claude 5.2 Release",
     "AI Builds Games in Minutes: Zero-Code Dev Workflow Explored",
     "Stop AI Agents From Cluttering Your Git Commits",
     "Anthropic Watermarks Claude Outputs: What Devs Must Know",
@@ -99,10 +98,10 @@
     "How Wi-Fi Waves Bounce Around Your Home",
     "Intel Confirms Massive Hyper-Threading CPU Flaw",
     "How Elevator Doors See Your Hands",
-    "How Automatic Soap Dispensers See You"
+    "How Automatic Soap Dispensers See You",
+    "DoorDash Breach Exposes 274 Million Accounts"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Claude 5.2 Release",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-18T16:19:52.651554+00:00"
-    },
     {
       "title": "AI Builds Games in Minutes: Zero-Code Dev Workflow Explored",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-07T23:44:30.334897+00:00"
+    },
+    {
+      "title": "DoorDash Breach Exposes 274 Million Accounts",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-07T23:52:54.586870+00:00"
     }
   ]
 }
