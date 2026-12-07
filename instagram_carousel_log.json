@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "The Rise of AI Debt: Beyond Technical Debt",
     "Transforming Data Workflows with Claude",
     "The problem isn't ChatGPT. It's the brief.",
     "OpenAI Business Profiles: The Death of Traditional SEO",
@@ -99,10 +98,10 @@
     "How Touchless Elevator Buttons Actually Work Under the Hood",
     "How Automatic Doors See You Coming: The Sensor Architecture",
     "How Microwave Ovens Heat Food from Within",
-    "How Your Phone Hears Your Whisper"
+    "How Your Phone Hears Your Whisper",
+    "How Wi-Fi Waves Bounce Around Your Home"
   ],
   "used_keywords": [
-    "flash memory",
     "data storage",
     "electrons",
     "non-volatile",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "The Rise of AI Debt: Beyond Technical Debt",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-17T19:03:44.362492+00:00"
-    },
     {
       "title": "Transforming Data Workflows with Claude",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-06T21:25:40.918485+00:00"
+    },
+    {
+      "title": "How Wi-Fi Waves Bounce Around Your Home",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-07T10:38:23.287281+00:00"
     }
   ]
 }

@@ -1,0 +1,52 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "earbuds",
+  "speaker_right": "vj",
+  "hook": "Did You Know your Wi-Fi router is basically throwing invisible invisible ping-pong balls all over your room? \ud83e\udd2f",
+  "headline": "How Wi-Fi Waves Bounce Around Your Home",
+  "source": "IEEE Communications Society / Wireless Propagation Physics",
+  "slides": [
+    {
+      "speaker": "earbuds",
+      "emotion": "shocked",
+      "title": "Invisible Ping-Pong Balls? \ud83c\udfd3",
+      "bubble": "Are invisible ping-pong balls bouncing all over my bedroom right now?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Bouncing Radio Waves \ud83d\udce1",
+      "bubble": "Yes! Your Wi-Fi router fires radio waves millions of times every second.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "earbuds",
+      "emotion": "curious",
+      "title": "Straight Lines or Chaos? \ud83c\udf00",
+      "bubble": "Do these signals travel in a straight line to my phone?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Wall and Ceiling Echoes \ud83e\uddf1",
+      "bubble": "Never! They bounce off your walls, ceiling, and furniture like hallway echoes.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "earbuds",
+      "emotion": "excited",
+      "title": "Streaming Magic \ud83c\udfac",
+      "bubble": "\ud83d\udccc Save this for later & follow @vijayakumarj_ai to learn cool tech physics!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Wi-Fi doesn't travel in a straight line from your router to your phone; instead, it sends out invisible radio waves that bounce off your walls, ceiling, and furniture millions of times every second.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour Wi-Fi router is basically throwing invisible ping-pong balls all over your room!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Wi-Fi waves never travel in a straight line.\n\ud83d\udd39 They bounce off walls, ceilings, and furniture millions of times per second.\n\ud83d\udd39 Your devices catch these bouncing echoes to stream videos seamlessly.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnowledge #WiFi #TechPhysics #SmartHome #EngineeringFacts",
+  "speaker_left_name": "earbuds",
+  "speaker_right_name": "vj",
+  "vector": "hardware_megastructures",
+  "characters": "auto"
+}
