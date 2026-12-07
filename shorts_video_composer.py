@@ -348,6 +348,74 @@ def _resolve_avatar_config(
     }
 
 
+_MOTION_METRIC_RE = re.compile(
+    r"(\$?\d+(?:\.\d+)?(?:\s?(?:%|x|X|B|M|K|GB|TB|ms|fps|FPS|hrs?|mins?))?)"
+)
+_MOTION_CODE_KEYWORDS = (
+    "code", "github", "repo", "api", "cli", "python", "script", "terminal",
+    "prompt", "install", "open source", "open-source", "developer", "sdk",
+    "framework", "npm", "docker", "linux", "deploy",
+)
+_MOTION_NETWORK_KEYWORDS = (
+    "ai", "model", "agent", "cloud", "server", "cyber", "hack", "breach",
+    "network", "chip", "gpu", "quantum", "security", "data", "system",
+    "architecture", "satellite", "robot", "neural",
+)
+
+
+def assign_hyperframes_remotion_visuals(
+    chunks: List[Dict[str, Any]],
+    script_json: Optional[Dict[str, Any]] = None,
+) -> List[Dict[str, Any]]:
+    """
+    Assign procedural Hyperframes + Remotion motion-graphic scene visuals to every
+    Shorts chunk (terminal_code, metric_pulse, network_nodes, kinetic_spotlight).
+    Eliminates external stock video download failures while keeping crisp 9:16 visuals.
+    """
+    script_json = script_json or {}
+    sub_cat = str(script_json.get("sub_category") or "TECH UPDATE").upper()[:24]
+    rotation = ["kinetic_spotlight", "network_nodes", "metric_pulse", "terminal_code"]
+    prev_tpl: Optional[str] = None
+
+    for idx, ch in enumerate(chunks):
+        text = str(ch.get("text", "") or "")
+        low = text.lower()
+        metric_match = _MOTION_METRIC_RE.search(text)
+        highlight_metric = metric_match.group(1).strip().upper() if metric_match else ""
+
+        if idx == 0:
+            tpl = "kinetic_spotlight"
+            eyebrow = "BREAKING // " + sub_cat[:14]
+        elif metric_match and len(highlight_metric) <= 10:
+            tpl = "metric_pulse"
+            eyebrow = "KEY METRIC"
+        elif any(k in low for k in _MOTION_CODE_KEYWORDS):
+            tpl = "terminal_code"
+            eyebrow = "DEV // LIVE"
+        elif any(k in low for k in _MOTION_NETWORK_KEYWORDS):
+            tpl = "network_nodes"
+            eyebrow = "SYSTEM FLOW"
+        else:
+            tpl = "kinetic_spotlight"
+            eyebrow = sub_cat
+
+        # Avoid repeating the exact same visual template on back-to-back scenes
+        if tpl == prev_tpl:
+            tpl = rotation[(rotation.index(tpl) + 1) % len(rotation)]
+        prev_tpl = tpl
+
+        ch["visual_type"] = "motion"
+        ch["motion_template"] = tpl
+        ch["highlight_metric"] = highlight_metric
+        ch["eyebrow"] = eyebrow
+        ch["source"] = f"Hyperframes+Remotion ({tpl})"
+        ch["relevance_score"] = 9
+        if not ch.get("visual_path"):
+            ch["visual_path"] = None
+
+    return chunks
+
+
 def build_shorts_job_payload(
     audio_path: str,
     mastered_audio_path: str,
@@ -393,12 +461,13 @@ def build_shorts_job_payload(
                 }
             )
 
-    # Chunks payload
+    # Chunks payload (supports video, image, and native Hyperframes+Remotion motion scenes)
     job_chunks: List[Dict[str, Any]] = []
     for i, ch in enumerate(chunks):
         vp = ch.get("visual_path")
-        if not vp or not os.path.exists(vp):
-            continue
+        has_file = bool(vp and os.path.exists(vp))
+        is_motion = ch.get("visual_type") == "motion" or not has_file
+
         start_t = float(ch.get("start", 0.0))
         end_t = float(ch.get("end", start_t + 1.5))
         if end_t <= start_t:
@@ -412,7 +481,13 @@ def build_shorts_job_payload(
             for w in (ch.get("words") or [])
             if str(w.get("word", "")).strip()
         ]
-        media_type = "video" if vp.lower().endswith((".mp4", ".mov", ".webm")) else "image"
+        if is_motion:
+            media_type = "motion"
+            media_abs_path = None
+        else:
+            media_type = "video" if vp.lower().endswith((".mp4", ".mov", ".webm")) else "image"
+            media_abs_path = os.path.abspath(vp)
+
         job_chunks.append(
             {
                 "chunkId": int(ch.get("chunk_id", i + 1)),
@@ -420,8 +495,11 @@ def build_shorts_job_payload(
                 "start": start_t,
                 "end": end_t,
                 "duration": end_t - start_t,
-                "mediaAbsPath": os.path.abspath(vp),
+                "mediaAbsPath": media_abs_path,
                 "mediaType": media_type,
+                "motionTemplate": ch.get("motion_template"),
+                "highlightMetric": ch.get("highlight_metric"),
+                "eyebrow": ch.get("eyebrow"),
                 "transition": CHUNK_TRANSITIONS[i % len(CHUNK_TRANSITIONS)],
                 "words": words,
             }

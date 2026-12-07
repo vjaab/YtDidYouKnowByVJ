@@ -142,3 +142,34 @@ def test_video_gen_uses_hybrid_and_falls_back_to_moviepy(tmp_path):
         res = video_gen._create_video_internal(str(audio), {"title": "Test"}, [])
         assert res is None
         assert mock_hyb.call_count == 0
+
+
+def test_assign_hyperframes_remotion_visuals_and_motion_payload(tmp_path):
+    audio = tmp_path / "voice.wav"
+    audio.write_bytes(b"RIFF0000WAVE")
+    chunks = [
+        {"chunk_id": 1, "text": "Apple just shipped a new local AI runtime.", "start": 0.0, "end": 2.5, "words": []},
+        {"chunk_id": 2, "text": "It runs 3.5x faster on laptop GPUs.", "start": 2.5, "end": 5.0, "words": []},
+        {"chunk_id": 3, "text": "Install the open source Python CLI from GitHub.", "start": 5.0, "end": 7.5, "words": []},
+        {"chunk_id": 4, "text": "Zero cloud servers needed for neural inference.", "start": 7.5, "end": 10.0, "words": []},
+    ]
+    assigned = svc.assign_hyperframes_remotion_visuals(chunks, {"sub_category": "AI Tools"})
+    assert all(c["visual_type"] == "motion" for c in assigned)
+    assert assigned[0]["motion_template"] == "kinetic_spotlight"
+    assert assigned[1]["motion_template"] == "metric_pulse"
+    assert assigned[1]["highlight_metric"] == "3.5X"
+    assert assigned[2]["motion_template"] == "terminal_code"
+    assert assigned[3]["motion_template"] == "network_nodes"
+
+    payload = svc.build_shorts_job_payload(
+        audio_path=str(audio),
+        mastered_audio_path=str(audio),
+        audio_duration=10.0,
+        script_json={"title": "Local AI Runtime", "sub_category": "AI Tools"},
+        chunks=assigned,
+        output_path=str(tmp_path / "out.mp4"),
+    )
+    assert len(payload["chunks"]) == 4
+    assert all(c["mediaType"] == "motion" for c in payload["chunks"])
+    assert all(c["mediaAbsPath"] is None for c in payload["chunks"])
+    assert payload["chunks"][1]["motionTemplate"] == "metric_pulse"

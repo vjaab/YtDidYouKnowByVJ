@@ -1055,25 +1055,52 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
     script_data["retention_config"] = retention_config
     log_message(f"Engagement Layers Active: {list(retention_config.keys())}")
 
-    # ── STEP 7: Google Veo / Google Image Per-Sentence Visual Generation ──────
-    log_message("STEP 7: Generating visuals using Google Veo and Google Image (primary option)...")
+    # ── STEP 7: Visual Generation (Hyperframes + Remotion primary for Shorts) ──
     topic_context = script_data.get("original_news_headline", title)
     is_longform = "Slot C" in slot
-    
-    # Generate global visual style guide for consistency
-    style_guide = generate_visual_style_guide(topic_context)
-    
-    # Try the primary generator first (Veo and Imagen)
-    chunks = fetch_all_chunk_visuals(chunks, topic_context=topic_context, script_data=script_data, is_longform=is_longform)
-    
+
+    use_hf_remotion_visuals = (
+        not is_longform
+        and os.environ.get("USE_HYPERFRAMES_REMOTION_VISUALS", "1").strip().lower() in ("1", "true", "yes")
+    )
+    hf_remotion_ready = False
+    if use_hf_remotion_visuals:
+        try:
+            from shorts_video_composer import (
+                assign_hyperframes_remotion_visuals,
+                is_hybrid_renderer_ready,
+            )
+            hf_remotion_ready = is_hybrid_renderer_ready()
+        except Exception:
+            hf_remotion_ready = False
+
+    if use_hf_remotion_visuals and hf_remotion_ready:
+        log_message("STEP 7: Generating native Hyperframes + Remotion motion-graphic visuals for Shorts...")
+        chunks = assign_hyperframes_remotion_visuals(chunks, script_json=script_data)
+        style_guide = None
+    else:
+        log_message("STEP 7: Generating visuals using Google Veo and Google Image (primary option)...")
+        # Generate global visual style guide for consistency
+        style_guide = generate_visual_style_guide(topic_context)
+        # Try the primary generator first (Veo and Imagen)
+        chunks = fetch_all_chunk_visuals(chunks, topic_context=topic_context, script_data=script_data, is_longform=is_longform)
+
     # Check success rate of the primary generator
     def is_valid_engagement_source(source):
         if not source:
             return False
-        valid_keywords = ["Veo", "Agnes", "MoneyPrinterTurbo", "Imagen", "Screenshot", "HuggingFace", "Cloudflare", "Pollinations", "Nano-Scene", "Pexels", "Pixabay"]
+        valid_keywords = [
+            "Hyperframes+Remotion", "Veo", "Agnes", "MoneyPrinterTurbo", "Imagen",
+            "Screenshot", "HuggingFace", "Cloudflare", "Pollinations", "Nano-Scene",
+            "Pexels", "Pixabay",
+        ]
         return any(k in source for k in valid_keywords)
 
-    gen_success = sum(1 for c in chunks if c.get("visual_path") and is_valid_engagement_source(c.get("source")))
+    gen_success = sum(
+        1 for c in chunks
+        if (c.get("visual_path") or c.get("visual_type") == "motion")
+        and is_valid_engagement_source(c.get("source"))
+    )
     
     if gen_success < len(chunks) * 0.5:
         log_message(f"⚠️ Primary visual generator only generated {gen_success}/{len(chunks)} visuals. Falling back to nano-scene engine (Imagen)...")

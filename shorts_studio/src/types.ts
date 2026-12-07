@@ -4,6 +4,12 @@ export interface WordTiming {
   end: number;
 }
 
+export type MotionTemplate =
+  | "terminal_code"
+  | "metric_pulse"
+  | "network_nodes"
+  | "kinetic_spotlight";
+
 export interface ChunkItem {
   chunkId: number;
   text: string;
@@ -11,7 +17,10 @@ export interface ChunkItem {
   end: number;
   duration: number;
   mediaSrc: string;
-  mediaType: "video" | "image";
+  mediaType: "video" | "image" | "motion";
+  motionTemplate?: MotionTemplate;
+  highlightMetric?: string;
+  eyebrow?: string;
   transition?: "zoom" | "slide_r" | "slide_l" | "slide_t" | "morph" | "glitch";
   words: WordTiming[];
 }

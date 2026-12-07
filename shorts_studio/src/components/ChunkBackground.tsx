@@ -10,6 +10,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { ChunkItem, RetentionCue } from "../types";
+import { MotionSceneBackground } from "./MotionSceneBackground";
 
 interface ChunkBackgroundProps {
   chunks: ChunkItem[];
@@ -24,7 +25,9 @@ const ChunkSlide: React.FC<{
   chunk: ChunkItem;
   index: number;
   durationFrames: number;
-}> = ({ chunk, index, durationFrames }) => {
+  accentHex: string;
+  backgroundHex: string;
+}> = ({ chunk, index, durationFrames, accentHex, backgroundHex }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
 
@@ -77,11 +80,27 @@ const ChunkSlide: React.FC<{
     filter: blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px) saturate(1.12) contrast(1.06)` : "saturate(1.12) contrast(1.06)",
   };
 
-  const resolvedSrc = staticFile(chunk.mediaSrc);
+  const isMotion = chunk.mediaType === "motion" || !chunk.mediaSrc;
+  const resolvedSrc = isMotion ? "" : staticFile(chunk.mediaSrc);
 
   return (
     <AbsoluteFill style={{ opacity, overflow: "hidden" }}>
-      {chunk.mediaType === "video" ? (
+      {isMotion ? (
+        <AbsoluteFill
+          style={{
+            transform: `translate3d(${tx}px, ${ty}px, 0) scale(${extraScale.toFixed(4)})`,
+            filter: blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : undefined,
+          }}
+        >
+          <MotionSceneBackground
+            chunk={chunk}
+            index={index}
+            durationFrames={durationFrames}
+            accentHex={accentHex}
+            backgroundHex={backgroundHex}
+          />
+        </AbsoluteFill>
+      ) : chunk.mediaType === "video" ? (
         <OffthreadVideo src={resolvedSrc} muted style={mediaStyle} />
       ) : (
         <Img src={resolvedSrc} style={mediaStyle} />
@@ -160,6 +179,8 @@ export const ChunkBackground: React.FC<ChunkBackgroundProps> = ({
                 chunk={chunk}
                 index={idx}
                 durationFrames={durationFrames}
+                accentHex={accentHex}
+                backgroundHex={backgroundHex}
               />
             </Sequence>
           );

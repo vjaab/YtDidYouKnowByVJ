@@ -80,11 +80,31 @@ function stageJobAssets(jobData, publicDir) {
     );
   }
 
-  // Stage chunk media (deduplicated by absolute path)
+  // Stage chunk media (deduplicated by absolute path; motion chunks require no file)
   const stagedMediaCache = new Map();
   const stagedChunks = [];
   for (let i = 0; i < (jobData.chunks || []).length; i++) {
     const ch = jobData.chunks[i];
+    const isMotion = ch.mediaType === "motion" || !ch.mediaAbsPath;
+
+    if (isMotion) {
+      stagedChunks.push({
+        chunkId: ch.chunkId ?? i + 1,
+        text: ch.text || "",
+        start: Number(ch.start || 0),
+        end: Number(ch.end || 0),
+        duration: Number(ch.duration || 0),
+        mediaSrc: "",
+        mediaType: "motion",
+        motionTemplate: ch.motionTemplate || undefined,
+        highlightMetric: ch.highlightMetric || undefined,
+        eyebrow: ch.eyebrow || undefined,
+        transition: ch.transition || "zoom",
+        words: Array.isArray(ch.words) ? ch.words : [],
+      });
+      continue;
+    }
+
     const absPath = ch.mediaAbsPath;
     if (!absPath || !fs.existsSync(absPath)) continue;
 
