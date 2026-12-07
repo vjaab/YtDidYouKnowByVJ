@@ -20,6 +20,7 @@ Provider chain (each is tried in order, every failure is logged):
 import os
 import re
 import json
+import time
 from typing import Any, Dict, List, Optional
 
 import requests
@@ -30,16 +31,15 @@ try:
 except ImportError:
     pass
 
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"]
+GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro"]
 OPENROUTER_MODELS = [
-    "google/gemini-2.5-flash",
-    "google/gemini-2.0-flash-001",
     "openai/gpt-4o-mini",
     "meta-llama/llama-3.3-70b-instruct",
-    "meta-llama/llama-3.3-70b-instruct:free",
+    "deepseek/deepseek-chat",
 ]
 CLOUDFLARE_MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
 HF_MODELS = ["meta-llama/Llama-3.3-70B-Instruct", "Qwen/Qwen2.5-72B-Instruct"]
+OPENROUTER_MAX_TOKENS = 1400
 
 
 def extract_json(raw: Any) -> Optional[Any]:
@@ -68,35 +68,71 @@ def _short(err: Any) -> str:
     return str(err).replace("\n", " ")[:160]
 
 
+def _get_gemini_keys() -> List[str]:
+    keys: List[str] = []
+    multi = os.getenv("GEMINI_API_KEYS", "")
+    for k in multi.split(","):
+        k = k.strip()
+        if k and k not in keys:
+            keys.append(k)
+    single = os.getenv("GEMINI_API_KEY", "").strip()
+    if single and single not in keys:
+        keys.insert(0, single)
+    return keys
+
+
 def _try_gemini(prompt: str, temperature: float, label: str) -> Optional[Dict]:
-    api_key = os.getenv("GEMINI_API_KEY", "")
-    if not api_key:
+    api_keys = _get_gemini_keys()
+    if not api_keys:
         return None
     try:
         from google import genai  # google-genai SDK
     except Exception:
         genai = None
-    for model in GEMINI_MODELS:
-        try:
-            if genai is not None:
-                client = genai.Client(api_key=api_key)
-                resp = client.models.generate_content(
-                    model=model,
-                    contents=prompt,
-                    config={"response_mime_type": "application/json", "temperature": temperature},
-                )
-                raw = resp.text
-            else:
-                import google.generativeai as genai_legacy
-                genai_legacy.configure(api_key=api_key)
-                raw = genai_legacy.GenerativeModel(model).generate_content(prompt).text
-            data = extract_json(raw)
-            if isinstance(data, dict):
-                print(f"✅ [{label}] Gemini ({model}) responded")
-                return data
-            print(f"⚠️ [{label}] Gemini ({model}) returned non-JSON output")
-        except Exception as e:
-            print(f"⚠️ [{label}] Gemini ({model}) failed: {_short(e)}")
+
+    for api_key in api_keys:
+        for model in GEMINI_MODELS:
+            use_json_mime = True
+            for attempt in range(3):
+                try:
+                    if genai is not None:
+                        client = genai.Client(api_key=api_key)
+                        cfg: Dict[str, Any] = {"temperature": temperature}
+                        if use_json_mime:
+                            cfg["response_mime_type"] = "application/json"
+                        resp = client.models.generate_content(
+                            model=model,
+                            contents=prompt,
+                            config=cfg,
+                        )
+                        raw = resp.text
+                    else:
+                        import google.generativeai as genai_legacy
+                        genai_legacy.configure(api_key=api_key)
+                        raw = genai_legacy.GenerativeModel(model).generate_content(prompt).text
+
+                    data = extract_json(raw)
+                    if isinstance(data, dict):
+                        print(f"✅ [{label}] Gemini ({model}) responded")
+                        return data
+                    print(f"⚠️ [{label}] Gemini ({model}) returned non-JSON output")
+                    break
+                except Exception as e:
+                    err_str = str(e)
+                    err_low = err_str.lower()
+                    # Retry without response_mime_type when API rejects JSON mode on v1
+                    if use_json_mime and ("json mode" in err_low or "response_mime_type" in err_low or "400" in err_low):
+                        use_json_mime = False
+                        print(f"⚠️ [{label}] Gemini ({model}) rejected JSON mode; retrying plain JSON prompt...")
+                        continue
+                    # Retry transient 503 UNAVAILABLE / high-demand spikes with short backoff
+                    if ("503" in err_str or "unavailable" in err_low or "overloaded" in err_low) and attempt < 2:
+                        wait_s = 2 * (attempt + 1)
+                        print(f"⚠️ [{label}] Gemini ({model}) 503 high demand; retrying in {wait_s}s...")
+                        time.sleep(wait_s)
+                        continue
+                    print(f"⚠️ [{label}] Gemini ({model}) failed: {_short(e)}")
+                    break
     return None
 
 
@@ -111,35 +147,49 @@ def _try_openrouter(prompt: str, temperature: float, label: str) -> Optional[Dic
         "X-Title": "YtDidYouKnowByVJ",
     }
     for model in OPENROUTER_MODELS:
-        try:
-            res = requests.post(
-                "https://openrouter.ai/api/v1/chat/completions",
-                headers=headers,
-                json={
-                    "model": model,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "temperature": temperature,
-                    "response_format": {"type": "json_object"},
-                },
-                timeout=45,
-            )
-            if res.status_code != 200:
-                print(f"⚠️ [{label}] OpenRouter ({model}) HTTP {res.status_code}: {_short(res.text)}")
-                continue
-            raw = res.json().get("choices", [{}])[0].get("message", {}).get("content", "")
-            data = extract_json(raw)
-            if isinstance(data, dict):
-                print(f"✅ [{label}] OpenRouter ({model}) responded")
-                return data
-            print(f"⚠️ [{label}] OpenRouter ({model}) returned non-JSON output")
-        except Exception as e:
-            print(f"⚠️ [{label}] OpenRouter ({model}) failed: {_short(e)}")
+        max_tokens = OPENROUTER_MAX_TOKENS
+        for attempt in range(2):
+            try:
+                res = requests.post(
+                    "https://openrouter.ai/api/v1/chat/completions",
+                    headers=headers,
+                    json={
+                        "model": model,
+                        "messages": [{"role": "user", "content": prompt}],
+                        "temperature": temperature,
+                        "max_tokens": max_tokens,
+                        "response_format": {"type": "json_object"},
+                    },
+                    timeout=45,
+                )
+                if res.status_code == 402 and attempt == 0:
+                    # Parse affordable token ceiling e.g. "can only afford 1579"
+                    m = re.search(r"can only afford\s+(\d+)", res.text, re.IGNORECASE)
+                    if m:
+                        affordable = int(m.group(1))
+                        if affordable >= 500 and affordable < max_tokens:
+                            max_tokens = max(450, affordable - 64)
+                            print(f"⚠️ [{label}] OpenRouter ({model}) 402 cap; retrying with max_tokens={max_tokens}")
+                            continue
+                if res.status_code != 200:
+                    print(f"⚠️ [{label}] OpenRouter ({model}) HTTP {res.status_code}: {_short(res.text)}")
+                    break
+                raw = res.json().get("choices", [{}])[0].get("message", {}).get("content", "")
+                data = extract_json(raw)
+                if isinstance(data, dict):
+                    print(f"✅ [{label}] OpenRouter ({model}) responded")
+                    return data
+                print(f"⚠️ [{label}] OpenRouter ({model}) returned non-JSON output")
+                break
+            except Exception as e:
+                print(f"⚠️ [{label}] OpenRouter ({model}) failed: {_short(e)}")
+                break
     return None
 
 
 def _try_cloudflare(prompt: str, temperature: float, label: str) -> Optional[Dict]:
-    token = os.getenv("CF_API_TOKEN", "")
-    account = os.getenv("CF_ACCOUNT_ID", "")
+    token = os.getenv("CF_API_TOKEN", "") or os.getenv("CLOUDFLARE_API_TOKEN", "")
+    account = os.getenv("CF_ACCOUNT_ID", "") or os.getenv("CLOUDFLARE_ACCOUNT_ID", "")
     if not token or not account:
         return None
     for model in CLOUDFLARE_MODELS:
