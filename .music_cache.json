@@ -593,6 +593,15 @@
       "license": "Jamendo Standard License",
       "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/jam_Little_Things_Mallet_Orchestra_Intro.mp3",
       "source": "jamendo"
+    },
+    "jam_1095109": {
+      "title": "Eternal Affection",
+      "artist": "Dj Rostej",
+      "genre": "cinematic",
+      "mood": "relaxed",
+      "license": "Jamendo Standard License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/jam_Eternal_Affection.mp3",
+      "source": "jamendo"
     }
   },
   "last_fetch": 0,
