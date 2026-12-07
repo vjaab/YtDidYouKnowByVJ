@@ -116,6 +116,11 @@ SHORTS_STORYTELLING_FLOWS = [
         "name": "Myth vs. Reality",
         "beats": "Call out what most people assume -> Shatter it with verified evidence -> Deliver the practical truth -> End with a save/share takeaway.",
     },
+    {
+        "id": "whats_the_difference",
+        "name": "What's the Difference (X vs. Y)",
+        "beats": "Hook with 'What is the actual difference between X and Y?' -> Define X with 1 crisp real-world example -> Define Y with 1 crisp real-world example -> Give a 1-sentence rule of thumb on when to use X vs Y -> End with a save/share CTA.",
+    },
 ]
 
 
