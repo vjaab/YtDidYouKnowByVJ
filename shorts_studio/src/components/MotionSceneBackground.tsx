@@ -40,6 +40,19 @@ function extractMetricFallback(text: string): string {
   return m ? m[1].toUpperCase() : "NEW";
 }
 
+function formatCountUpMetric(rawMetric: string, progress: number): string {
+  const m = rawMetric.match(/^([^0-9-]*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!m) return rawMetric;
+  const [, prefix, numStr, suffix] = m;
+  const target = parseFloat(numStr);
+  if (!Number.isFinite(target) || target === 0) return rawMetric;
+  const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
+  const eased = 1 - Math.pow(1 - Math.max(0, Math.min(1, progress)), 3);
+  const current = target * eased;
+  const formatted = decimals > 0 ? current.toFixed(decimals) : String(Math.round(current));
+  return `${prefix}${formatted}${suffix}`;
+}
+
 const TerminalCodeScene: React.FC<{
   chunk: ChunkItem;
   accentHex: string;
@@ -152,7 +165,12 @@ const MetricPulseScene: React.FC<{
   fps: number;
 }> = ({ chunk, accentHex, frame, fps }) => {
   const pop = spring({ frame, fps, config: { damping: 13, stiffness: 150 } });
-  const metric = chunk.highlightMetric || extractMetricFallback(chunk.text);
+  const rawMetric = chunk.highlightMetric || extractMetricFallback(chunk.text);
+  const countUpProg = interpolate(frame, [0, Math.max(1, Math.round(0.8 * fps))], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const metric = formatCountUpMetric(rawMetric, countUpProg);
   const subtitle = splitHeadlineLines(chunk.text, 28).slice(0, 2).join(" ");
   const ringProgress = interpolate(frame, [0, 26], [0, 0.82], {
     extrapolateLeft: "clamp",
@@ -490,7 +508,8 @@ const ChartTrendScene: React.FC<{
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const metric = chunk.highlightMetric || extractMetricFallback(chunk.text);
+  const rawMetric = chunk.highlightMetric || extractMetricFallback(chunk.text);
+  const metric = formatCountUpMetric(rawMetric, drawProg);
   const headline = splitHeadlineLines(chunk.text, 26).slice(0, 2).join(" ");
 
   const pts = [
