@@ -1,0 +1,143 @@
+{
+  "headline": "How Touchscreens 'Teleport' Your Finger",
+  "summary": "Capacitive screens don't feel pressure\u2014they measure tiny electrical disturbances. Your finger acts like a conductive plate, stealing charge from a hidden grid. The controller triangulates this 'theft' to report coordinates, creating the illusion of teleportation.",
+  "source": "Capacitive Touchscreen Physics",
+  "source_url": "",
+  "date": "08 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Your Finger Never Touches the Circuit",
+      "subtitle": "No pressure, no moving parts\u2014just electrostatic theft",
+      "body": "Capacitive screens detect touch by measuring charge your finger steals from an invisible grid. No physical contact with sensors required.",
+      "deep_dive": "The 'teleportation' is coordinate triangulation from distributed charge loss.",
+      "key_fact": "Your body becomes a conductive plate coupling to the sensor grid.",
+      "why_it_matters": "Understanding this prevents touch-event bugs in mobile apps."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Invisible Capacitor Sandwich",
+      "subtitle": "Glass insulator + conductive grid + your finger = variable capacitor",
+      "body": "Imagine two parallel plates with glass between. The grid lines are one plate; your finger is the other. Touching changes the capacitance locally.",
+      "deep_dive": "Mutual capacitance: row/column intersections form tiny capacitors scanned sequentially.",
+      "key_fact": "Each grid intersection is a capacitor; finger proximity alters its value.",
+      "why_it_matters": "This model explains multi-touch, palm rejection, and hover detection.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Grid Charged",
+          "desc": "Controller applies voltage to drive lines, creating electrostatic field."
+        },
+        {
+          "step": "2",
+          "title": "Finger Approaches",
+          "desc": "Conductive finger couples to field, shunting charge to ground."
+        },
+        {
+          "step": "3",
+          "title": "Capacitance Drops",
+          "desc": "Sense lines measure reduced charge at nearest intersections."
+        },
+        {
+          "step": "4",
+          "title": "Position Calculated",
+          "desc": "Algorithm interpolates centroid from multiple depressed nodes."
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Scanning the Grid at 100+ Hz",
+      "subtitle": "Sequential row drive \u2192 column sense \u2192 centroid math \u2192 coordinate report",
+      "body": "The controller drives each row, reads all columns, builds a 2D capacitance map, then computes touch centroids. This repeats faster than perception.",
+      "deep_dive": "Self-capacitance mode scans faster but struggles with ghost touches in multi-touch.",
+      "key_fact": "Mutual capacitance enables true multi-touch; self-capacitance is single-touch only.",
+      "why_it_matters": "Scan rate and algorithm choice dictate latency and ghost-touch immunity.",
+      "input": "Voltage pulses on drive lines (rows)",
+      "processing": "Charge integration on sense lines (columns) \u2192 2D delta map \u2192 centroid interpolation \u2192 filtering",
+      "output": "X/Y coordinates + touch ID + pressure proxy (contact area) \u2192 OS touch event stream"
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Sensitivity vs. Noise vs. Complexity",
+      "subtitle": "Every design choice ripples to the app layer",
+      "body": "Higher drive voltage improves SNR but increases EMI and power. Finer grids improve resolution but slow scan rate. Firmware filters add latency.",
+      "deep_dive": "Water droplets cause false touches; advanced controllers use frequency hopping to reject noise.",
+      "key_fact": "Palm rejection is a firmware heuristic, not a hardware feature.",
+      "why_it_matters": "App developers must handle jitter, cancelled touches, and coordinate quantization.",
+      "left_title": "Hardware Knobs",
+      "left_items": [
+        "Drive voltage amplitude",
+        "Grid pitch (electrode spacing)",
+        "Scan frequency & pattern",
+        "Integration time per node"
+      ],
+      "right_title": "Software Consequences",
+      "right_items": [
+        "Coordinate jitter \u2192 needs smoothing",
+        "Ghost touches \u2192 cancel handling",
+        "Latency budget \u2192 16 ms frame target",
+        "Water/palm rejection \u2192 false positives"
+      ],
+      "takeaways": [
+        "Touch coordinates are interpolated estimates, not raw measurements",
+        "Multi-touch relies on mutual capacitance scanning, not magic",
+        "Filter latency trades off against jitter\u2014tune for your use case"
+      ],
+      "cta": "Save this for debugging touch events. Follow @vijayakumarj_ai for daily engineering deep-dives."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "Capacitive Touchscreen Physics",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers"
+    ],
+    "key_questions": [
+      "How does capacitive sensing detect touch?",
+      "What is the 'teleportation' effect in touchscreens?",
+      "How does the physics translate to coordinate reporting?",
+      "What should developers know about touch event handling?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "How Teleportation Happens in Touchscreens",
+    "hook": "Did You Know your smartphone screen reads your mind using electricity fields? \ud83d\udcf1\u26a1",
+    "headline": "The Invisible Grid of Electricity Under Your Fingertips",
+    "fact_summary": "Every time you touch your phone, you aren't actually touching the glass at all. A hidden grid of microscopic electrical wires floats just beneath the surface, constantly sensing the tiny natural electrical charge flowing through your skin like an invisible force field.",
+    "source": "Capacitive Touchscreen Physics",
+    "news_source_url": "",
+    "keywords": [
+      "touchscreen",
+      "electricity",
+      "smartphone",
+      "did you know"
+    ],
+    "vector": "ai_secrets"
+  }
+}

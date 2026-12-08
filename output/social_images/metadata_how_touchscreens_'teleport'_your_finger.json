@@ -1,0 +1,23 @@
+{
+  "topic": "How Touchscreens 'Teleport' Your Finger",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 4,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_How_Touchscreens_Teleport_Your_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_How_Touchscreens_Teleport_Your_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_How_Touchscreens_Teleport_Your_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_How_Touchscreens_Teleport_Your_04_1080x1350.jpg"
+  ],
+  "facebook_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_how_touchscreens_'teleport'_your_finger_01.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_how_touchscreens_'teleport'_your_finger_02.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_how_touchscreens_'teleport'_your_finger_03.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_how_touchscreens_'teleport'_your_finger_04.jpg"
+  ],
+  "caption": "How Touchscreens 'Teleport' Your Finger\n\nCapacitive screens don't feel pressure\u2014they measure tiny electrical disturbances. Your finger acts like a conductive plate, stealing charge from a hidden grid. The controller triangulates this 'theft' to report coordinates, creating the illusion of teleportation.\n\n\ud83d\udcc5 08 Dec 2026 | Source: Capacitive Touchscreen Physics\n\nWhat's your take \u2014 would you use this in your workflow? Drop a comment below!\n\n#MachineLearning #DeepLearning #AI\n\n\ud83d\udc49 Share this with your friends and family so they stay informed & safe!\n\ud83d\udcac Drop your reaction below!",
+  "hashtags": "#MachineLearning #DeepLearning #AI #ArtificialIntelligence #LLM #GenerativeAI #RAG #LangChain #PyTorch #TensorFlow #HuggingFace #MLOps #DataScience #Tech #Technology",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_how_touchscreens_'teleport'_your_finger.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_how_touchscreens_'teleport'_your_finger.json",
+  "generated_at": "2026-12-08T13:14:22.914443+00:00"
+}
