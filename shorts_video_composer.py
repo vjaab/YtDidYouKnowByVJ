@@ -420,18 +420,90 @@ _MOTION_CHART_KEYWORDS = (
 )
 
 
+def _fetch_hybrid_image_for_chunk(
+    chunk: Dict[str, Any],
+    chunk_idx: int,
+    topic_context: str = "",
+    is_longform: bool = False,
+    prefer_pollinations: bool = True,
+) -> Tuple[Optional[str], Optional[str]]:
+    """
+    Fetch a Pollinations AI image or Pexels/Pixabay stock photo for the 40% image
+    slots in the 60/40 Hyperframes+Remotion + Image visual mix.
+    """
+    try:
+        import pexels_fetcher as pf
+    except Exception:
+        return None, None
+
+    aspect = "16:9" if is_longform else "9:16"
+    dur = max(2.0, float(chunk.get("duration") or 2.5))
+    text = str(chunk.get("text", "") or "").strip()
+    visual_prompt = str(chunk.get("nano_visual_prompt") or text or topic_context).strip()
+    cid = chunk.get("chunk_id", chunk_idx + 1)
+    out_jpg = os.path.join(OUTPUT_DIR, f"hybrid_img_{'lf_' if is_longform else ''}{cid}_{int(time.time() * 1000)}.jpg")
+
+    def _try_pollinations_or_ai() -> Tuple[Optional[str], Optional[str]]:
+        prompt_str = f"Editorial tech photography, crisp lighting, {visual_prompt}, high detail, no text"
+        if hasattr(pf, "_generate_pollinations_image"):
+            p = pf._generate_pollinations_image(prompt_str, out_jpg, aspect_ratio=aspect)
+            if p and os.path.exists(p) and os.path.getsize(p) > 2048:
+                return p, "Pollinations"
+        if hasattr(pf, "_generate_fallback_image"):
+            p, src = pf._generate_fallback_image(prompt_str, out_jpg, aspect_ratio=aspect)
+            if p and os.path.exists(p) and os.path.getsize(p) > 2048:
+                return p, src or "AI Image"
+        return None, None
+
+    def _try_stock_photo() -> Tuple[Optional[str], Optional[str]]:
+        if hasattr(pf, "_fetch_pexels_fallback"):
+            p, desc, _ = pf._fetch_pexels_fallback(
+                chunk, dur, is_video=False, is_longform=is_longform, topic_context=topic_context
+            )
+            if p and os.path.exists(p) and os.path.getsize(p) > 2048:
+                return p, f"Pexels Stock ({desc})"
+        if hasattr(pf, "_fetch_pixabay_primary"):
+            p, desc, _ = pf._fetch_pixabay_primary(
+                chunk, dur, is_video=False, is_longform=is_longform, topic_context=topic_context
+            )
+            if p and os.path.exists(p) and os.path.getsize(p) > 2048:
+                return p, f"Pixabay Stock ({desc})"
+        return None, None
+
+    order = (_try_pollinations_or_ai, _try_stock_photo) if prefer_pollinations else (_try_stock_photo, _try_pollinations_or_ai)
+    for fn in order:
+        try:
+            path, src = fn()
+            if path:
+                return path, src
+        except Exception:
+            continue
+    return None, None
+
+
 def assign_hyperframes_remotion_visuals(
     chunks: List[Dict[str, Any]],
     script_json: Optional[Dict[str, Any]] = None,
+    image_ratio: Optional[float] = None,
+    is_longform: bool = False,
 ) -> List[Dict[str, Any]]:
     """
-    Assign procedural Hyperframes + Remotion motion-graphic scene visuals to every
-    Shorts chunk (terminal_code, metric_pulse, network_nodes, kinetic_spotlight,
-    chart_trend, before_after).
-    Eliminates external stock video download failures while keeping crisp 9:16 visuals.
+    Assign a 60/40 visual mix across Shorts and Longform chunks:
+      - ~60% procedural Hyperframes + Remotion motion-graphic scenes
+        (terminal_code, metric_pulse, network_nodes, kinetic_spotlight, chart_trend, before_after)
+      - ~40% Pollinations AI images or Pexels/Pixabay stock photos (rendered in Remotion with Ken Burns)
+    Falls back gracefully to the motion-graphic scene if an image fetch fails.
     """
     script_json = script_json or {}
     sub_cat = str(script_json.get("sub_category") or "TECH UPDATE").upper()[:24]
+    topic_context = str(script_json.get("original_news_headline") or script_json.get("title") or sub_cat)
+    if image_ratio is None:
+        try:
+            image_ratio = float(os.environ.get("VISUAL_IMAGE_RATIO", "0.40"))
+        except Exception:
+            image_ratio = 0.40
+    image_ratio = max(0.0, min(0.8, float(image_ratio)))
+
     rotation = [
         "kinetic_spotlight",
         "network_nodes",
@@ -442,6 +514,7 @@ def assign_hyperframes_remotion_visuals(
     ]
     prev_tpl: Optional[str] = None
 
+    # 1. Assign Hyperframes + Remotion motion scenes to all chunks as baseline (60%+ and safe fallback)
     for idx, ch in enumerate(chunks):
         text = str(ch.get("text", "") or "")
         low = text.lower()
@@ -483,6 +556,39 @@ def assign_hyperframes_remotion_visuals(
         ch["relevance_score"] = 9
         if not ch.get("visual_path"):
             ch["visual_path"] = None
+
+    # 2. Replace ~40% of evenly spaced chunks (skipping hook chunk 0) with Pollinations or stock images
+    if image_ratio > 0 and len(chunks) >= 2:
+        target_img_count = max(1, round(len(chunks) * image_ratio))
+        candidate_indices = [i for i in range(1, len(chunks))]
+        # Evenly spread image slots across the timeline
+        if target_img_count >= len(candidate_indices):
+            chosen_indices = candidate_indices
+        else:
+            step = len(candidate_indices) / float(target_img_count)
+            chosen_indices = [candidate_indices[min(len(candidate_indices) - 1, int(k * step))] for k in range(target_img_count)]
+            chosen_indices = list(dict.fromkeys(chosen_indices))
+
+        img_ok = 0
+        for slot_i, c_idx in enumerate(chosen_indices):
+            ch = chunks[c_idx]
+            prefer_pollinations = (slot_i % 2 == 0)
+            img_path, img_src = _fetch_hybrid_image_for_chunk(
+                ch,
+                chunk_idx=c_idx,
+                topic_context=topic_context,
+                is_longform=is_longform,
+                prefer_pollinations=prefer_pollinations,
+            )
+            if img_path and os.path.exists(img_path):
+                ch["visual_path"] = img_path
+                ch["visual_type"] = "photo"
+                ch["source"] = img_src or "Pollinations/Stock"
+                img_ok += 1
+        print(
+            f"🎨 [Visual Mix] {len(chunks) - img_ok}/{len(chunks)} Hyperframes+Remotion motion "
+            f"+ {img_ok}/{len(chunks)} Pollinations/Stock images (~{int(round(100 * img_ok / max(1, len(chunks))))}%)"
+        )
 
     return chunks
 

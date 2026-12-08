@@ -156,7 +156,7 @@ def test_assign_hyperframes_remotion_visuals_and_motion_payload(tmp_path):
         {"chunk_id": 5, "text": "Developer adoption benchmark surged to a new record.", "start": 10.0, "end": 12.5, "words": []},
         {"chunk_id": 6, "text": "Old cloud queues instead of instant local runs.", "start": 12.5, "end": 15.0, "words": []},
     ]
-    assigned = svc.assign_hyperframes_remotion_visuals(chunks, {"sub_category": "AI Tools"})
+    assigned = svc.assign_hyperframes_remotion_visuals(chunks, {"sub_category": "AI Tools"}, image_ratio=0.0)
     assert all(c["visual_type"] == "motion" for c in assigned)
     assert assigned[0]["motion_template"] == "kinetic_spotlight"
     assert assigned[1]["motion_template"] == "metric_pulse"
@@ -254,6 +254,7 @@ def test_longform_hyperframes_remotion_payload_and_workflow(tmp_path):
             {"chunk_id": 2, "text": "Install the open source Python SDK.", "start": 4.0, "end": 8.0, "words": []},
         ],
         {"sub_category": "AI Deep Dive"},
+        image_ratio=0.0,
     )
     payload = svc.build_shorts_job_payload(
         audio_path=str(audio),
@@ -304,3 +305,32 @@ def test_ai_shorts_topic_selector_skill_and_pillar_rotation():
     skill_text = gs._load_ai_topic_selector_skill()
     assert "Six-Pillar Rotation Matrix" in skill_text
     assert "Agent Harnesses & Infra" in skill_text
+
+
+def test_assign_visuals_60_40_hyperframes_and_pollinations_stock(tmp_path):
+    img_poll = tmp_path / "poll.jpg"
+    img_stock = tmp_path / "stock.jpg"
+    img_poll.write_bytes(b"J" * 4096)
+    img_stock.write_bytes(b"S" * 4096)
+
+    chunks = [
+        {"chunk_id": i + 1, "text": f"Tech update scene {i + 1}", "start": i * 2.0, "end": (i + 1) * 2.0, "words": []}
+        for i in range(10)
+    ]
+
+    def fake_fetch(ch, chunk_idx, topic_context="", is_longform=False, prefer_pollinations=True):
+        if prefer_pollinations:
+            return str(img_poll), "Pollinations"
+        return str(img_stock), "Pexels Stock (tech)"
+
+    with patch.object(svc, "_fetch_hybrid_image_for_chunk", side_effect=fake_fetch):
+        mixed = svc.assign_hyperframes_remotion_visuals(chunks, {"title": "AI Update"}, image_ratio=0.40)
+
+    motion_count = sum(1 for c in mixed if c["visual_type"] == "motion")
+    photo_count = sum(1 for c in mixed if c["visual_type"] == "photo")
+    assert motion_count == 6
+    assert photo_count == 4
+    assert mixed[0]["visual_type"] == "motion"  # Hook scene stays motion-graphic
+    sources = [c["source"] for c in mixed if c["visual_type"] == "photo"]
+    assert "Pollinations" in sources
+    assert any("Pexels Stock" in s for s in sources)
