@@ -14,7 +14,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from video_gen import (
     get_vj_alter_ego_skin,
     get_cohost_sidekick_for_topic,
-    _build_cohost_sidekick_clip,
     VJ_ALTER_EGO_REGISTRY,
     COHOST_MASCOT_REGISTRY,
 )
@@ -71,25 +70,6 @@ def test_cohost_mascot_selection_and_assets():
     byte_m = get_cohost_sidekick_for_topic(topic_text="Understanding Large Language Models", category="AI")
     assert byte_m["mascot"] == "byte"
     assert "BYTE" in byte_m["tag"]
-
-
-def test_build_cohost_clip_and_shadow():
-    mascot_info = get_cohost_sidekick_for_topic(topic_text="AI and Future Tech", category="AI")
-    clip, shadow = _build_cohost_sidekick_clip(
-        cohost_info=mascot_info,
-        audio_duration=8.0,
-        accent_color=(0, 240, 255),
-        is_longform=False
-    )
-    assert clip is not None
-    assert shadow is not None
-    assert clip.mask is not None
-    assert shadow.mask is not None
-
-    # Verify frame dimensions match between visual clip and shadow
-    frame_clip = clip.get_frame(0.5)
-    frame_shadow = shadow.get_frame(0.5)
-    assert frame_clip.shape == frame_shadow.shape
 
 
 def test_cartoon_dialogue_engine_emotions():

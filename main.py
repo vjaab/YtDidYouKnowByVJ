@@ -1093,74 +1093,17 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
     script_data["retention_config"] = retention_config
     log_message(f"Engagement Layers Active: {list(retention_config.keys())}")
 
-    # ── STEP 7: Visual Generation (Hyperframes + Remotion primary for Shorts) ──
-    topic_context = script_data.get("original_news_headline", title)
-    is_longform = "Slot C" in slot
+    # ── STEP 7: Visual Generation (Hyperframes + Remotion ONLY) ──────────────
+    log_message("STEP 7: Assigning native Hyperframes + Remotion motion-graphic visuals...")
+    from shorts_video_composer import assign_hyperframes_remotion_visuals
+    chunks = assign_hyperframes_remotion_visuals(chunks, script_json=script_data)
+    log_message(f"✅ Assigned Hyperframes + Remotion motion visuals for {len(chunks)} chunks.")
 
-    use_hf_remotion_visuals = (
-        not is_longform
-        and os.environ.get("USE_HYPERFRAMES_REMOTION_VISUALS", "1").strip().lower() in ("1", "true", "yes")
-    )
-    hf_remotion_ready = False
-    if use_hf_remotion_visuals:
-        try:
-            from shorts_video_composer import (
-                assign_hyperframes_remotion_visuals,
-                is_hybrid_renderer_ready,
-            )
-            hf_remotion_ready = is_hybrid_renderer_ready()
-        except Exception:
-            hf_remotion_ready = False
-
-    if use_hf_remotion_visuals and hf_remotion_ready:
-        log_message("STEP 7: Generating native Hyperframes + Remotion motion-graphic visuals for Shorts...")
-        chunks = assign_hyperframes_remotion_visuals(chunks, script_json=script_data)
-        style_guide = None
-    else:
-        log_message("STEP 7: Generating visuals using Google Veo and Google Image (primary option)...")
-        # Generate global visual style guide for consistency
-        style_guide = generate_visual_style_guide(topic_context)
-        # Try the primary generator first (Veo and Imagen)
-        chunks = fetch_all_chunk_visuals(chunks, topic_context=topic_context, script_data=script_data, is_longform=is_longform)
-
-    # Check success rate of the primary generator
-    def is_valid_engagement_source(source):
-        if not source:
-            return False
-        valid_keywords = [
-            "Hyperframes+Remotion", "Veo", "Agnes", "MoneyPrinterTurbo", "Imagen",
-            "Screenshot", "HuggingFace", "Cloudflare", "Pollinations", "Nano-Scene",
-            "Pexels", "Pixabay",
-        ]
-        return any(k in source for k in valid_keywords)
-
-    gen_success = sum(
-        1 for c in chunks
-        if (c.get("visual_path") or c.get("visual_type") == "motion")
-        and is_valid_engagement_source(c.get("source"))
-    )
-    
-    if gen_success < len(chunks) * 0.5:
-        log_message(f"⚠️ Primary visual generator only generated {gen_success}/{len(chunks)} visuals. Falling back to nano-scene engine (Imagen)...")
-        chunks = generate_nano_scene_visuals(chunks, topic_context, style_guide=style_guide)
-        
-        # Check if nano-scene engine ALSO failed to produce new visuals
-        final_success = sum(1 for c in chunks if c.get("visual_path") and os.path.exists(c["visual_path"]) and is_valid_engagement_source(c.get("source")))
-        
-        if final_success < len(chunks) * 0.5:
-            log_message(f"⚠️ Both primary and nano-scene visual generation failed (only {final_success}/{len(chunks)} succeeded). Falling back to whiteboard animation videos!")
-            from whiteboard_gen import generate_whiteboard_visuals
-            chunks = generate_whiteboard_visuals(chunks, topic_context, is_longform=is_longform)
-    else:
-        log_message(f"✅ Primary visual generator successfully created {gen_success}/{len(chunks)} clips/images.")
-
-    # ── STEP 7.5: Validate Visual Assets Before Render ──────────────────────────
-    log_message("STEP 7.5: Validating visual assets exist on disk...")
+    # ── STEP 7.5: Validate Visual Chunks Before Render ─────────────────────────
     validated_chunks = []
-    screenshot_fallback = script_data.get("screenshot_path")
     for chunk in chunks:
         vp = chunk.get("visual_path")
-        if vp and os.path.exists(vp):
+        if chunk.get("visual_type") == "motion" or (vp and os.path.exists(vp)):
             validated_chunks.append(chunk)
         else:
             chunk_id = chunk.get("chunk_id", "unknown")

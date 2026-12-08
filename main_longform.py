@@ -644,56 +644,11 @@ def run_longform_pipeline(dry_run=False):
     retention_config = get_retention_layers_config()
     script_data["retention_config"] = retention_config
 
-    # ── STEP 7: Visual Generation (16:9 — Hyperframes + Remotion primary) ─
-    topic_context = f"Deep Dive: {title}"
-    use_hf_remotion_visuals = (
-        os.environ.get("USE_HYPERFRAMES_REMOTION_VISUALS", "1").strip().lower() in ("1", "true", "yes")
-    )
-    hf_remotion_ready = False
-    if use_hf_remotion_visuals:
-        try:
-            from shorts_video_composer import (
-                assign_hyperframes_remotion_visuals,
-                is_hybrid_renderer_ready,
-            )
-            hf_remotion_ready = is_hybrid_renderer_ready()
-        except Exception:
-            hf_remotion_ready = False
-
-    if use_hf_remotion_visuals and hf_remotion_ready:
-        log_message("STEP 7: Generating native Hyperframes + Remotion 16:9 motion-graphic visuals...")
-        chunks = assign_hyperframes_remotion_visuals(chunks, script_json=script_data)
-        style_guide = None
-    else:
-        log_message("STEP 7: Generating visuals (16:9)...")
-        style_guide = generate_visual_style_guide(topic_context)
-        from pexels_fetcher import fetch_all_chunk_visuals
-        chunks = fetch_all_chunk_visuals(chunks, topic_context=topic_context, script_data=script_data, is_longform=True)
-
-    def is_valid_engagement_source(source):
-        if not source:
-            return False
-        valid_keywords = ["Hyperframes+Remotion", "Veo", "Agnes", "MoneyPrinterTurbo", "Imagen", "Screenshot", "HuggingFace", "Cloudflare", "Pollinations", "Nano-Scene", "Pexels"]
-        return any(k in source for k in valid_keywords)
-
-    gen_success = sum(
-        1 for c in chunks
-        if (c.get("visual_path") or c.get("visual_type") == "motion")
-        and is_valid_engagement_source(c.get("source"))
-    )
-
-    if gen_success < len(chunks) * 0.5:
-        log_message(f"⚠️ Primary visuals: {gen_success}/{len(chunks)}. Falling back to nano-scene...")
-        chunks = generate_nano_scene_visuals(chunks, topic_context, style_guide=style_guide, aspect_ratio="16:9")
-
-        final_success = sum(1 for c in chunks if c.get("visual_path") and os.path.exists(c["visual_path"]) and is_valid_engagement_source(c.get("source")))
-
-        if final_success < len(chunks) * 0.5:
-            log_message(f"⚠️ Both generators failed ({final_success}/{len(chunks)}). Using whiteboard fallback.")
-            from whiteboard_gen import generate_whiteboard_visuals
-            chunks = generate_whiteboard_visuals(chunks, topic_context, is_longform=True)
-    else:
-        log_message(f"✅ Visuals: {gen_success}/{len(chunks)} generated successfully.")
+    # ── STEP 7: Visual Generation (16:9 — Hyperframes + Remotion ONLY) ───
+    log_message("STEP 7: Assigning native Hyperframes + Remotion 16:9 motion-graphic visuals...")
+    from shorts_video_composer import assign_hyperframes_remotion_visuals
+    chunks = assign_hyperframes_remotion_visuals(chunks, script_json=script_data)
+    log_message(f"✅ Assigned Hyperframes + Remotion 16:9 motion visuals for {len(chunks)} chunks.")
 
     # ── STEP 8: Color Theme ──────────────────────────────────────────────
     title = script_data.get("title", "")
