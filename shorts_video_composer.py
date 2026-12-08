@@ -378,10 +378,10 @@ def _resolve_avatar_config(
         return {"absPath": None, "startSec": 2.2, "durationSec": SHORTS_AVATAR_VISIBLE_SEC}
 
     layout_type = layout.get("layout_type", "asymmetric")
-    # Strictly circular PiP positioned at right-hand side vertical center (1080x1920 Shorts)
+    # Strictly circular PiP positioned at right-bottom safe zone (1080x1920 Shorts)
     w, h = 250, 250
-    x = 1080 - w - 36   # 794 (right side with safe margin)
-    y = (1920 - h) // 2  # 835 (vertical center)
+    x = 1080 - w - 36    # 794 (right side with safe margin)
+    y = 1920 - h - 380   # 1290 (right-bottom above Shorts description/nav overlay)
     circular = True
 
     return {
@@ -599,14 +599,14 @@ def build_shorts_job_payload(
 
     avatar_cfg = _resolve_avatar_config(script_json, layout)
     if is_longform and avatar_cfg.get("absPath"):
-        # Strictly circular PiP at right-hand side vertical center (1920x1080 Longform)
+        # Strictly circular PiP at right-bottom corner (1920x1080 Longform)
         lf_size = 260
         avatar_cfg.update(
             {
                 "startSec": 0.0,
                 "durationSec": round(audio_duration, 3),
                 "x": 1920 - lf_size - 48,   # 1612 (right side)
-                "y": (1080 - lf_size) // 2,  # 410 (vertical center)
+                "y": 1080 - lf_size - 56,   # 764 (bottom-right above laser progress bar)
                 "width": lf_size,
                 "height": lf_size,
                 "circular": True,

@@ -151,7 +151,8 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
-                  objectPosition: "center 15%",
+                  objectPosition: "50% 0%",
+                  transformOrigin: "center top",
                 }}
               />
             </Loop>
@@ -162,7 +163,8 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "center 15%",
+                objectPosition: "50% 0%",
+                transformOrigin: "center top",
               }}
             />
           )}
