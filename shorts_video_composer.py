@@ -488,10 +488,10 @@ def assign_hyperframes_remotion_visuals(
     is_longform: bool = False,
 ) -> List[Dict[str, Any]]:
     """
-    Assign a 60/40 visual mix across Shorts and Longform chunks:
-      - ~60% procedural Hyperframes + Remotion motion-graphic scenes
+    Assign a 40/60 visual mix across Shorts and Longform chunks:
+      - ~40% procedural Hyperframes + Remotion motion-graphic scenes
         (terminal_code, metric_pulse, network_nodes, kinetic_spotlight, chart_trend, before_after)
-      - ~40% Pollinations AI images or Pexels/Pixabay stock photos (rendered in Remotion with Ken Burns)
+      - ~60% Pollinations AI images or Pexels/Pixabay stock photos (rendered in Remotion with Ken Burns)
     Falls back gracefully to the motion-graphic scene if an image fetch fails.
     """
     script_json = script_json or {}
@@ -499,10 +499,10 @@ def assign_hyperframes_remotion_visuals(
     topic_context = str(script_json.get("original_news_headline") or script_json.get("title") or sub_cat)
     if image_ratio is None:
         try:
-            image_ratio = float(os.environ.get("VISUAL_IMAGE_RATIO", "0.40"))
+            image_ratio = float(os.environ.get("VISUAL_IMAGE_RATIO", "0.60"))
         except Exception:
-            image_ratio = 0.40
-    image_ratio = max(0.0, min(0.8, float(image_ratio)))
+            image_ratio = 0.60
+    image_ratio = max(0.0, min(0.9, float(image_ratio)))
 
     rotation = [
         "kinetic_spotlight",
@@ -557,7 +557,7 @@ def assign_hyperframes_remotion_visuals(
         if not ch.get("visual_path"):
             ch["visual_path"] = None
 
-    # 2. Replace ~40% of evenly spaced chunks (skipping hook chunk 0) with Pollinations or stock images
+    # 2. Replace ~60% of evenly spaced chunks (skipping hook chunk 0) with Pollinations or stock images
     if image_ratio > 0 and len(chunks) >= 2:
         target_img_count = max(1, round(len(chunks) * image_ratio))
         candidate_indices = [i for i in range(1, len(chunks))]

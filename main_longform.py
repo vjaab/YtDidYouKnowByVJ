@@ -640,8 +640,8 @@ def run_longform_pipeline(dry_run=False):
     retention_config = get_retention_layers_config()
     script_data["retention_config"] = retention_config
 
-    # ── STEP 7: Visual Generation (16:9 — 60% Hyperframes+Remotion + 40% Pollinations/Stock) ─
-    log_message("STEP 7: Assigning 60% Hyperframes+Remotion + 40% Pollinations/Stock 16:9 visuals...")
+    # ── STEP 7: Visual Generation (16:9 — 40% Hyperframes+Remotion + 60% Pollinations/Stock) ─
+    log_message("STEP 7: Assigning 40% Hyperframes+Remotion + 60% Pollinations/Stock 16:9 visuals...")
     from shorts_video_composer import assign_hyperframes_remotion_visuals
     chunks = assign_hyperframes_remotion_visuals(chunks, script_json=script_data, is_longform=True)
     log_message(f"✅ Assigned hybrid 16:9 visuals for {len(chunks)} chunks.")

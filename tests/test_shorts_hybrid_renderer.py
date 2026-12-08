@@ -307,7 +307,7 @@ def test_ai_shorts_topic_selector_skill_and_pillar_rotation():
     assert "Agent Harnesses & Infra" in skill_text
 
 
-def test_assign_visuals_60_40_hyperframes_and_pollinations_stock(tmp_path):
+def test_assign_visuals_40_60_hyperframes_and_pollinations_stock(tmp_path):
     img_poll = tmp_path / "poll.jpg"
     img_stock = tmp_path / "stock.jpg"
     img_poll.write_bytes(b"J" * 4096)
@@ -324,12 +324,12 @@ def test_assign_visuals_60_40_hyperframes_and_pollinations_stock(tmp_path):
         return str(img_stock), "Pexels Stock (tech)"
 
     with patch.object(svc, "_fetch_hybrid_image_for_chunk", side_effect=fake_fetch):
-        mixed = svc.assign_hyperframes_remotion_visuals(chunks, {"title": "AI Update"}, image_ratio=0.40)
+        mixed = svc.assign_hyperframes_remotion_visuals(chunks, {"title": "AI Update"})
 
     motion_count = sum(1 for c in mixed if c["visual_type"] == "motion")
     photo_count = sum(1 for c in mixed if c["visual_type"] == "photo")
-    assert motion_count == 6
-    assert photo_count == 4
+    assert motion_count == 4
+    assert photo_count == 6
     assert mixed[0]["visual_type"] == "motion"  # Hook scene stays motion-graphic
     sources = [c["source"] for c in mixed if c["visual_type"] == "photo"]
     assert "Pollinations" in sources
