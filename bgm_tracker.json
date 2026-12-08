@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Electronica.mp3",
+      "headline": "Google's new Nano Banana 3 could be a Photoshop killer",
+      "topic_type": "auto",
+      "timestamp": "48150869566"
+    },
+    {
       "track": "jam_Groovy_SIX.mp3",
       "headline": "Apple Watch Series 12 is back on sale at its record-low Black Friday price of $2",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "jub0t/Concat GitHub Trending Repository",
       "topic_type": "auto",
       "timestamp": "40392149643"
-    },
-    {
-      "track": "jam_Action_Inspiration_Trailer.mp3",
-      "headline": "Trending Open-Weight Model flux-3-image-klein-comfy on Hugging Face Hub",
-      "topic_type": "auto",
-      "timestamp": "40217949193"
     }
   ],
   "usage_counts": {
@@ -195,6 +195,7 @@
     "jam_Elite.mp3": 6,
     "jam_Energetic_Pop.mp3": 6,
     "jam_Groovy_SIX.mp3": 5,
-    "jam_Energetic_Rock.mp3": 1
+    "jam_Energetic_Rock.mp3": 1,
+    "jam_Electronica.mp3": 1
   }
 }
