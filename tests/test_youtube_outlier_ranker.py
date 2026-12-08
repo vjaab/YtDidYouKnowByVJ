@@ -68,3 +68,54 @@ def test_boost_articles_with_youtube_outliers_promotes_matching_story():
     hint = yor.build_outlier_prompt_hint(used)
     assert "LIVE YOUTUBE SHORTS OUTLIER MOMENTUM" in hint
     assert "Nvidia Blackwell Ultra" in hint
+
+    lf_hint = yor.build_outlier_prompt_hint(used, format_label="LONGFORM")
+    assert "LIVE YOUTUBE LONGFORM OUTLIER MOMENTUM" in lf_hint
+
+
+def test_longform_storytelling_flow_and_landscape_qa_gate(tmp_path):
+    import json as _json
+    from PIL import Image, ImageDraw
+    import gemini_script_longform as gsl
+    import shorts_video_composer as svc
+
+    flows = [
+        gsl.select_longform_storytelling_flow(day_offset=i)["id"]
+        for i in range(len(gsl.LONGFORM_STORYTELLING_FLOWS))
+    ]
+    assert len(set(flows)) == len(gsl.LONGFORM_STORYTELLING_FLOWS)
+
+    fake_mp4 = tmp_path / "longform.mp4"
+    fake_mp4.write_bytes(b"L" * 80_000)
+
+    probe_16x9 = MagicMock(
+        returncode=0,
+        stdout=_json.dumps({
+            "streams": [
+                {"codec_type": "video", "width": 1920, "height": 1080},
+                {"codec_type": "audio"},
+            ],
+            "format": {"duration": "420.0"},
+        }),
+    )
+    idx = {"n": 0}
+
+    def fake_run(cmd, **kwargs):
+        if "ffprobe" in cmd[0]:
+            return probe_16x9
+        out_png = cmd[-1]
+        img = Image.new("RGB", (320, 180), (12, 16, 30))
+        d = ImageDraw.Draw(img)
+        n = idx["n"]
+        idx["n"] += 1
+        d.rectangle([20 + n * 25, 30, 180 + n * 25, 140], fill=(0, 229, 255))
+        img.save(out_png)
+        return MagicMock(returncode=0)
+
+    with patch.object(svc.shutil, "which", side_effect=lambda b: f"/usr/bin/{b}"), \
+         patch.object(svc.subprocess, "run", side_effect=fake_run):
+        ok, issues = svc.verify_rendered_short_visual_qa(
+            str(fake_mp4), expected_duration=420.0, orientation="landscape"
+        )
+    assert ok is True
+    assert issues == []

@@ -629,11 +629,13 @@ def _apply_faststart_remux(mp4_path: str) -> bool:
 def verify_rendered_short_visual_qa(
     mp4_path: str,
     expected_duration: float = 0.0,
+    orientation: str = "vertical",
 ) -> Tuple[bool, List[str]]:
     """
-    Post-Render Visual QA Gate:
+    Post-Render Visual QA Gate (works for both 9:16 Shorts and 16:9 Longform):
     Extracts 4 keyframes (10%, 35%, 65%, 88%) via FFmpeg and checks for:
       - Missing/corrupt file or missing audio/video stream
+      - Orientation mismatch (vertical 9:16 vs landscape 16:9)
       - Blank / solid-black / solid-color frames (low RGB std-dev)
       - Frozen video (all sampled keyframes identical)
     Returns (passed, issues).
@@ -673,9 +675,13 @@ def verify_rendered_short_visual_qa(
                 a_streams = [s for s in streams if s.get("codec_type") == "audio"]
                 if not v_streams:
                     issues.append("No video stream found")
-                elif v_streams[0].get("height", 0) <= v_streams[0].get("width", 0):
+                elif orientation == "vertical" and v_streams[0].get("height", 0) <= v_streams[0].get("width", 0):
                     issues.append(
                         f"Expected vertical 9:16 video, got {v_streams[0].get('width')}x{v_streams[0].get('height')}"
+                    )
+                elif orientation == "landscape" and v_streams[0].get("width", 0) <= v_streams[0].get("height", 0):
+                    issues.append(
+                        f"Expected landscape 16:9 video, got {v_streams[0].get('width')}x{v_streams[0].get('height')}"
                     )
                 if not a_streams:
                     issues.append("No audio stream found")

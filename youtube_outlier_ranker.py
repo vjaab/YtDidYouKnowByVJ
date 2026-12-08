@@ -34,11 +34,19 @@ def _extract_keywords(text: str) -> List[str]:
     return [t for t in tokens if len(t) >= 3 and t not in _STOPWORDS]
 
 
-def _load_cache() -> Optional[List[Dict[str, Any]]]:
+def _cache_path_for(video_duration: str = "short") -> str:
+    safe = re.sub(r"[^a-z0-9_]+", "", (video_duration or "short").lower()) or "short"
+    if safe == "short":
+        return CACHE_PATH
+    return os.path.join(os.path.dirname(CACHE_PATH), f"yt_outlier_cache_{safe}.json")
+
+
+def _load_cache(video_duration: str = "short") -> Optional[List[Dict[str, Any]]]:
     try:
-        if not os.path.exists(CACHE_PATH):
+        path = _cache_path_for(video_duration)
+        if not os.path.exists(path):
             return None
-        with open(CACHE_PATH, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
         if time.time() - float(data.get("ts", 0)) <= CACHE_TTL_SEC:
             return data.get("outliers") or []
@@ -47,10 +55,11 @@ def _load_cache() -> Optional[List[Dict[str, Any]]]:
     return None
 
 
-def _save_cache(outliers: List[Dict[str, Any]]) -> None:
+def _save_cache(outliers: List[Dict[str, Any]], video_duration: str = "short") -> None:
     try:
-        os.makedirs(os.path.dirname(CACHE_PATH), exist_ok=True)
-        with open(CACHE_PATH, "w", encoding="utf-8") as f:
+        path = _cache_path_for(video_duration)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
             json.dump({"ts": time.time(), "outliers": outliers}, f, indent=2)
     except Exception:
         pass
@@ -61,13 +70,14 @@ def fetch_youtube_tech_outliers(
     lookback_hours: int = 72,
     max_results: int = 15,
     use_cache: bool = True,
+    video_duration: str = "short",
 ) -> List[Dict[str, Any]]:
     """
-    Fetch recent high-velocity tech/AI YouTube Shorts and compute outlier ratios
-    (velocity = views / age_hours, outlier_ratio = velocity / median_velocity).
+    Fetch recent high-velocity tech/AI YouTube videos ('short' for Shorts, 'medium'
+    for 4-20m longform) and compute outlier ratios (velocity = views / age_hours).
     """
     if use_cache:
-        cached = _load_cache()
+        cached = _load_cache(video_duration=video_duration)
         if cached is not None:
             return cached
 
@@ -86,7 +96,7 @@ def fetch_youtube_tech_outliers(
                 "part": "id",
                 "q": "AI news OR tech update OR OpenAI OR Apple OR Nvidia OR cybersecurity",
                 "type": "video",
-                "videoDuration": "short",
+                "videoDuration": video_duration,
                 "order": "viewCount",
                 "publishedAfter": published_after,
                 "relevanceLanguage": "en",
@@ -155,7 +165,7 @@ def fetch_youtube_tech_outliers(
         rows.sort(key=lambda r: r["velocity"], reverse=True)
         top_outliers = rows[:10]
         if use_cache:
-            _save_cache(top_outliers)
+            _save_cache(top_outliers, video_duration=video_duration)
         return top_outliers
     except Exception as exc:
         print(f"⚠️ [YouTube Outliers] Fetch failed (non-fatal): {exc}")
@@ -165,15 +175,20 @@ def fetch_youtube_tech_outliers(
 def boost_articles_with_youtube_outliers(
     articles: List[Dict[str, Any]],
     outliers: Optional[List[Dict[str, Any]]] = None,
+    video_duration: str = "short",
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """
-    Boost candidate articles that match surging YouTube Tech Shorts outliers.
+    Boost candidate articles that match surging YouTube Tech outliers.
     Returns (re-ranked articles, outliers used).
     """
     if not articles:
         return articles, []
 
-    active_outliers = outliers if outliers is not None else fetch_youtube_tech_outliers()
+    active_outliers = (
+        outliers
+        if outliers is not None
+        else fetch_youtube_tech_outliers(video_duration=video_duration)
+    )
     if not active_outliers:
         return articles, []
 
@@ -208,8 +223,12 @@ def boost_articles_with_youtube_outliers(
     return articles, active_outliers
 
 
-def build_outlier_prompt_hint(outliers: List[Dict[str, Any]], limit: int = 3) -> str:
-    """Build a concise prompt hint listing the top surging YouTube Tech Shorts topics."""
+def build_outlier_prompt_hint(
+    outliers: List[Dict[str, Any]],
+    limit: int = 3,
+    format_label: str = "SHORTS",
+) -> str:
+    """Build a concise prompt hint listing the top surging YouTube Tech topics."""
     if not outliers:
         return ""
     lines = []
@@ -222,7 +241,7 @@ def build_outlier_prompt_hint(outliers: List[Dict[str, Any]], limit: int = 3) ->
     if not lines:
         return ""
     return (
-        "\n\nLIVE YOUTUBE SHORTS OUTLIER MOMENTUM (prefer candidate articles aligned with these surging viewer interests):\n"
+        f"\n\nLIVE YOUTUBE {format_label.upper()} OUTLIER MOMENTUM (prefer candidate articles aligned with these surging viewer interests):\n"
         + "\n".join(lines)
         + "\n"
     )

@@ -6501,10 +6501,10 @@ def _evidence_screenshot_clip(evidence_path, duration, is_github_readme=False, i
             return [clip]
             
         else:
-            # Longform: original behavior - starts at 28s
-            start = 28.0 
-            # Extend duration for GitHub README (12s max) vs regular evidence (6s max)
-            max_dur = 12.0 if is_github_readme else 6.0
+            # Longform: brief proof window starting at 28s (capped so dynamic visuals dominate)
+            start = 28.0
+            default_max = 8.0 if is_github_readme else 5.0
+            max_dur = float(os.environ.get("LONGFORM_EVIDENCE_MAX_SEC", str(default_max)))
             dur = min(max_dur, duration - start - 5.0)
             
             if dur > 1.0:

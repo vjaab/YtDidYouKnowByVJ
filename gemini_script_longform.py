@@ -803,6 +803,17 @@ Write the deepest possible analysis of this one story across 2-3 chapters.
         min_min = min_words // 140  # minutes at 140 WPM
         max_min = max_words // 140
 
+        flow = select_longform_storytelling_flow()
+        flow_block = (
+            f"\n\n─── LONGFORM STORYTELLING FLOW: {flow['name'].upper()} ───\n"
+            f"Follow this narrative arc across the chapters: {flow['beats']}\n"
+            "RETENTION LOCK (ONE PROMISE + CHAPTER OPEN LOOPS + SEAMLESS END-SCREEN BRIDGE):\n"
+            "- State ONE clear, concrete promise in the first 15 seconds (what viewers will master by the end).\n"
+            "- At the end of each chapter, plant a concise curiosity open loop pulling viewers into the next chapter.\n"
+            "- SEAMLESS END-SCREEN BRIDGE: Never use slow goodbye clichés ('thanks for watching', 'see you in the next video')—end with a sharp payoff that bridges straight into the viewer's next action/topic.\n"
+            "- PURE SPOKEN TTS PROSE: Never put bracketed stage directions ([B-ROLL], [PAUSE], [CUT]) or timestamps (0:00) inside the spoken 'script' field.\n"
+        )
+
         prompt = CHAPTERED_SCRIPT_TEMPLATE.format(
             persona=self.persona,
             story_context=story_context,
@@ -811,7 +822,7 @@ Write the deepest possible analysis of this one story across 2-3 chapters.
             min_min=min_min,
             max_min=max_min,
             max_beats=LONGFORM_VISUAL_BEATS_PER_CHAPTER
-        )
+        ) + flow_block
         return self._call_gemini(prompt, model=GEMINI_PRO_MODEL)
 
     # ── AGENT 3: Retention + Humanizer ───────────────────────────────────────
@@ -1039,7 +1050,47 @@ Write the deepest possible analysis of this one story across 2-3 chapters.
 # PUBLIC ENTRY POINT
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def generate_longform_script(articles=None, failed_topics=None, creator_archetype=None):
+LONGFORM_STORYTELLING_FLOWS = [
+    {
+        "id": "three_reasons_deep_dive",
+        "name": "Three Reasons Deep Dive",
+        "beats": "0-15s bold thesis -> Chapter 1: First breakthrough (fastest real-world win) -> Chapter 2: Second hidden technical edge -> Chapter 3: Third industry-wide consequence -> Sharp closing takeaway.",
+    },
+    {
+        "id": "before_vs_after_shift",
+        "name": "Before vs. After Paradigm Shift",
+        "beats": "0-15s expose the broken legacy workflow -> Chapter 1: Why the old approach hit a wall -> Chapter 2: How the new architecture/tool works under the hood -> Chapter 3: Concrete speed/cost shift + who wins/loses.",
+    },
+    {
+        "id": "reading_the_data",
+        "name": "Reading the Data & Benchmarks",
+        "beats": "0-15s shocking verified metric -> Chapter 1: Put the numbers in plain-English context -> Chapter 2: Break down the engineering mechanism driving the curve -> Chapter 3: What changes next for developers & users.",
+    },
+    {
+        "id": "trace_back_origin",
+        "name": "Trace Back (Headline to Root Cause)",
+        "beats": "0-15s start at today's headline impact -> Chapter 1: Rewind to the hidden trigger or bottleneck -> Chapter 2: Connect the technical chain of events -> Chapter 3: Long-term impact on everyday tech.",
+    },
+    {
+        "id": "myth_vs_reality_deep_dive",
+        "name": "Myth vs. Reality Deep Dive",
+        "beats": "0-15s call out the biggest misconception -> Chapter 1: Why everyone believes the myth -> Chapter 2: Verified evidence & technical reality -> Chapter 3: Practical playbook viewers can apply today.",
+    },
+    {
+        "id": "whats_the_difference_head_to_head",
+        "name": "What's the Difference (X vs. Y Head-to-Head)",
+        "beats": "0-15s frame the X vs. Y dilemma -> Chapter 1: Deep look at X with concrete example -> Chapter 2: Deep look at Y with concrete example -> Chapter 3: Clear decision framework on when to choose X vs. Y.",
+    },
+]
+
+
+def select_longform_storytelling_flow(day_offset: int = 0) -> dict:
+    """Deterministically rotate longform storytelling flows across days."""
+    idx = (datetime.now().timetuple().tm_yday + int(day_offset or 0)) % len(LONGFORM_STORYTELLING_FLOWS)
+    return LONGFORM_STORYTELLING_FLOWS[idx]
+
+
+def generate_longform_script(articles=None, failed_topics=None, creator_archetype=None, outlier_hint: str = ""):
     """Main entry point for longform chaptered deep-dive script generation."""
     from gemini_script import _get_active_gemini_key
     active_key = _get_active_gemini_key()
@@ -1077,6 +1128,9 @@ def generate_longform_script(articles=None, failed_topics=None, creator_archetyp
     combined_avoid = list(set([a for a in avoid_items if a]))
     avoid_list_str = "\n".join([f"- {t}" for t in combined_avoid]) if combined_avoid else "None"
 
+    if outlier_hint:
+        news_context = outlier_hint.strip() + "\n\n" + news_context
+
     if combined_avoid:
         news_context = (
             f"CRITICAL: RECENTLY COVERED STORIES (DO NOT REPEAT):\n{avoid_list_str}\n\n"
@@ -1088,6 +1142,12 @@ def generate_longform_script(articles=None, failed_topics=None, creator_archetyp
     script_data = engine.execute()
 
     if script_data:
+        try:
+            from audio_gen import sanitize_script_for_tts
+            if script_data.get("script"):
+                script_data["script"] = sanitize_script_for_tts(script_data["script"])
+        except Exception:
+            pass
         headline = script_data.get("original_news_headline", "")
         news_url = script_data.get("original_news_url", "")
         is_unique, msg = check_story_uniqueness(headline, new_url=news_url, tracker_file=LONGFORM_TRACKER_FILE)

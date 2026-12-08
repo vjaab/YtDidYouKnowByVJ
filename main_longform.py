@@ -335,11 +335,32 @@ def run_longform_pipeline(dry_run=False):
 
         rss_articles = github_news + vidiq_news + research_news + ai_tool_news + trending_news + x_news + reddit_news
 
+        outlier_prompt_hint = ""
         if not rss_articles:
             log_message("⚠️ All sources returned 0 articles. Pipeline will rely on Gemini Search.")
         else:
             log_message(f"✅ Fetched {len(rss_articles)} total articles.")
+            try:
+                from youtube_outlier_ranker import (
+                    boost_articles_with_youtube_outliers,
+                    build_outlier_prompt_hint,
+                )
+                rss_articles, yt_outliers = boost_articles_with_youtube_outliers(
+                    rss_articles, video_duration="medium"
+                )
+                if yt_outliers:
+                    boosted_n = sum(1 for a in rss_articles if a.get("_outlier_boost", 0) > 0)
+                    log_message(
+                        f"📈 YouTube Longform Outlier Ranker: loaded {len(yt_outliers)} surging videos, "
+                        f"boosted {boosted_n}/{len(rss_articles)} candidates"
+                    )
+                    outlier_prompt_hint = build_outlier_prompt_hint(
+                        yt_outliers, format_label="LONGFORM"
+                    )
+            except Exception as oe:
+                log_message(f"⚠️ YouTube longform outlier ranker skipped (non-fatal): {oe}")
     except Exception as e:
+        outlier_prompt_hint = ""
         log_message(f"⚠️ RSS Fetch failed: {e}")
 
     # ── STEP 2: Generate Chaptered Script ────────────────────────────────
@@ -359,7 +380,8 @@ def run_longform_pipeline(dry_run=False):
 
         script_data = generate_longform_script(
             articles=rss_articles,
-            failed_topics=failed_topics
+            failed_topics=failed_topics,
+            outlier_hint=outlier_prompt_hint,
         )
 
         if not script_data:
@@ -682,12 +704,20 @@ def run_longform_pipeline(dry_run=False):
     chosen_style = get_color_theme_for_topic(subcat, title, keywords)
     script_data["color_theme"] = chosen_style
 
-    # ── STEP 9: Render Video (16:9) ──────────────────────────────────────
+    # ── STEP 9: Render Video (16:9) + Visual QA Gate ─────────────────────
     log_message("STEP 9: Rendering final 16:9 video...")
     try:
         video_path = create_video(audio_path, script_data, chunks)
         if not video_path or not os.path.exists(video_path):
             raise Exception("Video file not created.")
+        if os.environ.get("ENABLE_LONGFORM_VISUAL_QA", "1").strip().lower() in ("1", "true", "yes"):
+            from shorts_video_composer import verify_rendered_short_visual_qa
+            qa_ok, qa_issues = verify_rendered_short_visual_qa(
+                video_path, expected_duration=duration, orientation="landscape"
+            )
+            if not qa_ok:
+                raise Exception(f"Visual QA Gate failed: {'; '.join(qa_issues)}")
+            log_message("✅ [Visual QA] Longform 16:9 passed (4 keyframes verified)")
     except Exception as e:
         traceback.print_exc()
         log_message(f"ERROR: Video render failed: {e}")
