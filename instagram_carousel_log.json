@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Watermarks Claude Outputs: What Devs Must Know",
     "7 New Claude Features for Dev Workflows",
     "Mastering Claude Code Workflows",
     "Frontier AI Takes Korea's Toughest Exam",
@@ -99,10 +98,10 @@
     "How Automatic Soap Dispensers See You",
     "DoorDash Breach Exposes 274 Million Accounts",
     "When Tesla and SpaceX Almost Merged",
-    "How Cameras Focus Like Human Eyes"
+    "How Cameras Focus Like Human Eyes",
+    "Linux Kernel: Unprivileged Port Hijacking"
   ],
   "used_keywords": [
-    "did you know",
     "Wi-Fi",
     "radio waves",
     "invisible tech",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Watermarks Claude Outputs: What Devs Must Know",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-19T09:37:13.175103+00:00"
-    },
     {
       "title": "7 New Claude Features for Dev Workflows",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-08T03:25:57.345088+00:00"
+    },
+    {
+      "title": "Linux Kernel: Unprivileged Port Hijacking",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-08T03:33:05.098830+00:00"
     }
   ]
 }

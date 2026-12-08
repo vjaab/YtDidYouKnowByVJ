@@ -1,0 +1,151 @@
+{
+  "headline": "Linux Kernel: Unprivileged Port Hijacking",
+  "summary": "A Linux kernel flaw lets unprivileged users steal network ports from privileged services. This breaks the fundamental isolation between user processes and threatens any service listening on the network.",
+  "source": "Hacker News",
+  "source_url": "",
+  "date": "08 Dec 2026",
+  "category": "SECURITY",
+  "topic_type": "security_incident",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 8,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "threat_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "SECURITY ALERT",
+      "title": "Can a Regular User Steal Your Server's Port?",
+      "subtitle": "Linux kernel flaw breaks port ownership rules",
+      "body": "Imagine a guest grabbing the keys to your front door. That's what this vulnerability lets unprivileged users do with network ports.",
+      "deep_dive": "Port binding normally requires root privileges for ports below 1024.",
+      "key_fact": "Unprivileged users can hijack listening ports",
+      "why_it_matters": "Breaks isolation between user processes and system services"
+    },
+    {
+      "slide_number": 2,
+      "role": "what_happened",
+      "layout_type": "what_happened",
+      "eyebrow": "THE INCIDENT",
+      "title": "How Port Hijacking Works",
+      "subtitle": "Kernel fails to validate port ownership properly",
+      "body": "The kernel's port allocation logic has a gap. It doesn't properly check if a process already owns a port before letting another process claim it.",
+      "deep_dive": "Affects TCP and UDP port binding across all architectures.",
+      "key_fact": "No CVE number or affected versions disclosed yet",
+      "why_it_matters": "Any network service can be impersonated or disrupted"
+    },
+    {
+      "slide_number": 3,
+      "role": "attack_chain",
+      "layout_type": "process_flow",
+      "eyebrow": "ATTACK CHAIN",
+      "title": "Three Steps to Port Theft",
+      "subtitle": "From unprivileged shell to service impersonation",
+      "body": "Attacker binds to target port, kernel allows duplicate bind, legitimate service gets displaced or intercepted.",
+      "deep_dive": "Race condition in socket allocation enables the takeover.",
+      "key_fact": "No authentication or privilege escalation needed",
+      "why_it_matters": "Trivial to exploit, devastating for service integrity",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Find Target Port",
+          "desc": "Identify a listening service port (e.g., database, API, SSH)"
+        },
+        {
+          "step": "2",
+          "title": "Bind Duplicate Socket",
+          "desc": "Open a socket on the same port\u2014kernel incorrectly permits it"
+        },
+        {
+          "step": "3",
+          "title": "Intercept Traffic",
+          "desc": "Capture or redirect connections meant for the legitimate service"
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "vulnerable_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "VULNERABLE TOPOLOGY",
+      "title": "Where the Boundary Breaks",
+      "subtitle": "Kernel socket layer fails to enforce ownership",
+      "body": "The socket allocation layer sits between user processes and network stack. Its validation gap lets any process claim any port.",
+      "deep_dive": "Fix requires stricter ownership checks in the socket subsystem.",
+      "key_fact": "Patch expected in upcoming kernel releases",
+      "why_it_matters": "Defense-in-depth: monitor for unexpected port bindings",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "User Process A\n(Legitimate Service)",
+            "sub": "Binds port 5432"
+          },
+          {
+            "name": "Kernel Socket Layer",
+            "sub": "Port allocation logic"
+          },
+          {
+            "name": "User Process B\n(Attacker)",
+            "sub": "Also binds port 5432"
+          },
+          {
+            "name": "Network Stack",
+            "sub": "Delivers packets to wrong process"
+          }
+        ],
+        "connections": [
+          {
+            "label": "bind() request"
+          },
+          {
+            "label": "incorrectly allows"
+          },
+          {
+            "label": "bind() request"
+          },
+          {
+            "label": "routes to attacker"
+          }
+        ]
+      }
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "security_incident",
+    "domain": "security",
+    "primary_entity": "Linux Kernel",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "security_engineers",
+      "devops_engineers"
+    ],
+    "key_questions": [
+      "What is the vulnerability and how does it allow port hijacking?",
+      "Which Linux kernel versions are affected?",
+      "What is the CVSS score and real-world impact?",
+      "What mitigations or patches are available?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Security Vulnerability & Threat Analysis",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Unprivileged Users Can Hijack Linux Ports",
+    "hook": "Did You Know regular users can hijack TCP ports on Linux kernels \ud83e\udd2f",
+    "headline": "Kernel Vulnerability Exposes TCP Ports Since Version 4.11",
+    "fact_summary": "A critical networking flaw in Linux kernels 4.11 and newer allows unprivileged local users to intercept and hijack active TCP ports. This hidden security gap bypasses standard permission checks, exposing millions of systems to unauthorized traffic manipulation.",
+    "source": "Hacker News",
+    "news_source_url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+    "keywords": [
+      "linux kernel",
+      "tcp hijack",
+      "cybersecurity",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
