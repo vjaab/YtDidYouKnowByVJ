@@ -1879,22 +1879,27 @@
             "engagement": 0.0,
             "swipe_away_rate": 0.0,
             "avg_view_percentage": 0.0,
-            "count": 1,
+            "count": 2,
             "hook_texts": [
               {
                 "text": "Your Chrome browser secretly became an AI agent",
                 "video_id": "-F8G6H4Pmms",
                 "recorded_at": "2026-12-07T21:08:10.203730"
+              },
+              {
+                "text": "Your Apple Watch is lying.",
+                "video_id": "t7hfyGca8NA",
+                "recorded_at": "2026-12-08T16:26:54.369472"
               }
             ]
           }
         },
         "total_views": 120,
-        "total_videos": 7,
-        "avg_retention": 0.15578231292517006,
-        "avg_engagement": 0.005952380952380952,
-        "avg_swipe_away": 0.26807142857142857,
-        "avg_view_percentage": 16.05
+        "total_videos": 8,
+        "avg_retention": 0.1363095238095238,
+        "avg_engagement": 0.005208333333333333,
+        "avg_swipe_away": 0.2345625,
+        "avg_view_percentage": 14.04375
       },
       "result_first": {
         "variants": {
@@ -2047,11 +2052,11 @@
     },
     "curiosity_gap": {
       "views": 1149,
-      "retention": 0.1852614369256053,
-      "engagement": 0.03582816163109466,
-      "count": 46,
-      "swipe_away_rate": 0.2661478260869565,
-      "avg_view_percentage": 19.037391304347835
+      "retention": 0.1813197042250605,
+      "engagement": 0.03506586031979477,
+      "count": 47,
+      "swipe_away_rate": 0.26048510638297867,
+      "avg_view_percentage": 18.632340425531925
     },
     "personal_stake": {
       "views": 1294,
@@ -2062,5 +2067,5 @@
       "avg_view_percentage": 38.761363636363626
     }
   },
-  "last_updated": "2026-12-08T04:24:06.235922"
+  "last_updated": "2026-12-08T16:26:54.369511"
 }

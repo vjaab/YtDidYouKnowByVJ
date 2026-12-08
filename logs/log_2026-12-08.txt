@@ -89,3 +89,101 @@
 [04:27:03] STEP 12: Cleaning up output folder...
 [04:27:03] === PIPELINE COMPLETED SUCCESSFULLY ===
 [04:27:03] STEP 13: Terminating leftover ffmpeg processes to prevent pipeline hang...
+[15:57:57] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[15:57:57] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[15:57:57] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[15:57:57] STEP 1: Content Ecosystem Check -> Day: Tue, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: SPEEDRUN (Run 1/3)
+[15:57:57] STEP 2: Fetching articles (RSS + Trending Engine)...
+[16:00:05] 🔥 Trending Engine injected 642 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[16:00:06] 📈 vidIQ: Injected 8 high-signal topics.
+[16:01:28] ✅ Fetched 1016 total articles (642 trending engine [all], 8 vidIQ, 265 research, 95 tools, 6 X.com).
+[16:01:28] 📚 Loaded 30 recent topics for deduplication
+[16:05:41] 🔍 Deduplication & classification: 1016 → 20 candidates
+[16:05:41] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[16:05:41] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[16:06:38] Selected Headline: Your Android phone now plays more than 150 Nintendo Switch games natively... sorta
+[16:06:38] Selected URL: https://www.androidcentral.com/gaming/your-android-phone-now-plays-more-than-150-nintendo-switch-games-natively-sorta
+[16:06:38] Breaking Level: 9
+[16:06:38] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[16:06:55] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261208_160638.png
+[16:07:06] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261208_160655.png
+[16:07:06] STEP 4: Generating voiceover + word timestamps...
+[16:07:06] 🎭 Selected Sequential Avatar Video: assets/video/openai.mp4 (from 41 options)
+[16:07:06] ⚠️ Script too long (103 words > 84). Asking for a tighter rewrite (shorten retry 1/2) before GPU work.
+[16:07:06] STEP 3 (Attempt 2/10): Gemini Searching & Generating Script...
+[16:08:39] Selected Headline: Apple Watch Series 12 is back on sale at its record-low Black Friday price of $299 — save $100
+[16:08:39] Selected URL: https://mashable.com/tech/dec-7-apple-watch-series-12-deal
+[16:08:39] Breaking Level: 9
+[16:08:39] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[16:09:02] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261208_160839.png
+[16:09:19] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261208_160902.png
+[16:09:19] STEP 4: Generating voiceover + word timestamps...
+[16:09:19] 🎭 Selected Sequential Avatar Video: assets/video/openai.mp4 (from 41 options)
+[16:09:34] Audio OK: 28.2s | 81 word timestamps
+[16:09:34] STEP 4.5: Reserving topic in tracker to prevent reuse on failure...
+[16:09:34] STEP 5: Grouping words into visual chunks...
+[16:09:34] Built 14 visual chunks from 81 words.
+[16:09:34] Engagement Layers Active: ['kinetic_captions', 'audio_ducking', 'camera_cuts', 'pacing_mode']
+[16:09:34] STEP 7: Generating native Hyperframes + Remotion motion-graphic visuals for Shorts...
+[16:09:34] ✅ Primary visual generator successfully created 14/14 clips/images.
+[16:09:34] STEP 7.5: Validating visual assets exist on disk...
+[16:09:34] ⚠️ Chunk 1 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 1
+[16:09:34] ⚠️ Chunk 2 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 2
+[16:09:34] ⚠️ Chunk 3 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 3
+[16:09:34] ⚠️ Chunk 4 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 4
+[16:09:34] ⚠️ Chunk 5 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 5
+[16:09:34] ⚠️ Chunk 6 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 6
+[16:09:34] ⚠️ Chunk 7 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 7
+[16:09:34] ⚠️ Chunk 8 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 8
+[16:09:34] ⚠️ Chunk 9 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 9
+[16:09:34] ⚠️ Chunk 10 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 10
+[16:09:34] ⚠️ Chunk 11 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 11
+[16:09:34] ⚠️ Chunk 12 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 12
+[16:09:34] ⚠️ Chunk 13 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 13
+[16:09:34] ⚠️ Chunk 14 missing visual asset: None
+[16:09:34]    → Using main screenshot as fallback for chunk 14
+[16:09:34] ✅ Validated 14/14 chunks have visual assets.
+[16:09:34] STEP 8: Rendering final video with all engagement layers...
+[16:09:34] STEP 8: Calling video renderer...
+[16:26:36] ✅ Video rendered successfully: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/video_2026-12-08.mp4 (50.0 MB)
+[16:26:36] STEP 8: Generating thumbnail...
+[16:26:42] STEP 9: Telegram upload consent removed. Proceeding to upload...
+[16:26:42] STEP 10: Uploading to YouTube...
+[16:26:42] Optimized Tags: ['Did You Know', 'Smartwatch', 'Apple Watch', 'Tech Facts', 'Health Tech', 'Gadgets', 'Wearable Technology', 'Heart Rate', 'Arrhythmia Detection', 'Technology Secrets', 'Apple', 'technology', 'tech news', 'tech explained', 'best free AI tools']
+[16:26:42] Optimized Hashtags: ['#Apple', '#Smartwatch', '#AppleWatch', '#HealthTech', '#Gadgets', '#WearableTechnology', '#HeartRate', '#ArrhythmiaDetection', '#TechnologySecrets', '#WearableTech']
+[16:26:54] SUCCESS: https://youtu.be/t7hfyGca8NA
+[16:26:54] 📊 Hook analytics initialized: curiosity_gap/B
+[16:26:54] 📊 Hook-video mapping saved: t7hfyGca8NA -> curiosity_gap/B
+[16:26:54] STEP 10c: Auto-posting Short to X.com...
+[16:26:54] WARNING: X.com posting skipped/failed: APPEND chunk #0 failed: 
+[16:26:54] STEP 10d: Auto-posting Reel to Instagram...
+[16:27:49] SUCCESS: Posted Reel to Instagram! ID: 18067007318640288
+[16:27:49] STEP 10e: Auto-posting Reel to Facebook...
+[16:28:34] SUCCESS: Posted Reel to Facebook! ID: None
+[16:28:34] STEP 10f: Auto-posting video to Telegram...
+[16:28:34] WARNING: Telegram posting skipped/failed: Video too large (50.0MB) for Telegram Bot API (50MB limit)
+[16:28:34] STEP 10g: Auto-posting to Threads...
+[16:28:49] WARNING: Threads posting skipped/failed: Threads API error (HTTP 400): 
+[16:28:49] 📌 PINNED COMMENT TEMPLATE:
+
+🔔 Did you already know your smartwatch might be missing data, or did this blow your mind? Let me know below!
+
+👇 Follow for more tech secrets.
+
+[16:28:49] STEP 11: Updating YouTube URL in tracker...
+[16:28:49] STEP 12: Cleaning up output folder...
+[16:28:49] === PIPELINE COMPLETED SUCCESSFULLY ===
+[16:28:50] STEP 13: Terminating leftover ffmpeg processes to prevent pipeline hang...
