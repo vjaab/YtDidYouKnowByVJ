@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why the Average Lied to Your Data Pipelines",
     "Procedural Generation: From Static to Worlds",
     "Can a Trillion-Parameter Diffusion LLM Actually Work?",
     "Claude Code Skills for Trading Workflows",
@@ -99,10 +98,10 @@
     "GPS Relativity: Why Your Phone Needs Einstein",
     "How Touchscreens 'Teleport' Your Finger",
     "Donald Knuth Unveils Claude AI Secrets",
-    "Why QR Codes Never Lose Focus"
+    "Why QR Codes Never Lose Focus",
+    "Donald Knuth's Legendary Computer Science Masterpiece"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why the Average Lied to Your Data Pipelines",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-20T18:30:10.435397+00:00"
-    },
     {
       "title": "Procedural Generation: From Static to Worlds",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-08T21:52:59.645373+00:00"
+    },
+    {
+      "title": "Donald Knuth's Legendary Computer Science Masterpiece",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-08T21:58:50.651688+00:00"
     }
   ]
 }

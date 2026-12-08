@@ -1,0 +1,123 @@
+{
+  "headline": "Donald Knuth's Legendary Computer Science Masterpiece",
+  "summary": "Explore the foundational algorithms and computer science principles established in The Art of Computer Programming, and learn why this masterpiece remains vital for modern software engineering.",
+  "source": "Hacker News",
+  "source_url": "",
+  "date": "08 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Why write code without knowing how it scales?",
+      "subtitle": "Building systems without foundational theory leads to silent performance bottlenecks under load.",
+      "body": "Modern engineering often relies on high-level abstractions, leaving underlying performance mechanics entirely hidden.",
+      "deep_dive": "Understanding core algorithms separates average coders from elite system architects.",
+      "key_fact": "Timeless principles outlive every framework.",
+      "why_it_matters": "Prevents catastrophic production failures."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "Deconstructing systems into pure logic",
+      "subtitle": "How master engineers analyze complex computational workflows.",
+      "body": "Every complex program reduces to precise state transitions and data transformations.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Analyze Data",
+          "desc": "Identify shape and flow"
+        },
+        {
+          "step": "2",
+          "title": "Define State",
+          "desc": "Map memory transformations"
+        },
+        {
+          "step": "3",
+          "title": "Optimize Path",
+          "desc": "Minimize computational steps"
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "The algorithm execution pathway",
+      "subtitle": "From raw input to deterministic state output.",
+      "body": "Rigorous mathematical modeling ensures predictable behavior across all execution environments.",
+      "input": "Unstructured data & requirements",
+      "processing": "Deterministic algorithmic transformation",
+      "output": "Scalable, optimal system state"
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Naive code vs. foundational design",
+      "subtitle": "Balancing implementation speed with long-term system maintainability.",
+      "body": "Choosing deep architectural understanding over quick fixes prevents technical debt.",
+      "left_title": "Naive Coding",
+      "left_items": [
+        "Hidden latency spikes",
+        "Brittle scaling limits",
+        "High memory footprint"
+      ],
+      "right_title": "Foundational Design",
+      "right_items": [
+        "Predictable throughput",
+        "Graceful concurrency",
+        "Timeless reliability"
+      ]
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "Donald Knuth",
+    "content_depth": "deep",
+    "best_story_angle": "historical_and_practical_analysis",
+    "audience": [
+      "software_engineers",
+      "computer_scientists",
+      "students"
+    ],
+    "key_questions": [
+      "What core computer science principles are established in The Art of Computer Programming?",
+      "How do Knuth's algorithms and data structures apply to modern software engineering?",
+      "Why does this masterpiece remain foundational despite decades of technological change?",
+      "How can developers incorporate these timeless paradigms into their daily coding practices?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Donald Knuth's Legendary Computer Science Masterpiece",
+    "hook": "Did You Know Donald Knuth wrote the ultimate algorithm bible \ud83d\udcda?",
+    "headline": "Claude and The Art of Computer Programming",
+    "fact_summary": "Donald Knuth's monumental work on computer programming remains the definitive foundation of modern software engineering. His deep dives into algorithmic complexity continue to shape how we build cutting-edge systems today.",
+    "source": "Hacker News",
+    "news_source_url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+    "keywords": [
+      "Donald Knuth",
+      "algorithms",
+      "computer programming",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
