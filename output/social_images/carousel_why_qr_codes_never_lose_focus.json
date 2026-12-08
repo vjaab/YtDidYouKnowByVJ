@@ -1,0 +1,149 @@
+{
+  "headline": "Why QR Codes Never Lose Focus",
+  "summary": "Discover the ingenious spatial geometry and mathematical error correction behind Denso Wave's QR code design that enables instant, omnidirectional scanning from any angle without focusing errors.",
+  "source": "Denso Wave QR Code Technical Guide",
+  "source_url": "",
+  "date": "08 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Why QR Codes Never Lose Focus",
+      "subtitle": "How Denso Wave solved instant spatial recognition without manual lens adjustments.",
+      "body": "Traditional barcodes fail when viewed from skewed angles. QR codes solve this instantly using strict geometrical design.",
+      "deep_dive": "Engineered for rapid machine vision processing under variable lighting.",
+      "key_fact": "Scannable from any 360-degree orientation instantly.",
+      "why_it_matters": "Eliminates latency in high-speed industrial data capture workflows."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Three Corner Anchors",
+      "subtitle": "Establishing spatial orientation through precise geometric ratios.",
+      "body": "Three identical square markers in the corners act as absolute coordinates for camera sensors.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Position Detection",
+          "desc": "Sensors identify the three distinctive corner squares instantly."
+        },
+        {
+          "step": "2",
+          "title": "Perspective Matrix",
+          "desc": "The system maps the skewed trapezoid back into a flat square."
+        },
+        {
+          "step": "3",
+          "title": "Grid Alignment",
+          "desc": "Internal timing patterns lock down the exact data cell grid."
+        }
+      ],
+      "deep_dive": "The exact 1:1:3:1:1 black-and-white ratio occurs naturally nowhere else in printed text.",
+      "key_fact": "Allows cameras to calculate exact tilt angles automatically.",
+      "why_it_matters": "Makes upside-down or sideways scanning completely effortless."
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Data Flow & Error Defense",
+      "subtitle": "Transforming raw optical pixels into verified digital strings.",
+      "input": "Skewed camera frame containing optical noise and partial smudges.",
+      "processing": "Perspective warping correction paired with Reed-Solomon algebraic error checks.",
+      "output": "Clean, perfectly reconstructed payload delivered to application logic.",
+      "deep_dive": "Redundant data blocks allow full recovery even when sections are physically blocked.",
+      "key_fact": "Reconstructs missing data blocks mathematically on the fly.",
+      "why_it_matters": "Ensures zero data corruption even on damaged warehouse labels."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Density vs. Error Resilience",
+      "subtitle": "Balancing maximum payload storage against physical scanning reliability.",
+      "left_title": "High Density Mode",
+      "left_items": [
+        "Maximizes character storage capacity",
+        "Smaller modules require sharper optics",
+        "Lower tolerance for physical damage",
+        "Best for clean digital screens"
+      ],
+      "right_title": "High Resilience Mode",
+      "right_items": [
+        "Sacrifices storage for robust error correction",
+        "Survives dirt, scratches, and tears",
+        "Larger module footprint required",
+        "Best for harsh industrial environments"
+      ],
+      "deep_dive": "Engineers choose error correction levels based on environmental wear and tear.",
+      "key_fact": "Supports up to thirty percent physical damage recovery.",
+      "why_it_matters": "Informed trade-offs prevent scanning failures in production."
+    },
+    {
+      "slide_number": 5,
+      "role": "common_antipattern",
+      "layout_type": "common_mistake",
+      "eyebrow": "AVOID THIS MISTAKE",
+      "title": "Designing Fragile Codes",
+      "subtitle": "Common architectural pitfalls when generating custom visual markers.",
+      "body": "Over-customizing QR codes with low contrast or removing quiet zones breaks decoder algorithms entirely.",
+      "deep_dive": "Always preserve the mandatory white margin around the perimeter.",
+      "key_fact": "Low contrast ratios cause scanners to fail parsing edge pixels.",
+      "why_it_matters": "Follow structural standards to ensure 100% reliable client scans.",
+      "takeaways": [
+        "Maintain high contrast light-dark module differentiation.",
+        "Never crowd finder patterns with complex background artwork.",
+        "Save this post and follow @vijayakumarj_ai for daily system design insights."
+      ],
+      "cta": "Save and follow @vijayakumarj_ai for more architecture breakdowns."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "Denso Wave",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "mobile_developers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why QR Codes Never Lose Focus",
+    "hook": "Did You Know why your phone scans a blurry QR code instantly \ud83d\udcf1? \ud83e\udd2f",
+    "headline": "The Hidden Bullseyes Hiding Inside Every QR Code",
+    "fact_summary": "Those three square corners on a QR code are not just for design\u2014they act like a cosmic alignment system for your camera. No matter how tilted, blurry, or far away your phone is, the scanner uses those squares to instantly calculate the exact angle and distance, making it work from literally any perspective.",
+    "source": "Denso Wave QR Code Technical Guide",
+    "news_source_url": "",
+    "keywords": [
+      "qr code",
+      "smartphone camera",
+      "technology",
+      "did you know"
+    ],
+    "vector": "everyday_tech_mysteries"
+  }
+}

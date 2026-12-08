@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Detecting AI Writing: Perplexity & Burstiness",
     "Why the Average Lied to Your Data Pipelines",
     "Procedural Generation: From Static to Worlds",
     "Can a Trillion-Parameter Diffusion LLM Actually Work?",
@@ -99,10 +98,10 @@
     "AI Agents Playing Costly Game of Telephone",
     "GPS Relativity: Why Your Phone Needs Einstein",
     "How Touchscreens 'Teleport' Your Finger",
-    "Donald Knuth Unveils Claude AI Secrets"
+    "Donald Knuth Unveils Claude AI Secrets",
+    "Why QR Codes Never Lose Focus"
   ],
   "used_keywords": [
-    "data transfer",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Detecting AI Writing: Perplexity & Burstiness",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-20T15:45:56.117308+00:00"
-    },
     {
       "title": "Why the Average Lied to Your Data Pipelines",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-08T18:59:46.714232+00:00"
+    },
+    {
+      "title": "Why QR Codes Never Lose Focus",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-08T21:52:59.645373+00:00"
     }
   ]
 }
