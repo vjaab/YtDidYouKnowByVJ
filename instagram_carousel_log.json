@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "ChatGPT Voice vs Gemini Live: Language Learning Showdown",
     "Detecting AI Writing: Perplexity & Burstiness",
     "Why the Average Lied to Your Data Pipelines",
     "Procedural Generation: From Static to Worlds",
@@ -99,10 +98,10 @@
     "Linux Kernel: Unprivileged Port Hijacking",
     "AI Agents Playing Costly Game of Telephone",
     "GPS Relativity: Why Your Phone Needs Einstein",
-    "How Touchscreens 'Teleport' Your Finger"
+    "How Touchscreens 'Teleport' Your Finger",
+    "Donald Knuth Unveils Claude AI Secrets"
   ],
   "used_keywords": [
-    "electromagnetic spectrum",
     "data transfer",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "ChatGPT Voice vs Gemini Live: Language Learning Showdown",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-20T09:19:47.207778+00:00"
-    },
     {
       "title": "Detecting AI Writing: Perplexity & Burstiness",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-08T13:14:42.718460+00:00"
+    },
+    {
+      "title": "Donald Knuth Unveils Claude AI Secrets",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-08T18:59:46.714232+00:00"
     }
   ]
 }
