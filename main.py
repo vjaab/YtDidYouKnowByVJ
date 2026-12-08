@@ -324,24 +324,39 @@ def format_instagram_caption(description, hashtags, youtube_url, script_data=Non
 def format_facebook_caption(description, hashtags, youtube_url="", script_data=None):
     """
     Facebook Reels caption: Native focus, no external link in caption body (prevents algorithmic reach suppression).
-    5-7 hashtags max. Includes strong hook, narrative summary, question for comments, and hashtags STRICTLY AT LAST.
+    3 hashtags max, complete sentences (no mid-sentence cutoffs), no dangling 'Source:' lines.
     """
     import re
     base_hook = script_data.get("hook_text", "") if script_data else ""
     hook_line = generate_platform_hook(script_data, "facebook", base_hook) if script_data else base_hook
-    
-    # Clean description body: remove URLs to avoid FB algorithmic reach penalty
-    clean_desc = re.sub(r'https?://\S+|www\.\S+|t\.me/\S+|whatsapp\.com/\S+', '', description).strip()
-    clean_lines = [l.strip() for l in clean_desc.split('\n') if l.strip() and not l.startswith("⚠️ AI DISCLOSURE") and not l.startswith("#")]
+
+    # Clean description body: remove URLs and dangling label-only lines (e.g. "📰 Source:")
+    clean_desc = re.sub(r'https?://\S+|www\.\S+|t\.me/\S+|whatsapp\.com/\S+', '', description or '').strip()
+    clean_lines = []
+    for raw_l in clean_desc.split('\n'):
+        l = raw_l.strip()
+        if not l or l.startswith("⚠️ AI DISCLOSURE") or l.startswith("#"):
+            continue
+        if re.fullmatch(r'(?:📰\s*)?source\s*:?\s*', l, flags=re.IGNORECASE) or l in ("🔗", "📰"):
+            continue
+        clean_lines.append(l)
+
     if len(clean_lines) > 1:
-        body_text = "\n\n".join(clean_lines[:3])
+        body_text = "\n\n".join(clean_lines[:2])
     elif len(clean_lines) == 1:
         body_text = clean_lines[0]
     else:
-        body_text = "Check out the latest breakthrough in tech and open-source AI."
-    
-    # 5-7 hashtags max (strictly at the last)
-    default_tags = ["#AI", "#TechNews", "#Developer", "#OpenSource", "#ArtificialIntelligence", "#MachineLearning", "#TechTrends"]
+        body_text = "Check out this latest breakthrough in AI and tech."
+
+    # Trim to complete sentence boundary so captions never end mid-sentence (e.g. "...The new")
+    body_text = body_text[:600].strip()
+    if body_text and body_text[-1] not in ".!?":
+        last_end = max(body_text.rfind("."), body_text.rfind("!"), body_text.rfind("?"))
+        if last_end >= 40:
+            body_text = body_text[: last_end + 1].strip()
+
+    # Cap at 3 focused hashtags (Facebook penalizes hashtag stuffing)
+    default_tags = ["#AI", "#TechNews", "#Innovation"]
     fb_tags = []
     if hashtags:
         for tag in hashtags:
@@ -351,20 +366,20 @@ def format_facebook_caption(description, hashtags, youtube_url="", script_data=N
             if not cleaned.startswith("@") and cleaned not in fb_tags:
                 fb_tags.append(cleaned)
     for dt in default_tags:
-        if dt not in fb_tags and len(fb_tags) < 7:
+        if dt not in fb_tags and len(fb_tags) < 3:
             fb_tags.append(dt)
-            
-    hashtag_str = " ".join(fb_tags[:7])
-        
+
+    hashtag_str = " ".join(fb_tags[:3])
+
     fb_caption = f"""🔥 {hook_line}
 
-{body_text[:1200]}
+{body_text}
 
 💬 Have you tried this or seen similar tools in your workflow? Share your take below!
 🔗 Full breakdown and resources in the FIRST comment 👇
 
 {hashtag_str}"""
-    
+
     return fb_caption[:2200].strip()
 
 

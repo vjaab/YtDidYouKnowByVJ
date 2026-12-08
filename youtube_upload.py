@@ -370,16 +370,8 @@ def upload_video(video_path, title, description, tags, thumbnail_path=None, cate
                 except Exception as e:
                     print(f"Playlist add failed (non-fatal): {e}")
 
-        # Step 4: Add End Screen (guaranteed subscribe + video card to keep viewers on channel)
-        try:
-            channel_id = get_channel_id(youtube)
-            next_video_id = None
-            if series_name and channel_id:
-                series_keywords = [series_name.lower().replace(" ", ""), "vj", "tech"]
-                next_video_id = get_latest_video_in_series(youtube, channel_id, series_keywords)
-            add_end_screen(youtube, video_id, next_video_id=next_video_id, playlist_id=playlist_id, subscribe=True)
-        except Exception as e:
-            print(f"End screen failed (non-fatal): {e}")
+        # Note: YouTube Data API v3 does not expose an `endScreen` part (returns 400 unknownPart);
+        # end screens are configured via YouTube Studio templates instead.
 
         # Step 5: Post + pin comment with discussion hook and playlist link
         try:

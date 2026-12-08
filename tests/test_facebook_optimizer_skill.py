@@ -76,3 +76,21 @@ def test_post_to_facebook_applies_linter_before_graph_api():
     sent_caption = captured["data"]["caption"]
     assert "https://example.com/gpu" not in sent_caption
     assert len([w for w in sent_caption.split() if w.startswith("#")]) == 3
+
+
+def test_format_facebook_caption_no_cutoff_no_dangling_source_and_3_tags():
+    import main as shorts_main
+
+    raw_desc = (
+        "Your Apple Watch is lying.\n\n"
+        "Did you know older sensors miss periods of hidden data. The new\n\n"
+        "📰 Source: https://example.com/watch\n"
+    )
+    tags = ["#Apple", "#Smartwatch", "#AppleWatch", "#HealthTech", "#Gadgets", "#WearableTech"]
+    cap = shorts_main.format_facebook_caption(
+        raw_desc, tags, youtube_url="https://youtu.be/abc", script_data={"hook_text": "Apple Watch hidden sensor"}
+    )
+    assert "📰 Source:" not in cap
+    assert "The new" not in cap
+    assert "hidden data." in cap
+    assert len([w for w in cap.split() if w.startswith("#")]) == 3
