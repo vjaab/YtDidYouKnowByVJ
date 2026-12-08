@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Energy.mp3",
+      "headline": "10 Hacks Every Google Calendar User Should Know",
+      "topic_type": "auto",
+      "timestamp": "47980815900"
+    },
+    {
       "track": "jam_Elite.mp3",
       "headline": "I'm hesitant about giving my phone to strangers because I'm afraid of being scam",
       "topic_type": "auto",
@@ -173,16 +179,10 @@
       "headline": "HF Trending Dataset: tiktok-5.6B-videos",
       "topic_type": "auto",
       "timestamp": "40116487976"
-    },
-    {
-      "track": "jam_Energy.mp3",
-      "headline": "GitHub Trending: colbymchenry/codegraph \u2014 Pre-indexed code knowledge graph, auto",
-      "topic_type": "auto",
-      "timestamp": "40094506742"
     }
   ],
   "usage_counts": {
-    "jam_Energy.mp3": 10,
+    "jam_Energy.mp3": 11,
     "jam_Action_Inspiration_Trailer.mp3": 7,
     "jam_The_Epic.mp3": 7,
     "jam_Escape_From_The_Machine_Planet.mp3": 5,

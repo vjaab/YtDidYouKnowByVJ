@@ -1,0 +1,91 @@
+[03:50:37] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[03:50:37] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[03:50:37] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[03:50:37] STEP 1: Content Ecosystem Check -> Day: Tue, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: SPEEDRUN (Run 1/3)
+[03:50:37] STEP 2: Fetching articles (RSS + Trending Engine)...
+[03:52:39] 🔥 Trending Engine injected 608 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[03:52:40] 📈 vidIQ: Injected 8 high-signal topics.
+[03:53:58] ✅ Fetched 963 total articles (608 trending engine [all], 8 vidIQ, 245 research, 93 tools, 9 X.com).
+[03:53:58] 📚 Loaded 30 recent topics for deduplication
+[03:57:46] 🔍 Deduplication & classification: 963 → 20 candidates
+[03:57:46] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[03:57:46] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[04:02:49] Selected Headline: 10 Hacks Every Google Calendar User Should Know
+[04:02:49] Selected URL: https://lifehacker.com/tech/10-hacks-every-google-calendar-user-should-know?utm_medium=RSS
+[04:02:49] Breaking Level: 9
+[04:02:49] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[04:03:01] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261208_040249.png
+[04:03:11] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261208_040301.png
+[04:03:11] STEP 4: Generating voiceover + word timestamps...
+[04:03:11] Selected Lip-Sync Template: assets/video/multi_color_hoodie.mp4 (from 41 options)
+[04:18:23] ❌ Kaggle Handover failed: [queued_timeout] Kaggle job stuck in QUEUED for 15 min (limit: 15 min). GPU likely unavailable or quota exhausted.
+[04:18:23] 🔄 Kaggle GPU unavailable. Falling back to cloud TTS (ElevenLabs/Edge)...
+[04:18:23] ⚠️ Lip-sync will be SKIPPED for this video (requires GPU).
+[04:18:29] Audio OK: 29.5s | 83 word timestamps
+[04:18:29] STEP 4.5: Reserving topic in tracker to prevent reuse on failure...
+[04:18:29] STEP 5: Grouping words into visual chunks...
+[04:18:29] Built 14 visual chunks from 83 words.
+[04:18:29] Engagement Layers Active: ['kinetic_captions', 'audio_ducking', 'camera_cuts', 'pacing_mode']
+[04:18:29] STEP 7: Generating native Hyperframes + Remotion motion-graphic visuals for Shorts...
+[04:18:29] ✅ Primary visual generator successfully created 14/14 clips/images.
+[04:18:29] STEP 7.5: Validating visual assets exist on disk...
+[04:18:29] ⚠️ Chunk 1 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 1
+[04:18:29] ⚠️ Chunk 2 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 2
+[04:18:29] ⚠️ Chunk 3 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 3
+[04:18:29] ⚠️ Chunk 4 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 4
+[04:18:29] ⚠️ Chunk 5 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 5
+[04:18:29] ⚠️ Chunk 6 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 6
+[04:18:29] ⚠️ Chunk 7 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 7
+[04:18:29] ⚠️ Chunk 8 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 8
+[04:18:29] ⚠️ Chunk 9 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 9
+[04:18:29] ⚠️ Chunk 10 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 10
+[04:18:29] ⚠️ Chunk 11 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 11
+[04:18:29] ⚠️ Chunk 12 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 12
+[04:18:29] ⚠️ Chunk 13 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 13
+[04:18:29] ⚠️ Chunk 14 missing visual asset: None
+[04:18:29]    → Using main screenshot as fallback for chunk 14
+[04:18:29] ✅ Validated 14/14 chunks have visual assets.
+[04:18:29] STEP 8: Rendering final video with all engagement layers...
+[04:18:29] STEP 8: Calling video renderer...
+[04:23:47] ✅ Video rendered successfully: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/video_2026-12-08.mp4 (28.7 MB)
+[04:23:47] STEP 8: Generating thumbnail...
+[04:23:54] STEP 9: Telegram upload consent removed. Proceeding to upload...
+[04:23:54] STEP 10: Uploading to YouTube...
+[04:23:54] Optimized Tags: ['Did You Know', 'Tech Facts', 'Google Calendar', 'Productivity Hacks', 'Hidden Features', 'Google', 'Khamosh Pathak', 'artificial intelligence', 'AI', 'machine learning', 'how to use AI', 'AI tutorial 2026', 'artificial intelligence explained', 'free AI tools 2026', 'how does AI work']
+[04:23:54] Optimized Hashtags: ['#KhamoshPathak', '#Google', '#GoogleCalendar', '#ProductivityHacks', '#HiddenFeatures', '#Shorts', '#MindBlowing', '#Curiosity', '#TechGadgetsInventions', '#HiddenWeapons']
+[04:24:06] SUCCESS: https://youtu.be/DOIdA8SGZow
+[04:24:06] 📊 Hook analytics initialized: personal_stake/B
+[04:24:06] 📊 Hook-video mapping saved: DOIdA8SGZow -> personal_stake/B
+[04:24:06] STEP 10c: Auto-posting Short to X.com...
+[04:24:06] WARNING: X.com posting skipped/failed: APPEND chunk #0 failed: 
+[04:24:06] STEP 10d: Auto-posting Reel to Instagram...
+[04:26:03] SUCCESS: Posted Reel to Instagram! ID: 18134855425879262
+[04:26:03] STEP 10e: Auto-posting Reel to Facebook...
+[04:26:42] SUCCESS: Posted Reel to Facebook! ID: None
+[04:26:42] STEP 10f: Auto-posting video to Telegram...
+[04:26:48] SUCCESS: Posted video to Telegram! File ID: BAACAgUAAyEGAATRKHAdAAIFG2sXhwjFObWJAq9P62OVDVg3GnQeAALIIwACOoC5VNuZlQi3Rt6lPQQ
+[04:26:48] STEP 10g: Auto-posting to Threads...
+[04:27:03] WARNING: Threads posting skipped/failed: Threads API error (HTTP 400): 
+[04:27:03] 📌 PINNED COMMENT TEMPLATE:
+
+🔔 Did you already know this, or did it blow your mind? Let me know below!
+
+👇 Follow for more tech secrets.
+
+[04:27:03] STEP 11: Updating YouTube URL in tracker...
+[04:27:03] STEP 12: Cleaning up output folder...
+[04:27:03] === PIPELINE COMPLETED SUCCESSFULLY ===
+[04:27:03] STEP 13: Terminating leftover ffmpeg processes to prevent pipeline hang...

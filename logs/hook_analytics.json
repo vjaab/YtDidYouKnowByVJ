@@ -1950,11 +1950,11 @@
         "variants": {
           "B": {
             "views": 68,
-            "retention": 0.1698626893939394,
-            "engagement": 0.17023809523809524,
-            "swipe_away_rate": 0.3249875,
-            "avg_view_percentage": 17.50125,
-            "count": 8,
+            "retention": 0.15098905723905723,
+            "engagement": 0.15132275132275133,
+            "swipe_away_rate": 0.2888777777777778,
+            "avg_view_percentage": 15.556666666666665,
+            "count": 9,
             "hook_texts": [
               {
                 "text": "Your video editor is stealing your data",
@@ -1975,16 +1975,21 @@
                 "text": "Your favorite Mac browser is dead.",
                 "video_id": "yi5AnUV07LA",
                 "recorded_at": "2026-11-17T18:46:52.821521"
+              },
+              {
+                "text": "Your schedule chaos disappears with three hidden Calendar settings",
+                "video_id": "DOIdA8SGZow",
+                "recorded_at": "2026-12-08T04:24:06.235891"
               }
             ]
           }
         },
         "total_views": 68,
-        "total_videos": 8,
-        "avg_retention": 0.1698626893939394,
-        "avg_engagement": 0.17023809523809524,
-        "avg_swipe_away": 0.3249875,
-        "avg_view_percentage": 17.50125
+        "total_videos": 9,
+        "avg_retention": 0.15098905723905723,
+        "avg_engagement": 0.15132275132275133,
+        "avg_swipe_away": 0.2888777777777778,
+        "avg_view_percentage": 15.556666666666665
       }
     },
     "AI Benchmark Showdowns": {
@@ -2050,12 +2055,12 @@
     },
     "personal_stake": {
       "views": 1294,
-      "retention": 0.20319990237048255,
-      "engagement": 0.0340742673297614,
-      "count": 43,
-      "swipe_away_rate": 0.30413720930232563,
-      "avg_view_percentage": 39.66279069767441
+      "retention": 0.1985817227711534,
+      "engagement": 0.03329985216317591,
+      "count": 44,
+      "swipe_away_rate": 0.297225,
+      "avg_view_percentage": 38.761363636363626
     }
   },
-  "last_updated": "2026-12-07T22:52:28.825961"
+  "last_updated": "2026-12-08T04:24:06.235922"
 }
