@@ -9,6 +9,7 @@
  */
 
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
@@ -232,7 +233,10 @@ async function main() {
 
   const browserExecutable = findChromeExecutable();
   const isCi = process.env.CI === "true" || process.env.GITHUB_ACTIONS === "true";
-  const concurrency = isCi ? 2 : Number(process.env.REMOTION_CONCURRENCY || 2);
+  const detectedCpus = Math.max(2, os.cpus()?.length || 2);
+  const concurrency = Number(
+    process.env.REMOTION_CONCURRENCY || (isCi ? Math.min(4, detectedCpus) : Math.min(4, detectedCpus))
+  );
 
   const isLandscape = Number(jobData.width || 1080) > Number(jobData.height || 1920);
   const compositionId = jobData.compositionId || (isLandscape ? "LongformVideo" : "ShortsVideo");
@@ -250,12 +254,16 @@ async function main() {
   const outputLocation = path.resolve(jobData.outputPath);
   fs.mkdirSync(path.dirname(outputLocation), { recursive: true });
 
+  let lastPrintedPct = -1;
   await renderMedia({
     composition,
     serveUrl: bundleLocation,
     codec: "h264",
     audioCodec: "aac",
     pixelFormat: "yuv420p",
+    imageFormat: "jpeg",
+    jpegQuality: 88,
+    x264Preset: "veryfast",
     outputLocation,
     inputProps,
     concurrency,
@@ -264,13 +272,13 @@ async function main() {
       gl: isCi ? "swiftshader" : undefined,
     },
     onProgress: ({ progress }) => {
-      const pct = Math.round(progress * 100);
-      if (pct % 20 === 0) {
-        process.stdout.write(`\r🎞️ [Remotion] Render progress: ${pct}%`);
+      const pct = Math.floor((progress * 100) / 10) * 10;
+      if (pct !== lastPrintedPct) {
+        lastPrintedPct = pct;
+        console.log(`🎞️ [Remotion] Render progress: ${pct}%`);
       }
     },
   });
-  process.stdout.write("\n");
 
   if (!fs.existsSync(outputLocation) || fs.statSync(outputLocation).size === 0) {
     throw new Error(`Remotion produced missing/empty file at ${outputLocation}`);

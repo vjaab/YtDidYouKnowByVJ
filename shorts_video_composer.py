@@ -874,7 +874,7 @@ def render_shorts_with_hyperframes_and_remotion(
         with open(job_json_path, "w", encoding="utf-8") as f:
             json.dump(job_payload, f, indent=2)
 
-        default_timeout = "1800" if is_longform else "600"
+        default_timeout = "3600" if is_longform else "1500"
         timeout_env = "LONGFORM_HYBRID_TIMEOUT_SEC" if is_longform else "SHORTS_HYBRID_TIMEOUT_SEC"
         timeout_sec = int(os.environ.get(timeout_env, default_timeout))
         print(

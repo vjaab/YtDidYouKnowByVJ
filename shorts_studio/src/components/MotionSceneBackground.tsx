@@ -747,17 +747,16 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
         }}
       />
 
-      {/* Ambient glowing orbs */}
+      {/* Ambient glowing orbs (pure radial gradients — zero CSS blur for fast CPU/SwiftShader rendering) */}
       <div
         style={{
           position: "absolute",
           top: 180 + orbY,
           left: 120 + orbX,
-          width: 460,
-          height: 460,
+          width: 520,
+          height: 520,
           borderRadius: "50%",
-          background: `radial-gradient(circle, ${accentHex}38 0%, transparent 70%)`,
-          filter: "blur(30px)",
+          background: `radial-gradient(circle, ${accentHex}34 0%, ${accentHex}12 42%, transparent 72%)`,
         }}
       />
       <div
@@ -765,11 +764,10 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
           position: "absolute",
           bottom: 420 - orbY,
           right: 80 - orbX,
-          width: 420,
-          height: 420,
+          width: 480,
+          height: 480,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(124,77,255,0.28) 0%, transparent 70%)",
-          filter: "blur(36px)",
+          background: "radial-gradient(circle, rgba(124,77,255,0.26) 0%, rgba(124,77,255,0.08) 44%, transparent 72%)",
         }}
       />
 
