@@ -41,6 +41,18 @@ jobs:
           python-version: '3.11' 
           cache: 'pip'
           
+      - name: Set up Node.js (Hyperframes + Remotion)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'shorts_studio/package-lock.json'
+
+      - name: Install Shorts Studio Node Dependencies (Hyperframes + Remotion)
+        run: |
+          npm ci --prefix shorts_studio
+          npx --prefix shorts_studio remotion browser ensure || true
+
       - name: Install System Dependencies
         run: |
           sudo apt-get update

@@ -234,9 +234,12 @@ async function main() {
   const isCi = process.env.CI === "true" || process.env.GITHUB_ACTIONS === "true";
   const concurrency = isCi ? 2 : Number(process.env.REMOTION_CONCURRENCY || 2);
 
+  const isLandscape = Number(jobData.width || 1080) > Number(jobData.height || 1920);
+  const compositionId = jobData.compositionId || (isLandscape ? "LongformVideo" : "ShortsVideo");
+
   const composition = await selectComposition({
     serveUrl: bundleLocation,
-    id: "ShortsVideo",
+    id: compositionId,
     inputProps,
     browserExecutable,
     chromiumOptions: {

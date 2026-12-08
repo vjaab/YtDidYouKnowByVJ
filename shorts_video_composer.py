@@ -447,16 +447,23 @@ def build_shorts_job_payload(
     chunks: List[Dict[str, Any]],
     output_path: str,
     layout: Optional[Dict[str, Any]] = None,
+    is_longform: bool = False,
 ) -> Dict[str, Any]:
-    """Build the JSON specification consumed by Hyperframes + Remotion."""
+    """Build the JSON specification consumed by Hyperframes + Remotion (9:16 Shorts or 16:9 Longform)."""
     layout = layout or {}
     color_theme = script_json.get("color_theme", {})
     accent_hex = _normalize_hex(color_theme.get("accent"), "#00E5FF")
     bg_hex = _normalize_hex(color_theme.get("background"), "#0F111A")
 
-    # Screenshot credibility flash: strictly capped (default 2.5s) so motion visuals dominate 90%+ of the Short
+    # Screenshot credibility flash: 2.5s for Shorts, 5-8s for Longform so motion visuals dominate
     screenshots: List[Dict[str, Any]] = []
-    max_ev_sec = float(os.environ.get("SHORTS_EVIDENCE_MAX_SEC", "2.5"))
+    default_ev_sec = (
+        ("8.0" if script_json.get("is_github_readme") else "5.0")
+        if is_longform
+        else "2.5"
+    )
+    ev_env_key = "LONGFORM_EVIDENCE_MAX_SEC" if is_longform else "SHORTS_EVIDENCE_MAX_SEC"
+    max_ev_sec = float(os.environ.get(ev_env_key, default_ev_sec))
     if max_ev_sec > 0.5:
         main_ss = script_json.get("screenshot_path")
         ev_ss = script_json.get("evidence_screenshot_path")
@@ -470,7 +477,7 @@ def build_shorts_job_payload(
             is_gh = bool(script_json.get("is_github_readme"))
 
         if chosen_ss:
-            ss_start = 4.0
+            ss_start = 28.0 if (is_longform and audio_duration > 36.0) else 4.0
             ss_end = min(ss_start + max_ev_sec, audio_duration - 2.0)
             if ss_end - ss_start >= 1.0:
                 screenshots.append(
@@ -542,7 +549,22 @@ def build_shorts_job_payload(
     brand_img = os.path.join(ASSETS_DIR, "branding", "tele_brand2.jpg")
     pop_sfx = os.path.join(ASSETS_DIR, "sfx", "pop.wav")
 
+    avatar_cfg = _resolve_avatar_config(script_json, layout)
+    if is_longform and avatar_cfg.get("absPath"):
+        avatar_cfg.update(
+            {
+                "startSec": 0.0,
+                "durationSec": round(audio_duration, 3),
+                "x": 1570,
+                "y": 730,
+                "width": 290,
+                "height": 290,
+                "circular": True,
+            }
+        )
+
     return {
+        "compositionId": "LongformVideo" if is_longform else "ShortsVideo",
         "title": script_json.get("title", "Tech News"),
         "hookText": script_json.get("hook_text") or script_json.get("hook") or script_json.get("title", "Tech News"),
         "subCategory": script_json.get("sub_category", "AI & Tech Tools"),
@@ -554,12 +576,12 @@ def build_shorts_job_payload(
         "ctaPopSfxAbsPath": os.path.abspath(pop_sfx) if os.path.exists(pop_sfx) else None,
         "brandImageAbsPath": os.path.abspath(brand_img) if os.path.exists(brand_img) else None,
         "fps": 30,
-        "width": 1080,
-        "height": 1920,
+        "width": 1920 if is_longform else 1080,
+        "height": 1080 if is_longform else 1920,
         "outputPath": os.path.abspath(output_path),
         "chunks": job_chunks,
         "screenshots": screenshots,
-        "avatar": _resolve_avatar_config(script_json, layout),
+        "avatar": avatar_cfg,
         "captionStyle": CAPTION_STYLES_BY_WEEKDAY[datetime.now().weekday()],
         "enableHookOverlay": os.environ.get("ENABLE_HOOK_OVERLAY", "1") == "1",
         "enableLaserBar": bool(script_json.get("enable_laser_bar", True))
@@ -744,30 +766,33 @@ def render_shorts_with_hyperframes_and_remotion(
     chunks: List[Dict[str, Any]],
     output_path: Optional[str] = None,
     layout: Optional[Dict[str, Any]] = None,
+    is_longform: bool = False,
 ) -> Optional[str]:
     """
-    Execute the Hybrid Hyperframes + Remotion Shorts render pipeline.
+    Execute the Hybrid Hyperframes + Remotion render pipeline (9:16 Shorts or 16:9 Longform).
     Returns output MP4 path on success, or None if unavailable/failed so caller
     can fall back to MoviePy cleanly.
     """
+    label = "Hybrid Longform 16:9" if is_longform else "Hybrid Shorts"
     if not is_hybrid_renderer_ready():
-        print("⚠️ [Hybrid Shorts] Node/Hyperframes/Remotion not ready; skipping hybrid renderer.")
+        print(f"⚠️ [{label}] Node/Hyperframes/Remotion not ready; skipping hybrid renderer.")
         return None
 
     if not audio_path or not os.path.exists(audio_path):
-        print(f"⚠️ [Hybrid Shorts] Missing audio file: {audio_path}")
+        print(f"⚠️ [{label}] Missing audio file: {audio_path}")
         return None
 
     audio_duration = _get_audio_duration(audio_path)
     if audio_duration <= 0:
-        print(f"⚠️ [Hybrid Shorts] Invalid audio duration for {audio_path}")
+        print(f"⚠️ [{label}] Invalid audio duration for {audio_path}")
         return None
 
     today = datetime.now().strftime("%Y-%m-%d")
     if output_path is None:
-        output_path = os.path.join(OUTPUT_DIR, f"video_{today}.mp4")
+        prefix = "longform" if is_longform else "video"
+        output_path = os.path.join(OUTPUT_DIR, f"{prefix}_{today}.mp4")
 
-    job_dir = os.path.join(OUTPUT_DIR, f"_shorts_hybrid_{int(time.time() * 1000)}")
+    job_dir = os.path.join(OUTPUT_DIR, f"_{'longform' if is_longform else 'shorts'}_hybrid_{int(time.time() * 1000)}")
     os.makedirs(job_dir, exist_ok=True)
     mastered_wav = os.path.join(job_dir, "master_soundtrack.wav")
 
@@ -788,20 +813,24 @@ def render_shorts_with_hyperframes_and_remotion(
             chunks=chunks,
             output_path=output_path,
             layout=layout,
+            is_longform=is_longform,
         )
 
         if not job_payload["chunks"]:
-            print("⚠️ [Hybrid Shorts] No valid chunk visual assets found.")
+            print(f"⚠️ [{label}] No valid chunk visual assets found.")
             return None
 
         job_json_path = os.path.join(job_dir, "job.json")
         with open(job_json_path, "w", encoding="utf-8") as f:
             json.dump(job_payload, f, indent=2)
 
-        timeout_sec = int(os.environ.get("SHORTS_HYBRID_TIMEOUT_SEC", "600"))
+        default_timeout = "1800" if is_longform else "600"
+        timeout_env = "LONGFORM_HYBRID_TIMEOUT_SEC" if is_longform else "SHORTS_HYBRID_TIMEOUT_SEC"
+        timeout_sec = int(os.environ.get(timeout_env, default_timeout))
         print(
-            f"🚀 [Hybrid Shorts] Launching Hyperframes + Remotion render "
-            f"({audio_duration:.1f}s, {len(job_payload['chunks'])} chunks, "
+            f"🚀 [{label}] Launching Hyperframes + Remotion render "
+            f"({audio_duration:.1f}s, {job_payload['width']}x{job_payload['height']}, "
+            f"{len(job_payload['chunks'])} chunks, "
             f"{len(job_payload['hyperframesCards'])} Hyperframes cards)..."
         )
         proc = subprocess.run(
@@ -810,26 +839,49 @@ def render_shorts_with_hyperframes_and_remotion(
             timeout=timeout_sec,
         )
         if proc.returncode != 0:
-            print(f"❌ [Hybrid Shorts] Node renderer exited with code {proc.returncode}")
+            print(f"❌ [{label}] Node renderer exited with code {proc.returncode}")
             return None
 
         if os.path.exists(output_path) and os.path.getsize(output_path) > 0:
             _apply_faststart_remux(output_path)
-            if os.environ.get("ENABLE_SHORTS_VISUAL_QA", "1").strip().lower() in ("1", "true", "yes"):
-                qa_ok, qa_issues = verify_rendered_short_visual_qa(output_path, expected_duration=audio_duration)
+            qa_env = "ENABLE_LONGFORM_VISUAL_QA" if is_longform else "ENABLE_SHORTS_VISUAL_QA"
+            if os.environ.get(qa_env, "1").strip().lower() in ("1", "true", "yes"):
+                qa_ok, qa_issues = verify_rendered_short_visual_qa(
+                    output_path,
+                    expected_duration=audio_duration,
+                    orientation="landscape" if is_longform else "vertical",
+                )
                 if not qa_ok:
                     print(f"❌ [Visual QA] Failed for {output_path}: {'; '.join(qa_issues)}")
                     return None
-                print(f"✅ [Visual QA] Passed (4 keyframes verified)")
+                print(f"✅ [Visual QA] Passed ({'16:9' if is_longform else '9:16'}, 4 keyframes verified)")
             size_mb = os.path.getsize(output_path) / (1024 * 1024)
-            print(f"✅ [Hybrid Shorts] Render succeeded: {output_path} ({size_mb:.1f} MB)")
+            print(f"✅ [{label}] Render succeeded: {output_path} ({size_mb:.1f} MB)")
             return output_path
 
-        print(f"❌ [Hybrid Shorts] Output missing or empty: {output_path}")
+        print(f"❌ [{label}] Output missing or empty: {output_path}")
         return None
     except Exception as exc:
-        print(f"❌ [Hybrid Shorts] Render exception: {exc}")
+        print(f"❌ [{label}] Render exception: {exc}")
         return None
     finally:
         if os.environ.get("KEEP_SHORTS_JOB_DIR", "0") != "1":
             shutil.rmtree(job_dir, ignore_errors=True)
+
+
+def render_longform_with_hyperframes_and_remotion(
+    audio_path: str,
+    script_json: Dict[str, Any],
+    chunks: List[Dict[str, Any]],
+    output_path: Optional[str] = None,
+    layout: Optional[Dict[str, Any]] = None,
+) -> Optional[str]:
+    """Execute the 16:9 (1920x1080) Hybrid Hyperframes + Remotion Longform render pipeline."""
+    return render_shorts_with_hyperframes_and_remotion(
+        audio_path=audio_path,
+        script_json=script_json,
+        chunks=chunks,
+        output_path=output_path,
+        layout=layout,
+        is_longform=True,
+    )

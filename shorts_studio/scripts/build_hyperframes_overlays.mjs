@@ -23,8 +23,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STUDIO_ROOT = path.resolve(__dirname, "..");
 const REPO_ROOT = path.resolve(STUDIO_ROOT, "..");
 
-const WIDTH = 1080;
-const HEIGHT = 1920;
+let WIDTH = 1080;
+let HEIGHT = 1920;
 const FPS = 30;
 
 function escapeHtml(str) {
@@ -687,6 +687,8 @@ export async function buildHyperframesOverlays(jobData, workDir) {
     throw new Error(`Hyperframes CLI not found at ${hfBin}`);
   }
 
+  WIDTH = Number(jobData.width || 1080);
+  HEIGHT = Number(jobData.height || 1920);
   const hfProjectDir = path.join(workDir, "hf_project");
   const compDir = path.join(hfProjectDir, "compositions");
   const outDir = path.join(workDir, "public", "hf");

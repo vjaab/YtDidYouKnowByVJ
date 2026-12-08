@@ -9503,7 +9503,31 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
 
     chunks = _sync_checks(chunks, audio_duration)
 
-    # ── HYBRID HYPERFRAMES + REMOTION SHORTS RENDERER ─────────────────────────
+    # ── HYBRID HYPERFRAMES + REMOTION RENDERER (9:16 SHORTS & 16:9 LONGFORM) ──
+    if is_longform:
+        lf_engine = os.environ.get("LONGFORM_RENDER_ENGINE", "hybrid").strip().lower()
+        if lf_engine in ("hybrid", "hyperframes+remotion", "hyperframes", "remotion"):
+            try:
+                from shorts_video_composer import render_longform_with_hyperframes_and_remotion
+
+                print("✨ Attempting Hybrid Hyperframes + Remotion 16:9 Longform render...")
+                hybrid_lf_out = render_longform_with_hyperframes_and_remotion(
+                    audio_path=audio_path,
+                    script_json=script_json,
+                    chunks=chunks,
+                    output_path=output_path,
+                    layout=layout,
+                )
+                if hybrid_lf_out and os.path.exists(hybrid_lf_out) and os.path.getsize(hybrid_lf_out) > 0:
+                    try:
+                        audio.close()
+                    except Exception:
+                        pass
+                    return hybrid_lf_out
+                print("⚠️ Hybrid Hyperframes + Remotion Longform render returned None; falling back to MoviePy...")
+            except Exception as hybrid_lf_err:
+                print(f"⚠️ Hybrid Hyperframes + Remotion Longform failed ({hybrid_lf_err}); falling back to MoviePy...")
+
     if not is_longform:
         try:
             from config import SHORTS_RENDER_ENGINE

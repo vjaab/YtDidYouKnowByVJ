@@ -711,7 +711,8 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
   backgroundHex,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   const templates: MotionTemplate[] = [
     "kinetic_spotlight",
@@ -772,19 +773,19 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
         }}
       />
 
-      {/* Main motion-graphic visual inside strict Shorts/Reels UI safe zone (clear of right rail x>930 & bottom UI y>1520) */}
+      {/* Main motion-graphic visual: 16:9 centered widescreen OR 9:16 Shorts/Reels UI safe zone */}
       <div
         style={{
           position: "absolute",
-          top: 270,
+          top: isLandscape ? 115 : 270,
           left: 0,
           right: 0,
-          height: 920,
+          height: isLandscape ? 740 : 920,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          paddingLeft: 52,
-          paddingRight: 150,
+          paddingLeft: isLandscape ? 140 : 52,
+          paddingRight: isLandscape ? 140 : 150,
         }}
       >
         {template === "terminal_code" ? (

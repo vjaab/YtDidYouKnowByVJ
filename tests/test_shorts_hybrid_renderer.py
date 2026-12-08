@@ -241,3 +241,42 @@ def test_visual_qa_gate_detects_blank_and_passes_valid_frames(tmp_path):
         ok_bad, issues_bad = svc.verify_rendered_short_visual_qa(str(fake_mp4), expected_duration=24.0)
     assert ok_bad is False
     assert any("blank" in msg.lower() for msg in issues_bad)
+
+
+def test_longform_hyperframes_remotion_payload_and_workflow(tmp_path):
+    audio = tmp_path / "lf_voice.wav"
+    audio.write_bytes(b"RIFF0000WAVE")
+    ss = tmp_path / "lf_ss.png"
+    ss.write_bytes(b"PNG")
+    chunks = svc.assign_hyperframes_remotion_visuals(
+        [
+            {"chunk_id": 1, "text": "Why new AI chips are 4x faster.", "start": 0.0, "end": 4.0, "words": []},
+            {"chunk_id": 2, "text": "Install the open source Python SDK.", "start": 4.0, "end": 8.0, "words": []},
+        ],
+        {"sub_category": "AI Deep Dive"},
+    )
+    payload = svc.build_shorts_job_payload(
+        audio_path=str(audio),
+        mastered_audio_path=str(audio),
+        audio_duration=60.0,
+        script_json={"title": "AI Chips Deep Dive", "screenshot_path": str(ss)},
+        chunks=chunks,
+        output_path=str(tmp_path / "longform.mp4"),
+        is_longform=True,
+    )
+    assert payload["compositionId"] == "LongformVideo"
+    assert payload["width"] == 1920
+    assert payload["height"] == 1080
+    assert len(payload["chunks"]) == 2
+    assert all(c["mediaType"] == "motion" for c in payload["chunks"])
+    assert len(payload["screenshots"]) == 1
+    assert payload["screenshots"][0]["startSec"] == 28.0
+    assert payload["screenshots"][0]["endSec"] - payload["screenshots"][0]["startSec"] <= 5.0
+
+    wf_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        ".github", "workflows", "yt-longform-pipeline.yml",
+    )
+    wf_text = open(wf_path, "r", encoding="utf-8").read()
+    assert "setup-node@v4" in wf_text
+    assert "npm ci --prefix shorts_studio" in wf_text
