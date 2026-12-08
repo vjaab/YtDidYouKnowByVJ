@@ -280,3 +280,17 @@ def test_longform_hyperframes_remotion_payload_and_workflow(tmp_path):
     wf_text = open(wf_path, "r", encoding="utf-8").read()
     assert "setup-node@v4" in wf_text
     assert "npm ci --prefix shorts_studio" in wf_text
+
+
+def test_pick_next_avatar_video_rotates_sequentially(tmp_path):
+    vdir = tmp_path / "video"
+    vdir.mkdir()
+    for name in ("a_first.mp4", "b_second.mp4", "c_third.mp4"):
+        (vdir / name).write_bytes(b"mp4")
+    cursor = tmp_path / "cursor.json"
+
+    picked = [
+        os.path.basename(svc.pick_next_avatar_video(video_dir=str(vdir), cursor_file=str(cursor)))
+        for _ in range(4)
+    ]
+    assert picked == ["a_first.mp4", "b_second.mp4", "c_third.mp4", "a_first.mp4"]

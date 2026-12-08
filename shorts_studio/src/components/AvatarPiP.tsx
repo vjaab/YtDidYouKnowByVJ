@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Img,
+  Loop,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -9,13 +10,35 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import type { ScreenshotWindow, ShortsCompositionProps } from "../types";
+import type { ChunkItem, ScreenshotWindow, ShortsCompositionProps } from "../types";
 
 interface AvatarPiPProps {
   avatar: ShortsCompositionProps["avatar"];
   screenshots: ScreenshotWindow[];
   accentHex: string;
   audioDurationSec: number;
+  chunks?: ChunkItem[];
+}
+
+function getSpeakingEnergy(t: number, chunks?: ChunkItem[]): number {
+  if (!chunks || chunks.length === 0) {
+    // Fallback rhythmic voice cadence when word timings are absent
+    return 0.45 + 0.35 * Math.abs(Math.sin(t * 7.5));
+  }
+  for (const ch of chunks) {
+    if (t < ch.start - 0.1 || t > ch.end + 0.1) continue;
+    if (ch.words && ch.words.length > 0) {
+      for (const w of ch.words) {
+        if (t >= w.start - 0.04 && t <= w.end + 0.04) {
+          // Active spoken word -> strong harmonic energy
+          return 0.65 + 0.35 * Math.abs(Math.sin(t * 18.0));
+        }
+      }
+      return 0.12;
+    }
+    return 0.55 + 0.3 * Math.abs(Math.sin(t * 12.0));
+  }
+  return 0.08;
 }
 
 export const AvatarPiP: React.FC<AvatarPiPProps> = ({
@@ -23,6 +46,7 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
   screenshots,
   accentHex,
   audioDurationSec,
+  chunks,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -31,7 +55,7 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
     return null;
   }
 
-  const startSec = Math.max(2.2, avatar.startSec || 2.2);
+  const startSec = Math.max(0, avatar.startSec ?? 2.2);
   const maxVisibleSec = Math.max(0.5, avatar.durationSec || 5.0);
   const endSec = Math.min(audioDurationSec, startSec + maxVisibleSec);
   const startFrame = Math.round(startSec * fps);
@@ -73,13 +97,35 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
   }
 
   const finalOpacity = enterOpacity * exitOpacity * screenshotFade;
-  const breathe = 1 + 0.012 * Math.sin(t * 2.2);
+  const energy = getSpeakingEnergy(t, chunks);
+  const breathe = 1 + 0.012 * Math.sin(t * 2.2) + 0.024 * energy;
   const tilt = 0.5 * Math.sin(t * 1.4 + 0.5);
+  const ringExpand = 1 + 0.14 * energy;
+  const ringOpacity = finalOpacity * (0.25 + 0.55 * energy);
+  const glowSpread = Math.round(18 + 26 * energy);
   const resolvedSrc = staticFile(avatar.src);
+  const eqBars = [0.55, 0.95, 0.72, 1.0, 0.6];
 
   return (
     <Sequence from={startFrame} durationInFrames={durationFrames}>
       <AbsoluteFill style={{ pointerEvents: "none" }}>
+        {/* Outer audio-reactive voice pulse ring */}
+        <div
+          style={{
+            position: "absolute",
+            left: avatar.x,
+            top: avatar.y,
+            width: avatar.width,
+            height: avatar.height,
+            opacity: ringOpacity,
+            transform: `scale(${ringExpand.toFixed(4)})`,
+            borderRadius: "50%",
+            border: `3px solid ${accentHex}`,
+            boxShadow: `0 0 ${glowSpread}px ${accentHex}`,
+          }}
+        />
+
+        {/* Main Avatar PiP container */}
         <div
           style={{
             position: "absolute",
@@ -89,24 +135,26 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
             height: avatar.height,
             opacity: finalOpacity,
             transform: `scale(${breathe.toFixed(4)}) rotate(${tilt.toFixed(2)}deg)`,
-            borderRadius: avatar.circular ? "50%" : 28,
+            borderRadius: "50%",
             overflow: "hidden",
             border: `4px solid ${accentHex}`,
-            boxShadow: `0 16px 40px rgba(0,0,0,0.65), 0 0 24px ${accentHex}66`,
+            boxShadow: `0 16px 40px rgba(0,0,0,0.65), 0 0 ${glowSpread}px ${accentHex}88`,
             backgroundColor: "#0B0E17",
           }}
         >
           {avatar.isVideo ? (
-            <OffthreadVideo
-              src={resolvedSrc}
-              muted
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                objectPosition: "center 15%",
-              }}
-            />
+            <Loop durationInFrames={Math.max(30, Math.round(5.0 * fps))}>
+              <OffthreadVideo
+                src={resolvedSrc}
+                muted
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "center 15%",
+                }}
+              />
+            </Loop>
           ) : (
             <Img
               src={resolvedSrc}
@@ -118,6 +166,40 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
               }}
             />
           )}
+
+          {/* Mini live audio-reactive equalizer badge */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: 12,
+              left: "50%",
+              transform: "translateX(-50%)",
+              display: "flex",
+              alignItems: "flex-end",
+              gap: 4,
+              padding: "6px 12px",
+              borderRadius: 999,
+              background: "rgba(8, 12, 22, 0.78)",
+              border: `1px solid ${accentHex}77`,
+              height: 28,
+            }}
+          >
+            {eqBars.map((mult, idx) => {
+              const wave = 0.4 + 0.6 * Math.abs(Math.sin(t * 15 + idx * 1.3));
+              const hPx = Math.max(4, Math.round(16 * energy * mult * wave));
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    width: 4,
+                    height: hPx,
+                    borderRadius: 99,
+                    background: accentHex,
+                  }}
+                />
+              );
+            })}
+          </div>
         </div>
       </AbsoluteFill>
     </Sequence>

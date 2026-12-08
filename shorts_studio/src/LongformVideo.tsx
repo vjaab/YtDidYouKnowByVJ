@@ -213,12 +213,13 @@ export const LongformVideo: React.FC<ShortsCompositionProps> = (props) => {
         />
       </Sequence>
 
-      {/* Presenter Avatar PiP (bottom-right) */}
+      {/* Presenter Avatar PiP (bottom-right, audio-reactive speaking ring) */}
       <AvatarPiP
         avatar={props.avatar}
         screenshots={props.screenshots}
         accentHex={props.accentHex}
         audioDurationSec={props.audioDurationSec}
+        chunks={props.chunks}
       />
 
       {/* Widescreen HUD & Laser Progress Bar */}

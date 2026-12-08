@@ -307,6 +307,54 @@ def _extract_hyperframes_cards(
     return cards
 
 
+AVATAR_CURSOR_FILE = os.path.join(BASE_DIR, "logs", "avatar_video_cursor.json")
+
+
+def pick_next_avatar_video(
+    video_dir: Optional[str] = None,
+    cursor_file: Optional[str] = None,
+) -> Optional[str]:
+    """
+    Sequentially rotate through all `assets/video/*.mp4` presenter clips so every
+    Short and Longform video gets a fresh avatar clip at $0 cost (no Kaggle GPU needed).
+    """
+    vdir = video_dir or os.path.join(ASSETS_DIR, "video")
+    if not os.path.isdir(vdir):
+        return None
+    mp4s = sorted(
+        os.path.join(vdir, f)
+        for f in os.listdir(vdir)
+        if f.lower().endswith(".mp4") and not f.startswith(".")
+    )
+    if not mp4s:
+        return None
+
+    cfile = cursor_file or AVATAR_CURSOR_FILE
+    idx = 0
+    try:
+        if os.path.exists(cfile):
+            with open(cfile, "r", encoding="utf-8") as f:
+                state = json.load(f)
+            idx = int(state.get("next_index", 0)) % len(mp4s)
+    except Exception:
+        idx = 0
+
+    chosen = mp4s[idx]
+    next_idx = (idx + 1) % len(mp4s)
+    try:
+        os.makedirs(os.path.dirname(cfile), exist_ok=True)
+        with open(cfile, "w", encoding="utf-8") as f:
+            json.dump(
+                {"next_index": next_idx, "last_file": os.path.basename(chosen), "total": len(mp4s)},
+                f,
+                indent=2,
+            )
+    except Exception:
+        pass
+    print(f"🎭 [Avatar Rotation] Selected {os.path.basename(chosen)} ({idx + 1}/{len(mp4s)})")
+    return chosen
+
+
 def _resolve_avatar_config(
     script_json: Dict[str, Any],
     layout: Dict[str, Any],
@@ -317,24 +365,24 @@ def _resolve_avatar_config(
 
     candidates = [
         script_json.get("kaggle_lipsync_path"),
-        script_json.get("lipsync_face_path"),
-        os.path.join(ASSETS_DIR, "video", "Firefly_video_final.mp4"),
+        script_json.get("avatar_video_path"),
     ]
     avatar_path = next((p for p in candidates if p and os.path.exists(p)), None)
+    if not avatar_path:
+        avatar_path = pick_next_avatar_video()
+    if not avatar_path:
+        face_fallback = script_json.get("lipsync_face_path")
+        if face_fallback and os.path.exists(face_fallback):
+            avatar_path = face_fallback
     if not avatar_path:
         return {"absPath": None, "startSec": 2.2, "durationSec": SHORTS_AVATAR_VISIBLE_SEC}
 
     layout_type = layout.get("layout_type", "asymmetric")
-    circular = layout_type in {"split_screen", "hero_center", "corner_cycling", "top_center", "side_strip"}
-    if layout_type == "split_screen":
-        x, y, w, h = 760, 210, 270, 270
-    elif layout_type == "hero_center":
-        x, y, w, h = 44, 1210, 270, 270
-    elif layout_type in {"side_strip", "top_center"}:
-        x, y, w, h = 36, 760, 250, 250
-    else:
-        x, y, w, h = 752, 1180, 280, 340
-        circular = False
+    # Strictly circular PiP positioned at right-hand side vertical center (1080x1920 Shorts)
+    w, h = 250, 250
+    x = 1080 - w - 36   # 794 (right side with safe margin)
+    y = (1920 - h) // 2  # 835 (vertical center)
+    circular = True
 
     return {
         "absPath": os.path.abspath(avatar_path),
@@ -551,14 +599,16 @@ def build_shorts_job_payload(
 
     avatar_cfg = _resolve_avatar_config(script_json, layout)
     if is_longform and avatar_cfg.get("absPath"):
+        # Strictly circular PiP at right-hand side vertical center (1920x1080 Longform)
+        lf_size = 260
         avatar_cfg.update(
             {
                 "startSec": 0.0,
                 "durationSec": round(audio_duration, 3),
-                "x": 1570,
-                "y": 730,
-                "width": 290,
-                "height": 290,
+                "x": 1920 - lf_size - 48,   # 1612 (right side)
+                "y": (1080 - lf_size) // 2,  # 410 (vertical center)
+                "width": lf_size,
+                "height": lf_size,
                 "circular": True,
             }
         )

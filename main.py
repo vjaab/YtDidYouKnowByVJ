@@ -883,16 +883,19 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
         log_message("STEP 4: Generating voiceover + word timestamps...")
         custom_map = script_data.get("custom_map", {})
         
-        # Select Intro Video for Lip-Sync (Rotation)
-        intro_videos = glob.glob("assets/video/*.mp4")
+        # Select Avatar Video Sequentially from assets/video/*.mp4 (for Remotion Audio-Reactive Avatar)
+        intro_videos = sorted(glob.glob("assets/video/*.mp4"))
         if not intro_videos:
             intro_videos = ["assets/video/Firefly_video_final.mp4"]
             
         selected_avatar = get_next_avatar(intro_videos)
         script_data["lipsync_face_path"] = selected_avatar
-        log_message(f"Selected Lip-Sync Template: {selected_avatar} (from {len(intro_videos)} options)")
+        script_data["avatar_video_path"] = selected_avatar
+        log_message(f"🎭 Selected Sequential Avatar Video: {selected_avatar} (from {len(intro_videos)} options)")
         
-        has_kaggle = os.path.exists(os.path.expanduser("~/.kaggle/kaggle.json"))
+        # Kaggle GPU handover is disabled by default (USE_KAGGLE_LIPSYNC=0) in favor of $0 Remotion Audio-Reactive Avatar
+        use_kaggle_lipsync = os.environ.get("USE_KAGGLE_LIPSYNC", "0").strip().lower() in ("1", "true", "yes")
+        has_kaggle = use_kaggle_lipsync and os.path.exists(os.path.expanduser("~/.kaggle/kaggle.json"))
         use_local_only = os.environ.get("USE_LOCAL_ONLY") == "true"
         # ── Word Count Pre-Flight Gate ────────────────────────────────────────
         script = script_data.get("script", "")

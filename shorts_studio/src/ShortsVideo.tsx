@@ -54,12 +54,13 @@ export const ShortsVideo: React.FC<ShortsCompositionProps> = (props) => {
         />
       </Sequence>
 
-      {/* Avatar PiP (delayed to 2.2s to preserve Frame 0) */}
+      {/* Avatar PiP (delayed to 2.2s to preserve Frame 0, audio-reactive speaking ring) */}
       <AvatarPiP
         avatar={props.avatar}
         screenshots={props.screenshots}
         accentHex={props.accentHex}
         audioDurationSec={props.audioDurationSec}
+        chunks={props.chunks}
       />
 
       {/* Persistent Topic Header, Watermark, Laser Progress Bar */}
