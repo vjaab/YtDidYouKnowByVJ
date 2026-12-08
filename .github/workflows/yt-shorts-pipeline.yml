@@ -269,15 +269,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
-          if ! git pull origin main --rebase --autostash; then
-            echo "⚠️ Rebase pull failed. Checking for merge conflicts..."
-            if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
-              echo "❌ Merge conflicts detected! Aborting rebase to prevent committing conflicts."
-              git rebase --abort || echo "Rebase abort failed"
-              exit 1
-            else
-              echo "Pull failed for other reasons, proceeding..."
-            fi
+          git pull origin main --rebase --autostash || true
+          UNMERGED=$(git diff --name-only --diff-filter=U)
+          if [ -n "$UNMERGED" ]; then
+            echo "⚠️ Auto-resolving concurrent tracker conflicts: $UNMERGED"
+            for uf in $UNMERGED; do
+              git checkout --theirs "$uf" || true
+              git add "$uf" || true
+            done
+            git stash drop 2>/dev/null || true
           fi
           for f in news_log.json facts_log.json layout_tracker.json series_tracker.json bgm_tracker.json source_tracker.json .topic_index.json; do
             if [ -f "$f" ]; then git add "$f"; fi
@@ -286,8 +286,8 @@ jobs:
             git add -f logs/*.txt 2>/dev/null || true
             git add -f logs/*.json 2>/dev/null || true
           fi
-          if grep -q "^<<<<<<<" news_log.json facts_log.json 2>/dev/null; then
-            echo "❌ Conflict markers found in news_log.json or facts_log.json. Aborting commit."
+          if grep -q "^<<<<<<<" news_log.json facts_log.json bgm_tracker.json source_tracker.json 2>/dev/null; then
+            echo "❌ Conflict markers found in tracking JSON files. Aborting commit."
             exit 1
           fi
           if ! git diff --cached --quiet; then
@@ -297,7 +297,7 @@ jobs:
               if git push origin main; then echo "✅ Successfully pushed logs."; exit 0; fi
               echo "⚠️ Push failed, syncing and retrying..."
               sleep 10
-              if ! git pull origin main --rebase; then echo "⚠️ Sync failed, aborting rebase..."; git rebase --abort || true; exit 1; fi
+              git pull origin main --rebase --strategy-option=theirs || { git rebase --abort || true; exit 1; }
             done
             echo "❌ Failed to push logs after 5 attempts."
           else
