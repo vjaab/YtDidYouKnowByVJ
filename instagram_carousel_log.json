@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Mastering Claude Code Workflows",
     "Frontier AI Takes Korea's Toughest Exam",
     "ChatGPT Voice vs Gemini Live: Language Learning Showdown",
     "Detecting AI Writing: Perplexity & Burstiness",
@@ -99,10 +98,10 @@
     "When Tesla and SpaceX Almost Merged",
     "How Cameras Focus Like Human Eyes",
     "Linux Kernel: Unprivileged Port Hijacking",
-    "AI Agents Playing Costly Game of Telephone"
+    "AI Agents Playing Costly Game of Telephone",
+    "GPS Relativity: Why Your Phone Needs Einstein"
   ],
   "used_keywords": [
-    "radio waves",
     "invisible tech",
     "electromagnetic spectrum",
     "data transfer",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Mastering Claude Code Workflows",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-19T19:00:55.291331+00:00"
-    },
     {
       "title": "Frontier AI Takes Korea's Toughest Exam",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-08T04:35:38.777640+00:00"
+    },
+    {
+      "title": "GPS Relativity: Why Your Phone Needs Einstein",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-08T12:34:42.174283+00:00"
     }
   ]
 }
