@@ -2159,9 +2159,10 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
         selection_instruction += (
             f"\n\n─── SHORTS STORYTELLING FLOW: {flow['name'].upper()} ───\n"
             f"Follow this narrative arc cleanly inside the 55-75 word spoken script: {flow['beats']}\n"
-            "RETENTION LOCK (ONE PROMISE + MID-SCRIPT OPEN LOOP):\n"
+            "RETENTION LOCK (ONE PROMISE + MID-SCRIPT OPEN LOOP + SEAMLESS LOOP):\n"
             "- State ONE clear, concrete promise in the first 2 seconds (what the viewer will learn/gain by the end).\n"
             "- Plant one subtle curiosity open loop halfway through (e.g., 'and the twist at the end changes how you use it') and pay it off ONLY in the final sentence to maximize 100%+ watch-through.\n"
+            "- SEAMLESS REPLAY LOOP: Never end with 'thanks for watching', 'see you next time', or a slow outro—craft the final clause so it bridges rhythmically straight back into the opening hook on auto-replay.\n"
         )
         shorts_skill_text = _load_shorts_creator_skill()
         if shorts_skill_text:
