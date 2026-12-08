@@ -294,3 +294,13 @@ def test_pick_next_avatar_video_rotates_sequentially(tmp_path):
         for _ in range(4)
     ]
     assert picked == ["a_first.mp4", "b_second.mp4", "c_third.mp4", "a_first.mp4"]
+
+
+def test_ai_shorts_topic_selector_skill_and_pillar_rotation():
+    import gemini_script as gs
+
+    pillars = [gs.select_ai_shorts_pillar(run_index=i)["id"] for i in range(len(gs.AI_SHORTS_PILLARS))]
+    assert len(set(pillars)) == 6
+    skill_text = gs._load_ai_topic_selector_skill()
+    assert "Six-Pillar Rotation Matrix" in skill_text
+    assert "Agent Harnesses & Infra" in skill_text

@@ -130,12 +130,33 @@ def select_shorts_storytelling_flow(run_index: int = 0) -> dict:
     return SHORTS_STORYTELLING_FLOWS[idx]
 
 
-def _load_shorts_creator_skill():
-    """Load the English Edutainment Shorts Creator skill instructions (without YAML frontmatter)."""
-    if not os.path.exists(SHORTS_CREATOR_SKILL_PATH):
+AI_TOPIC_SELECTOR_SKILL_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    ".agents", "skills", "ai-shorts-topic-selector", "SKILL.md",
+)
+
+AI_SHORTS_PILLARS = [
+    {"id": "ai_tools", "name": "AI Tools & Apps", "focus": "Viral open-source repos, CLI utilities, UI wrappers, or workflow automations solving a painful task."},
+    {"id": "ai_companies", "name": "AI Companies & Labs", "focus": "Funding rounds, acquisitions, API price wars, open vs. closed strategy shifts, or enterprise pivots."},
+    {"id": "ai_people", "name": "AI People & Builders", "focus": "Founder moves, researcher departures, benchmark claims, or contrarian takes from key builders."},
+    {"id": "sovereign_ai", "name": "Countries & Sovereign AI", "focus": "National GPU clusters, AI regulations, chip export bans, or country-specific foundational models."},
+    {"id": "models_arch", "name": "Models & Architectures", "focus": "New releases, reasoning/test-time compute breakthroughs, context-window jumps, or small local models beating giants."},
+    {"id": "agent_harnesses", "name": "Agent Harnesses & Infra", "focus": "Coding agents, MCP servers, SKILL.md ecosystems, sandboxes, memory layers, and orchestration frameworks."},
+]
+
+
+def select_ai_shorts_pillar(run_index: int = 0) -> dict:
+    """Deterministically rotate across the 6 AI Shorts pillars across runs/days."""
+    idx = (datetime.now().timetuple().tm_yday + int(run_index or 0)) % len(AI_SHORTS_PILLARS)
+    return AI_SHORTS_PILLARS[idx]
+
+
+def _load_markdown_skill(path: str) -> str:
+    """Load a SKILL.md file stripping YAML frontmatter if present."""
+    if not os.path.exists(path):
         return ""
     try:
-        with open(SHORTS_CREATOR_SKILL_PATH, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8") as f:
             raw = f.read().strip()
         if raw.startswith("---"):
             parts = raw.split("---", 2)
@@ -143,8 +164,18 @@ def _load_shorts_creator_skill():
                 return parts[2].strip()
         return raw
     except Exception as e:
-        print(f"⚠️ Could not load Shorts creator skill file: {e}")
+        print(f"⚠️ Could not load skill file ({path}): {e}")
         return ""
+
+
+def _load_shorts_creator_skill():
+    """Load the English Edutainment Shorts Creator skill instructions (without YAML frontmatter)."""
+    return _load_markdown_skill(SHORTS_CREATOR_SKILL_PATH)
+
+
+def _load_ai_topic_selector_skill():
+    """Load the AI Shorts Topic Selector skill instructions (without YAML frontmatter)."""
+    return _load_markdown_skill(AI_TOPIC_SELECTOR_SKILL_PATH)
 
 # ── PROMPT TEMPLATES (AGENTIC LOOP) ────────────────────────────────────────
 
@@ -2155,6 +2186,16 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
         selection_instruction += "\n" + format_enhancement
 
     if not is_longform:
+        pillar = select_ai_shorts_pillar(run_index=run_index)
+        topic_selector_text = _load_ai_topic_selector_skill()
+        selection_instruction += (
+            f"\n\n─── AI TOPIC SELECTOR PILLAR: {pillar['name'].upper()} ───\n"
+            f"Prioritize a candidate story matching this pillar when available: {pillar['focus']}\n"
+            "VIRAL SHORTS FILTER (MUST PASS 3/4): Immediate Utility, Status/Power Shift, Counter-Intuitive Hook, Visualizability. Reject dry press releases.\n"
+        )
+        if topic_selector_text:
+            selection_instruction += f"\n{topic_selector_text}\n"
+
         flow = select_shorts_storytelling_flow(run_index=run_index)
         selection_instruction += (
             f"\n\n─── SHORTS STORYTELLING FLOW: {flow['name'].upper()} ───\n"
