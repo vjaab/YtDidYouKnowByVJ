@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "controller",
+  "speaker_right": "vj",
+  "hook": "Are your AI agents secretly ruining your entire business workflow?",
+  "headline": "AI Agents Playing Costly Game of Telephone",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "controller",
+      "emotion": "shocked",
+      "title": "Secret Workflow Ruin \ud83e\udd2f",
+      "bubble": "Did you know AI agents are ruining workflows behind your back?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Digital Telephone Game \u260e\ufe0f",
+      "bubble": "They play a digital game of telephone passing tasks sequentially.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "controller",
+      "emotion": "thinking",
+      "title": "Tiny Errors Explode \ud83d\udcc9",
+      "bubble": "Tiny initial hallucinations compound exponentially into massive business disasters.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "curious",
+      "title": "Trust AI Agents? \ud83d\udcac",
+      "bubble": "Do you still trust AI with critical tasks? Drop your take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When autonomous systems hand off tasks sequentially, tiny initial hallucinations compound exponentially. This silent game of digital telephone turns minor errors into catastrophic and expensive business disasters.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nAre your AI agents secretly ruining your entire business workflow?\n\n\ud83d\udca1 When autonomous systems hand off tasks sequentially, tiny initial hallucinations compound exponentially. This silent game of digital telephone turns minor errors into catastrophic and expensive business disasters.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

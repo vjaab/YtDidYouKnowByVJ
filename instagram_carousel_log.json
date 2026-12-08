@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "7 New Claude Features for Dev Workflows",
     "Mastering Claude Code Workflows",
     "Frontier AI Takes Korea's Toughest Exam",
     "ChatGPT Voice vs Gemini Live: Language Learning Showdown",
@@ -99,10 +98,10 @@
     "DoorDash Breach Exposes 274 Million Accounts",
     "When Tesla and SpaceX Almost Merged",
     "How Cameras Focus Like Human Eyes",
-    "Linux Kernel: Unprivileged Port Hijacking"
+    "Linux Kernel: Unprivileged Port Hijacking",
+    "AI Agents Playing Costly Game of Telephone"
   ],
   "used_keywords": [
-    "Wi-Fi",
     "radio waves",
     "invisible tech",
     "electromagnetic spectrum",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "7 New Claude Features for Dev Workflows",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-19T10:19:28.983030+00:00"
-    },
     {
       "title": "Mastering Claude Code Workflows",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-08T03:33:05.098830+00:00"
+    },
+    {
+      "title": "AI Agents Playing Costly Game of Telephone",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-08T04:35:38.777640+00:00"
     }
   ]
 }
