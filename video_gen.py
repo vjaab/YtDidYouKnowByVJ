@@ -6236,10 +6236,12 @@ def _article_screenshot_clip(screenshot_path, duration):
         canvas_img = _prepare_screenshot_canvas(raw_img, FRAME_W, FRAME_H, apply_vignette=False)
         canvas_arr = np.array(canvas_img.convert("RGB"))
         
-        # Show from 4.0 to 12.0 (8s duration)
+        # Show brief credibility flash (default 2.5s: 4.0s -> 6.5s) so dynamic visuals dominate Shorts
+        max_ev_sec = float(os.environ.get("SHORTS_EVIDENCE_MAX_SEC", "2.5"))
+        if max_ev_sec < 1.0:
+            return []
         start_time = 4.0
-        # Cap end_time at duration - 2.0 to avoid overlapping with outro/CTA card
-        end_time = min(12.0, duration - 2.0)
+        end_time = min(start_time + max_ev_sec, duration - 2.0)
         clip_dur = end_time - start_time
         
         if clip_dur < 1.0:
@@ -6481,136 +6483,21 @@ def _evidence_screenshot_clip(evidence_path, duration, is_github_readme=False, i
             return np.array(pil_frame.convert("RGB"))
         
         if is_short:
-            # For shorts: cycle evidence screenshot (10s) + topic visual (2s) throughout
-            from moviepy import VideoClip
-            
-            # Generate topic-specific visual from Pexels/Pixabay with Gemini Vision review
-            print(f"🎨 Generating topic visual for: {topic_context[:60]}...")
-            topic_visual_arr = _get_or_generate_topic_visual(
-                topic_context, target_w, target_h, gemini_api_key=gemini_api_key
-            )
-            topic_visual_mask = np.ones((target_h, target_w), dtype=float)
-            
-            # Create cycling pattern: 10s evidence + 2s topic visual = 12s cycle
-            cycle_duration = 12.0
-            evidence_duration = 10.0
-            topic_duration = 2.0
-            transition_duration = 0.5  # 0.5s crossfade at boundaries
-            
-            def make_cycle_frame(t):
-                # Determine where we are in the cycle
-                cycle_pos = t % cycle_duration
-                
-                # Check if we're in a transition zone
-                in_evidence_to_topic = (evidence_duration - transition_duration) <= cycle_pos < evidence_duration
-                in_topic_to_evidence = (cycle_duration - transition_duration) <= cycle_pos < cycle_duration
-                
-                if cycle_pos < evidence_duration - transition_duration:
-                    # Show evidence screenshot with scrolling + subtle ken burns zoom (main 9.5s)
-                    progress = cycle_pos / (evidence_duration - transition_duration)
-                    img_h, img_w = scroll_arr_rgb.shape[:2]
-                    max_scroll = max(0, img_h - target_h)
-                    scroll_y = int(progress * max_scroll)
-                    
-                    # Subtle ken burns zoom: 1.0 -> 1.08 over the evidence duration
-                    zoom = 1.0 + 0.08 * progress
-                    evidence_frame = scroll_arr_rgb[scroll_y:scroll_y + target_h, :, :]
-                    if zoom > 1.0:
-                        h, w = evidence_frame.shape[:2]
-                        new_h, new_w = int(h / zoom), int(w / zoom)
-                        cy, cx = h // 2, w // 2
-                        y1, y2 = max(0, cy - new_h // 2), min(h, cy + new_h // 2)
-                        x1, x2 = max(0, cx - new_w // 2), min(w, cx + new_w // 2)
-                        cropped = evidence_frame[y1:y2, x1:x2]
-                        evidence_frame = cv2.resize(cropped, (target_w, target_h))
-                    # Apply word highlighting
-                    evidence_frame = _draw_highlights(evidence_frame, t, scroll_y)
-                    return evidence_frame
-                elif in_evidence_to_topic:
-                    # Crossfade from evidence to topic visual (0.5s)
-                    progress = (cycle_pos - (evidence_duration - transition_duration)) / transition_duration
-                    img_h, img_w = scroll_arr_rgb.shape[:2]
-                    max_scroll = max(0, img_h - target_h)
-                    scroll_y = int(progress * max_scroll)
-                    evidence_frame = scroll_arr_rgb[scroll_y:scroll_y + target_h, :, :]
-                    # Apply zoom to evidence frame during transition too
-                    zoom = 1.0 + 0.08 * progress
-                    if zoom > 1.0:
-                        h, w = evidence_frame.shape[:2]
-                        new_h, new_w = int(h / zoom), int(w / zoom)
-                        cy, cx = h // 2, w // 2
-                        y1, y2 = max(0, cy - new_h // 2), min(h, cy + new_h // 2)
-                        x1, x2 = max(0, cx - new_w // 2), min(w, cx + new_w // 2)
-                        cropped = evidence_frame[y1:y2, x1:x2]
-                        evidence_frame = cv2.resize(cropped, (target_w, target_h))
-                    # Apply word highlighting to evidence portion
-                    evidence_frame = _draw_highlights(evidence_frame, t, scroll_y)
-                    # Blend evidence frame with topic visual
-                    return cv2.addWeighted(evidence_frame, 1.0 - progress, topic_visual_arr, progress, 0)
-                elif cycle_pos < cycle_duration - transition_duration:
-                    # Show topic visual with subtle animation (main 1.5s)
-                    topic_progress = (cycle_pos - evidence_duration) / (topic_duration - transition_duration)
-                    # Subtle pulse animation on topic visual
-                    pulse = 1.0 + 0.02 * math.sin(topic_progress * 2 * math.pi * 2)
-                    h, w = topic_visual_arr.shape[:2]
-                    new_h, new_w = int(h / pulse), int(w / pulse)
-                    cy, cx = h // 2, w // 2
-                    y1, y2 = max(0, cy - new_h // 2), min(h, cy + new_h // 2)
-                    x1, x2 = max(0, cx - new_w // 2), min(w, cx + new_w // 2)
-                    cropped = topic_visual_arr[y1:y2, x1:x2]
-                    return cv2.resize(cropped, (target_w, target_h))
-                else:
-                    # Crossfade from topic visual back to evidence (0.5s)
-                    progress = (cycle_pos - (cycle_duration - transition_duration)) / transition_duration
-                    # Show evidence from top with zoom
-                    evidence_frame = scroll_arr_rgb[0:target_h, :, :]
-                    zoom = 1.0 + 0.08 * progress
-                    if zoom > 1.0:
-                        h, w = evidence_frame.shape[:2]
-                        new_h, new_w = int(h / zoom), int(w / zoom)
-                        cy, cx = h // 2, w // 2
-                        y1, y2 = max(0, cy - new_h // 2), min(h, cy + new_h // 2)
-                        x1, x2 = max(0, cx - new_w // 2), min(w, cx + new_w // 2)
-                        cropped = evidence_frame[y1:y2, x1:x2]
-                        evidence_frame = cv2.resize(cropped, (target_w, target_h))
-                    # Apply word highlighting to evidence portion
-                    evidence_frame = _draw_highlights(evidence_frame, t, 0)
-                    # Blend topic visual with evidence frame
-                    return cv2.addWeighted(topic_visual_arr, 1.0 - progress, evidence_frame, progress, 0)
-            
-            def make_cycle_mask(t):
-                cycle_pos = t % cycle_duration
-                
-                in_evidence_to_topic = (evidence_duration - transition_duration) <= cycle_pos < evidence_duration
-                in_topic_to_evidence = (cycle_duration - transition_duration) <= cycle_pos < cycle_duration
-                
-                if cycle_pos < evidence_duration - transition_duration:
-                    progress = cycle_pos / (evidence_duration - transition_duration)
-                    img_h, img_w = scroll_arr_mask.shape[:2]
-                    max_scroll = max(0, img_h - target_h)
-                    scroll_y = int(progress * max_scroll)
-                    return scroll_arr_mask[scroll_y:scroll_y + target_h, :]
-                elif in_evidence_to_topic:
-                    progress = (cycle_pos - (evidence_duration - transition_duration)) / transition_duration
-                    img_h, img_w = scroll_arr_mask.shape[:2]
-                    max_scroll = max(0, img_h - target_h)
-                    scroll_y = int(progress * max_scroll)
-                    evidence_mask = scroll_arr_mask[scroll_y:scroll_y + target_h, :]
-                    # Blend masks
-                    return cv2.addWeighted(evidence_mask, 1.0 - progress, topic_visual_mask, progress, 0)
-                elif cycle_pos < cycle_duration - transition_duration:
-                    return topic_visual_mask
-                else:
-                    progress = (cycle_pos - (cycle_duration - transition_duration)) / transition_duration
-                    evidence_mask = scroll_arr_mask[0:target_h, :]
-                    return cv2.addWeighted(topic_visual_mask, 1.0 - progress, evidence_mask, progress, 0)
-            
-            clip = VideoClip(make_cycle_frame, duration=duration)
-            mclip = VideoClip(make_cycle_mask, is_mask=True, duration=duration)
-            clip = clip.with_mask(mclip)
-            clip = clip.with_position("center").with_start(0)
-            # Add fade-in at start and fade-out at end for smooth entry/exit
-            clip = clip.with_effects([vfx.CrossFadeIn(0.3), vfx.CrossFadeOut(0.3)])
+            # For Shorts: NEVER hijack the full video duration with a scrolling article screenshot.
+            # Show at most a brief credibility flash (default 2.5s) so dynamic visuals drive retention.
+            max_ev_sec = float(os.environ.get("SHORTS_EVIDENCE_MAX_SEC", "2.5"))
+            if max_ev_sec < 1.0:
+                return []
+            start_t = 4.0
+            clip_dur = min(max_ev_sec, duration - start_t - 2.0)
+            if clip_dur < 1.0:
+                return []
+            img_h = scroll_arr_rgb.shape[0]
+            top_slice = scroll_arr_rgb[0:min(target_h, img_h), :, :]
+            if top_slice.shape[0] < target_h:
+                top_slice = cv2.resize(top_slice, (target_w, target_h))
+            clip = ImageClip(top_slice).with_duration(clip_dur).with_start(start_t)
+            clip = clip.with_effects([vfx.CrossFadeIn(0.25), vfx.CrossFadeOut(0.25)])
             return [clip]
             
         else:
@@ -9591,17 +9478,18 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
                     if sec_dur >= 1.0:
                         screenshot_intervals.append((sec_start, sec_start + sec_dur))
     else:
-        # For Shorts: screenshot is active from 4.0s to min(12.0s, audio_duration - 2.0)
+        # For Shorts: brief credibility flash (default 2.5s: 4.0s -> 6.5s)
+        max_ev_sec = float(os.environ.get("SHORTS_EVIDENCE_MAX_SEC", "2.5"))
         start_s = 4.0
-        end_s = min(12.0, audio_duration - 2.0)
-        if end_s - start_s >= 1.0:
+        end_s = min(start_s + max_ev_sec, audio_duration - 2.0)
+        if max_ev_sec >= 1.0 and end_s - start_s >= 1.0:
             screenshot_intervals.append((start_s, end_s))
     
     # Also add evidence screenshot intervals (GitHub README, secondary evidence)
     # These hide entity tags when evidence/web pages are shown in background
     evidence_screenshot_path = script_json.get("evidence_screenshot_path")
     is_github_readme = script_json.get("is_github_readme", False)
-    if evidence_screenshot_path and os.path.exists(evidence_screenshot_path):
+    if evidence_screenshot_path and os.path.exists(evidence_screenshot_path) and is_longform:
         # Evidence screenshots start at 28.0s (from _evidence_screenshot_clip)
         evidence_start = 28.0
         max_dur = 12.0 if is_github_readme else 6.0
@@ -11069,7 +10957,8 @@ def _create_video_internal(audio_path, script_json, chunks, output_path=None, dy
     topic_context = script_json.get("topic", "") or script_json.get("title", "") or ""
     # Get word timestamps for real-time highlighting
     word_timestamps = script_json.get("word_timestamps", [])
-    if evidence_screenshot_path and os.path.exists(evidence_screenshot_path):
+    # For Shorts, avoid stacking a second screenshot if the 2.5s article flash is already shown
+    if evidence_screenshot_path and os.path.exists(evidence_screenshot_path) and (is_longform or not screenshot_clips):
         evidence_clips = _evidence_screenshot_clip(
             evidence_screenshot_path, 
             audio_duration, 

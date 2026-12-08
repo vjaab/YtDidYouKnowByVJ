@@ -87,6 +87,7 @@ def test_build_shorts_job_payload_structure(tmp_path):
     assert payload["avatar"]["durationSec"] == 5.0
     assert len(payload["screenshots"]) == 1
     assert payload["screenshots"][0]["startSec"] == 4.0
+    assert payload["screenshots"][0]["endSec"] - payload["screenshots"][0]["startSec"] <= 2.5
     # Flowchart excluded, key_stat + definition included
     kinds = [c["badge"] for c in payload["hyperframesCards"]]
     assert "KEY STAT" in kinds

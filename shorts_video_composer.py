@@ -454,35 +454,33 @@ def build_shorts_job_payload(
     accent_hex = _normalize_hex(color_theme.get("accent"), "#00E5FF")
     bg_hex = _normalize_hex(color_theme.get("background"), "#0F111A")
 
-    # Screenshot intervals (mirrors Shorts behavior in video_gen.py)
+    # Screenshot credibility flash: strictly capped (default 2.5s) so motion visuals dominate 90%+ of the Short
     screenshots: List[Dict[str, Any]] = []
-    main_ss = script_json.get("screenshot_path")
-    if main_ss and os.path.exists(main_ss):
-        ss_start = 4.0
-        ss_end = min(12.0, audio_duration - 2.0)
-        if ss_end - ss_start >= 1.0:
-            screenshots.append(
-                {
-                    "absPath": os.path.abspath(main_ss),
-                    "startSec": ss_start,
-                    "endSec": ss_end,
-                    "isGithubReadme": False,
-                }
-            )
-    ev_ss = script_json.get("evidence_screenshot_path")
-    if ev_ss and os.path.exists(ev_ss):
-        ev_start = 28.0
-        max_dur = 12.0 if script_json.get("is_github_readme") else 6.0
-        ev_end = min(ev_start + max_dur, audio_duration)
-        if ev_end - ev_start >= 1.0:
-            screenshots.append(
-                {
-                    "absPath": os.path.abspath(ev_ss),
-                    "startSec": ev_start,
-                    "endSec": ev_end,
-                    "isGithubReadme": bool(script_json.get("is_github_readme")),
-                }
-            )
+    max_ev_sec = float(os.environ.get("SHORTS_EVIDENCE_MAX_SEC", "2.5"))
+    if max_ev_sec > 0.5:
+        main_ss = script_json.get("screenshot_path")
+        ev_ss = script_json.get("evidence_screenshot_path")
+        chosen_ss = None
+        is_gh = False
+        if main_ss and os.path.exists(main_ss):
+            chosen_ss = main_ss
+            is_gh = False
+        elif ev_ss and os.path.exists(ev_ss):
+            chosen_ss = ev_ss
+            is_gh = bool(script_json.get("is_github_readme"))
+
+        if chosen_ss:
+            ss_start = 4.0
+            ss_end = min(ss_start + max_ev_sec, audio_duration - 2.0)
+            if ss_end - ss_start >= 1.0:
+                screenshots.append(
+                    {
+                        "absPath": os.path.abspath(chosen_ss),
+                        "startSec": ss_start,
+                        "endSec": round(ss_end, 2),
+                        "isGithubReadme": is_gh,
+                    }
+                )
 
     # Chunks payload (supports video, image, and native Hyperframes+Remotion motion scenes)
     job_chunks: List[Dict[str, Any]] = []

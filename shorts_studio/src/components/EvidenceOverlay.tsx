@@ -52,9 +52,10 @@ const EvidenceCard: React.FC<{
     >
       <div
         style={{
-          width: 940,
-          height: 820,
-          marginTop: -120,
+          width: 820,
+          height: 640,
+          marginTop: -140,
+          marginRight: 70,
           transform: `translateY(${slideY.toFixed(1)}px)`,
           borderRadius: 26,
           overflow: "hidden",
