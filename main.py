@@ -697,6 +697,25 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
         
         # Re-sort by audience-weighted rank score after filtering
         rss_articles.sort(key=lambda x: x.get("_rank_score", x.get("_engagement_score", 0)), reverse=True)
+
+        # Boost candidates aligned with live YouTube Tech Shorts outliers (72h velocity)
+        outlier_prompt_hint = ""
+        if "Slot C" not in slot:
+            try:
+                from youtube_outlier_ranker import (
+                    boost_articles_with_youtube_outliers,
+                    build_outlier_prompt_hint,
+                )
+                rss_articles, yt_outliers = boost_articles_with_youtube_outliers(rss_articles)
+                if yt_outliers:
+                    boosted_n = sum(1 for a in rss_articles if a.get("_outlier_boost", 0) > 0)
+                    log_message(
+                        f"📈 YouTube Shorts Outlier Ranker: loaded {len(yt_outliers)} surging Shorts, "
+                        f"boosted {boosted_n}/{len(rss_articles)} candidates"
+                    )
+                    outlier_prompt_hint = build_outlier_prompt_hint(yt_outliers)
+            except Exception as oe:
+                log_message(f"⚠️ YouTube outlier ranker skipped (non-fatal): {oe}")
         
         # Update category based on zero-shot classification if available
         if rss_articles and rss_articles[0].get("_predicted_category"):
@@ -706,6 +725,7 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
                 category = predicted_cat
                 
     except Exception as e:
+        outlier_prompt_hint = ""
         log_message(f"⚠️ Topic classification failed (non-fatal): {e}")
 
     # ── STEP 3: Script Generation (with retry) ────────────────────────────────
@@ -715,7 +735,7 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
     audio_path  = None
     word_timestamps = []
     duration    = 0
-    extra_instruction = ""
+    extra_instruction = outlier_prompt_hint if 'outlier_prompt_hint' in locals() else ""
     min_dur, max_dur = TARGET_AUDIO_DURATION
     # NOTE: vaibhav duration override removed — YouTube's algorithm strongly
     # rewards 15-35s Shorts with higher completion rates. All types now use
