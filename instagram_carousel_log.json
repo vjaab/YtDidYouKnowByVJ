@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Builds Games in Minutes: Zero-Code Dev Workflow Explored",
     "Stop AI Agents From Cluttering Your Git Commits",
     "Anthropic Watermarks Claude Outputs: What Devs Must Know",
     "7 New Claude Features for Dev Workflows",
@@ -99,10 +98,10 @@
     "Intel Confirms Massive Hyper-Threading CPU Flaw",
     "How Elevator Doors See Your Hands",
     "How Automatic Soap Dispensers See You",
-    "DoorDash Breach Exposes 274 Million Accounts"
+    "DoorDash Breach Exposes 274 Million Accounts",
+    "When Tesla and SpaceX Almost Merged"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "Wi-Fi",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Builds Games in Minutes: Zero-Code Dev Workflow Explored",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-18T19:35:21.895177+00:00"
-    },
     {
       "title": "Stop AI Agents From Cluttering Your Git Commits",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-07T23:52:54.586870+00:00"
+    },
+    {
+      "title": "When Tesla and SpaceX Almost Merged",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-08T00:41:47.732619+00:00"
     }
   ]
 }
