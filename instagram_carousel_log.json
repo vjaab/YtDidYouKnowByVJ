@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Procedural Generation: From Static to Worlds",
     "Can a Trillion-Parameter Diffusion LLM Actually Work?",
     "Claude Code Skills for Trading Workflows",
     "Claude Code: Explain Changes in Plain Words",
@@ -99,10 +98,10 @@
     "How Touchscreens 'Teleport' Your Finger",
     "Donald Knuth Unveils Claude AI Secrets",
     "Why QR Codes Never Lose Focus",
-    "Donald Knuth's Legendary Computer Science Masterpiece"
+    "Donald Knuth's Legendary Computer Science Masterpiece",
+    "Donald Knuth's Legendary Claude Shannon Tribute"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Procedural Generation: From Static to Worlds",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-20T19:13:07.251747+00:00"
-    },
     {
       "title": "Can a Trillion-Parameter Diffusion LLM Actually Work?",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-08T21:58:50.651688+00:00"
+    },
+    {
+      "title": "Donald Knuth's Legendary Claude Shannon Tribute",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-08T22:32:21.184904+00:00"
     }
   ]
 }
