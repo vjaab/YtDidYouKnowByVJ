@@ -17,23 +17,21 @@ Usage:
 import os
 os.environ["PYTHONHASHSEED"] = "0"
 import argparse
-import subprocess
 import time
 import sys
 import socket
 socket.setdefaulttimeout(20)
 import glob
 import hashlib
-import random
 import traceback
 from datetime import datetime
 
-from config import LOGS_DIR, OUTPUT_DIR, GEMINI_API_KEY, MUSIC_DIR
+from config import LOGS_DIR, OUTPUT_DIR, GEMINI_API_KEY
 from config_longform import (
-    LONGFORM_TARGET_AUDIO_DURATION, LONGFORM_MAX_CHAPTERS,
-    LONGFORM_VISUAL_BEATS_PER_CHAPTER, LONGFORM_BGM_VOLUME,
+    LONGFORM_TARGET_AUDIO_DURATION,
+    LONGFORM_VISUAL_BEATS_PER_CHAPTER,
     LONGFORM_MAX_RETRY_ATTEMPTS, LONGFORM_TRACKER_FILE,
-    LONGFORM_WORD_COUNT_TARGET, get_topic_depth_mode,
+    get_topic_depth_mode,
     LONGFORM_ENABLE_LASER_BAR, LONGFORM_ENABLE_CHAPTER_HUD,
     LONGFORM_ENABLE_MASCOT_COHOST, LONGFORM_ENABLE_SOUND_DESIGN
 )
@@ -43,8 +41,6 @@ from topic_tracker import record_story, update_youtube_url, get_next_target_coun
 from gemini_script_longform import generate_longform_script
 from audio_gen import generate_voiceover, clean_tts_text
 from chunk_builder import build_chunks, build_chapter_aware_chunks, redistribute_to_audio_duration
-from pexels_fetcher import generate_visual_style_guide
-from nano_scene_gen import generate_nano_scene_visuals
 from video_gen import create_video
 from screenshot_gen import capture_article_screenshot, is_github_repo_url, capture_github_readme_with_fallback
 from thumbnail_gen import generate_thumbnail
