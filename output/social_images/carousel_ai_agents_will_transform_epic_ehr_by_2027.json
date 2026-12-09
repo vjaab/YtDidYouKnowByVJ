@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI agents are rewriting hospital software integration rules by 2027 \ud83e\udd2f?",
+  "headline": "AI Agents Will Transform Epic EHR By 2027",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Hospital Software Chaos \ud83c\udfe5",
+      "bubble": "Did you know hospital software integration takes years and costs millions?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Enter 2027 AI Agents \ud83e\udd16",
+      "bubble": "By 2027, autonomous AI agents are shattering those old timelines entirely.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Free APIs, Hard Launch \ud83d\udd13",
+      "bubble": "Wait, are Epic health APIs not already completely free to use?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "The Implementation Bottleneck \u23f3",
+      "bubble": "Yes, but deploying live hospital systems has always been a massive bottleneck.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "The Future Toolkit \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Autonomous AI agents are shattering traditional healthcare software timelines and lowering implementation costs, fundamentally changing hospital technology forever.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nAI agents are rewriting hospital software integration rules by 2027!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Epic's health APIs are mostly free, but live hospital deployment is notoriously slow.\n\ud83d\udd39 Traditional software setup has always faced massive operational bottlenecks.\n\ud83d\udd39 Autonomous AI agents are destroying old timelines and lowering integration costs.\n\n\ud83d\udccc Tap Save so you don't lose this!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #HealthTech #AI #ArtificialIntelligence #EpicEHR #TechFacts",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

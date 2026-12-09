@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Cross-Device Agent Swarm with Local LLMs",
     "Stop Building the Weekend Rota by Hand",
     "Mastering Link Previews & Social Metatags",
     "Anthropic: 3 Checks Before Installing Claude Skills",
@@ -99,10 +98,10 @@
     "Donald Knuth's Legendary Claude Shannon Tribute",
     "Changing Context Explodes AI Agent Accuracy",
     "Boost AI Agent Accuracy by 51%",
-    "How Traffic Systems Route City Concurrency"
+    "How Traffic Systems Route City Concurrency",
+    "AI Agents Will Transform Epic EHR By 2027"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "self-driving cars",
     "LiDAR",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Cross-Device Agent Swarm with Local LLMs",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-21T13:42:56.737666+00:00"
-    },
     {
       "title": "Stop Building the Weekend Rota by Hand",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-09T01:26:41.413058+00:00"
+    },
+    {
+      "title": "AI Agents Will Transform Epic EHR By 2027",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-09T13:50:55.594448+00:00"
     }
   ]
 }
