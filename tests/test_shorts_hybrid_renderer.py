@@ -307,6 +307,28 @@ def test_ai_shorts_topic_selector_skill_and_pillar_rotation():
     assert "Agent Harnesses & Infra" in skill_text
 
 
+def test_youtube_upload_handles_revoked_token_gracefully(tmp_path):
+    from unittest.mock import MagicMock
+    import youtube_upload as yu
+
+    secret = tmp_path / "client_secret.json"
+    secret.write_text("{}")
+    tok = tmp_path / "token.json"
+    tok.write_text("{}")
+
+    expired_creds = MagicMock(valid=False, expired=True, refresh_token="bad-refresh")
+    expired_creds.refresh.side_effect = Exception("invalid_grant: Token has been expired or revoked.")
+
+    with patch.object(yu, "YOUTUBE_CLIENT_SECRET_FILE", str(secret)), \
+         patch.object(yu.Credentials, "from_authorized_user_file", return_value=expired_creds), \
+         patch.dict(os.environ, {"CI": "true"}), \
+         patch("os.path.exists", return_value=True):
+        ok, msg = yu.upload_video("video.mp4", "Title", "Desc", ["AI"])
+
+    assert ok is False
+    assert "authenticate" in msg.lower()
+
+
 def test_assign_visuals_40_60_hyperframes_and_pollinations_stock(tmp_path):
     img_poll = tmp_path / "poll.jpg"
     img_stock = tmp_path / "stock.jpg"

@@ -269,10 +269,14 @@ def get_authenticated_service():
         
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
+            try:
+                creds.refresh(Request())
+            except Exception as refresh_err:
+                print(f"❌ YouTube OAuth refresh failed ({refresh_err}).")
+                creds = None
+        if not creds or not creds.valid:
             if os.getenv("CI") or os.getenv("GITHUB_ACTIONS"):
-                print("❌ YouTube token missing, expired, or invalid in CI. Re-authenticate locally and update GitHub Secrets.")
+                print("❌ YouTube token missing, expired, or invalid in CI. Re-authenticate locally and update GitHub Secret TOKEN_JSON.")
                 return None
             flow = google_auth_oauthlib.flow.InstalledAppFlow.from_client_secrets_file(
                 YOUTUBE_CLIENT_SECRET_FILE, SCOPES
