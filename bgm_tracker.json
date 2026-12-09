@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Action_Inspiration_Trailer.mp3",
+      "headline": "Microsoft president says AI models converse using 'language' humans don't unders",
+      "topic_type": "auto",
+      "timestamp": "48233516515"
+    },
+    {
       "track": "jam_Upbeat.mp3",
       "headline": "Anyone with a YouTube account can now enroll in its deepfake detection feature",
       "topic_type": "auto",
@@ -173,17 +179,11 @@
       "headline": "AI Fact #12: This 4B Model Runs Offline On Your Laptop And Beats GPT-3.5",
       "topic_type": "auto",
       "timestamp": "40711419385"
-    },
-    {
-      "track": "jam_The_Epic.mp3",
-      "headline": "JustVugg/colibri: Run frontier MoE models on hardware you already own",
-      "topic_type": "auto",
-      "timestamp": "40519759617"
     }
   ],
   "usage_counts": {
     "jam_Energy.mp3": 11,
-    "jam_Action_Inspiration_Trailer.mp3": 7,
+    "jam_Action_Inspiration_Trailer.mp3": 8,
     "jam_The_Epic.mp3": 7,
     "jam_Escape_From_The_Machine_Planet.mp3": 5,
     "jam_Inspiring_Epic_Glory.mp3": 4,

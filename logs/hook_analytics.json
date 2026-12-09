@@ -1768,11 +1768,11 @@
         "variants": {
           "B": {
             "views": 32,
-            "retention": 0.20578410689170185,
-            "engagement": 0.009259259259259259,
-            "swipe_away_rate": 0.2928,
-            "avg_view_percentage": 20.72,
-            "count": 4,
+            "retention": 0.16462728551336148,
+            "engagement": 0.007407407407407407,
+            "swipe_away_rate": 0.23424,
+            "avg_view_percentage": 16.576,
+            "count": 5,
             "hook_texts": [
               {
                 "text": "This free model replaces paid tools.",
@@ -1783,16 +1783,21 @@
                 "text": "This free model runs vision AI offline.",
                 "video_id": "bwXIxrFArNQ",
                 "recorded_at": "2026-11-15T21:08:15.747794"
+              },
+              {
+                "text": "This hidden AI feature is bypassing human security completely.",
+                "video_id": "fuPXbHyDdu4",
+                "recorded_at": "2026-12-09T05:46:44.682445"
               }
             ]
           }
         },
         "total_views": 32,
-        "total_videos": 4,
-        "avg_retention": 0.20578410689170185,
-        "avg_engagement": 0.009259259259259259,
-        "avg_swipe_away": 0.2928,
-        "avg_view_percentage": 20.72
+        "total_videos": 5,
+        "avg_retention": 0.16462728551336148,
+        "avg_engagement": 0.007407407407407407,
+        "avg_swipe_away": 0.23424,
+        "avg_view_percentage": 16.576
       }
     },
     "Tech Gadgets & Inventions": {
@@ -2036,11 +2041,11 @@
     },
     "result_first": {
       "views": 1551,
-      "retention": 0.19387664650701286,
-      "engagement": 0.005027546662407367,
-      "count": 47,
-      "swipe_away_rate": 0.2899361702127659,
-      "avg_view_percentage": 20.461063829787236
+      "retention": 0.18983754970478342,
+      "engagement": 0.004922806106940547,
+      "count": 48,
+      "swipe_away_rate": 0.2838958333333333,
+      "avg_view_percentage": 20.034791666666667
     },
     "stat_contradiction": {
       "views": 273,
@@ -2067,5 +2072,5 @@
       "avg_view_percentage": 38.761363636363626
     }
   },
-  "last_updated": "2026-12-08T16:26:54.369511"
+  "last_updated": "2026-12-09T05:46:44.682473"
 }
