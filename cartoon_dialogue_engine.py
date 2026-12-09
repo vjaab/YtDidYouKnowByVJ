@@ -2717,6 +2717,11 @@ def render_cartoon_dialogue_carousel(
             page.wait_for_load_state("networkidle")
             page.evaluate("() => document.fonts.ready")
             page.wait_for_timeout(200)
+            try:
+                from carousel_renderer_html import auto_fit_slide_overflow
+                auto_fit_slide_overflow(page, canvas_width, canvas_height, slide_num=slide_num)
+            except Exception:
+                pass
             page.screenshot(path=str(img_path), type="jpeg", quality=98)
             output_paths.append(img_path)
             print(f"  ✅ Slide {slide_num}/{total_slides} rendered: {img_path.name}")

@@ -211,6 +211,88 @@ def get_template_for_layout(layout_type: str, env: Environment):
             return env.get_template("hook.html")
 
 
+def auto_fit_slide_overflow(page, canvas_width: int, canvas_height: int, slide_num: int = 0, max_passes: int = 5) -> dict:
+    """
+    Detect vertical/horizontal DOM overflow or clipped text in a rendered Playwright slide
+    (inspired by artemnovitckii/claude-carousel-skill) and progressively scale font-size/padding
+    until all content fits cleanly inside the 1080x1350 safe frame.
+    """
+    js_check_and_fit = """
+    ({ maxW, maxH, scaleFactor }) => {
+      const root = document.querySelector('.carousel-canvas, .slide, .canvas, main') || document.body;
+      const measureOverflow = () => {
+        let vOverflow = Math.max(0, document.documentElement.scrollHeight - maxH, root.scrollHeight - root.clientHeight);
+        let hOverflow = Math.max(0, document.documentElement.scrollWidth - maxW, root.scrollWidth - root.clientWidth);
+        const nodes = root.querySelectorAll('h1, h2, h3, h4, p, li, pre, code, .card, .bubble, .speech-bubble, .content, .body');
+        for (const el of nodes) {
+          const style = window.getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) continue;
+          if (rect.bottom > maxH - 8) vOverflow = Math.max(vOverflow, rect.bottom - (maxH - 8));
+          if (rect.right > maxW - 8) hOverflow = Math.max(hOverflow, rect.right - (maxW - 8));
+          if (el.scrollHeight > el.clientHeight + 4 && style.overflowY !== 'visible') {
+            vOverflow = Math.max(vOverflow, el.scrollHeight - el.clientHeight);
+          }
+        }
+        return { vOverflow: Math.round(vOverflow), hOverflow: Math.round(hOverflow) };
+      };
+
+      const before = measureOverflow();
+      if (before.vOverflow <= 4 && before.hOverflow <= 4) {
+        return { overflow: false, ...before };
+      }
+
+      // Scale down typography & spacing slightly inside root
+      const textEls = root.querySelectorAll('h1, h2, h3, h4, p, li, span, pre, code, div');
+      for (const el of textEls) {
+        const st = window.getComputedStyle(el);
+        const fs = parseFloat(st.fontSize);
+        if (fs && fs > 15 && el.childNodes.length > 0) {
+          const hasDirectText = Array.from(el.childNodes).some(
+            n => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 0
+          );
+          if (hasDirectText) {
+            el.style.fontSize = Math.max(14, fs * scaleFactor).toFixed(1) + 'px';
+          }
+        }
+        const gap = parseFloat(st.rowGap || st.gap);
+        if (gap && gap > 8) {
+          el.style.rowGap = Math.max(6, gap * scaleFactor).toFixed(1) + 'px';
+        }
+        const pt = parseFloat(st.paddingTop);
+        const pb = parseFloat(st.paddingBottom);
+        if (pt > 16) el.style.paddingTop = Math.max(12, pt * scaleFactor).toFixed(1) + 'px';
+        if (pb > 16) el.style.paddingBottom = Math.max(12, pb * scaleFactor).toFixed(1) + 'px';
+      }
+
+      const after = measureOverflow();
+      return { overflow: (after.vOverflow > 4 || after.hOverflow > 4), ...after };
+    }
+    """
+    passes_used = 0
+    last_info = {"overflow": False, "vOverflow": 0, "hOverflow": 0}
+    try:
+        for attempt in range(max_passes):
+            info = page.evaluate(js_check_and_fit, {"maxW": canvas_width, "maxH": canvas_height, "scaleFactor": 0.92})
+            last_info = info
+            if not info.get("overflow"):
+                if passes_used > 0:
+                    print(f"  🔧 Slide {slide_num}: auto-fit resolved DOM overflow in {passes_used} pass(es)")
+                break
+            passes_used += 1
+            page.wait_for_timeout(60)
+        else:
+            if last_info.get("overflow"):
+                print(
+                    f"  ⚠️ Slide {slide_num}: minor residual overflow after {max_passes} passes "
+                    f"(v={last_info.get('vOverflow')}px, h={last_info.get('hOverflow')}px)"
+                )
+    except Exception as e:
+        print(f"  ⚠️ Slide {slide_num}: overflow check skipped ({e})")
+    return {"passes": passes_used, **last_info}
+
+
 def render_carousel(
     carousel: Dict,
     output_dir: Path,
@@ -287,7 +369,8 @@ def render_carousel(
             page.wait_for_load_state("networkidle")
             page.evaluate("() => document.fonts.ready")
             page.wait_for_timeout(250)  # Font & rendering stabilization
-            
+            auto_fit_slide_overflow(page, canvas_width, canvas_height, slide_num=slide_num)
+
             # Save as high-quality JPEG
             page.screenshot(path=str(img_path), type="jpeg", quality=98)
             output_paths.append(img_path)
