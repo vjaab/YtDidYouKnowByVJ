@@ -1,7 +1,8 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { ShortsVideo } from "./ShortsVideo";
 import { LongformVideo } from "./LongformVideo";
+import { ThumbnailStudio, type ThumbnailStudioProps } from "./ThumbnailStudio";
 import type { ShortsCompositionProps } from "./types";
 
 const defaultProps: ShortsCompositionProps = {
@@ -44,9 +45,40 @@ const defaultProps: ShortsCompositionProps = {
   },
 };
 
+const defaultThumbnailProps: ThumbnailStudioProps = {
+  width: 1280,
+  height: 720,
+  hookText: "AI JUST\nCHANGED",
+  eyebrowText: "TECH BREAKTHROUGH",
+  archetype: "creator_evidence",
+  variantStyle: "authority",
+  accentHex: "#00E5FF",
+  secondaryHex: "#A855F7",
+  heroStat: "10X",
+  leftLabel: "OLD WAY",
+  rightLabel: "NEW AI",
+  bgImageSrc: null,
+  avatarSrc: null,
+  evidenceSrc: null,
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Still
+        id="Thumbnail16x9"
+        component={ThumbnailStudio}
+        width={1280}
+        height={720}
+        defaultProps={defaultThumbnailProps}
+      />
+      <Still
+        id="Thumbnail9x16"
+        component={ThumbnailStudio}
+        width={1080}
+        height={1920}
+        defaultProps={{ ...defaultThumbnailProps, width: 1080, height: 1920 }}
+      />
       <Composition
         id="ShortsVideo"
         component={ShortsVideo}

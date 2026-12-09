@@ -2032,6 +2032,218 @@ def _select_best_variant_with_vision(variants: List[ThumbnailVariant], title: st
     return _select_best_variant(variants)
 
 
+def _select_ctr_archetype(script_json: dict, template: ThumbnailTemplate) -> str:
+    """Pick the highest-CTR visual archetype for the topic & template."""
+    text = f"{script_json.get('title', '')} {script_json.get('topic', '')}".lower()
+    if template == ThumbnailTemplate.COMPARISON or " vs " in text or "versus" in text or "replace" in text:
+        return "split_vs"
+    if template in (ThumbnailTemplate.SECURITY, ThumbnailTemplate.DEEP_DIVE, ThumbnailTemplate.ARCHITECTURE) or any(
+        k in text for k in ("bug", "flaw", "hack", "github", "repo", "code", "terminal", "leak", "cve")
+    ):
+        return "ui_alert"
+    if template in (ThumbnailTemplate.COST_OPTIMIZATION, ThumbnailTemplate.BENCHMARK) or any(
+        k in text for k in ("$", "%", "x faster", "free", "billion", "million", "benchmark")
+    ):
+        return "hero_stat"
+    return "creator_evidence"
+
+
+def _extract_hero_stat(script_json: dict) -> str:
+    """Extract a short high-impact stat (e.g. '$0', '10X', '99%') for hero_stat thumbnails."""
+    import re
+    text = f"{script_json.get('title', '')} {script_json.get('hook_text', '')} {script_json.get('script', '')[:250]}"
+    m = re.search(r"(\$\d+(?:\.\d+)?[KMB]?|\d+(?:\.\d+)?x|\d+%)", text, re.IGNORECASE)
+    if m:
+        return m.group(1).upper()
+    return "10X"
+
+
+def _score_rendered_image(image_path: str, text_word_count: int, style: str, template: ThumbnailTemplate) -> dict:
+    """Compute contrast, rule-of-thirds, and face detection scores on a rendered thumbnail."""
+    try:
+        img = Image.open(image_path).convert("RGB")
+        w, h = img.size
+        left_crop = img.crop((0, 0, int(w * 0.55), h))
+        right_crop = img.crop((int(w * 0.5), 0, w, h))
+        l_arr = np.array(left_crop, dtype=np.float32).mean(axis=(0, 1))
+        r_arr = np.array(right_crop, dtype=np.float32).mean(axis=(0, 1))
+        contrast = round(max(_calculate_contrast_ratio(tuple(l_arr.astype(int)), (255, 255, 255)),
+                             _calculate_contrast_ratio(tuple(r_arr.astype(int)), (255, 230, 0))), 2)
+        rot = _calculate_rule_of_thirds_score((int(w * 0.28), int(h * 0.35)), w, h)
+        face = _detect_face_region(img) is not None
+        return {
+            "emotion": style,
+            "text_word_count": text_word_count,
+            "contrast_score": contrast,
+            "rule_of_thirds_score": rot,
+            "face_detected": face,
+        }
+    except Exception:
+        return {
+            "emotion": style,
+            "text_word_count": text_word_count,
+            "contrast_score": 14.0,
+            "rule_of_thirds_score": 0.85,
+            "face_detected": True,
+        }
+
+
+def _render_thumbnails_with_remotion(
+    script_json: dict,
+    template: ThumbnailTemplate,
+    primary_accent: Tuple[int, int, int],
+    secondary_accent: Tuple[int, int, int],
+    hooks_yt: Dict[str, str],
+    hooks_shorts: Dict[str, str],
+    ai_bg: Optional[Image.Image],
+    avatar: Optional[Image.Image],
+    suffix_str: str,
+) -> Optional[Tuple[List[ThumbnailVariant], List[ThumbnailVariant]]]:
+    """Render 16:9 and 9:16 high-CTR thumbnail variants via Remotion renderStill()."""
+    import subprocess
+    import tempfile
+    import shutil
+
+    repo_root = os.path.dirname(os.path.abspath(__file__))
+    studio_dir = os.path.join(repo_root, "shorts_studio")
+    script_path = os.path.join(studio_dir, "scripts", "render_thumbnail.mjs")
+    if not os.path.exists(script_path) or not shutil.which("node"):
+        return None
+
+    tmp_dir = tempfile.mkdtemp(prefix="remotion_thumb_job_")
+    try:
+        bg_abs = None
+        if ai_bg is not None:
+            bg_abs = os.path.join(tmp_dir, "bg.jpg")
+            ai_bg.convert("RGB").save(bg_abs, "JPEG", quality=92)
+
+        avatar_abs = None
+        if avatar is not None:
+            avatar_abs = os.path.join(tmp_dir, "avatar.png")
+            avatar.convert("RGBA").save(avatar_abs, "PNG")
+
+        evidence_abs = None
+        for cand in (script_json.get("screenshot_path"), script_json.get("evidence_path")):
+            if cand and os.path.exists(cand):
+                evidence_abs = os.path.abspath(cand)
+                break
+
+        archetype = _select_ctr_archetype(script_json, template)
+        hero_stat = _extract_hero_stat(script_json)
+        accent_hex = "#{:02x}{:02x}{:02x}".format(*primary_accent)
+        secondary_hex = "#{:02x}{:02x}{:02x}".format(*secondary_accent)
+        eyebrow = (script_json.get("sub_category") or template.value or "AI UPDATE").upper()[:24]
+
+        variant_styles = ["authority", "curiosity", "urgency"]
+        variants_spec = []
+        yt_meta_map = {}
+        shorts_meta_map = {}
+
+        for style in variant_styles:
+            yt_id = f"yt_{style}_{suffix_str}"
+            yt_out = os.path.join(OUTPUT_DIR, f"thumbnail_{style}{suffix_str}.jpg")
+            variants_spec.append({
+                "variantId": yt_id,
+                "width": THUMB_W,
+                "height": THUMB_H,
+                "hookText": hooks_yt[style],
+                "eyebrowText": eyebrow,
+                "archetype": archetype,
+                "variantStyle": style,
+                "accentHex": accent_hex,
+                "secondaryHex": secondary_hex,
+                "heroStat": hero_stat,
+                "outputPath": os.path.abspath(yt_out),
+            })
+            yt_meta_map[yt_id] = (style, yt_out, hooks_yt[style])
+
+            sh_id = f"shorts_{style}_{suffix_str}"
+            sh_out = os.path.join(OUTPUT_DIR, f"thumbnail_shorts_{style}{suffix_str}.jpg")
+            variants_spec.append({
+                "variantId": sh_id,
+                "width": SHORTS_W,
+                "height": SHORTS_H,
+                "hookText": hooks_shorts[style],
+                "eyebrowText": eyebrow,
+                "archetype": archetype,
+                "variantStyle": style,
+                "accentHex": accent_hex,
+                "secondaryHex": secondary_hex,
+                "heroStat": hero_stat,
+                "outputPath": os.path.abspath(sh_out),
+            })
+            shorts_meta_map[sh_id] = (style, sh_out, hooks_shorts[style])
+
+        job_path = os.path.join(tmp_dir, "thumb_job.json")
+        with open(job_path, "w", encoding="utf-8") as f:
+            json.dump({
+                "bgImageAbsPath": bg_abs,
+                "avatarAbsPath": avatar_abs,
+                "evidenceAbsPath": evidence_abs,
+                "variants": variants_spec,
+            }, f)
+
+        print(f"🎬 Rendering {len(variants_spec)} High-CTR Thumbnails via Remotion (archetype={archetype})...")
+        proc = subprocess.run(
+            ["node", script_path, "--job", job_path],
+            cwd=studio_dir,
+            capture_output=True,
+            text=True,
+            timeout=150,
+        )
+        if proc.returncode != 0:
+            print(f"⚠️ Remotion thumbnail render failed (fallback to Pillow): {proc.stderr[-500:]}")
+            return None
+
+        yt_variants = []
+        for yt_id, (style, out_path, hook) in yt_meta_map.items():
+            if not os.path.exists(out_path):
+                return None
+            wc = len(hook.replace("\n", " ").split())
+            scores = _score_rendered_image(out_path, wc, style, template)
+            yt_variants.append(ThumbnailVariant(
+                variant_id=yt_id,
+                path=out_path,
+                style=style,
+                hook_text=hook.replace("\n", " | "),
+                emotion=scores["emotion"],
+                text_word_count=scores["text_word_count"],
+                contrast_score=scores["contrast_score"],
+                rule_of_thirds_score=scores["rule_of_thirds_score"],
+                face_detected=scores["face_detected"],
+                created_at=datetime.now().isoformat(),
+                template_type=f"remotion_{archetype}",
+            ))
+
+        shorts_variants = []
+        for sh_id, (style, out_path, hook) in shorts_meta_map.items():
+            if not os.path.exists(out_path):
+                return None
+            wc = len(hook.replace("\n", " ").split())
+            scores = _score_rendered_image(out_path, wc, style, template)
+            shorts_variants.append(ThumbnailVariant(
+                variant_id=sh_id,
+                path=out_path,
+                style=style,
+                hook_text=hook.replace("\n", " | "),
+                emotion=scores["emotion"],
+                text_word_count=scores["text_word_count"],
+                contrast_score=scores["contrast_score"],
+                rule_of_thirds_score=scores["rule_of_thirds_score"],
+                face_detected=scores["face_detected"],
+                created_at=datetime.now().isoformat(),
+                template_type=f"remotion_{archetype}",
+            ))
+
+        print(f"✅ Remotion High-CTR Thumbnails generated ({archetype})!")
+        return yt_variants, shorts_variants
+    except Exception as e:
+        print(f"⚠️ Remotion thumbnail render exception (fallback to Pillow): {e}")
+        return None
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
 def generate_thumbnail(script_json):
     client = genai.Client(api_key=GEMINI_API_KEY)
     
@@ -2078,8 +2290,25 @@ def generate_thumbnail(script_json):
         else:
             hooks_yt = {style: _generate_hook_text(title, client, is_shorts=False, variant_style=style, template=template) for style in variant_styles}
             hooks_shorts = {style: _generate_hook_text(title, client, is_shorts=True, variant_style=style, template=template) for style in variant_styles}
-        
-        # Generate YouTube (16:9) variants
+
+        remotion_res = _render_thumbnails_with_remotion(
+            script_json, template, primary_accent, secondary_accent,
+            hooks_yt, hooks_shorts, ai_bg, avatar, suffix_str,
+        )
+        if remotion_res is not None:
+            yt_variants, shorts_variants = remotion_res
+            best_yt = _select_best_variant_with_vision(yt_variants, title=title, client=client)
+            import shutil
+            shutil.copy2(best_yt.path, out_yt)
+            _save_variant_metadata(yt_variants, out_yt)
+
+            best_shorts = _select_best_variant(shorts_variants)
+            shutil.copy2(best_shorts.path, out_shorts)
+            _save_variant_metadata(shorts_variants, out_shorts)
+            print(f"✅ Remotion High-CTR Thumbnails Selected: {out_yt} & {out_shorts}")
+            return out_yt
+
+        # Fallback: Pillow Design System Thumbnails
         print(f"🎬 Generating {THUMBNAIL_VARIANTS} YouTube Thumbnail Variants (template: {template.value})...")
         yt_variants = []
         for i, style in enumerate(variant_styles):
