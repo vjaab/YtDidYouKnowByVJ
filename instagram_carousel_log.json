@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Claude Code: Explain Changes in Plain Words",
     "Cross-Device Agent Swarm with Local LLMs",
     "Stop Building the Weekend Rota by Hand",
     "Mastering Link Previews & Social Metatags",
@@ -99,10 +98,10 @@
     "Donald Knuth's Legendary Computer Science Masterpiece",
     "Donald Knuth's Legendary Claude Shannon Tribute",
     "Changing Context Explodes AI Agent Accuracy",
-    "Boost AI Agent Accuracy by 51%"
+    "Boost AI Agent Accuracy by 51%",
+    "How Traffic Systems Route City Concurrency"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "self-driving cars",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Claude Code: Explain Changes in Plain Words",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-21T12:37:41.257279+00:00"
-    },
     {
       "title": "Cross-Device Agent Swarm with Local LLMs",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-09T00:43:17.173721+00:00"
+    },
+    {
+      "title": "How Traffic Systems Route City Concurrency",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-09T01:26:41.413058+00:00"
     }
   ]
 }
