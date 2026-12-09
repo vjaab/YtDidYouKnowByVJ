@@ -1,42 +1,6 @@
 {
   "source_history": [
     {
-      "source": "github",
-      "articles_count": 174,
-      "timestamp": "2026-09-12T00:50:17.501364",
-      "video_number": 10
-    },
-    {
-      "source": "arxiv",
-      "articles_count": 12,
-      "timestamp": "2026-09-12T00:50:17.501691",
-      "video_number": 11
-    },
-    {
-      "source": "hackernews",
-      "articles_count": 4,
-      "timestamp": "2026-09-12T00:50:17.501989",
-      "video_number": 12
-    },
-    {
-      "source": "huggingface",
-      "articles_count": 15,
-      "timestamp": "2026-09-12T00:50:17.502283",
-      "video_number": 13
-    },
-    {
-      "source": "medium",
-      "articles_count": 1,
-      "timestamp": "2026-09-12T04:01:26.061380",
-      "video_number": 14
-    },
-    {
-      "source": "arxiv",
-      "articles_count": 12,
-      "timestamp": "2026-09-12T04:01:26.062000",
-      "video_number": 15
-    },
-    {
       "source": "huggingface",
       "articles_count": 15,
       "timestamp": "2026-09-12T04:01:26.062214",
@@ -599,7 +563,43 @@
       "articles_count": 23,
       "timestamp": "2026-12-05T22:05:19.490877",
       "video_number": 109
+    },
+    {
+      "source": "tech_news",
+      "articles_count": 445,
+      "timestamp": "2026-12-09T01:03:30.792290",
+      "video_number": 110
+    },
+    {
+      "source": "google_trends",
+      "articles_count": 2,
+      "timestamp": "2026-12-09T01:03:30.793086",
+      "video_number": 111
+    },
+    {
+      "source": "hackernews",
+      "articles_count": 22,
+      "timestamp": "2026-12-09T01:03:30.793823",
+      "video_number": 112
+    },
+    {
+      "source": "github",
+      "articles_count": 56,
+      "timestamp": "2026-12-09T01:03:30.794345",
+      "video_number": 113
+    },
+    {
+      "source": "medium",
+      "articles_count": 2,
+      "timestamp": "2026-12-09T01:03:30.794842",
+      "video_number": 114
+    },
+    {
+      "source": "huggingface_hub",
+      "articles_count": 23,
+      "timestamp": "2026-12-09T01:03:30.795351",
+      "video_number": 115
     }
   ],
-  "video_count": 109
+  "video_count": 115
 }
