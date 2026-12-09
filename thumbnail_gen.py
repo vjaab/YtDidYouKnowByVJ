@@ -2045,6 +2045,8 @@ def _select_ctr_archetype(script_json: dict, template: ThumbnailTemplate) -> str
         k in text for k in ("$", "%", "x faster", "free", "billion", "million", "benchmark")
     ):
         return "hero_stat"
+    if any(k in text for k in ("habit", "compound", "minimal", "strategy", "mindset", "rule", "framework", "lesson")):
+        return "dan_koe_minimal"
     return "creator_evidence"
 
 

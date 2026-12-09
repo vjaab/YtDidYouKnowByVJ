@@ -506,6 +506,12 @@ def assign_hyperframes_remotion_visuals(
 
     rotation = [
         "kinetic_spotlight",
+        "minimalistic_graphics",
+        "exploded_breakdown",
+        "live_graph",
+        "map_route",
+        "stick_figure",
+        "kurzgesagt",
         "network_nodes",
         "metric_pulse",
         "terminal_code",
@@ -514,7 +520,13 @@ def assign_hyperframes_remotion_visuals(
     ]
     prev_tpl: Optional[str] = None
 
-    # 1. Assign Hyperframes + Remotion motion scenes to all chunks as baseline (60%+ and safe fallback)
+    _BREAKDOWN_KW = ("hardware", "chip", "gpu", "cpu", "device", "inside", "layer", "architecture", "sensor", "battery", "engine", "under the hood")
+    _MAP_ROUTE_KW = ("country", "city", "china", "usa", "india", "europe", "global", "route", "map", "delivery", "flight", "travel", "region", "border")
+    _MINIMAL_KW = ("habit", "compound", "rule", "focus", "mindset", "simple", "minimal", "strategy", "secret", "principle", "daily")
+    _STICK_KW = ("what if", "imagine", "human", "person", "worker", "developer", "creator", "you ", "your ", "someone", "mistake")
+    _KURZ_KW = ("planet", "space", "world", "scale", "billion", "future", "universe", "energy", "quantum", "brain", "science")
+
+    # 1. Assign Hyperframes + Remotion motion scenes to all chunks as baseline (40% + safe fallback)
     for idx, ch in enumerate(chunks):
         text = str(ch.get("text", "") or "")
         low = text.lower()
@@ -528,19 +540,34 @@ def assign_hyperframes_remotion_visuals(
             tpl = "before_after"
             eyebrow = "BEFORE VS AFTER"
         elif any(k in low for k in _MOTION_CHART_KEYWORDS):
-            tpl = "chart_trend"
-            eyebrow = "TREND // BENCHMARK"
+            tpl = "live_graph" if idx % 2 == 1 else "chart_trend"
+            eyebrow = "LIVE TELEMETRY // GRAPH"
         elif metric_match and len(highlight_metric) <= 10:
             tpl = "metric_pulse"
             eyebrow = "KEY METRIC"
         elif any(k in low for k in _MOTION_CODE_KEYWORDS):
             tpl = "terminal_code"
             eyebrow = "DEV // LIVE"
+        elif any(k in low for k in _MAP_ROUTE_KW):
+            tpl = "map_route"
+            eyebrow = "GLOBAL // ROUTE"
+        elif any(k in low for k in _BREAKDOWN_KW):
+            tpl = "exploded_breakdown"
+            eyebrow = "ARCHITECTURE // BREAKDOWN"
+        elif any(k in low for k in _KURZ_KW):
+            tpl = "kurzgesagt"
+            eyebrow = "DEEP DIVE // SCALE"
+        elif any(k in low for k in _MINIMAL_KW):
+            tpl = "minimalistic_graphics"
+            eyebrow = "COMPOUNDING // SIGNAL"
+        elif any(k in low for k in _STICK_KW):
+            tpl = "stick_figure"
+            eyebrow = "EXPLAINER // WHAT IF"
         elif any(k in low for k in _MOTION_NETWORK_KEYWORDS):
             tpl = "network_nodes"
             eyebrow = "SYSTEM FLOW"
         else:
-            tpl = "kinetic_spotlight"
+            tpl = rotation[idx % len(rotation)]
             eyebrow = sub_cat
 
         # Avoid repeating the exact same visual template on back-to-back scenes

@@ -5,7 +5,8 @@ export type ThumbnailArchetype =
   | "split_vs"
   | "ui_alert"
   | "hero_stat"
-  | "creator_evidence";
+  | "creator_evidence"
+  | "dan_koe_minimal";
 
 export type ThumbnailVariantStyle = "authority" | "curiosity" | "urgency";
 
@@ -582,6 +583,93 @@ export const ThumbnailStudio: React.FC<ThumbnailStudioProps> = (props) => {
               width: isVertical ? 560 : 540,
               height: isVertical ? 640 : 620,
               zIndex: 3,
+            }}
+          />
+        </AbsoluteFill>
+      ) : archetype === "dan_koe_minimal" ? (
+        /* Dark-background, crisp white line-art & minimalist dots (Dan Koe / minimalistic-graphics style) */
+        <AbsoluteFill style={{ backgroundColor: "#050505" }}>
+          <svg
+            width={width}
+            height={height}
+            viewBox={isVertical ? "0 0 1080 1920" : "0 0 1280 720"}
+            fill="none"
+            style={{ position: "absolute", inset: 0 }}
+          >
+            {/* Minimalist white line-art compounding arc & concentric focus rings */}
+            <circle
+              cx={isVertical ? 540 : 950}
+              cy={isVertical ? 1150 : 340}
+              r={isVertical ? 260 : 210}
+              stroke="rgba(255,255,255,0.22)"
+              strokeWidth="3"
+            />
+            <circle
+              cx={isVertical ? 540 : 950}
+              cy={isVertical ? 1150 : 340}
+              r={isVertical ? 150 : 120}
+              stroke="rgba(255,255,255,0.45)"
+              strokeWidth="3"
+              strokeDasharray="10 10"
+            />
+            <path
+              d={
+                isVertical
+                  ? "M 140 1520 C 380 1480, 620 1320, 880 920"
+                  : "M 540 600 C 720 575, 840 440, 1080 150"
+              }
+              stroke="#FFFFFF"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+            <circle
+              cx={isVertical ? 880 : 1080}
+              cy={isVertical ? 920 : 150}
+              r="14"
+              fill="#FFFFFF"
+            />
+          </svg>
+          <div
+            style={{
+              position: "absolute",
+              top: isVertical ? 200 : 110,
+              left: 68,
+              width: isVertical ? width - 136 : 680,
+              zIndex: 4,
+            }}
+          >
+            <div
+              style={{
+                display: "inline-flex",
+                padding: "8px 18px",
+                borderRadius: 999,
+                border: "2px solid rgba(255,255,255,0.5)",
+                color: "#FFFFFF",
+                fontSize: 20,
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                marginBottom: 24,
+              }}
+            >
+              {eyebrowText}
+            </div>
+            <HookHeadline
+              text={hookText}
+              highlightHex="#FFFFFF"
+              isVertical={isVertical}
+            />
+          </div>
+          <AvatarCutout
+            src={resolvedAvatar}
+            glowHex="#FFFFFF"
+            style={{
+              position: "absolute",
+              right: isVertical ? 60 : 40,
+              bottom: isVertical ? 160 : 0,
+              width: isVertical ? 460 : 420,
+              height: isVertical ? 520 : 480,
+              zIndex: 5,
             }}
           />
         </AbsoluteFill>

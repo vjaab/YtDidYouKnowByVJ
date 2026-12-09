@@ -1,0 +1,586 @@
+import React from "react";
+import { interpolate, spring } from "remotion";
+import type { ChunkItem } from "../types";
+
+interface SceneProps {
+  chunk: ChunkItem;
+  accentHex: string;
+  frame: number;
+  fps: number;
+}
+
+function splitLines(text: string, maxChars = 24): string[] {
+  const words = (text || "").trim().split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let cur = "";
+  for (const w of words) {
+    if ((cur + " " + w).trim().length > maxChars && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = (cur + " " + w).trim();
+    }
+    if (lines.length >= 2) break;
+  }
+  if (cur && lines.length < 2) lines.push(cur);
+  return lines.length ? lines : ["TECH INSIGHT"];
+}
+
+function extractNumberTarget(raw?: string, fallbackText = ""): { prefix: string; value: number; suffix: string } {
+  const src = raw || fallbackText;
+  const m = src.match(/(\$?)(\d+(?:\.\d+)?)(%|x|X|B|M|K|ms|s)?/);
+  if (!m) return { prefix: "", value: 94, suffix: "%" };
+  return {
+    prefix: m[1] || "",
+    value: parseFloat(m[2]) || 94,
+    suffix: (m[3] || "").toUpperCase(),
+  };
+}
+
+/**
+ * 1. /minimalistic-graphics & /dan-koe:
+ * Pure black-and-white line-art + animated compounding dots and self-drawing vector arc.
+ */
+export const MinimalisticGraphicsScene: React.FC<SceneProps> = ({
+  chunk,
+  frame,
+  fps,
+}) => {
+  const enter = spring({ frame, fps, config: { damping: 18, stiffness: 110 } });
+  const drawProgress = interpolate(frame, [4, 42], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const lines = splitLines(chunk.text, 26);
+  const pathLen = 680;
+  const dashOffset = pathLen * (1 - drawProgress);
+  const dots = [
+    { x: 110, y: 290 },
+    { x: 240, y: 270 },
+    { x: 380, y: 230 },
+    { x: 520, y: 165 },
+    { x: 660, y: 80 },
+  ];
+
+  return (
+    <div
+      style={{
+        width: 880,
+        padding: "44px 42px",
+        borderRadius: 28,
+        background: "#050505",
+        border: "2px solid rgba(255,255,255,0.22)",
+        boxShadow: "0 28px 80px rgba(0,0,0,0.8)",
+        transform: `translateY(${interpolate(enter, [0, 1], [40, 0])}px)`,
+        opacity: enter,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 24,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: "'Inter', sans-serif",
+          fontSize: 20,
+          letterSpacing: 5,
+          color: "rgba(255,255,255,0.65)",
+          textTransform: "uppercase",
+          fontWeight: 700,
+        }}
+      >
+        {chunk.eyebrow || "COMPOUNDING // SIGNAL"}
+      </div>
+
+      <svg width="780" height="340" viewBox="0 0 780 340" fill="none">
+        {/* Minimal baseline grid */}
+        <line x1="70" y1="300" x2="710" y2="300" stroke="rgba(255,255,255,0.25)" strokeWidth="2" />
+        <line x1="70" y1="50" x2="70" y2="300" stroke="rgba(255,255,255,0.25)" strokeWidth="2" />
+
+        {/* Concentric minimalist rings around final peak */}
+        <circle
+          cx="660"
+          cy="80"
+          r={interpolate(drawProgress, [0.7, 1], [12, 46], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+          stroke="rgba(255,255,255,0.28)"
+          strokeWidth="2"
+        />
+        <circle
+          cx="660"
+          cy="80"
+          r={interpolate(drawProgress, [0.75, 1], [8, 28], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+          stroke="rgba(255,255,255,0.55)"
+          strokeWidth="2"
+        />
+
+        {/* Self-drawing exponential curve */}
+        <path
+          d="M 110 290 C 260 285, 450 235, 660 80"
+          stroke="#FFFFFF"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray={pathLen}
+          strokeDashoffset={dashOffset}
+        />
+
+        {/* Step dots */}
+        {dots.map((d, i) => {
+          const dotScale = spring({
+            frame: Math.max(0, frame - i * 7),
+            fps,
+            config: { damping: 14, stiffness: 160 },
+          });
+          return (
+            <circle
+              key={i}
+              cx={d.x}
+              cy={d.y}
+              r={9 * dotScale}
+              fill={i === dots.length - 1 ? "#FFFFFF" : "#050505"}
+              stroke="#FFFFFF"
+              strokeWidth="3.5"
+            />
+          );
+        })}
+      </svg>
+
+      <div
+        style={{
+          textAlign: "center",
+          fontFamily: "'Inter', 'Montserrat', sans-serif",
+          fontSize: 42,
+          fontWeight: 800,
+          color: "#FFFFFF",
+          lineHeight: 1.15,
+          letterSpacing: "-0.02em",
+        }}
+      >
+        {lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 2. /breakdown:
+ * Exploded-view isometric hardware/architecture layers with animated leader lines.
+ */
+export const ExplodedBreakdownScene: React.FC<SceneProps> = ({
+  chunk,
+  accentHex,
+  frame,
+  fps,
+}) => {
+  const explode = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 14, stiffness: 95 } });
+  const lines = splitLines(chunk.text, 24);
+  const layers = [
+    { label: "INTERFACE LAYER", yBase: 145, offset: -78, fill: `${accentHex}33`, stroke: accentHex },
+    { label: "CORE ENGINE", yBase: 185, offset: 0, fill: "rgba(255,255,255,0.12)", stroke: "#FFFFFF" },
+    { label: "DATA / HARDWARE", yBase: 225, offset: 78, fill: "rgba(168,85,247,0.22)", stroke: "#A855F7" },
+  ];
+
+  return (
+    <div
+      style={{
+        width: 900,
+        padding: "36px 38px",
+        borderRadius: 28,
+        background: "rgba(9, 13, 22, 0.94)",
+        border: `2px solid ${accentHex}55`,
+        boxShadow: `0 24px 70px rgba(0,0,0,0.75), 0 0 36px ${accentHex}22`,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 18,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: "monospace",
+          fontSize: 22,
+          letterSpacing: 3,
+          color: accentHex,
+          fontWeight: 700,
+        }}
+      >
+        {chunk.eyebrow || "ARCHITECTURE // BREAKDOWN"}
+      </div>
+
+      <svg width="820" height="410" viewBox="0 0 820 410" fill="none">
+        {layers.map((layer, idx) => {
+          const y = layer.yBase + layer.offset * explode;
+          const labelOpacity = interpolate(explode, [0.45, 0.95], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          });
+          return (
+            <g key={idx}>
+              {/* Isometric diamond plate */}
+              <polygon
+                points={`290,${y - 42} 450,${y} 290,${y + 42} 130,${y}`}
+                fill={layer.fill}
+                stroke={layer.stroke}
+                strokeWidth="3.5"
+              />
+              {/* Animated leader line */}
+              <polyline
+                points={`450,${y} 520,${y} 548,${y}`}
+                stroke={layer.stroke}
+                strokeWidth="2.5"
+                strokeDasharray="6 4"
+                opacity={labelOpacity}
+              />
+              <circle cx="450" cy={y} r="5" fill={layer.stroke} opacity={labelOpacity} />
+              <text
+                x="560"
+                y={y + 7}
+                fill="#FFFFFF"
+                fontSize="21"
+                fontWeight="800"
+                fontFamily="monospace"
+                opacity={labelOpacity}
+              >
+                {layer.label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      <div
+        style={{
+          textAlign: "center",
+          fontFamily: "'Inter', sans-serif",
+          fontSize: 38,
+          fontWeight: 800,
+          color: "#FFFFFF",
+          lineHeight: 1.15,
+        }}
+      >
+        {lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 3. /map-route:
+ * Stylized 3D-feel dark city/global route map with self-drawing glowing path, pin drops & ETA.
+ */
+export const MapRouteScene: React.FC<SceneProps> = ({
+  chunk,
+  accentHex,
+  frame,
+  fps,
+}) => {
+  const routeProg = interpolate(frame, [5, 48], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const startPin = spring({ frame, fps, config: { damping: 12, stiffness: 160 } });
+  const endPin = spring({ frame: Math.max(0, frame - 34), fps, config: { damping: 11, stiffness: 150 } });
+  const pathLen = 740;
+  const etaMins = Math.max(1, Math.round(interpolate(routeProg, [0, 1], [18, 1])));
+  const lines = splitLines(chunk.text, 26);
+
+  return (
+    <div
+      style={{
+        width: 900,
+        padding: "34px 36px",
+        borderRadius: 28,
+        background: "rgba(8, 12, 22, 0.95)",
+        border: `2px solid ${accentHex}66`,
+        boxShadow: "0 28px 80px rgba(0,0,0,0.78)",
+        display: "flex",
+        flexDirection: "column",
+        gap: 18,
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ fontFamily: "monospace", fontSize: 22, color: accentHex, fontWeight: 700, letterSpacing: 2 }}>
+          {chunk.eyebrow || "GLOBAL // ROUTE"}
+        </div>
+        <div
+          style={{
+            padding: "8px 18px",
+            borderRadius: 999,
+            background: `${accentHex}22`,
+            border: `2px solid ${accentHex}`,
+            color: "#FFFFFF",
+            fontFamily: "monospace",
+            fontSize: 22,
+            fontWeight: 800,
+          }}
+        >
+          ETA {etaMins} MIN
+        </div>
+      </div>
+
+      <svg width="828" height="350" viewBox="0 0 828 350" fill="none">
+        {/* Stylized city blocks */}
+        {[90, 210, 330, 450, 570, 690].map((x) => (
+          <line key={x} x1={x} y1="20" x2={x} y2="330" stroke="rgba(255,255,255,0.08)" strokeWidth="2" />
+        ))}
+        {[70, 150, 230, 310].map((y) => (
+          <line key={y} x1="20" y1={y} x2="808" y2={y} stroke="rgba(255,255,255,0.08)" strokeWidth="2" />
+        ))}
+
+        {/* Self-drawing route */}
+        <path
+          d="M 110 275 L 250 275 L 250 165 L 490 165 L 490 85 L 700 85"
+          stroke={accentHex}
+          strokeWidth="8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray={pathLen}
+          strokeDashoffset={pathLen * (1 - routeProg)}
+        />
+
+        {/* Origin pin */}
+        <g transform={`translate(110, 275) scale(${startPin})`}>
+          <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke={accentHex} strokeWidth="5" />
+        </g>
+
+        {/* Destination pin */}
+        <g transform={`translate(700, 85) scale(${endPin})`}>
+          <circle cx="0" cy="0" r="24" fill={`${accentHex}33`} />
+          <circle cx="0" cy="0" r="12" fill="#FF2E54" stroke="#FFFFFF" strokeWidth="4" />
+        </g>
+      </svg>
+
+      <div style={{ fontSize: 36, fontWeight: 800, color: "#FFFFFF", textAlign: "center", lineHeight: 1.15 }}>
+        {lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 4. /graph:
+ * Smooth animated line chart with live-counting metric header.
+ */
+export const LiveGraphScene: React.FC<SceneProps> = ({
+  chunk,
+  accentHex,
+  frame,
+  fps,
+}) => {
+  const prog = interpolate(frame, [4, 42], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const enter = spring({ frame, fps, config: { damping: 16, stiffness: 120 } });
+  const metric = extractNumberTarget(chunk.highlightMetric, chunk.text);
+  const eased = 1 - Math.pow(1 - prog, 3);
+  const liveVal = metric.value % 1 === 0 ? Math.round(metric.value * eased) : (metric.value * eased).toFixed(1);
+  const pathLen = 760;
+  const lines = splitLines(chunk.text, 26);
+
+  return (
+    <div
+      style={{
+        width: 900,
+        padding: "36px 40px",
+        borderRadius: 28,
+        background: "rgba(9, 13, 24, 0.94)",
+        border: `2px solid ${accentHex}66`,
+        boxShadow: `0 28px 80px rgba(0,0,0,0.75), 0 0 36px ${accentHex}22`,
+        transform: `scale(${interpolate(enter, [0, 1], [0.95, 1])})`,
+        opacity: enter,
+        display: "flex",
+        flexDirection: "column",
+        gap: 16,
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+        <div style={{ fontFamily: "monospace", fontSize: 22, color: "#94A3B8", fontWeight: 700 }}>
+          {chunk.eyebrow || "LIVE TELEMETRY // GRAPH"}
+        </div>
+        <div
+          style={{
+            fontFamily: "'Montserrat', 'Inter', sans-serif",
+            fontSize: 78,
+            fontWeight: 900,
+            color: accentHex,
+            lineHeight: 1,
+          }}
+        >
+          {metric.prefix}
+          {liveVal}
+          {metric.suffix}
+        </div>
+      </div>
+
+      <svg width="820" height="300" viewBox="0 0 820 300" fill="none">
+        {[60, 130, 200, 270].map((y) => (
+          <line key={y} x1="20" y1={y} x2="800" y2={y} stroke="rgba(255,255,255,0.08)" strokeWidth="2" />
+        ))}
+        <path
+          d="M 30 260 C 160 250, 240 220, 360 190 C 490 155, 600 95, 780 42"
+          stroke={accentHex}
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeDasharray={pathLen}
+          strokeDashoffset={pathLen * (1 - prog)}
+        />
+        <circle
+          cx={interpolate(prog, [0, 1], [30, 780])}
+          cy={interpolate(prog, [0, 1], [260, 42])}
+          r="11"
+          fill="#FFFFFF"
+          stroke={accentHex}
+          strokeWidth="5"
+        />
+      </svg>
+
+      <div style={{ fontSize: 36, fontWeight: 800, color: "#FFFFFF", textAlign: "center", lineHeight: 1.15 }}>
+        {lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 5. /stick-figure & /zach-d-films explainer:
+ * Clean animated vector stick-figure reacting to a tech concept with impact rings.
+ */
+export const StickFigureScene: React.FC<SceneProps> = ({
+  chunk,
+  accentHex,
+  frame,
+  fps,
+}) => {
+  const enter = spring({ frame, fps, config: { damping: 14, stiffness: 130 } });
+  const wave = Math.sin(frame * 0.22) * 16;
+  const pulse = 1 + Math.sin(frame * 0.18) * 0.08;
+  const lines = splitLines(chunk.text, 26);
+
+  return (
+    <div
+      style={{
+        width: 880,
+        padding: "36px 40px",
+        borderRadius: 28,
+        background: "#0A0C12",
+        border: "2px solid rgba(255,255,255,0.2)",
+        boxShadow: "0 28px 80px rgba(0,0,0,0.8)",
+        opacity: enter,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 20,
+      }}
+    >
+      <div style={{ fontFamily: "monospace", fontSize: 22, color: accentHex, fontWeight: 700, letterSpacing: 2 }}>
+        {chunk.eyebrow || "EXPLAINER // WHAT IF"}
+      </div>
+
+      <svg width="760" height="330" viewBox="0 0 760 330" fill="none">
+        {/* Ground line */}
+        <line x1="80" y1="290" x2="680" y2="290" stroke="rgba(255,255,255,0.3)" strokeWidth="3" />
+
+        {/* Stick figure on left */}
+        <g transform="translate(220, 120)">
+          <circle cx="0" cy="0" r="28" stroke="#FFFFFF" strokeWidth="6" />
+          <line x1="0" y1="28" x2="0" y2="112" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+          {/* Left arm */}
+          <line x1="0" y1="52" x2="-46" y2="92" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+          {/* Pointing animated right arm */}
+          <line x1="0" y1="52" x2="64" y2={34 + wave} stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+          {/* Legs */}
+          <line x1="0" y1="112" x2="-34" y2="170" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+          <line x1="0" y1="112" x2="34" y2="170" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" />
+        </g>
+
+        {/* Idea / Tech node on right with kinetic impact rings */}
+        <g transform={`translate(520, 145) scale(${pulse})`}>
+          <circle cx="0" cy="0" r="78" stroke={`${accentHex}44`} strokeWidth="3" strokeDasharray="10 8" />
+          <circle cx="0" cy="0" r="52" fill={`${accentHex}22`} stroke={accentHex} strokeWidth="5" />
+          <path d="M -12 8 L 0 -22 L 16 -2 L 4 24 Z" fill="#FFD600" />
+        </g>
+      </svg>
+
+      <div style={{ fontSize: 38, fontWeight: 800, color: "#FFFFFF", textAlign: "center", lineHeight: 1.15 }}>
+        {lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 6. /kurzgesagt:
+ * Bold flat-vector cosmic geometric explainer with orbiting satellites & high-contrast rings.
+ */
+export const KurzgesagtScene: React.FC<SceneProps> = ({
+  chunk,
+  accentHex,
+  frame,
+  fps,
+}) => {
+  const enter = spring({ frame, fps, config: { damping: 15, stiffness: 110 } });
+  const angle = frame * 0.05;
+  const satX = 410 + Math.cos(angle) * 190;
+  const satY = 175 + Math.sin(angle) * 85;
+  const lines = splitLines(chunk.text, 26);
+
+  return (
+    <div
+      style={{
+        width: 900,
+        padding: "36px 40px",
+        borderRadius: 32,
+        background: "linear-gradient(145deg, #0D1B3E 0%, #1B103A 100%)",
+        border: `3px solid ${accentHex}77`,
+        boxShadow: "0 28px 80px rgba(0,0,0,0.75)",
+        transform: `scale(${interpolate(enter, [0, 1], [0.94, 1])})`,
+        opacity: enter,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 18,
+      }}
+    >
+      <div style={{ fontFamily: "'Montserrat', sans-serif", fontSize: 22, color: "#FFD600", fontWeight: 800, letterSpacing: 3 }}>
+        {chunk.eyebrow || "DEEP DIVE // SCALE"}
+      </div>
+
+      <svg width="820" height="350" viewBox="0 0 820 350" fill="none">
+        {/* Stars */}
+        {[
+          [90, 60], [180, 290], [670, 75], [730, 240], [310, 45], [560, 300],
+        ].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={i % 2 === 0 ? 4 : 6} fill="#FFFFFF" opacity="0.7" />
+        ))}
+
+        {/* Orbit ring */}
+        <ellipse cx="410" cy="175" rx="190" ry="85" stroke="rgba(255,255,255,0.28)" strokeWidth="3" strokeDasharray="12 10" />
+
+        {/* Central flat-vector planet/core */}
+        <circle cx="410" cy="175" r="88" fill={accentHex} />
+        <path d="M 355 120 A 88 88 0 0 1 498 175 A 88 88 0 0 1 410 263" fill="rgba(0,0,0,0.18)" />
+        <circle cx="385" cy="150" r="18" fill="rgba(255,255,255,0.25)" />
+        <circle cx="440" cy="200" r="12" fill="rgba(255,255,255,0.2)" />
+
+        {/* Orbiting satellite */}
+        <circle cx={satX} cy={satY} r="20" fill="#FFD600" stroke="#FFFFFF" strokeWidth="4" />
+      </svg>
+
+      <div style={{ fontSize: 38, fontWeight: 900, color: "#FFFFFF", textAlign: "center", lineHeight: 1.15 }}>
+        {lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+      </div>
+    </div>
+  );
+};

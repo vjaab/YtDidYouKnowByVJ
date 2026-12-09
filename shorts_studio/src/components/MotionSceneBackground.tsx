@@ -7,6 +7,14 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { ChunkItem, MotionTemplate } from "../types";
+import {
+  MinimalisticGraphicsScene,
+  ExplodedBreakdownScene,
+  MapRouteScene,
+  LiveGraphScene,
+  StickFigureScene,
+  KurzgesagtScene,
+} from "./AnimationSkillScenes";
 
 interface MotionSceneBackgroundProps {
   chunk: ChunkItem;
@@ -716,6 +724,12 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
 
   const templates: MotionTemplate[] = [
     "kinetic_spotlight",
+    "minimalistic_graphics",
+    "exploded_breakdown",
+    "live_graph",
+    "map_route",
+    "stick_figure",
+    "kurzgesagt",
     "network_nodes",
     "metric_pulse",
     "terminal_code",
@@ -796,6 +810,18 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
           <ChartTrendScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
         ) : template === "before_after" ? (
           <BeforeAfterScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
+        ) : template === "minimalistic_graphics" ? (
+          <MinimalisticGraphicsScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
+        ) : template === "exploded_breakdown" ? (
+          <ExplodedBreakdownScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
+        ) : template === "map_route" ? (
+          <MapRouteScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
+        ) : template === "live_graph" ? (
+          <LiveGraphScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
+        ) : template === "stick_figure" ? (
+          <StickFigureScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
+        ) : template === "kurzgesagt" ? (
+          <KurzgesagtScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
         ) : (
           <KineticSpotlightScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
         )}

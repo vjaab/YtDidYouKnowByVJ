@@ -10,7 +10,13 @@ export type MotionTemplate =
   | "network_nodes"
   | "kinetic_spotlight"
   | "chart_trend"
-  | "before_after";
+  | "before_after"
+  | "minimalistic_graphics"
+  | "exploded_breakdown"
+  | "map_route"
+  | "live_graph"
+  | "stick_figure"
+  | "kurzgesagt";
 
 export interface ChunkItem {
   chunkId: number;
