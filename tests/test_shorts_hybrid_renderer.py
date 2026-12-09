@@ -88,7 +88,7 @@ def test_build_shorts_job_payload_structure(tmp_path):
     assert payload["avatar"]["intervalSec"] == 10.0
     assert len(payload["screenshots"]) == 1
     assert payload["screenshots"][0]["startSec"] == 4.0
-    assert payload["screenshots"][0]["endSec"] - payload["screenshots"][0]["startSec"] <= 2.5
+    assert payload["screenshots"][0]["endSec"] - payload["screenshots"][0]["startSec"] == 6.0  # capped by audio_duration - 2s outro
     # Flowchart excluded, key_stat + definition included
     kinds = [c["badge"] for c in payload["hyperframesCards"]]
     assert "KEY STAT" in kinds
@@ -273,7 +273,7 @@ def test_longform_hyperframes_remotion_payload_and_workflow(tmp_path):
     assert all(c["mediaType"] == "motion" for c in payload["chunks"])
     assert len(payload["screenshots"]) == 1
     assert payload["screenshots"][0]["startSec"] == 28.0
-    assert payload["screenshots"][0]["endSec"] - payload["screenshots"][0]["startSec"] <= 5.0
+    assert payload["screenshots"][0]["endSec"] - payload["screenshots"][0]["startSec"] == 7.0
 
     wf_path = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),

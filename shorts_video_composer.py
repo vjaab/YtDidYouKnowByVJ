@@ -610,13 +610,9 @@ def build_shorts_job_payload(
     accent_hex = _normalize_hex(color_theme.get("accent"), "#00E5FF")
     bg_hex = _normalize_hex(color_theme.get("background"), "#0F111A")
 
-    # Screenshot credibility flash: 2.5s for Shorts, 5-8s for Longform so motion visuals dominate
+    # Evidence screenshot credibility window: 7.0s (4.0s -> 11.0s for Shorts; 28.0s -> 35.0s for Longform)
     screenshots: List[Dict[str, Any]] = []
-    default_ev_sec = (
-        ("8.0" if script_json.get("is_github_readme") else "5.0")
-        if is_longform
-        else "2.5"
-    )
+    default_ev_sec = "7.0"
     ev_env_key = "LONGFORM_EVIDENCE_MAX_SEC" if is_longform else "SHORTS_EVIDENCE_MAX_SEC"
     max_ev_sec = float(os.environ.get(ev_env_key, default_ev_sec))
     if max_ev_sec > 0.5:
