@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Claude Code Skills for Trading Workflows",
     "Claude Code: Explain Changes in Plain Words",
     "Cross-Device Agent Swarm with Local LLMs",
     "Stop Building the Weekend Rota by Hand",
@@ -99,10 +98,10 @@
     "Why QR Codes Never Lose Focus",
     "Donald Knuth's Legendary Computer Science Masterpiece",
     "Donald Knuth's Legendary Claude Shannon Tribute",
-    "Changing Context Explodes AI Agent Accuracy"
+    "Changing Context Explodes AI Agent Accuracy",
+    "Boost AI Agent Accuracy by 51%"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Claude Code Skills for Trading Workflows",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-20T22:19:23.211240+00:00"
-    },
     {
       "title": "Claude Code: Explain Changes in Plain Words",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-09T00:36:44.958360+00:00"
+    },
+    {
+      "title": "Boost AI Agent Accuracy by 51%",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-09T00:43:17.173721+00:00"
     }
   ]
 }
