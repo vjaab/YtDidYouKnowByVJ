@@ -124,6 +124,18 @@ SHORTS_STORYTELLING_FLOWS = [
 ]
 
 
+def _load_channel_voice_profile(max_chars: int = 1400) -> str:
+    """Load channel_voice.md (inspired by youtube-agent-skill voice.md) for consistent voice & packaging."""
+    try:
+        voice_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "channel_voice.md")
+        if os.path.exists(voice_path):
+            with open(voice_path, "r", encoding="utf-8") as f:
+                return f.read().strip()[:max_chars]
+    except Exception:
+        pass
+    return ""
+
+
 def select_shorts_storytelling_flow(run_index: int = 0) -> dict:
     """Deterministically rotate Shorts storytelling flows across runs/days."""
     idx = (datetime.now().timetuple().tm_yday + int(run_index or 0)) % len(SHORTS_STORYTELLING_FLOWS)
@@ -2204,7 +2216,11 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
             "- State ONE clear, concrete promise in the first 2 seconds (what the viewer will learn/gain by the end).\n"
             "- Plant one subtle curiosity open loop halfway through (e.g., 'and the twist at the end changes how you use it') and pay it off ONLY in the final sentence to maximize 100%+ watch-through.\n"
             "- SEAMLESS REPLAY LOOP: Never end with 'thanks for watching', 'see you next time', or a slow outro—craft the final clause so it bridges rhythmically straight back into the opening hook on auto-replay.\n"
+            "- TITLE + THUMBNAIL ANTI-REPETITION (/yt-package): Also include a 'custom_hook' JSON field (2-4 punchy uppercase words for the thumbnail, e.g. '$0 VS $200' or 'IT WAS FAKE') that creates curiosity and NEVER repeats the exact words of 'title'.\n"
         )
+        voice_profile = _load_channel_voice_profile()
+        if voice_profile:
+            selection_instruction += f"\n\n─── CHANNEL VOICE PROFILE (channel_voice.md) ───\n{voice_profile}\n"
         shorts_skill_text = _load_shorts_creator_skill()
         if shorts_skill_text:
             selection_instruction += (

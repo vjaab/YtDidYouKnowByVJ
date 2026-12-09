@@ -812,7 +812,15 @@ Write the deepest possible analysis of this one story across 2-3 chapters.
             "- At the end of each chapter, plant a concise curiosity open loop pulling viewers into the next chapter.\n"
             "- SEAMLESS END-SCREEN BRIDGE: Never use slow goodbye clichés ('thanks for watching', 'see you in the next video')—end with a sharp payoff that bridges straight into the viewer's next action/topic.\n"
             "- PURE SPOKEN TTS PROSE: Never put bracketed stage directions ([B-ROLL], [PAUSE], [CUT]) or timestamps (0:00) inside the spoken 'script' field.\n"
+            "- TITLE + THUMBNAIL ANTI-REPETITION (/yt-package): Also include a 'custom_hook' JSON field (2-4 punchy uppercase words for the thumbnail, e.g. '10X FASTER' or '$0 SECRET') that complements and NEVER repeats the exact words of 'title'.\n"
         )
+        try:
+            from gemini_script import _load_channel_voice_profile
+            voice_profile = _load_channel_voice_profile()
+            if voice_profile:
+                flow_block += f"\n\n─── CHANNEL VOICE PROFILE (channel_voice.md) ───\n{voice_profile}\n"
+        except Exception:
+            pass
 
         prompt = CHAPTERED_SCRIPT_TEMPLATE.format(
             persona=self.persona,
