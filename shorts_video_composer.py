@@ -364,7 +364,6 @@ def _resolve_avatar_config(
         return {"absPath": None, "startSec": 2.2, "durationSec": SHORTS_AVATAR_VISIBLE_SEC}
 
     candidates = [
-        script_json.get("kaggle_lipsync_path"),
         script_json.get("avatar_video_path"),
     ]
     avatar_path = next((p for p in candidates if p and os.path.exists(p)), None)

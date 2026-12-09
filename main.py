@@ -57,7 +57,6 @@ from facebook_upload import post_video_to_facebook_page, post_video_to_facebook_
 from telegram_selector import notify_telegram as real_notify_telegram, send_video_to_telegram
 from threads_upload import upload_video_to_threads
 from entity_fetcher import get_retention_layers_config
-from kaggle_handover import trigger_kaggle_gpu_job
 from tags_helper import get_optimized_metadata
 
 
@@ -903,11 +902,6 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
         script_data["lipsync_face_path"] = selected_avatar
         script_data["avatar_video_path"] = selected_avatar
         log_message(f"🎭 Selected Sequential Avatar Video: {selected_avatar} (from {len(intro_videos)} options)")
-        
-        # Kaggle GPU handover is disabled by default (USE_KAGGLE_LIPSYNC=0) in favor of $0 Remotion Audio-Reactive Avatar
-        use_kaggle_lipsync = os.environ.get("USE_KAGGLE_LIPSYNC", "0").strip().lower() in ("1", "true", "yes")
-        has_kaggle = use_kaggle_lipsync and os.path.exists(os.path.expanduser("~/.kaggle/kaggle.json"))
-        use_local_only = os.environ.get("USE_LOCAL_ONLY") == "true"
         # ── Word Count Pre-Flight Gate ────────────────────────────────────────
         script = script_data.get("script", "")
         word_count = len(script.split())
@@ -940,63 +934,7 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
             attempts += 1
             script_data = None
             continue
-        if has_kaggle and not use_local_only:
-            results = trigger_kaggle_gpu_job(script_data, custom_map)
-            
-            # Check if Kaggle returned a structured error (new: dict with "error" key)
-            kaggle_failed = False
-            if results is None:
-                kaggle_failed = True
-                log_message("❌ Kaggle Handover returned None (unexpected failure).")
-            elif isinstance(results, dict) and "error" in results:
-                kaggle_failed = True
-                error_type = results["error"]
-                error_msg = results.get("message", "Unknown")
-                log_message(f"❌ Kaggle Handover failed: [{error_type}] {error_msg}")
-            
-            if not kaggle_failed:
-                # Kaggle succeeded — use its results
-                audio_path = results.get("audio_path")
-                duration = results.get("duration")
-                word_timestamps = results.get("word_timestamps")
-                ls_path = results.get("lipsync_path")
-                script_data["kaggle_lipsync_path"] = ls_path
-                
-                # Verify files exist on disk before reporting success
-                ls_received = ls_path and os.path.exists(ls_path)
-                audio_received = audio_path and os.path.exists(audio_path)
-                
-                if audio_received and ls_received:
-                    log_message("✅ Received Audio and Lip-Sync from Kaggle GPU!")
-                elif audio_received:
-                    log_message("✅ Received Audio from Kaggle GPU! (Lip-Sync was missing/failed)")
-                else:
-                    # CRITICAL: Kaggle results missing audio — pipeline failure
-                    log_message("❌ Kaggle job finished but critical audio output is missing.")
-                    return False
-            else:
-                # ── FALLBACK: Generate audio via cloud TTS (no GPU needed) ──
-                log_message("🔄 Kaggle GPU unavailable. Falling back to cloud TTS (ElevenLabs/Edge)...")
-                log_message("⚠️ Lip-sync will be SKIPPED for this video (requires GPU).")
-                
-                try:
-                    notify_telegram(
-                        f"🔄 Kaggle GPU fallback activated\n\n"
-                        f"Using cloud TTS instead. Lip-sync skipped.\n"
-                        f"Topic: {script_data.get('original_news_headline', 'Unknown')}",
-                        "⚠️"
-                    )
-                except Exception:
-                    pass
-                
-                audio_path, duration, word_timestamps = generate_voiceover(
-                    script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY
-                )
-                script_data["kaggle_lipsync_path"] = None  # No lip-sync available
-                script_data["skip_avatar"] = True           # Skip avatar PiP in video render
-                kaggle_fallback_used = True
-        else:
-            audio_path, duration, word_timestamps = generate_voiceover(script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY)
+        audio_path, duration, word_timestamps = generate_voiceover(script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY)
         
 
         if not audio_path:

@@ -36,7 +36,6 @@ from config_longform import (
     LONGFORM_ENABLE_MASCOT_COHOST, LONGFORM_ENABLE_SOUND_DESIGN
 )
 from fetch_research_papers import fetch_tech_news, fetch_ai_tools, fetch_trending_from_newsapi, fetch_reddit_news
-from kaggle_handover import trigger_kaggle_gpu_job
 from topic_tracker import record_story, update_youtube_url, get_next_target_country
 from gemini_script_longform import generate_longform_script
 from audio_gen import generate_voiceover, clean_tts_text
@@ -271,10 +270,6 @@ def run_longform_pipeline(dry_run=False):
     target_country = get_next_target_country()
     log_message(f"=== STARTING CHAPTERED DEEP-DIVE PIPELINE (mode={depth_mode}) | COUNTRY: {target_country} ===")
 
-    # Initialize Kaggle configuration flags
-    has_kaggle = os.getenv("KAGGLE_USERNAME") is not None or os.path.exists(os.path.expanduser("~/.kaggle/kaggle.json"))
-    use_local_only = os.environ.get("USE_LOCAL_ONLY") == "true"
-
     # ── Clean output folder ──────────────────────────────────────────────
     if os.path.exists(OUTPUT_DIR):
         for f in glob.glob(os.path.join(OUTPUT_DIR, "*")):
@@ -471,56 +466,10 @@ def run_longform_pipeline(dry_run=False):
             attempts += 1
             continue
 
-        if has_kaggle and not use_local_only:
-            log_message("Attempting Kaggle GPU handover...")
-            results = trigger_kaggle_gpu_job(script_data, custom_map)
-
-            kaggle_failed = False
-            if results is None:
-                kaggle_failed = True
-            elif isinstance(results, dict) and "error" in results:
-                kaggle_failed = True
-                log_message(f"❌ Kaggle failed: [{results['error']}] {results.get('message', '')}")
-
-            if not kaggle_failed:
-                audio_path = results.get("audio_path")
-                duration = results.get("duration")
-                word_timestamps = results.get("word_timestamps")
-                ls_path = results.get("lipsync_path")
-                script_data["kaggle_lipsync_path"] = ls_path
-
-                ls_received = ls_path and os.path.exists(ls_path)
-                audio_received = audio_path and os.path.exists(audio_path)
-
-                if audio_received and ls_received:
-                    log_message("✅ Audio + Lip-Sync from Kaggle GPU!")
-                elif audio_received:
-                    log_message("✅ Audio from Kaggle (lip-sync missing)")
-                else:
-                    log_message("❌ Kaggle output missing. Retrying...")
-                    attempts += 1
-                    continue
-            else:
-                log_message("🔄 Kaggle unavailable. Using cloud TTS...")
-                try:
-                    notify_telegram(
-                        f"🔄 Kaggle fallback (Long-form)\n"
-                        f"Title: {script_data.get('title', 'Unknown')}",
-                        "⚠️"
-                    )
-                except Exception:
-                    pass
-                audio_path, duration, word_timestamps = generate_voiceover(
-                    script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY
-                )
-                script_data["kaggle_lipsync_path"] = None
-                # Keep avatar active for local rendering (facecam corner PiP)
-                script_data["skip_avatar"] = False
-        else:
-            audio_path, duration, word_timestamps = generate_voiceover(
-                script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY
-            )
-            script_data["skip_avatar"] = False
+        audio_path, duration, word_timestamps = generate_voiceover(
+            script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY
+        )
+        script_data["skip_avatar"] = False
 
         if not audio_path:
             log_message("ERROR: Audio generation failed.")
@@ -561,27 +510,10 @@ def run_longform_pipeline(dry_run=False):
             selected_avatar = get_next_avatar(intro_videos, tracker_file=LONGFORM_TRACKER_FILE)
             script_data["lipsync_face_path"] = selected_avatar
 
-            if has_kaggle and not use_local_only:
-                results = trigger_kaggle_gpu_job(script_data, custom_map)
-                kaggle_failed = results is None or (isinstance(results, dict) and "error" in results)
-                if not kaggle_failed:
-                    audio_path = results.get("audio_path")
-                    duration = results.get("duration")
-                    word_timestamps = results.get("word_timestamps")
-                    script_data["kaggle_lipsync_path"] = results.get("lipsync_path")
-                    if not (audio_path and os.path.exists(audio_path)):
-                        kaggle_failed = True
-                if kaggle_failed:
-                    audio_path, duration, word_timestamps = generate_voiceover(
-                        script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY
-                    )
-                    script_data["kaggle_lipsync_path"] = None
-                    script_data["skip_avatar"] = False
-            else:
-                audio_path, duration, word_timestamps = generate_voiceover(
-                    script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY
-                )
-                script_data["skip_avatar"] = False
+            audio_path, duration, word_timestamps = generate_voiceover(
+                script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY
+            )
+            script_data["skip_avatar"] = False
 
     if not audio_path or not script_data:
         log_message("ERROR: Could not generate valid assets. Aborting.")

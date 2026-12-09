@@ -139,8 +139,6 @@ jobs:
           echo "CLOUDFLARE_ACCOUNT_ID=${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" >> .env
           echo "CLOUDFLARE_API_TOKEN=${{ secrets.CLOUDFLARE_API_TOKEN }}" >> .env
           echo "FAL_KEY=${{ secrets.FAL_KEY }}" >> .env
-          echo "KAGGLE_USERNAME=${{ secrets.KAGGLE_USERNAME }}" >> .env
-          echo "KAGGLE_KEY=${{ secrets.KAGGLE_KEY }}" >> .env
           echo "X_API_KEY=${{ secrets.X_API_KEY }}" >> .env
           echo "X_API_SECRET=${{ secrets.X_API_SECRET }}" >> .env
           echo "X_ACCESS_TOKEN=${{ secrets.X_ACCESS_TOKEN }}" >> .env
@@ -190,13 +188,7 @@ jobs:
             echo "⚠️ YOUTUBE_ANALYTICS_TOKEN_JSON not set, skipping analytics token setup"
           fi
 
-      - name: Setup Kaggle Credentials
-        env:
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-        run: python3 scripts/ci_setup_kaggle.py
-
-      - name: Run Pipeline (Kaggle GPU Priority)
+      - name: Run Pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
@@ -205,8 +197,6 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ORT_LOG_LEVEL: ERROR
           CI_LITE: "1"
