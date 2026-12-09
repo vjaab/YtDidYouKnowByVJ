@@ -475,135 +475,110 @@ CRITICAL RULES:
     hooks = template_hooks[target_template].get(variant_style, template_hooks[target_template]["curiosity"])
     return random.choice(hooks)
 
-def _generate_imagen_background(title, client):
-    """Generates a thematic tech background using Imagen-3."""
-    print(f"🎨 Generating Premium Imagen background for: {title}")
-    prompt = (
-        f"A cinematic high-contrast YouTube thumbnail background about: {title}. "
-        "Must feature a shocked expressive tech creator pointing, alongside a stylized generic app icon or tech symbol (such as a lock, gear, alert warning emblem, or app glyph). "
-        "Strictly avoid any copyrighted brand logos, trademarks, or company marks (like Apple, GitHub, OpenAI, WhatsApp). "
-        "Dark cyberpunk noir mood, dramatic studio neon lighting, high contrast, 8k resolution, clean composition, no text."
-    )
-    try:
-        response = client.models.generate_images(
-            model='imagen-3.0-generate-001',
-            prompt=prompt,
-            config=types.GenerateImagesConfig(
-                number_of_images=1,
-                aspect_ratio='16:9'
-            )
-        )
-        img_bytes = response.generated_images[0].image.image_bytes
-        return Image.open(io.BytesIO(img_bytes)).convert("RGB")
-    except Exception as e:
-        print(f"⚠️ Imagen failed: {e}. Trying HuggingFace/Pollinations fallback...")
-        
-        # Try HuggingFace FLUX.1 first
-        try:
-            from config import HF_TOKEN
-            if HF_TOKEN:
-                resp = requests.post(
-                    "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
-                    headers={"Authorization": f"Bearer {HF_TOKEN}"},
-                    json={"inputs": prompt, "parameters": {"width": 1280, "height": 720}},
-                    timeout=60
-                )
-                if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image"):
-                    print("✅ HuggingFace background generated successfully!")
-                    return Image.open(io.BytesIO(resp.content)).convert("RGB")
-                else:
-                    print(f"⚠️ HuggingFace returned status: {resp.status_code}")
-        except Exception as hfe:
-            print(f"⚠️ HuggingFace fallback failed: {hfe}")
-        
-        # Then try Cloudflare Workers AI
-        try:
-            from config import CF_ACCOUNT_ID, CF_API_TOKEN
-            if CF_ACCOUNT_ID and CF_API_TOKEN:
-                resp = requests.post(
-                    f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/run/@cf/black-forest-labs/flux-1-schnell",
-                    headers={
-                        "Authorization": f"Bearer {CF_API_TOKEN}",
-                        "Content-Type": "application/json"
-                    },
-                    json={"prompt": prompt},
-                    timeout=60
-                )
-                if resp.status_code == 200:
-                    content_type = resp.headers.get("content-type", "")
-                    if content_type.startswith("image"):
-                        print("✅ Cloudflare background generated successfully!")
-                        return Image.open(io.BytesIO(resp.content)).convert("RGB")
-                    else:
-                        try:
-                            import base64
-                            data = resp.json()
-                            if data.get("success") and data.get("result", {}).get("image"):
-                                img_bytes = base64.b64decode(data["result"]["image"])
-                                print("✅ Cloudflare background generated successfully (base64)!")
-                                return Image.open(io.BytesIO(img_bytes)).convert("RGB")
-                        except Exception:
-                            pass
-                else:
-                    print(f"⚠️ Cloudflare returned status: {resp.status_code}")
-        except Exception as cfe:
-            print(f"⚠️ Cloudflare fallback failed: {cfe}")
-        
-        # Then try Pollinations
-        try:
-            import urllib.parse
-            encoded_prompt = urllib.parse.quote(prompt)
-            url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=1280&height=720&nologo=true&private=true"
-            resp = requests.get(url, timeout=45)
-            if resp.status_code == 200:
-                print("✅ Pollinations background generated successfully!")
-                return Image.open(io.BytesIO(resp.content)).convert("RGB")
-            elif resp.status_code == 429:
-                print(f"⚠️ Pollinations rate limited (429). Skipping.")
-        except Exception as pe:
-            print(f"⚠️ Pollinations fallback failed: {pe}")
-            
-        print("Using dark fallback.")
-        return Image.new("RGB", (THUMB_W, THUMB_H), (10, 10, 15))
-
 # ── THEMATIC & AI BACKGROUND SYSTEM ──────────────────────────────────────────
 
 def _generate_imagen_background(script_json: dict, client: Optional[genai.Client],
                                 template: ThumbnailTemplate, primary_accent: Tuple[int, int, int]) -> Optional[Image.Image]:
-    """Generate a cinematic 16:9 AI background illustration via Imagen 3."""
-    if not client or not GEMINI_API_KEY:
-        return None
+    """Generate a cinematic 16:9 AI background illustration via Imagen, HuggingFace, Cloudflare, or Pollinations."""
+    title = script_json.get("title", "AI Technology Breakthrough")
+    topic = script_json.get("topic") or title
+    if len(topic) > 80:
+        topic = topic[:80]
+
+    accent_hex = "#{:02x}{:02x}{:02x}".format(*primary_accent)
+    prompt = (
+        f"Cinematic ultra-detailed dark futuristic 3D background visualization of {topic}. "
+        f"Obsidian server architecture, glowing {accent_hex} volumetric cybernetic neon lines, "
+        f"clean deep shadows, photorealistic, 8k resolution, octane render style, "
+        f"no text, no letters, no words, no logos, no human faces."
+    )
+
+    if client and GEMINI_API_KEY:
+        imagen_models = [
+            "imagen-4.0-fast-generate-001",
+            "imagen-4.0-generate-001",
+            "imagen-3.0-generate-002",
+        ]
+        for model_name in imagen_models:
+            try:
+                print(f"🎨 Generating AI background ({model_name}) for: '{topic}'...")
+                result = client.models.generate_images(
+                    model=model_name,
+                    prompt=prompt,
+                    config=types.GenerateImagesConfig(
+                        number_of_images=1,
+                        aspect_ratio='16:9',
+                        output_mime_type='image/jpeg',
+                    )
+                )
+                if result and result.generated_images:
+                    img_bytes = result.generated_images[0].image.image_bytes
+                    img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+                    print(f"✅ AI background generated successfully ({model_name})!")
+                    return img
+            except Exception as e:
+                print(f"⚠️ {model_name} skipped: {e}")
+
+    # Fallback 1: HuggingFace FLUX.1 Schnell
     try:
-        title = script_json.get("title", "AI Technology Breakthrough")
-        topic = script_json.get("topic") or title
-        if len(topic) > 80:
-            topic = topic[:80]
-        
-        accent_hex = "#{:02x}{:02x}{:02x}".format(*primary_accent)
-        prompt = (
-            f"Cinematic ultra-detailed dark futuristic 3D background visualization of {topic}. "
-            f"Obsidian server architecture, glowing {accent_hex} volumetric cybernetic neon lines, "
-            f"clean deep shadows, photorealistic, 8k resolution, octane render style, "
-            f"no text, no letters, no words, no logos, no human faces."
-        )
-        
-        print(f"🎨 Generating Imagen 3 background for: '{topic}'...")
-        result = client.models.generate_images(
-            model='imagen-3.0-generate-002',
-            prompt=prompt,
-            config=types.GenerateImagesConfig(
-                number_of_images=1,
-                aspect_ratio='16:9',
-                output_mime_type='image/jpeg',
+        from config import HF_TOKEN
+        if HF_TOKEN:
+            resp = requests.post(
+                "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+                headers={"Authorization": f"Bearer {HF_TOKEN}"},
+                json={"inputs": prompt, "parameters": {"width": THUMB_W, "height": THUMB_H}},
+                timeout=60,
             )
-        )
-        if result and result.generated_images:
-            img_bytes = result.generated_images[0].image.image_bytes
-            img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
-            print("✅ Imagen 3 background generated successfully!")
-            return img
-    except Exception as e:
-        print(f"⚠️ Imagen 3 background generation skipped (fallback to procedural): {e}")
+            if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image"):
+                print("✅ HuggingFace FLUX.1 background generated successfully!")
+                return Image.open(io.BytesIO(resp.content)).convert("RGB")
+            print(f"⚠️ HuggingFace background returned status: {resp.status_code}")
+    except Exception as hfe:
+        print(f"⚠️ HuggingFace background fallback failed: {hfe}")
+
+    # Fallback 2: Cloudflare Workers AI FLUX.1 Schnell
+    try:
+        from config import CF_ACCOUNT_ID, CF_API_TOKEN
+        if CF_ACCOUNT_ID and CF_API_TOKEN:
+            resp = requests.post(
+                f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/run/@cf/black-forest-labs/flux-1-schnell",
+                headers={
+                    "Authorization": f"Bearer {CF_API_TOKEN}",
+                    "Content-Type": "application/json",
+                },
+                json={"prompt": prompt},
+                timeout=60,
+            )
+            if resp.status_code == 200:
+                content_type = resp.headers.get("content-type", "")
+                if content_type.startswith("image"):
+                    print("✅ Cloudflare FLUX.1 background generated successfully!")
+                    return Image.open(io.BytesIO(resp.content)).convert("RGB")
+                import base64
+                data = resp.json()
+                if data.get("success") and data.get("result", {}).get("image"):
+                    img_bytes = base64.b64decode(data["result"]["image"])
+                    print("✅ Cloudflare FLUX.1 background generated successfully (base64)!")
+                    return Image.open(io.BytesIO(img_bytes)).convert("RGB")
+            else:
+                print(f"⚠️ Cloudflare background returned status: {resp.status_code}")
+    except Exception as cfe:
+        print(f"⚠️ Cloudflare background fallback failed: {cfe}")
+
+    # Fallback 3: Pollinations (free, no key required)
+    try:
+        import urllib.parse
+        encoded_prompt = urllib.parse.quote(prompt)
+        url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={THUMB_W}&height={THUMB_H}&nologo=true&private=true"
+        resp = requests.get(url, timeout=45)
+        if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image"):
+            print("✅ Pollinations background generated successfully!")
+            return Image.open(io.BytesIO(resp.content)).convert("RGB")
+        print(f"⚠️ Pollinations background returned status: {resp.status_code}")
+    except Exception as pe:
+        print(f"⚠️ Pollinations background fallback failed: {pe}")
+
+    print("⚠️ All AI background providers unavailable — using procedural design-system background.")
     return None
 
 
@@ -2088,9 +2063,9 @@ def generate_thumbnail(script_json):
         print(f"✅ Premium Compilation Thumbnail Generated: {out_yt}")
         return out_yt
     else:
-        # Generate AI Imagen 3 illustration background if possible
+        # Generate AI illustration background if possible
         ai_bg = None
-        if not is_compilation and client:
+        if not is_compilation:
             ai_bg = _generate_imagen_background(script_json, client, template, primary_accent)
 
         variant_styles = ["authority", "curiosity", "urgency"]
