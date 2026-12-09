@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Stop Building the Weekend Rota by Hand",
     "Mastering Link Previews & Social Metatags",
     "Anthropic: 3 Checks Before Installing Claude Skills",
     "Event-Driven Architecture: Decouple Systems at Scale",
@@ -99,10 +98,10 @@
     "Changing Context Explodes AI Agent Accuracy",
     "Boost AI Agent Accuracy by 51%",
     "How Traffic Systems Route City Concurrency",
-    "AI Agents Will Transform Epic EHR By 2027"
+    "AI Agents Will Transform Epic EHR By 2027",
+    "How Video Calls Defy Time Zones Instantly"
   ],
   "used_keywords": [
-    "did you know",
     "self-driving cars",
     "LiDAR",
     "AI vision",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Stop Building the Weekend Rota by Hand",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-21T19:15:58.537511+00:00"
-    },
     {
       "title": "Mastering Link Previews & Social Metatags",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-09T13:50:55.594448+00:00"
+    },
+    {
+      "title": "How Video Calls Defy Time Zones Instantly",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-09T14:48:58.582846+00:00"
     }
   ]
 }

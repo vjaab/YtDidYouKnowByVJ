@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your voice crosses oceans through glass threads thinner than a human hair? \ud83e\udd2f",
+  "headline": "How Video Calls Defy Time Zones Instantly",
+  "source": "Submarine Cable Telecommunications Industry Data",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Ocean Crossing Voice \ud83c\udf0a",
+      "bubble": "How can my video call instantly reach family across the ocean?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Laser Light Magic \u2728",
+      "bubble": "Your face turns into laser flashes racing through dark ocean cables!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Submarine Glass Tubes \ud83e\uddf5",
+      "bubble": "Are those giant cables really thinner than a human hair?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the Wonder \ud83d\udce2",
+      "bubble": "Yes! Share this amazing fact with someone living far away!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you video chat with someone on the other side of the planet, your voice and face are turned into flashes of laser light that race through giant cables resting quietly on the dark, freezing floor of the ocean.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your voice crosses oceans through glass threads thinner than a human hair? \ud83e\udd2f\n\n\ud83d\udca1 When you video chat with someone on the other side of the planet, your voice and face are turned into flashes of laser light that race through giant cables resting quietly on the dark, freezing floor of the ocean.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "consumer_utility",
+  "characters": "auto"
+}
