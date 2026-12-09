@@ -57,24 +57,32 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
 
   const baseStartSec = Math.max(0, avatar.startSec ?? 2.2);
   const visibleSec = Math.max(0.5, avatar.durationSec || 5.0);
-  const intervalSec = Math.max(visibleSec + 0.5, avatar.intervalSec || 10.0);
 
-  // Build recurring 5s windows every 10s (e.g., 2.2-7.2s, 12.2-17.2s, 22.2-27.2s...)
+  // Show avatar ONLY 3 times across the entire video: Start, Middle, and End
+  const candidateStarts: number[] = [
+    baseStartSec,
+    Math.max(baseStartSec, (audioDurationSec - visibleSec) / 2),
+    Math.max(baseStartSec, audioDurationSec - visibleSec),
+  ];
+
   const windows: { startSec: number; endSec: number; startFrame: number; durationFrames: number }[] = [];
-  let cursorSec = baseStartSec;
-  while (cursorSec < audioDurationSec - 0.5) {
-    const winEnd = Math.min(audioDurationSec, cursorSec + visibleSec);
-    const sFrame = Math.round(cursorSec * fps);
+  for (const rawStart of candidateStarts) {
+    if (rawStart >= audioDurationSec - 0.3) continue;
+    // Prevent overlapping windows on very short clips
+    if (windows.length > 0 && rawStart < windows[windows.length - 1].endSec + 0.5) {
+      continue;
+    }
+    const winEnd = Math.min(audioDurationSec, rawStart + visibleSec);
+    const sFrame = Math.round(rawStart * fps);
     const eFrame = Math.round(winEnd * fps);
     if (eFrame - sFrame > 0) {
       windows.push({
-        startSec: cursorSec,
+        startSec: rawStart,
         endSec: winEnd,
         startFrame: sFrame,
         durationFrames: eFrame - sFrame,
       });
     }
-    cursorSec += intervalSec;
   }
 
   if (windows.length === 0) {
