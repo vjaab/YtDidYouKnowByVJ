@@ -1,0 +1,72 @@
+name: Facebook Comment Responder
+
+on:
+  schedule:
+    # Run every hour to catch first-hour comments and boost organic thread ranking
+    - cron: '20 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (log replies without posting)'
+        required: false
+        type: boolean
+        default: false
+      max_replies:
+        description: 'Maximum replies to post in this run'
+        required: false
+        type: string
+        default: '10'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fb-comment-responder
+  cancel-in-progress: false
+
+jobs:
+  respond-comments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Lightweight Dependencies
+        run: |
+          pip install requests python-dotenv google-genai
+
+      - name: Run Facebook Comment Responder
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          EXTRA_FLAGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            EXTRA_FLAGS="--dry-run"
+          fi
+          MAX_REPLIES="${{ github.event.inputs.max_replies || '10' }}"
+          python -u facebook_comment_responder.py --max-replies "$MAX_REPLIES" $EXTRA_FLAGS
+
+      - name: Commit Replied Comment Log
+        if: always() && github.event.inputs.dry_run != 'true'
+        run: |
+          if [ ! -f "logs/fb_replied_comments.json" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f logs/fb_replied_comments.json
+          if ! git diff --cached --quiet; then
+            git commit -m "[Bot] Update Facebook replied comments log"
+            for i in 1 2 3; do
+              if git push origin main; then exit 0; fi
+              sleep 5
+              git pull --rebase --autostash origin main || exit 1
+            done
+          fi
