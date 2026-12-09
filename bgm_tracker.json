@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Elite.mp3",
+      "headline": "AutoClip and Last30Days-Skill surge on GitHub as developers embrace local-first ",
+      "topic_type": "auto",
+      "timestamp": "48362657570"
+    },
+    {
       "track": "jam_Action_Inspiration_Trailer.mp3",
       "headline": "Microsoft president says AI models converse using 'language' humans don't unders",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "nightly-labs/openbot: The Local-First Desktop Workspace for AI Teammates",
       "topic_type": "auto",
       "timestamp": "41230601952"
-    },
-    {
-      "track": "jam_Escape_From_The_Machine_Planet.mp3",
-      "headline": "AI Fact #12: This 4B Model Runs Offline On Your Laptop And Beats GPT-3.5",
-      "topic_type": "auto",
-      "timestamp": "40711419385"
     }
   ],
   "usage_counts": {
@@ -192,7 +192,7 @@
     "jam_Confidence.mp3": 3,
     "jam_Upbeat.mp3": 9,
     "modern_tech.mp3": 8,
-    "jam_Elite.mp3": 6,
+    "jam_Elite.mp3": 7,
     "jam_Energetic_Pop.mp3": 6,
     "jam_Groovy_SIX.mp3": 5,
     "jam_Energetic_Rock.mp3": 1,
