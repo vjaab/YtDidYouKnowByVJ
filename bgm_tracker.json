@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Upbeat.mp3",
+      "headline": "Training-Free Brain Surgery: Heretic Lets You Lobotomize LLMs Without Retraining",
+      "topic_type": "auto",
+      "timestamp": "48194186870"
+    },
+    {
       "track": "jam_Electronica.mp3",
       "headline": "Google's new Nano Banana 3 could be a Photoshop killer",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "JustVugg/colibri: Run frontier MoE models on hardware you already own",
       "topic_type": "auto",
       "timestamp": "40519759617"
-    },
-    {
-      "track": "jam_Upbeat.mp3",
-      "headline": "jub0t/Concat GitHub Trending Repository",
-      "topic_type": "auto",
-      "timestamp": "40392149643"
     }
   ],
   "usage_counts": {
@@ -190,7 +190,7 @@
     "Destiny.mp3": 3,
     "Defiance.mp3": 1,
     "jam_Confidence.mp3": 3,
-    "jam_Upbeat.mp3": 8,
+    "jam_Upbeat.mp3": 9,
     "modern_tech.mp3": 8,
     "jam_Elite.mp3": 6,
     "jam_Energetic_Pop.mp3": 6,
