@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know changing just the context boosted AI agent accuracy from 32% to 83% without touching the model \ud83e\udd2f",
+  "headline": "Changing Context Explodes AI Agent Accuracy",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Context Boosts AI Accuracy \ud83d\ude80",
+      "bubble": "Did you know AI accuracy jumped from thirty two to eighty three percent instantly?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Zero Code Changes \ud83d\udcbb",
+      "bubble": "Yes! They kept the exact same machine learning model without touching it at all.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "The Secret Sauce \ud83e\uddea",
+      "bubble": "How did changing only the context cause such a massive fifty percent accuracy leap?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Better Instructions Matter \ud83d\uddfa\ufe0f",
+      "bubble": "Giving smarter background information is like giving a smart worker a detailed map.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "The Ultimate Takeaway \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this AI optimization trick in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "By keeping the underlying machine learning model and tools completely identical, optimizing the context alone skyrockets task accuracy by over 50 percentage points.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nChanging just the context boosted AI agent accuracy from 32% to 83% without touching the model!\n\nHere is why this changes everything:\n\ud83d\udd39 The underlying machine learning model and tools remained completely identical.\n\ud83d\udd39 Optimizing background instructions alone skyrocketed task accuracy by over 50 percentage points.\n\ud83d\udd39 This redefines how we deploy autonomous AI agents efficiently without expensive model retraining.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #ArtificialIntelligence #MachineLearning #TechFacts #AIAgents",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

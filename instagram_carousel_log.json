@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Can a Trillion-Parameter Diffusion LLM Actually Work?",
     "Claude Code Skills for Trading Workflows",
     "Claude Code: Explain Changes in Plain Words",
     "Cross-Device Agent Swarm with Local LLMs",
@@ -99,10 +98,10 @@
     "Donald Knuth Unveils Claude AI Secrets",
     "Why QR Codes Never Lose Focus",
     "Donald Knuth's Legendary Computer Science Masterpiece",
-    "Donald Knuth's Legendary Claude Shannon Tribute"
+    "Donald Knuth's Legendary Claude Shannon Tribute",
+    "Changing Context Explodes AI Agent Accuracy"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Can a Trillion-Parameter Diffusion LLM Actually Work?",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-20T21:44:51.134183+00:00"
-    },
     {
       "title": "Claude Code Skills for Trading Workflows",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-08T22:32:21.184904+00:00"
+    },
+    {
+      "title": "Changing Context Explodes AI Agent Accuracy",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-09T00:36:44.958360+00:00"
     }
   ]
 }
