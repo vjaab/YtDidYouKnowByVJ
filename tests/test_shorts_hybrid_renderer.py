@@ -85,6 +85,7 @@ def test_build_shorts_job_payload_structure(tmp_path):
     assert len(payload["chunks"]) == 3
     assert payload["avatar"]["startSec"] == 2.2
     assert payload["avatar"]["durationSec"] == 5.0
+    assert payload["avatar"]["intervalSec"] == 10.0
     assert len(payload["screenshots"]) == 1
     assert payload["screenshots"][0]["startSec"] == 4.0
     assert payload["screenshots"][0]["endSec"] - payload["screenshots"][0]["startSec"] <= 2.5

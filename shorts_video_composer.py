@@ -388,6 +388,7 @@ def _resolve_avatar_config(
         "absPath": os.path.abspath(avatar_path),
         "startSec": 2.2,
         "durationSec": SHORTS_AVATAR_VISIBLE_SEC,
+        "intervalSec": 10.0,
         "layoutType": layout_type,
         "x": x,
         "y": y,
@@ -705,12 +706,13 @@ def build_shorts_job_payload(
 
     avatar_cfg = _resolve_avatar_config(script_json, layout)
     if is_longform and avatar_cfg.get("absPath"):
-        # Strictly circular PiP at right-bottom corner (1920x1080 Longform)
+        # Strictly circular PiP at right-bottom corner (1920x1080 Longform), every 10s for 5s
         lf_size = 260
         avatar_cfg.update(
             {
                 "startSec": 0.0,
-                "durationSec": round(audio_duration, 3),
+                "durationSec": SHORTS_AVATAR_VISIBLE_SEC,
+                "intervalSec": 10.0,
                 "x": 1920 - lf_size - 48,   # 1612 (right side)
                 "y": 1080 - lf_size - 56,   # 764 (bottom-right above laser progress bar)
                 "width": lf_size,

@@ -170,6 +170,7 @@ function stageJobAssets(jobData, publicDir) {
       isVideo: avatarIsVideo,
       startSec: Number(avatarIn.startSec ?? 2.2),
       durationSec: Number(avatarIn.durationSec ?? 5.0),
+      intervalSec: Number(avatarIn.intervalSec ?? 10.0),
       layoutType: avatarIn.layoutType || "asymmetric",
       x: Number(avatarIn.x ?? 40),
       y: Number(avatarIn.y ?? 1240),

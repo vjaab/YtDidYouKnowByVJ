@@ -55,27 +55,48 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
     return null;
   }
 
-  const startSec = Math.max(0, avatar.startSec ?? 2.2);
-  const maxVisibleSec = Math.max(0.5, avatar.durationSec || 5.0);
-  const endSec = Math.min(audioDurationSec, startSec + maxVisibleSec);
-  const startFrame = Math.round(startSec * fps);
-  const endFrame = Math.round(endSec * fps);
-  const durationFrames = endFrame - startFrame;
-  if (durationFrames <= 0) {
+  const baseStartSec = Math.max(0, avatar.startSec ?? 2.2);
+  const visibleSec = Math.max(0.5, avatar.durationSec || 5.0);
+  const intervalSec = Math.max(visibleSec + 0.5, avatar.intervalSec || 10.0);
+
+  // Build recurring 5s windows every 10s (e.g., 2.2-7.2s, 12.2-17.2s, 22.2-27.2s...)
+  const windows: { startSec: number; endSec: number; startFrame: number; durationFrames: number }[] = [];
+  let cursorSec = baseStartSec;
+  while (cursorSec < audioDurationSec - 0.5) {
+    const winEnd = Math.min(audioDurationSec, cursorSec + visibleSec);
+    const sFrame = Math.round(cursorSec * fps);
+    const eFrame = Math.round(winEnd * fps);
+    if (eFrame - sFrame > 0) {
+      windows.push({
+        startSec: cursorSec,
+        endSec: winEnd,
+        startFrame: sFrame,
+        durationFrames: eFrame - sFrame,
+      });
+    }
+    cursorSec += intervalSec;
+  }
+
+  if (windows.length === 0) {
     return null;
   }
 
   const t = frame / fps;
-  // Fade in over 0.4s after startSec, fade out over 0.3s before endSec
+  const activeWin = windows.find((w) => t >= w.startSec && t <= w.endSec);
+  if (!activeWin) {
+    return null;
+  }
+
+  // Smooth fade-in (0.35s) and fade-out (0.3s) for each 5s window
   const enterOpacity = interpolate(
     t,
-    [startSec, startSec + 0.4],
+    [activeWin.startSec, activeWin.startSec + 0.35],
     [0, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
   const exitOpacity = interpolate(
     t,
-    [Math.max(startSec + 0.4, endSec - 0.3), endSec],
+    [Math.max(activeWin.startSec + 0.35, activeWin.endSec - 0.3), activeWin.endSec],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
@@ -107,8 +128,10 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
   const eqBars = [0.55, 0.95, 0.72, 1.0, 0.6];
 
   return (
-    <Sequence from={startFrame} durationInFrames={durationFrames}>
-      <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <>
+      {windows.map((w, wIdx) => (
+        <Sequence key={wIdx} from={w.startFrame} durationInFrames={w.durationFrames}>
+          <AbsoluteFill style={{ pointerEvents: "none" }}>
         {/* Outer audio-reactive voice pulse ring */}
         <div
           style={{
@@ -205,5 +228,7 @@ export const AvatarPiP: React.FC<AvatarPiPProps> = ({
         </div>
       </AbsoluteFill>
     </Sequence>
+      ))}
+    </>
   );
 };

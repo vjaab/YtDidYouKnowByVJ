@@ -73,6 +73,7 @@ export type ShortsCompositionProps = {
     isVideo: boolean;
     startSec: number;
     durationSec: number;
+    intervalSec?: number;
     layoutType: string;
     x: number;
     y: number;
