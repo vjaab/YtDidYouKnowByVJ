@@ -1,0 +1,155 @@
+{
+  "headline": "How Data Crosses Oceans: Subsea Fiber Architecture",
+  "summary": "Over 99% of global internet traffic travels through underwater fiber-optic cables resting on the seabed. Optical physics and automated mesh routing keep cloud systems synchronized across continents.",
+  "source": "Submarine Cable Networks and Global Internet Infrastructure",
+  "source_url": "",
+  "date": "09 Dec 2026",
+  "category": "CLOUD",
+  "topic_type": "cloud_service",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "service_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "CLOUD INFRASTRUCTURE",
+      "title": "How Packets Cross Ocean Floors",
+      "subtitle": "Glass threads under the sea power almost all global cloud traffic.",
+      "body": "Cross-continent requests do not rely on satellites. They travel through hair-thin glass strands laid across abyssal ocean plains.",
+      "deep_dive": "Garden-hose-thick armored cables withstand massive undersea pressure and shifting tectonic plates.",
+      "key_fact": "Subsea fiber carries over 99% of all international internet traffic.",
+      "why_it_matters": "Every multi-region cloud deployment depends directly on ocean floor fiber."
+    },
+    {
+      "slide_number": 2,
+      "role": "system_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "CAPABILITIES",
+      "title": "Multiplexing Light Across Glass",
+      "body": "Transceivers split laser beams into dozens of distinct color bands to send parallel data streams simultaneously.",
+      "before_title": "Single-Beam Transmission",
+      "before_items": [
+        "One wavelength per glass fiber",
+        "Severely constrained cross-ocean data capacity"
+      ],
+      "after_title": "DWDM Optical Multiplexing",
+      "after_items": [
+        "Dozens of distinct laser wavelengths",
+        "Massive multi-terabit throughput per fiber pair"
+      ],
+      "deep_dive": "Dense Wavelength Division Multiplexing packs distinct frequencies without photon interference.",
+      "key_fact": "Different light colors travel simultaneously down the same glass core.",
+      "why_it_matters": "Multiplies cross-ocean bandwidth exponentially without laying additional seabed cables."
+    },
+    {
+      "slide_number": 3,
+      "role": "infrastructure_topology",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "CLOUD TOPOLOGY",
+      "title": "The Deep-Sea Packet Pipeline",
+      "body": "Packets transition from terrestrial cloud fabrics through beach landing stations and into optical deep-sea repeaters.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Cloud VPC",
+            "sub": "Origin Compute Region"
+          },
+          {
+            "name": "Cable Landing Station",
+            "sub": "Optical Power Feed"
+          },
+          {
+            "name": "Subsea Repeaters",
+            "sub": "In-Line Erbium Amplifiers"
+          },
+          {
+            "name": "Target Ingress",
+            "sub": "Remote Cloud Gateway"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Terrestrial backhaul"
+          },
+          {
+            "label": "Photonic amplification"
+          },
+          {
+            "label": "BGP autonomous routing"
+          }
+        ]
+      },
+      "deep_dive": "Undersea optical amplifiers recharge photon energy every 40 to 70 miles.",
+      "key_fact": "High-voltage internal copper conductors power repeaters along thousands of seabed miles.",
+      "why_it_matters": "Maintains signal fidelity across vast oceanic distances without digital translation."
+    },
+    {
+      "slide_number": 4,
+      "role": "metrics_or_sla",
+      "layout_type": "metrics_cards",
+      "eyebrow": "BENCHMARKS & SLA",
+      "title": "Physics Limits & Redundancy SLAs",
+      "body": "Light moves slower in silica glass than in space, setting unbreakable physical boundaries on global architectures.",
+      "metrics": [
+        {
+          "label": "Optical Speed",
+          "value": "~5ms / 1,000km",
+          "delta": "Silica glass physical limit"
+        },
+        {
+          "label": "BGP Failover",
+          "value": "Dynamic Reroute",
+          "delta": "Sub-second fiber cut bypass"
+        },
+        {
+          "label": "Mesh Availability",
+          "value": "High Redundancy",
+          "delta": "Multi-cable routing paths"
+        }
+      ],
+      "deep_dive": "Speed-of-light delays dictate asynchronous replication patterns across multi-continent distributed databases.",
+      "key_fact": "Light travels roughly thirty percent slower through glass than through vacuum.",
+      "why_it_matters": "Architectural consistency models must respect the physical constraints of transoceanic distance."
+    }
+  ],
+  "_model_used": "gemini-3.8-flash",
+  "_topic_intelligence": {
+    "topic_type": "cloud_service",
+    "domain": "cloud",
+    "primary_entity": "Submarine Cable Networks",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "devops_engineers",
+      "infrastructure_architects"
+    ],
+    "key_questions": [
+      "How does optical transmission and DWDM physically encode and move data across ocean floors?",
+      "How do subsea repeaters, landing stations, and backhaul networks mitigate signal decay and latency?",
+      "How does global BGP routing dynamically reroute cross-ocean traffic during cable cuts or physical disruptions?",
+      "What engineering principles should distributed system designers apply to handle multi-region cross-ocean latency?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Cloud Infrastructure & Distributed Systems",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "How Teleporting Text Works Across Oceans",
+    "hook": "Did You Know your messages travel through cables resting on the dark ocean floor \ud83c\udf0a?",
+    "headline": "The Hidden Glass Highways Deep Under the Sea",
+    "fact_summary": "Every time you send a text or video to someone on the other side of the planet, your data doesn't fly through space. Instead, it flashes as pure laser light through hair-thin glass tubes buried deep at the bottom of the ocean, moving at nearly the speed of light to connect the entire world.",
+    "source": "Submarine Cable Networks and Global Internet Infrastructure",
+    "news_source_url": "",
+    "keywords": [
+      "submarine cables",
+      "internet",
+      "fiber optics",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}
