@@ -2000,6 +2000,31 @@
         "avg_engagement": 0.15132275132275133,
         "avg_swipe_away": 0.2888777777777778,
         "avg_view_percentage": 15.556666666666665
+      },
+      "stat_contradiction": {
+        "variants": {
+          "A": {
+            "views": 0,
+            "retention": 0.0,
+            "engagement": 0.0,
+            "swipe_away_rate": 0.0,
+            "avg_view_percentage": 0.0,
+            "count": 1,
+            "hook_texts": [
+              {
+                "text": "Stop carrying three separate charging items.",
+                "video_id": "C9ZC_jVl_1Q",
+                "recorded_at": "2026-12-10T00:24:02.716815"
+              }
+            ]
+          }
+        },
+        "total_views": 0,
+        "total_videos": 1,
+        "avg_retention": 0.0,
+        "avg_engagement": 0.0,
+        "avg_swipe_away": 0.0,
+        "avg_view_percentage": 0.0
       }
     },
     "AI Benchmark Showdowns": {
@@ -2049,11 +2074,11 @@
     },
     "stat_contradiction": {
       "views": 273,
-      "retention": 0.16370680292960452,
-      "engagement": 0.00044365572315882866,
-      "count": 23,
-      "swipe_away_rate": 0.2677608695652174,
-      "avg_view_percentage": 16.702173913043477
+      "retention": 0.15688568614087098,
+      "engagement": 0.00042517006802721076,
+      "count": 24,
+      "swipe_away_rate": 0.2566041666666667,
+      "avg_view_percentage": 16.006249999999998
     },
     "curiosity_gap": {
       "views": 1149,
@@ -2072,5 +2097,5 @@
       "avg_view_percentage": 38.761363636363626
     }
   },
-  "last_updated": "2026-12-09T05:46:44.682473"
+  "last_updated": "2026-12-10T00:24:02.716852"
 }

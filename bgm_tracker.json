@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Energy.mp3",
+      "headline": "With battery, MagSafe and kickstand, Mophie\u2019s Juice Pack Extreme is the do-it-al",
+      "topic_type": "auto",
+      "timestamp": "48429042885"
+    },
+    {
       "track": "jam_Elite.mp3",
       "headline": "AutoClip and Last30Days-Skill surge on GitHub as developers embrace local-first ",
       "topic_type": "auto",
@@ -173,16 +179,10 @@
       "headline": "GitHub Trending: google-gemini/gemini-cli",
       "topic_type": "auto",
       "timestamp": "41318470201"
-    },
-    {
-      "track": "jam_Energy.mp3",
-      "headline": "nightly-labs/openbot: The Local-First Desktop Workspace for AI Teammates",
-      "topic_type": "auto",
-      "timestamp": "41230601952"
     }
   ],
   "usage_counts": {
-    "jam_Energy.mp3": 11,
+    "jam_Energy.mp3": 12,
     "jam_Action_Inspiration_Trailer.mp3": 8,
     "jam_The_Epic.mp3": 7,
     "jam_Escape_From_The_Machine_Planet.mp3": 5,

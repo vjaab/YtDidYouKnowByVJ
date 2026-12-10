@@ -123,3 +123,29 @@
 [05:49:25] STEP 12: Cleaning up output folder...
 [05:49:25] === PIPELINE COMPLETED SUCCESSFULLY ===
 [05:49:26] STEP 13: Terminating leftover ffmpeg processes to prevent pipeline hang...
+[23:24:23] === STARTING DAILY TECH PIPELINE (TOOLS) | COUNTRY: GB | SOURCE: ALL ===
+[23:24:23] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[23:24:23] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[23:24:23] STEP 1: Content Ecosystem Check -> Day: Thu, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: MYTH_BUSTER (Run 1/3)
+[23:24:23] STEP 2: Fetching articles (RSS + Trending Engine)...
+[23:26:28] 🔥 Trending Engine injected 676 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[23:26:29] 📈 vidIQ: Injected 8 high-signal topics.
+[23:27:48] ✅ Fetched 1046 total articles (676 trending engine [all], 8 vidIQ, 257 research, 96 tools, 9 X.com).
+[23:27:48] 📚 Loaded 30 recent topics for deduplication
+[23:30:26] 🔍 Deduplication & classification: 1046 → 20 candidates
+[23:30:26] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[23:30:26] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[23:32:25] Selected Headline: With battery, MagSafe and kickstand, Mophie’s Juice Pack Extreme is the do-it-all iPhone case
+[23:32:25] Selected URL: https://www.theverge.com/gadgets/1052267/with-battery-magsafe-and-kickstand-mophies-juice-pack-extreme-is-the-do-it-all-iphone-case
+[23:32:25] Breaking Level: 8
+[23:32:25] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[23:32:35] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261209_233225.png
+[23:33:03] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261209_233235.png
+[23:33:03] STEP 4: Generating voiceover + word timestamps...
+[23:33:03] 🎭 Selected Sequential Avatar Video: assets/video/red_gcp.mp4 (from 41 options)
+[23:33:07] Audio OK: 26.8s | 76 word timestamps
+[23:33:07] STEP 4.5: Reserving topic in tracker to prevent reuse on failure...
+[23:33:07] STEP 5: Grouping words into visual chunks...
+[23:33:07] Built 12 visual chunks from 76 words.
+[23:33:07] Engagement Layers Active: ['kinetic_captions', 'audio_ducking', 'camera_cuts', 'pacing_mode']
+[23:33:07] STEP 7: Assigning native Hyperframes + Remotion motion-graphic visuals...
