@@ -636,35 +636,71 @@ def build_shorts_job_payload(
     accent_hex = _normalize_hex(color_theme.get("accent"), "#00E5FF")
     bg_hex = _normalize_hex(color_theme.get("background"), "#0F111A")
 
-    # Evidence screenshot credibility window: 7.0s (4.0s -> 11.0s for Shorts; 28.0s -> 35.0s for Longform)
+    # Article evidence covers the entire video with brief relevant visual cutaways in between
     screenshots: List[Dict[str, Any]] = []
-    default_ev_sec = "7.0"
-    ev_env_key = "LONGFORM_EVIDENCE_MAX_SEC" if is_longform else "SHORTS_EVIDENCE_MAX_SEC"
-    max_ev_sec = float(os.environ.get(ev_env_key, default_ev_sec))
-    if max_ev_sec > 0.5:
-        main_ss = script_json.get("screenshot_path")
-        ev_ss = script_json.get("evidence_screenshot_path")
-        chosen_ss = None
-        is_gh = False
-        if main_ss and os.path.exists(main_ss):
-            chosen_ss = main_ss
-            is_gh = False
-        elif ev_ss and os.path.exists(ev_ss):
-            chosen_ss = ev_ss
-            is_gh = bool(script_json.get("is_github_readme"))
+    valid_evidence_items: List[Tuple[str, bool]] = []
 
-        if chosen_ss:
-            ss_start = 28.0 if (is_longform and audio_duration > 36.0) else 4.0
-            ss_end = min(ss_start + max_ev_sec, audio_duration - 2.0)
-            if ss_end - ss_start >= 1.0:
+    def _is_valid_ss(path: Optional[str]) -> bool:
+        if not path or not os.path.exists(path):
+            return False
+        try:
+            from screenshot_gen import validate_evidence_screenshot
+            ok, reason = validate_evidence_screenshot(path)
+            if not ok:
+                print(f"⚠️ Skipping invalid article evidence screenshot '{path}': {reason}")
+                return False
+            return True
+        except Exception:
+            return os.path.getsize(path) >= 8000
+
+    main_ss = script_json.get("screenshot_path")
+    ev_ss = script_json.get("evidence_screenshot_path")
+    if _is_valid_ss(main_ss):
+        valid_evidence_items.append((os.path.abspath(main_ss), False))
+    if _is_valid_ss(ev_ss) and (not main_ss or os.path.abspath(ev_ss) != os.path.abspath(main_ss)):
+        valid_evidence_items.append((os.path.abspath(ev_ss), bool(script_json.get("is_github_readme"))))
+
+    # For multi-topic longform, also collect each valid topic screenshot
+    if is_longform:
+        for topic in (script_json.get("longform_topics") or []):
+            tss = topic.get("screenshot_path") if isinstance(topic, dict) else None
+            if _is_valid_ss(tss):
+                abs_t = os.path.abspath(tss)
+                if all(abs_t != existing[0] for existing in valid_evidence_items):
+                    valid_evidence_items.append((abs_t, False))
+
+    if valid_evidence_items and audio_duration > 1.0:
+        # Evidence covers ~70-75% of the full video duration from 0.0s -> end,
+        # leaving brief cutaway windows in between for relevant Pollinations/stock/Remotion visuals.
+        ev_seg_sec = float(os.environ.get("LONGFORM_EVIDENCE_SEG_SEC", "14.0")) if is_longform else float(os.environ.get("SHORTS_EVIDENCE_SEG_SEC", "8.0"))
+        cutaway_sec = float(os.environ.get("LONGFORM_VISUAL_CUTAWAY_SEC", "4.5")) if is_longform else float(os.environ.get("SHORTS_VISUAL_CUTAWAY_SEC", "3.5"))
+        ev_seg_sec = max(3.0, ev_seg_sec)
+        cutaway_sec = max(1.5, cutaway_sec)
+
+        cursor = 0.0
+        seg_idx = 0
+        while cursor < audio_duration - 0.5:
+            win_end = min(cursor + ev_seg_sec, audio_duration)
+            # If the remaining tail after a cutaway would be too tiny, extend evidence through the end
+            if audio_duration - win_end < cutaway_sec + 2.0:
+                win_end = audio_duration
+            abs_ss, is_gh = valid_evidence_items[seg_idx % len(valid_evidence_items)]
+            if win_end - cursor >= 1.0:
                 screenshots.append(
                     {
-                        "absPath": os.path.abspath(chosen_ss),
-                        "startSec": ss_start,
-                        "endSec": round(ss_end, 2),
+                        "absPath": abs_ss,
+                        "startSec": round(cursor, 2),
+                        "endSec": round(win_end, 2),
                         "isGithubReadme": is_gh,
                     }
                 )
+            if win_end >= audio_duration:
+                break
+            cursor = win_end + cutaway_sec
+            seg_idx += 1
+        print(f"📰 [Evidence Timeline] Scheduled {len(screenshots)} full-coverage evidence windows across {audio_duration:.1f}s (cutaways={cutaway_sec:.1f}s).")
+    else:
+        print("⚠️ [Evidence Timeline] No valid article evidence screenshot found — using full visual scenes.")
 
     # Chunks payload (supports video, image, and native Hyperframes+Remotion motion scenes)
     job_chunks: List[Dict[str, Any]] = []

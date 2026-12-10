@@ -203,18 +203,64 @@ def generate_fallback_screenshot(url, output_path, desktop=False, headline=None)
     return output_path
 
 
+def validate_evidence_screenshot(image_path, min_bytes=8000, min_w=300, min_h=200):
+    """
+    Fast, deterministic local validation for article evidence screenshots (zero API cost).
+    Returns (is_valid: bool, reason: str).
+    Rejects missing, corrupt, tiny, or blank/solid-color screenshots.
+    """
+    if not image_path or not os.path.isfile(image_path):
+        return False, "file missing"
+    try:
+        size = os.path.getsize(image_path)
+    except OSError as e:
+        return False, f"stat failed: {e}"
+    if size < min_bytes:
+        return False, f"file too small ({size} bytes < {min_bytes})"
+
+    try:
+        from PIL import Image
+        import numpy as np
+
+        with Image.open(image_path) as im:
+            rgb = im.convert("RGB")
+            w, h = rgb.size
+            if w < min_w or h < min_h:
+                return False, f"dimensions too small ({w}x{h} < {min_w}x{min_h})"
+            # Downsample for fast blank/solid-color check
+            thumb = rgb.resize((160, 160))
+            gray = np.asarray(thumb.convert("L"), dtype=np.float32)
+            std = float(np.std(gray))
+            if std < 12.0:
+                return False, f"blank or solid-color image (std={std:.1f})"
+            white_frac = float(np.mean(gray > 248))
+            black_frac = float(np.mean(gray < 10))
+            if white_frac > 0.96 or black_frac > 0.96:
+                return False, f"nearly blank page (white={white_frac:.2%}, black={black_frac:.2%})"
+            return True, f"OK ({w}x{h}, {size // 1024}KB, std={std:.1f})"
+    except Exception as e:
+        return False, f"unreadable image: {e}"
+
+
 def check_screenshot_validity(image_path):
     """
-    Checks if the screenshot contains a human verification page or error.
-    Returns True if valid, False if it is a captcha/cloudflare/etc.
+    Checks if the screenshot is a valid, non-blank image and does not contain
+    a human verification page or error.
+    Returns True if valid, False if corrupt/blank or a captcha/cloudflare/etc.
     """
     import os
-    
+
+    # Always run deterministic local image integrity + non-blank gate first
+    ok, reason = validate_evidence_screenshot(image_path)
+    if not ok:
+        print(f"❌ Invalid evidence screenshot ({image_path}): {reason}")
+        return False
+
     # Priority 4: Check if disabled in configuration to save Gemini quota
     try:
         from config import ENABLE_SCREENSHOT_VALIDATION
         if not ENABLE_SCREENSHOT_VALIDATION:
-            print("ℹ️ Screenshot validation is disabled in config. Assuming valid.")
+            print(f"✅ Evidence screenshot passed local validation ({reason}); Gemini scan disabled.")
             return True
     except ImportError:
         pass

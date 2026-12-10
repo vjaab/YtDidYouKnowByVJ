@@ -12,13 +12,24 @@ def test_hybrid_renderer_ready():
     assert svc.is_hybrid_renderer_ready() is True
 
 
+def _make_valid_test_screenshot(path):
+    """Create a realistic textured 800x600 PNG that passes validate_evidence_screenshot()."""
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (800, 600), (245, 247, 250))
+    draw = ImageDraw.Draw(img)
+    for y in range(20, 580, 28):
+        draw.rectangle([40, y, 760, y + 14], fill=(25 + (y % 90), 35, 60))
+    draw.rectangle([40, 20, 760, 120], fill=(15, 23, 42))
+    img.save(path, "PNG", compress_level=0)
+
+
 def test_build_shorts_job_payload_structure(tmp_path):
     audio = tmp_path / "voice.wav"
     audio.write_bytes(b"RIFF0000WAVE")
     img = tmp_path / "slide.jpg"
     img.write_bytes(b"jpgdata")
     ss = tmp_path / "article.png"
-    ss.write_bytes(b"pngdata")
+    _make_valid_test_screenshot(ss)
     out_mp4 = tmp_path / "short.mp4"
 
     script_json = {
@@ -86,9 +97,9 @@ def test_build_shorts_job_payload_structure(tmp_path):
     assert payload["avatar"]["startSec"] == 2.2
     assert payload["avatar"]["durationSec"] == 5.0
     assert payload["avatar"]["intervalSec"] == 10.0
-    assert len(payload["screenshots"]) == 1
-    assert payload["screenshots"][0]["startSec"] == 4.0
-    assert payload["screenshots"][0]["endSec"] - payload["screenshots"][0]["startSec"] == 6.0  # capped by audio_duration - 2s outro
+    assert len(payload["screenshots"]) >= 1
+    assert payload["screenshots"][0]["startSec"] == 0.0
+    assert payload["screenshots"][-1]["endSec"] == 12.0
     # Flowchart excluded, key_stat + definition included
     kinds = [c["badge"] for c in payload["hyperframesCards"]]
     assert "KEY STAT" in kinds
@@ -248,7 +259,7 @@ def test_longform_hyperframes_remotion_payload_and_workflow(tmp_path):
     audio = tmp_path / "lf_voice.wav"
     audio.write_bytes(b"RIFF0000WAVE")
     ss = tmp_path / "lf_ss.png"
-    ss.write_bytes(b"PNG")
+    _make_valid_test_screenshot(ss)
     chunks = svc.assign_hyperframes_remotion_visuals(
         [
             {"chunk_id": 1, "text": "Why new AI chips are 4x faster.", "start": 0.0, "end": 4.0, "words": []},
@@ -271,9 +282,12 @@ def test_longform_hyperframes_remotion_payload_and_workflow(tmp_path):
     assert payload["height"] == 1080
     assert len(payload["chunks"]) == 2
     assert all(c["mediaType"] == "motion" for c in payload["chunks"])
-    assert len(payload["screenshots"]) == 1
-    assert payload["screenshots"][0]["startSec"] == 28.0
-    assert payload["screenshots"][0]["endSec"] - payload["screenshots"][0]["startSec"] == 7.0
+    assert len(payload["screenshots"]) >= 3
+    assert payload["screenshots"][0]["startSec"] == 0.0
+    assert payload["screenshots"][-1]["endSec"] == 60.0
+    # Verify brief visual cutaway gaps exist between evidence windows
+    gap = payload["screenshots"][1]["startSec"] - payload["screenshots"][0]["endSec"]
+    assert gap >= 3.0
 
     wf_path = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -282,6 +296,29 @@ def test_longform_hyperframes_remotion_payload_and_workflow(tmp_path):
     wf_text = open(wf_path, "r", encoding="utf-8").read()
     assert "setup-node@v4" in wf_text
     assert "npm ci --prefix shorts_studio" in wf_text
+
+
+def test_validate_evidence_screenshot_rejects_blank_and_corrupt(tmp_path):
+    from PIL import Image
+    from screenshot_gen import validate_evidence_screenshot
+
+    # Corrupt tiny file
+    bad = tmp_path / "corrupt.png"
+    bad.write_bytes(b"notanimage")
+    ok, _ = validate_evidence_screenshot(str(bad))
+    assert not ok
+
+    # Solid white blank screenshot
+    blank = tmp_path / "blank.png"
+    Image.new("RGB", (800, 600), (255, 255, 255)).save(blank, "PNG", compress_level=0)
+    ok, reason = validate_evidence_screenshot(str(blank))
+    assert not ok and "blank" in reason.lower()
+
+    # Valid article-like screenshot
+    good = tmp_path / "good.png"
+    _make_valid_test_screenshot(good)
+    ok, _ = validate_evidence_screenshot(str(good))
+    assert ok
 
 
 def test_pick_next_avatar_video_rotates_sequentially(tmp_path):

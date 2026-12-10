@@ -968,6 +968,11 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
     if not script_data.get("screenshot_path"):
         log_message("ERROR: Could not capture article screenshot after all retries. Aborting.")
         return False
+    from screenshot_gen import validate_evidence_screenshot
+    ss_ok, ss_reason = validate_evidence_screenshot(script_data.get("screenshot_path"))
+    if not ss_ok:
+        log_message(f"ERROR: Article evidence screenshot failed validation ({ss_reason}). Aborting.")
+        return False
 
     # Store word_timestamps in script_data for evidence screenshot word highlighting
     script_data["word_timestamps"] = word_timestamps

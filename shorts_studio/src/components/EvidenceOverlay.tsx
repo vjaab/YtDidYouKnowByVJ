@@ -21,9 +21,10 @@ const EvidenceCard: React.FC<{
   accentHex: string;
 }> = ({ item, durationFrames, accentHex }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
-  const fadeFrames = Math.min(10, Math.floor(durationFrames / 4));
+  const fadeFrames = Math.min(8, Math.floor(durationFrames / 4));
   const opacity = interpolate(
     frame,
     [0, fadeFrames, Math.max(fadeFrames + 1, durationFrames - fadeFrames), durationFrames],
@@ -31,12 +32,12 @@ const EvidenceCard: React.FC<{
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
-  const slideY = interpolate(frame, [0, Math.round(0.35 * fps)], [40, 0], {
+  const slideY = interpolate(frame, [0, Math.round(0.3 * fps)], [28, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  const panY = interpolate(frame, [0, Math.max(1, durationFrames)], [0, -18], {
+  const panY = interpolate(frame, [0, Math.max(1, durationFrames)], [0, -28], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -52,16 +53,15 @@ const EvidenceCard: React.FC<{
     >
       <div
         style={{
-          width: 820,
-          height: 640,
-          marginTop: -140,
-          marginRight: 70,
+          width: isLandscape ? 1560 : 960,
+          height: isLandscape ? 790 : 1080,
+          marginTop: isLandscape ? -40 : -90,
           transform: `translateY(${slideY.toFixed(1)}px)`,
-          borderRadius: 26,
+          borderRadius: 24,
           overflow: "hidden",
           backgroundColor: "#0C101B",
-          border: `2px solid ${accentHex}`,
-          boxShadow: `0 24px 64px rgba(0, 0, 0, 0.72), 0 0 28px ${accentHex}40`,
+          border: `3px solid ${accentHex}`,
+          boxShadow: `0 24px 64px rgba(0, 0, 0, 0.78), 0 0 30px ${accentHex}44`,
           display: "flex",
           flexDirection: "column",
         }}
