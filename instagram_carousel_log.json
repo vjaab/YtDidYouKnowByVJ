@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Run Claude Code on a Timer",
     "Google & IITs Ignite Decentralized AI Research",
     "The ERF Blueprint: Replicators End AI Fragmentation",
     "The ERF Safety Net: Tracking Without Mass Surveillance",
@@ -99,7 +98,8 @@
     "AI Agents Invent Secret Languages",
     "How Your Phone Predicts Your Typing",
     "Google AI Ultra Supercharges OpenCode Agents",
-    "When AI Agents Fight, Who Wins?"
+    "When AI Agents Fight, Who Wins?",
+    "Why AI Coding Agents Just Broke Code Review"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "Run Claude Code on a Timer",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-22T20:29:19.753477+00:00"
-    },
     {
       "title": "Google & IITs Ignite Decentralized AI Research",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-10T05:54:59.092328+00:00"
+    },
+    {
+      "title": "Why AI Coding Agents Just Broke Code Review",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-10T16:07:51.408345+00:00"
     }
   ]
 }

@@ -1,0 +1,164 @@
+{
+  "headline": "Why AI Coding Agents Just Broke Code Review",
+  "summary": "AI coding agents generate code faster than human teams can inspect it, creating massive review bottlenecks and shifting the engineering challenge from writing code to reviewing it.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "10 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "AI CODING AGENTS UPDATE",
+      "title": "Your team is drowning in pull requests.",
+      "subtitle": "Agents write thousands of lines instantly, but human review cannot keep up.",
+      "body": "Traditional pull request workflows assume human pacing. AI agents bypass this entirely.",
+      "deep_dive": "Review pipelines are now the primary bottleneck in modern software engineering.",
+      "key_fact": "AI speed creates an unprecedented review backlog.",
+      "why_it_matters": "Speed without review guardrails invites silent architecture rot."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "The shift from authoring to auditing.",
+      "subtitle": "Engineers spend less time writing raw logic and more time verifying autonomous output.",
+      "body": "The core engineering role shifts from syntax generator to system auditor and risk evaluator.",
+      "before_title": "Legacy Workflow",
+      "before_items": [
+        "Slow manual authoring",
+        "Small human pull requests",
+        "Predictable review queues"
+      ],
+      "after_title": "Agent Era Workflow",
+      "after_items": [
+        "Autonomous code generation",
+        "Massive multi-file changes",
+        "Overwhelmed review pipelines"
+      ],
+      "key_fact": "Code volume per day has multiplied exponentially.",
+      "why_it_matters": "Traditional gatekeeping models fail under high-frequency agent output."
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "How agent PRs overwhelm the pipeline.",
+      "subtitle": "Unchecked generation floods repositories with complex structural changes.",
+      "body": "Each agent run touches multiple files, leaving reviewers to reverse-engineer intent without context.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Autonomous Generation",
+          "desc": "Agent produces massive diffs across dozens of files."
+        },
+        {
+          "step": "2",
+          "title": "Reviewer Saturation",
+          "desc": "Humans lose context trying to audit deep logic trees."
+        },
+        {
+          "step": "3",
+          "title": "Bottleneck Stagnation",
+          "desc": "PRs pile up, stalling deployment and merge velocity."
+        }
+      ],
+      "key_fact": "Volume fatigue leads to superficial approvals.",
+      "why_it_matters": "Reviewers rubber-stamp complex code when cognitive load peaks."
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "The broken feedback loop.",
+      "subtitle": "Current systems lack automated guardrails before human eyes see the code.",
+      "body": "Without intelligent pre-filtering, humans become the first and last line of defense.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "AI Agent",
+            "sub": "Generates bulk code"
+          },
+          {
+            "name": "Human Reviewer",
+            "sub": "Bottlenecked pipeline"
+          },
+          {
+            "name": "Production",
+            "sub": "Risk of regression"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Direct Flood"
+          },
+          {
+            "label": "Slow Approval"
+          }
+        ]
+      },
+      "key_fact": "Direct human review of raw agent output is unsustainable.",
+      "why_it_matters": "Engineering organizations must rebuild review layers from scratch."
+    },
+    {
+      "slide_number": 5,
+      "role": "system_workflow",
+      "layout_type": "input_output",
+      "eyebrow": "EXECUTION MECHANICS",
+      "title": "Fixing the agent review crisis.",
+      "subtitle": "Adapting engineering workflows for sustainable AI integration.",
+      "body": "Teams must introduce automated static verification and scoped agent boundaries to protect human bandwidth.",
+      "input": "Raw Agent Output",
+      "processing": "Automated Linting & Scoped Policy Checks",
+      "output": "Verifiable Human-Ready PRs",
+      "key_fact": "Automation must vet automation before humans engage.",
+      "why_it_matters": "Save this post and follow @vijayakumarj_ai for daily AI engineering workflows."
+    }
+  ],
+  "_model_used": "gemini-2.5-flash",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "programming",
+    "primary_entity": "AI Coding Agents",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "tech_leads",
+      "engineering_managers"
+    ],
+    "key_questions": [
+      "Why are AI coding agents overwhelming traditional code review workflows?",
+      "How are PR volumes and PR complexity shifting with agent-generated code?",
+      "What bottlenecks are emerging in the review pipeline?",
+      "How can engineering teams adapt their review processes and tooling for AI-generated code?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "AI Coding Agents Broke Code Review",
+    "hook": "Did You Know AI didn't replace senior engineers, it completely shattered their workflows? \ud83e\udd2f",
+    "headline": "The Great Engineering Bottleneck Shift",
+    "fact_summary": "While AI coding agents supercharged code generation, they completely broke traditional verification processes. The engineering bottleneck quietly shifted from writing code to reviewing it, leaving teams stuck with outdated systems designed for a slower era.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/engineering-playbook/ai-coding-agents-didnt-break-senior-engineers-they-broke-code-review-9b4c8503ccbc?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "AI coding agents",
+      "code review",
+      "software engineering",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
