@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Event-Driven Architecture: Decouple Systems at Scale",
     "Running LLMs on Android: Memory Is the Bottleneck",
     "Anthropic\u2019s IPO, Gemini Tasks and AI Agents That Shop:\u2026",
     "Claude AI: Daily Dev Superpowers",
@@ -99,11 +98,12 @@
     "AI Agents Will Transform Epic EHR By 2027",
     "How Video Calls Defy Time Zones Instantly",
     "How Data Crosses Oceans: Subsea Fiber Architecture",
-    "Never Delete Photos: Cloud Storage Optimization"
+    "Never Delete Photos: Cloud Storage Optimization",
+    "AI Agents Invent Secret Languages"
   ],
   "used_keywords": [
-    "AI vision",
     "robotics",
+    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "Event-Driven Architecture: Decouple Systems at Scale",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-22T12:35:08.641014+00:00"
-    },
     {
       "title": "Running LLMs on Android: Memory Is the Bottleneck",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-10T00:46:39.572419+00:00"
+    },
+    {
+      "title": "AI Agents Invent Secret Languages",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-10T00:56:39.205207+00:00"
     }
   ]
 }
