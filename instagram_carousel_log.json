@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Running LLMs on Android: Memory Is the Bottleneck",
     "Anthropic\u2019s IPO, Gemini Tasks and AI Agents That Shop:\u2026",
     "Claude AI: Daily Dev Superpowers",
     "Run Claude Code on a Timer",
@@ -99,10 +98,11 @@
     "How Video Calls Defy Time Zones Instantly",
     "How Data Crosses Oceans: Subsea Fiber Architecture",
     "Never Delete Photos: Cloud Storage Optimization",
-    "AI Agents Invent Secret Languages"
+    "AI Agents Invent Secret Languages",
+    "How Your Phone Predicts Your Typing"
   ],
   "used_keywords": [
-    "robotics",
+    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "Running LLMs on Android: Memory Is the Bottleneck",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-22T13:35:46.502269+00:00"
-    },
     {
       "title": "Anthropic\u2019s IPO, Gemini Tasks and AI Agents That Shop:\u2026",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-10T00:56:39.205207+00:00"
+    },
+    {
+      "title": "How Your Phone Predicts Your Typing",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-10T01:39:44.279454+00:00"
     }
   ]
 }
