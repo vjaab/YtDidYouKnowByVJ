@@ -1805,11 +1805,11 @@
         "variants": {
           "B": {
             "views": 46,
-            "retention": 0.13264339826839824,
-            "engagement": 0.1794871794871795,
-            "swipe_away_rate": 0.3595,
-            "avg_view_percentage": 14.050000000000002,
-            "count": 6,
+            "retention": 0.11369434137291279,
+            "engagement": 0.15384615384615383,
+            "swipe_away_rate": 0.30814285714285716,
+            "avg_view_percentage": 12.042857142857144,
+            "count": 7,
             "hook_texts": [
               {
                 "text": "Stop buying expensive smartphones right now.",
@@ -1825,6 +1825,11 @@
                 "text": "Don't ignore this critical browser certificate warning.",
                 "video_id": "4nRQXANrkgQ",
                 "recorded_at": "2026-12-05T17:58:20.697937"
+              },
+              {
+                "text": "Stop paying full price for your AI coder",
+                "video_id": "EJgqBRrckII",
+                "recorded_at": "2026-12-10T14:09:22.018919"
               }
             ]
           },
@@ -1845,11 +1850,11 @@
           }
         },
         "total_views": 106,
-        "total_videos": 8,
-        "avg_retention": 0.13767699314574314,
-        "avg_engagement": 0.1346153846153846,
-        "avg_swipe_away": 0.35614999999999997,
-        "avg_view_percentage": 14.385000000000002
+        "total_videos": 9,
+        "avg_retention": 0.12237954946288279,
+        "avg_engagement": 0.11965811965811965,
+        "avg_swipe_away": 0.31657777777777774,
+        "avg_view_percentage": 12.786666666666669
       },
       "curiosity_gap": {
         "variants": {
@@ -2063,11 +2068,11 @@
   "global": {
     "negative_warning": {
       "views": 810,
-      "retention": 0.19230963798503573,
-      "engagement": 0.038867922757212334,
-      "count": 47,
-      "swipe_away_rate": 0.31344255319148945,
-      "avg_view_percentage": 81.17191489361701
+      "retention": 0.1883031871936808,
+      "engagement": 0.038058174366437075,
+      "count": 48,
+      "swipe_away_rate": 0.3069125000000001,
+      "avg_view_percentage": 79.48083333333332
     },
     "result_first": {
       "views": 1551,
@@ -2102,5 +2107,5 @@
       "avg_view_percentage": 37.89999999999999
     }
   },
-  "last_updated": "2026-12-10T06:14:15.880622"
+  "last_updated": "2026-12-10T14:09:22.018953"
 }
