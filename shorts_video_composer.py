@@ -584,7 +584,86 @@ def assign_hyperframes_remotion_visuals(
         if not ch.get("visual_path"):
             ch["visual_path"] = None
 
-    # 2. Replace ~60% of evenly spaced chunks (skipping hook chunk 0) with Pollinations or stock images
+    # 2. LIHniS-PkbE style: when a valid article evidence screenshot exists, use it full-bleed
+    #    across ~70% of chunks (including Frame 1) and insert relevant visual cutaways in between.
+    valid_evidence_paths: List[str] = []
+    if image_ratio > 0:
+        def _check_ev(p: Optional[str]) -> Optional[str]:
+            if not p or not os.path.exists(p):
+                return None
+            try:
+                from screenshot_gen import validate_evidence_screenshot
+                ok, _ = validate_evidence_screenshot(p)
+                return os.path.abspath(p) if ok else None
+            except Exception:
+                return os.path.abspath(p) if os.path.getsize(p) >= 8000 else None
+
+        main_valid = _check_ev(script_json.get("screenshot_path"))
+        if main_valid:
+            valid_evidence_paths.append(main_valid)
+        if is_longform:
+            for t in (script_json.get("longform_topics") or []):
+                tv = _check_ev(t.get("screenshot_path") if isinstance(t, dict) else None)
+                if tv and tv not in valid_evidence_paths:
+                    valid_evidence_paths.append(tv)
+
+    if valid_evidence_paths and len(chunks) >= 2:
+        # ~30% evenly spaced cutaway slots (skipping chunk 0 so Frame 1 shows article evidence)
+        cutaway_ratio = float(os.environ.get("VISUAL_CUTAWAY_RATIO", "0.30"))
+        cutaway_ratio = max(0.15, min(0.50, cutaway_ratio))
+        candidate_indices = [i for i in range(1, len(chunks))]
+        target_cutaways = max(1, round(len(chunks) * cutaway_ratio))
+        if target_cutaways >= len(candidate_indices):
+            cutaway_set = set(candidate_indices)
+        else:
+            step = len(candidate_indices) / float(target_cutaways)
+            cutaway_set = {
+                candidate_indices[min(len(candidate_indices) - 1, int((k + 0.5) * step))]
+                for k in range(target_cutaways)
+            }
+
+        ev_count = 0
+        photo_cutaways = 0
+        motion_cutaways = 0
+        cutaway_slot = 0
+        for idx, ch in enumerate(chunks):
+            if idx not in cutaway_set:
+                ev_path = valid_evidence_paths[
+                    min(len(valid_evidence_paths) - 1, int(idx * len(valid_evidence_paths) / max(1, len(chunks))))
+                ]
+                ch["visual_path"] = ev_path
+                ch["visual_type"] = "photo"
+                ch["source"] = "Article Evidence (Full-Bleed)"
+                ev_count += 1
+            else:
+                # Alternate between relevant Pollinations/Stock image and Remotion motion graphic
+                if cutaway_slot % 2 == 0:
+                    img_path, img_src = _fetch_hybrid_image_for_chunk(
+                        ch,
+                        chunk_idx=idx,
+                        topic_context=topic_context,
+                        is_longform=is_longform,
+                        prefer_pollinations=(cutaway_slot % 4 == 0),
+                    )
+                    if img_path and os.path.exists(img_path):
+                        ch["visual_path"] = img_path
+                        ch["visual_type"] = "photo"
+                        ch["source"] = img_src or "Pollinations/Stock Cutaway"
+                        photo_cutaways += 1
+                    else:
+                        motion_cutaways += 1
+                else:
+                    # Keep the already-assigned Hyperframes + Remotion motion template
+                    motion_cutaways += 1
+                cutaway_slot += 1
+
+        print(
+            f"📰 [LIHniS-PkbE Visual Mix] {ev_count}/{len(chunks)} Full-Bleed Article Evidence "
+            f"+ {photo_cutaways} Pollinations/Stock cutaways + {motion_cutaways} Remotion motion cutaways"
+        )
+        return chunks
+
+    # Fallback when no valid article screenshot is attached: 40% Remotion motion + 60% Pollinations/Stock
     if image_ratio > 0 and len(chunks) >= 2:
         target_img_count = max(1, round(len(chunks) * image_ratio))
         candidate_indices = [i for i in range(1, len(chunks))]
@@ -668,6 +747,16 @@ def build_shorts_job_payload(
                 abs_t = os.path.abspath(tss)
                 if all(abs_t != existing[0] for existing in valid_evidence_items):
                     valid_evidence_items.append((abs_t, False))
+
+    # Skip floating EvidenceOverlay for screenshots already rendered full-bleed in chunks (LIHniS-PkbE look)
+    full_bleed_paths = {
+        os.path.abspath(c["visual_path"])
+        for c in chunks
+        if c.get("visual_path") and os.path.exists(c["visual_path"])
+    }
+    valid_evidence_items = [
+        (p, is_gh) for (p, is_gh) in valid_evidence_items if p not in full_bleed_paths
+    ]
 
     if valid_evidence_items and audio_duration > 1.0:
         # Evidence covers ~70-75% of the full video duration from 0.0s -> end,

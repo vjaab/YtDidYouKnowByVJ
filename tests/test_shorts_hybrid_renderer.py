@@ -321,6 +321,52 @@ def test_validate_evidence_screenshot_rejects_blank_and_corrupt(tmp_path):
     assert ok
 
 
+def test_lihnis_pkbe_full_bleed_evidence_with_cutaways(tmp_path, monkeypatch):
+    ss = tmp_path / "article_evidence.png"
+    _make_valid_test_screenshot(ss)
+    cutaway_img = tmp_path / "cutaway.jpg"
+    cutaway_img.write_bytes(b"\xff\xd8\xff\xe0" + b"\x00" * 200)
+
+    monkeypatch.setattr(
+        svc,
+        "_fetch_hybrid_image_for_chunk",
+        lambda ch, chunk_idx, topic_context="", is_longform=False, prefer_pollinations=True: (
+            str(cutaway_img),
+            "Pollinations AI",
+        ),
+    )
+
+    chunks = [
+        {"chunk_id": i + 1, "text": f"Phone privacy step {i + 1} with hidden setting", "start": i * 2.0, "end": (i + 1) * 2.0, "words": []}
+        for i in range(10)
+    ]
+    assigned = svc.assign_hyperframes_remotion_visuals(
+        chunks,
+        {"title": "Hidden Phone Trap Mode", "sub_category": "Tech Gadgets", "screenshot_path": str(ss)},
+        image_ratio=0.60,
+    )
+    ev_chunks = [c for c in assigned if c.get("source") == "Article Evidence (Full-Bleed)"]
+    cutaway_chunks = [c for c in assigned if c.get("source") != "Article Evidence (Full-Bleed)"]
+
+    # Frame 1 (chunk 0) uses full-bleed article evidence, ~70% evidence + ~30% cutaways in between
+    assert assigned[0]["source"] == "Article Evidence (Full-Bleed)"
+    assert len(ev_chunks) == 7
+    assert len(cutaway_chunks) == 3
+
+    # Building job payload should NOT stack a duplicate floating EvidenceOverlay for the same full-bleed screenshot
+    audio = tmp_path / "voice.wav"
+    audio.write_bytes(b"RIFF0000WAVE")
+    payload = svc.build_shorts_job_payload(
+        audio_path=str(audio),
+        mastered_audio_path=str(audio),
+        audio_duration=20.0,
+        script_json={"title": "Hidden Phone Trap Mode", "screenshot_path": str(ss)},
+        chunks=assigned,
+        output_path=str(tmp_path / "out.mp4"),
+    )
+    assert payload["screenshots"] == []
+
+
 def test_pick_next_avatar_video_rotates_sequentially(tmp_path):
     vdir = tmp_path / "video"
     vdir.mkdir()
