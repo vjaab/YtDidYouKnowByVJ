@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic\u2019s IPO, Gemini Tasks and AI Agents That Shop:\u2026",
     "Claude AI: Daily Dev Superpowers",
     "Run Claude Code on a Timer",
     "Google & IITs Ignite Decentralized AI Research",
@@ -99,7 +98,8 @@
     "How Data Crosses Oceans: Subsea Fiber Architecture",
     "Never Delete Photos: Cloud Storage Optimization",
     "AI Agents Invent Secret Languages",
-    "How Your Phone Predicts Your Typing"
+    "How Your Phone Predicts Your Typing",
+    "Google AI Ultra Supercharges OpenCode Agents"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic\u2019s IPO, Gemini Tasks and AI Agents That Shop:\u2026",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-22T18:54:24.083673+00:00"
-    },
     {
       "title": "Claude AI: Daily Dev Superpowers",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-10T01:39:44.279454+00:00"
+    },
+    {
+      "title": "Google AI Ultra Supercharges OpenCode Agents",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-10T04:59:12.516209+00:00"
     }
   ]
 }

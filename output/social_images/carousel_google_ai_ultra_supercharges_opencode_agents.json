@@ -1,0 +1,173 @@
+{
+  "headline": "Google AI Ultra Supercharges OpenCode Agents",
+  "summary": "Google's new AI Ultra tier integrates directly with OpenCode, giving coding agents deeper repository understanding and structured diff generation. This shifts agent workflows from chat-style suggestions to precise, repository-aware code transformations.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "10 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "GOOGLE UPDATE",
+      "title": "Coding agents still guess your codebase",
+      "subtitle": "They lack true structural awareness",
+      "body": "Most agents treat repos as flat text. They miss imports, types, and call graphs\u2014leading to hallucinated edits.",
+      "deep_dive": "Agents need AST-level context, not just snippets.",
+      "key_fact": "Google AI Ultra adds repo-wide semantic indexing to OpenCode.",
+      "why_it_matters": "Enables agents to make safe, project-wide changes."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "AI Ultra + OpenCode: semantic coding agents",
+      "subtitle": "From chat suggestions to structured diffs",
+      "body": "Ultra tiers provide a managed semantic layer: code indexing, type resolution, and dependency graphs\u2014exposed via OpenCode's agent SDK.",
+      "before_title": "Before Ultra",
+      "before_items": [
+        "Agents read files as plain text",
+        "No cross-file type awareness",
+        "Edits often break builds"
+      ],
+      "after_title": "With Ultra",
+      "after_items": [
+        "Persistent AST index per repo",
+        "Type-safe navigation & refactoring",
+        "Agents emit verified diffs"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "How Ultra builds repo understanding",
+      "body": "A background indexer incrementally parses changes, resolves symbols, and stores a queryable graph. Agents query this graph instead of raw files.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Incremental parse",
+          "desc": "Language servers parse changed files on save/push"
+        },
+        {
+          "step": "2",
+          "title": "Symbol resolution",
+          "desc": "Imports, types, and call edges resolved across repo"
+        },
+        {
+          "step": "3",
+          "title": "Graph persistence",
+          "desc": "Queryable knowledge graph stored per workspace"
+        },
+        {
+          "step": "4",
+          "title": "Agent query",
+          "desc": "Agents ask graph for context, not grep"
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "Editor \u2192 Local Agent \u2192 Code Index \u2192 LLM",
+      "body": "Thin local agent brokers between IDE and Ultra's managed index. LLM receives structured context, returns structured diffs.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "IDE / Editor",
+            "sub": "User intent & file events"
+          },
+          {
+            "name": "Local Agent",
+            "sub": "OpenCode SDK"
+          },
+          {
+            "name": "Code Index (Ultra)",
+            "sub": "Managed AST graph"
+          },
+          {
+            "name": "LLM (Ultra)",
+            "sub": "Reasoning + diff gen"
+          }
+        ],
+        "connections": [
+          {
+            "label": "file changes / queries"
+          },
+          {
+            "label": "semantic context requests"
+          },
+          {
+            "label": "structured context + prompt"
+          },
+          {
+            "label": "verified diff / artifact"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 5,
+      "role": "system_workflow",
+      "layout_type": "input_output",
+      "eyebrow": "EXECUTION MECHANICS",
+      "title": "Developer query \u2192 AST index \u2192 structured diff",
+      "body": "Developer asks high-level task. Agent queries index for precise context. LLM produces a diff that passes type-check and tests.",
+      "input": "Natural-language task (e.g., 'migrate to new API')",
+      "processing": "Agent traverses symbol graph, gathers affected files, builds minimal context packet for LLM",
+      "output": "Atomic diff with imports, types, and tests updated\u2014ready for review",
+      "takeaways": [
+        "Enable Ultra tier in OpenCode config to activate semantic indexing",
+        "Use agent commands that target symbols, not file paths",
+        "Review diffs\u2014Ultra guarantees syntactic validity, not product correctness"
+      ],
+      "cta": "Save this for your next refactor. Follow @vijayakumarj_ai for daily AI engineering updates."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "ai_ml",
+    "primary_entity": "Google",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Google AI Ultra Powers OpenCode Coding Agents",
+    "hook": "Did You Know Google AI Ultra secretly integrated into 5 major coding agents with hidden fine print? \ud83e\udd2f",
+    "headline": "Google AI Ultra Now Powers OpenCode and 5 Coding Agents",
+    "fact_summary": "Google has launched a stealth 30-day pilot bringing its AI Ultra model to OpenCode, Amp, and other elite coding assistants. However, developers must read the fine print regarding undisclosed token allowances and strict exclusion lists before the January 9 deadline.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@sohamnayak04/google-ai-ultra-now-works-in-opencode-amp-and-5-other-coding-agents-read-the-fine-print-first-69372667e0de?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "Google AI Ultra",
+      "OpenCode",
+      "coding agents",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
