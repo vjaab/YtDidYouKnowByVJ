@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic: 3 Checks Before Installing Claude Skills",
     "Event-Driven Architecture: Decouple Systems at Scale",
     "Running LLMs on Android: Memory Is the Bottleneck",
     "Anthropic\u2019s IPO, Gemini Tasks and AI Agents That Shop:\u2026",
@@ -99,12 +98,13 @@
     "How Traffic Systems Route City Concurrency",
     "AI Agents Will Transform Epic EHR By 2027",
     "How Video Calls Defy Time Zones Instantly",
-    "How Data Crosses Oceans: Subsea Fiber Architecture"
+    "How Data Crosses Oceans: Subsea Fiber Architecture",
+    "Never Delete Photos: Cloud Storage Optimization"
   ],
   "used_keywords": [
-    "LiDAR",
     "AI vision",
     "robotics",
+    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic: 3 Checks Before Installing Claude Skills",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-22T12:15:52.644877+00:00"
-    },
     {
       "title": "Event-Driven Architecture: Decouple Systems at Scale",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-09T21:35:42.679502+00:00"
+    },
+    {
+      "title": "Never Delete Photos: Cloud Storage Optimization",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-10T00:46:39.572419+00:00"
     }
   ]
 }
