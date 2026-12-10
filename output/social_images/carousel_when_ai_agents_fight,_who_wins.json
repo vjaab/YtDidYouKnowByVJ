@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know autonomous AI agents negotiate and resolve intense conflicts in milliseconds \ud83e\udd2f?",
+  "headline": "When AI Agents Fight, Who Wins?",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "AI Agents Fight \ud83e\udd16\u2694\ufe0f",
+      "bubble": "Did you know digital AI agents actively fight each other inside computer systems?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Instant Debate \u26a1",
+      "bubble": "True! They debate, compromise, and resolve massive conflicts in mere milliseconds.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "No Humans Needed \ud83e\udde0",
+      "bubble": "They use advanced protocols to execute unified strategies completely without human help.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Would you trust fighting AI agents to run your business? Drop your take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Autonomous AI agents autonomously debate, compromise, and resolve intense decision conflicts in milliseconds without human intervention.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know autonomous AI agents negotiate and resolve intense conflicts in milliseconds \ud83e\udd2f?\n\n\ud83d\udca1 Autonomous AI agents autonomously debate, compromise, and resolve intense decision conflicts in milliseconds without human intervention.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
