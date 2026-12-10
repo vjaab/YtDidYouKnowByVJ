@@ -1960,11 +1960,11 @@
         "variants": {
           "B": {
             "views": 68,
-            "retention": 0.15098905723905723,
-            "engagement": 0.15132275132275133,
-            "swipe_away_rate": 0.2888777777777778,
-            "avg_view_percentage": 15.556666666666665,
-            "count": 9,
+            "retention": 0.13589015151515152,
+            "engagement": 0.1361904761904762,
+            "swipe_away_rate": 0.25999,
+            "avg_view_percentage": 14.001,
+            "count": 10,
             "hook_texts": [
               {
                 "text": "Your video editor is stealing your data",
@@ -1990,16 +1990,21 @@
                 "text": "Your schedule chaos disappears with three hidden Calendar settings",
                 "video_id": "DOIdA8SGZow",
                 "recorded_at": "2026-12-08T04:24:06.235891"
+              },
+              {
+                "text": "Your AI writes with stolen library books",
+                "video_id": "kL08UxdclW8",
+                "recorded_at": "2026-12-10T06:14:15.880601"
               }
             ]
           }
         },
         "total_views": 68,
-        "total_videos": 9,
-        "avg_retention": 0.15098905723905723,
-        "avg_engagement": 0.15132275132275133,
-        "avg_swipe_away": 0.2888777777777778,
-        "avg_view_percentage": 15.556666666666665
+        "total_videos": 10,
+        "avg_retention": 0.13589015151515152,
+        "avg_engagement": 0.1361904761904762,
+        "avg_swipe_away": 0.25999,
+        "avg_view_percentage": 14.001
       },
       "stat_contradiction": {
         "variants": {
@@ -2090,12 +2095,12 @@
     },
     "personal_stake": {
       "views": 1294,
-      "retention": 0.1985817227711534,
-      "engagement": 0.03329985216317591,
-      "count": 44,
-      "swipe_away_rate": 0.297225,
-      "avg_view_percentage": 38.761363636363626
+      "retention": 0.19416879559846112,
+      "engagement": 0.03255985544843867,
+      "count": 45,
+      "swipe_away_rate": 0.29062000000000004,
+      "avg_view_percentage": 37.89999999999999
     }
   },
-  "last_updated": "2026-12-10T00:24:02.716852"
+  "last_updated": "2026-12-10T06:14:15.880622"
 }

@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Energetic_Pop.mp3",
+      "headline": "Dario Amodei Approved Torrenting 5M Books From LibGen, Lawsuit Filings Reveal",
+      "topic_type": "auto",
+      "timestamp": "48477368940"
+    },
+    {
       "track": "modern_tech.mp3",
       "headline": "Three Open-Source Tools Killing Bloat, Lock-in, and API Gatekeepers",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "Microsoft PowerToys GitHub Repository",
       "topic_type": "auto",
       "timestamp": "41670018463"
-    },
-    {
-      "track": "jam_Inspiring_Epic_Glory.mp3",
-      "headline": "HF Trending Model: Mistral-Large-4-1T-A52B",
-      "topic_type": "auto",
-      "timestamp": "41339685223"
     }
   ],
   "usage_counts": {
@@ -193,7 +193,7 @@
     "jam_Upbeat.mp3": 9,
     "modern_tech.mp3": 9,
     "jam_Elite.mp3": 7,
-    "jam_Energetic_Pop.mp3": 6,
+    "jam_Energetic_Pop.mp3": 7,
     "jam_Groovy_SIX.mp3": 5,
     "jam_Energetic_Rock.mp3": 1,
     "jam_Electronica.mp3": 1
