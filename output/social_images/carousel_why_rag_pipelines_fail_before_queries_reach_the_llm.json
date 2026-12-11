@@ -1,0 +1,129 @@
+{
+  "headline": "Why RAG Pipelines Fail Before Queries Reach the LLM",
+  "summary": "Most developers blame the large language model when search quality plummets, but the real bottlenecks happen upstream during data ingestion, chunking, and semantic retrieval phases.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "11 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Your RAG Pipeline Is Blind",
+      "subtitle": "Stop blaming the LLM for bad answers.",
+      "body": "The language model never sees your raw data. It only receives whatever broken context upstream retrieval passes down.",
+      "deep_dive": "Upstream ingestion failures cascade silently into final generation errors.",
+      "key_fact": "Retrieval bottlenecks cause 80% of perceived AI hallucinations.",
+      "why_it_matters": "Fixing search mechanics beats prompt tuning every single time."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Library Catalog Analogy",
+      "subtitle": "Imagine throwing an entire encyclopedia into a blender.",
+      "body": "If you tear pages randomly and stuff them into boxes, finding a specific recipe becomes impossible no matter how smart the chef is.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Raw Ingestion",
+          "desc": "Unstructured documents arrive in bulk."
+        },
+        {
+          "step": "2",
+          "title": "Broken Chunking",
+          "desc": "Sentences split mid-thought across boundaries."
+        },
+        {
+          "step": "3",
+          "title": "Blind Retrieval",
+          "desc": "Irrelevant fragments sent to the model."
+        }
+      ],
+      "key_fact": "Poor chunking destroys semantic meaning before vector math even begins.",
+      "why_it_matters": "Structure your data storage like an organized index, not a landfill."
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "The Upstream Execution Path",
+      "subtitle": "Tracing data flow from raw files to vector spaces.",
+      "body": "Every incoming document undergoes transformation stages that determine whether semantic search succeeds or returns noise.",
+      "input": "Raw Documentation & PDFs",
+      "processing": "Semantic Chunking + Embedding Vectorization",
+      "output": "Clean Context Window or Garbage Data",
+      "key_fact": "Vector embeddings fail when chunk sizes exceed natural paragraph boundaries.",
+      "why_it_matters": "Optimize transformation steps to guarantee high-fidelity retrieval."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Naive vs. Robust Pipelines",
+      "subtitle": "Balancing ingestion speed against retrieval precision.",
+      "body": "Upgrading your architecture requires weighing computational overhead against search accuracy.",
+      "left_title": "Naive RAG",
+      "left_items": [
+        "Fixed-size chunking splits context",
+        "No metadata filtering used",
+        "High latency from broad searches"
+      ],
+      "right_title": "Engineered RAG",
+      "right_items": [
+        "Semantic boundary chunking",
+        "Hybrid keyword and vector search",
+        "Pre-retrieval query expansion"
+      ],
+      "key_fact": "Hybrid search drastically reduces missing context errors.",
+      "why_it_matters": "Follow @vijayakumarj_ai for daily engineering breakdowns on production AI systems."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "ai_ml",
+    "primary_entity": "RAG Systems",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers",
+      "data_engineers"
+    ],
+    "key_questions": [
+      "Why do RAG pipelines fail before queries ever reach the LLM?",
+      "What are the most common bottlenecks in retrieval and ingestion phases?",
+      "How do poor chunking and embedding strategies break semantic search?",
+      "What architectural changes can developers implement to fix pre-LLM pipeline failures?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Your RAG Pipeline Fails Before LLMs Even See Queries",
+    "hook": "Did You Know your RAG pipeline breaks silently before the LLM even sees the question \ud83e\udd2f?",
+    "headline": "The Silent Pre-Computation Failure Point in Modern AI Architectures",
+    "fact_summary": "Most developers assume their Large Language Model is the bottleneck in Retrieval-Augmented Generation, but structural token pipeline breaks happen upstream during ingestion and chunking. This hidden failure silently corrupts data retrieval before semantic search or generation ever begins.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@tpriya27/your-rag-pipeline-broke-before-the-llm-ever-saw-the-question-37546bf5265c?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "RAG pipeline",
+      "LLM failure",
+      "artificial intelligence",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}

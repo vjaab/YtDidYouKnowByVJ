@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Claude's 5 Trending Developer Skills (Nov 2026)",
     "The Riemann Hypothesis Proof by Alp\u00f6ge and Claude,\u2026",
     "How to Spot ChatGPT Writing",
     "3 Zero-Server Utilities You Can Build This Weekend",
@@ -99,7 +98,8 @@
     "Fixing Claude Code MCP Connection Failures",
     "How Face Unlock Actually Recognizes You",
     "Why Phone Batteries Die in Freezing Cold",
-    "How Teleporting Photos Through Sound Works"
+    "How Teleporting Photos Through Sound Works",
+    "Why RAG Pipelines Fail Before Queries Reach the LLM"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "Claude's 5 Trending Developer Skills (Nov 2026)",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-24T12:28:42.056424+00:00"
-    },
     {
       "title": "The Riemann Hypothesis Proof by Alp\u00f6ge and Claude,\u2026",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-11T03:25:30.554328+00:00"
+    },
+    {
+      "title": "Why RAG Pipelines Fail Before Queries Reach the LLM",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-11T04:35:25.439704+00:00"
     }
   ]
 }
