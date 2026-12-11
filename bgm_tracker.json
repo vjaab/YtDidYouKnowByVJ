@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Energy.mp3",
+      "headline": "OpenUI and Magnitude redefine generative UI and local hardware acceleration",
+      "topic_type": "auto",
+      "timestamp": "48730605453"
+    },
+    {
       "track": "jam_Groovy_SIX.mp3",
       "headline": "Apple Is Still Protecting Jony Ive's All-Glass iPhone Vision",
       "topic_type": "auto",
@@ -173,16 +179,10 @@
       "headline": "Vincentwei1021/video-shotcraft: AI video skill for Claude Code & Codex",
       "topic_type": "auto",
       "timestamp": "42492249290"
-    },
-    {
-      "track": "jam_Energetic_Pop.mp3",
-      "headline": "CopilotKit/OpenBot: Open-Source AI Coworkers With Their Own Computers",
-      "topic_type": "auto",
-      "timestamp": "42403897801"
     }
   ],
   "usage_counts": {
-    "jam_Energy.mp3": 12,
+    "jam_Energy.mp3": 13,
     "jam_Action_Inspiration_Trailer.mp3": 8,
     "jam_The_Epic.mp3": 7,
     "jam_Escape_From_The_Machine_Planet.mp3": 5,
