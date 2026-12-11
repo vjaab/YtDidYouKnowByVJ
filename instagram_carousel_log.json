@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How to Spot ChatGPT Writing",
     "3 Zero-Server Utilities You Can Build This Weekend",
     "RAG from Scratch: Grounding LLMs in Your Data",
     "Harness Engineering: The Operator's Reality",
@@ -99,7 +98,8 @@
     "Why Phone Batteries Die in Freezing Cold",
     "How Teleporting Photos Through Sound Works",
     "Why RAG Pipelines Fail Before Queries Reach the LLM",
-    "Scaling AI Agents Costs 1000x More"
+    "Scaling AI Agents Costs 1000x More",
+    "Agentic AI Will Transform Indian Jobs"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "How to Spot ChatGPT Writing",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-24T23:26:52.805377+00:00"
-    },
     {
       "title": "3 Zero-Server Utilities You Can Build This Weekend",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-11T07:02:07.663170+00:00"
+    },
+    {
+      "title": "Agentic AI Will Transform Indian Jobs",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-11T07:08:56.423014+00:00"
     }
   ]
 }
