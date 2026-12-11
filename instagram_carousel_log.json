@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "The Riemann Hypothesis Proof by Alp\u00f6ge and Claude,\u2026",
     "How to Spot ChatGPT Writing",
     "3 Zero-Server Utilities You Can Build This Weekend",
     "RAG from Scratch: Grounding LLMs in Your Data",
@@ -99,7 +98,8 @@
     "How Face Unlock Actually Recognizes You",
     "Why Phone Batteries Die in Freezing Cold",
     "How Teleporting Photos Through Sound Works",
-    "Why RAG Pipelines Fail Before Queries Reach the LLM"
+    "Why RAG Pipelines Fail Before Queries Reach the LLM",
+    "Scaling AI Agents Costs 1000x More"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "The Riemann Hypothesis Proof by Alp\u00f6ge and Claude,\u2026",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-24T20:37:17.573599+00:00"
-    },
     {
       "title": "How to Spot ChatGPT Writing",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-11T04:35:25.439704+00:00"
+    },
+    {
+      "title": "Scaling AI Agents Costs 1000x More",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-11T07:02:07.663170+00:00"
     }
   ]
 }
