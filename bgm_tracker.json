@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Groovy_SIX.mp3",
+      "headline": "Apple Is Still Protecting Jony Ive's All-Glass iPhone Vision",
+      "topic_type": "auto",
+      "timestamp": "48689499609"
+    },
+    {
       "track": "jam_Upbeat.mp3",
       "headline": "Microsoft warns of AI agents slipping control; Anthropic bans Claude for cyberat",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "CopilotKit/OpenBot: Open-Source AI Coworkers With Their Own Computers",
       "topic_type": "auto",
       "timestamp": "42403897801"
-    },
-    {
-      "track": "jam_Action_Inspiration_Trailer.mp3",
-      "headline": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic: A Trending Open-Weight, Uncensore",
-      "topic_type": "auto",
-      "timestamp": "42383430932"
     }
   ],
   "usage_counts": {
@@ -194,7 +194,7 @@
     "modern_tech.mp3": 9,
     "jam_Elite.mp3": 7,
     "jam_Energetic_Pop.mp3": 7,
-    "jam_Groovy_SIX.mp3": 5,
+    "jam_Groovy_SIX.mp3": 6,
     "jam_Energetic_Rock.mp3": 1,
     "jam_Electronica.mp3": 1
   }

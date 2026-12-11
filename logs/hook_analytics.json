@@ -1705,14 +1705,29 @@
                 "recorded_at": "2026-10-11T20:10:07.859091"
               }
             ]
+          },
+          "A": {
+            "views": 0,
+            "retention": 0.0,
+            "engagement": 0.0,
+            "swipe_away_rate": 0.0,
+            "avg_view_percentage": 0.0,
+            "count": 1,
+            "hook_texts": [
+              {
+                "text": "Apple just patented a completely glass iPhone.",
+                "video_id": "ackacN6ku58",
+                "recorded_at": "2026-12-11T01:56:26.952238"
+              }
+            ]
           }
         },
         "total_views": 25,
-        "total_videos": 2,
-        "avg_retention": 0.17647058823529413,
+        "total_videos": 3,
+        "avg_retention": 0.11764705882352942,
         "avg_engagement": 0.0,
-        "avg_swipe_away": 0.32175,
-        "avg_view_percentage": 17.825
+        "avg_swipe_away": 0.2145,
+        "avg_view_percentage": 11.883333333333333
       },
       "negative_warning": {
         "variants": {
@@ -2084,11 +2099,11 @@
     },
     "stat_contradiction": {
       "views": 273,
-      "retention": 0.15688568614087098,
-      "engagement": 0.00042517006802721076,
-      "count": 24,
-      "swipe_away_rate": 0.2566041666666667,
-      "avg_view_percentage": 16.006249999999998
+      "retention": 0.15061025869523614,
+      "engagement": 0.00040816326530612236,
+      "count": 25,
+      "swipe_away_rate": 0.24634,
+      "avg_view_percentage": 15.366
     },
     "curiosity_gap": {
       "views": 1149,
@@ -2107,5 +2122,5 @@
       "avg_view_percentage": 37.89999999999999
     }
   },
-  "last_updated": "2026-12-10T14:09:22.018953"
+  "last_updated": "2026-12-11T01:56:26.952260"
 }
