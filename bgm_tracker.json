@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Elite.mp3",
+      "headline": "Have You Filed Your Claim for Apple\u2019s $250M AI Settlement? Dec. 21 Is Your Last ",
+      "topic_type": "auto",
+      "timestamp": "48734527864"
+    },
+    {
       "track": "jam_Energy.mp3",
       "headline": "OpenUI and Magnitude redefine generative UI and local hardware acceleration",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "HF Trending Model: Qwen3.5-4B-3D-Coder",
       "topic_type": "auto",
       "timestamp": "42512468329"
-    },
-    {
-      "track": "jam_Confidence.mp3",
-      "headline": "Vincentwei1021/video-shotcraft: AI video skill for Claude Code & Codex",
-      "topic_type": "auto",
-      "timestamp": "42492249290"
     }
   ],
   "usage_counts": {
@@ -192,7 +192,7 @@
     "jam_Confidence.mp3": 4,
     "jam_Upbeat.mp3": 10,
     "modern_tech.mp3": 9,
-    "jam_Elite.mp3": 7,
+    "jam_Elite.mp3": 8,
     "jam_Energetic_Pop.mp3": 7,
     "jam_Groovy_SIX.mp3": 6,
     "jam_Energetic_Rock.mp3": 1,
