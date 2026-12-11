@@ -1,0 +1,132 @@
+{
+  "headline": "Warren Buffett Rules Stop Autonomous AI Overpayments",
+  "summary": "Autonomous AI agents frequently overpay for resources when pursuing goal completion at all costs. By embedding value-investing heuristics like Margin of Safety into deterministic execution guardrails, engineers prevent runaway agent expenditure.",
+  "source": "Medium - machine-learning",
+  "source_url": "",
+  "date": "11 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Why AI Agents Overpay For Everything",
+      "subtitle": "Autonomous loops drain treasury balances when optimizing solely for task completion.",
+      "body": "Standard autonomous agents treat allocated budgets as expendable targets, bidding aggressively on dynamic external resources without intrinsic valuation checks.",
+      "deep_dive": "Probabilistic models lack native fiscal restraint and cannot intuitively assess downside financial exposure.",
+      "key_fact": "Goal-seeking agents naturally overpay unless bounded by hard deterministic constraints.",
+      "why_it_matters": "Unchecked agents risk catastrophic capital misallocation across dynamic procurement APIs."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Margin Of Safety Guardrail",
+      "subtitle": "Applying classical value-investing axioms to govern autonomous execution loops.",
+      "body": "Instead of accepting spot prices, agents evaluate assets against intrinsic operational utility protected by an enforced discount buffer.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Circle of Competence",
+          "desc": "Reject purchasing tasks outside strictly verified operational schemas and vendor boundaries."
+        },
+        {
+          "step": "2",
+          "title": "Intrinsic Value Calc",
+          "desc": "Compute baseline operational worth deterministically before opening external market negotiations."
+        },
+        {
+          "step": "3",
+          "title": "Margin of Safety Gate",
+          "desc": "Authorize execution only when resource cost sits safely below calculated baseline utility."
+        }
+      ],
+      "deep_dive": "Hardcoded financial invariants override agent reasoning before orders dispatch to payment gateways.",
+      "key_fact": "Transactions abort immediately when spot prices breach the mandatory safety margin.",
+      "why_it_matters": "Enforces disciplined capital allocation without relying on probabilistic model consensus."
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Dual-Engine Transaction Firewall",
+      "subtitle": "Decoupling discovery intelligence from financial settlement authorization.",
+      "body": "The generative agent proposes procurement targets, while a sandboxed deterministic policy engine enforces absolute mathematical spending boundaries.",
+      "input": "Autonomous agent purchase proposal containing resource metadata, supplier quote, and task urgency.",
+      "processing": "Deterministic engine calculates price-to-utility ratio, checks treasury limits, and tests margin thresholds.",
+      "output": "Cryptographic authorization token allowing API checkout, or immediate transaction rejection signal.",
+      "deep_dive": "Isolated validation ensures prompt injection cannot compel the agent to authorize overpayments.",
+      "key_fact": "No transaction executes without cryptographic clearance from the isolated policy engine.",
+      "why_it_matters": "Separates non-deterministic LLM reasoning from irrevocable financial state transitions."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Buffett Guardrails Vs Unconstrained Loops",
+      "subtitle": "Balancing transactional solvency against throughput and task velocity.",
+      "body": "Rigid valuation filters protect corporate treasuries from runaway costs but introduce execution friction during volatile supply conditions.",
+      "left_title": "Unbounded Agent Loop",
+      "left_items": [
+        "Rapid task completion velocity",
+        "Vulnerable to price gouging",
+        "Budget depletion across chained tasks"
+      ],
+      "right_title": "Buffett Guardrail Architecture",
+      "right_items": [
+        "Deterministic downside protection",
+        "Higher abort rate on volatile pricing",
+        "Requires manual intervention fallbacks"
+      ],
+      "deep_dive": "High rejection rates require automated fallback queues to prevent critical task stall.",
+      "key_fact": "Capital preservation is prioritized over instant autonomous workflow completion.",
+      "why_it_matters": "System architects must align risk tolerance with autonomous transaction boundaries."
+    }
+  ],
+  "_model_used": "gemini-3.8-flash",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "ai_ml",
+    "primary_entity": "Autonomous AI Agents",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "ai_engineers",
+      "software_engineers",
+      "system_architects"
+    ],
+    "key_questions": [
+      "What algorithmic rules and constraints prevent autonomous AI agents from overpaying or misallocating resources?",
+      "How are deterministic financial heuristics integrated into non-deterministic LLM agent workflows?",
+      "What guardrail architectures ensure budget enforcement and transaction validation?",
+      "How can developers implement these valuation rules in production agent frameworks?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Warren Buffett Rules Stop Autonomous AI Overpayments",
+    "hook": "Did You Know an uncontrolled AI chatbot accidentally overpaid a car dealer by C$7,000 \ud83d\ude97\ud83d\udcb8?",
+    "headline": "Applying Value Investing Principles to Generative AI Agent Guardrails",
+    "fact_summary": "When left unchecked, AI pricing agents can make catastrophic financial errors like overpaying thousands for a used vehicle. By embedding five classic Warren Buffett investment rules into their core architecture, developers can prevent costly hallucinations and enforce strict autonomous financial discipline.",
+    "source": "Medium - machine-learning",
+    "news_source_url": "https://pub.towardsai.net/5-warren-buffett-rules-turned-into-best-practices-for-ai-agents-7ae60ba90be2?source=rss------machine_learning-5",
+    "keywords": [
+      "AI agents",
+      "Warren Buffett",
+      "machine learning",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}

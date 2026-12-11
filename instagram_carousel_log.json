@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Claude Artifacts to Desktop Apps",
     "MoE vs Dense: Local AI Architecture Showdown",
     "9 LLM Evaluation Metrics: Production Architecture Pattern",
     "Building Legal Tech AI Evidence Indices",
@@ -99,7 +98,8 @@
     "Agentic AI Will Transform Indian Jobs",
     "Why Industrial AI Demands Verifiable Truth",
     "AI's Leap: From Creation to Autonomy",
-    "Google Antigravity Gives Free Pro AI Power"
+    "Google Antigravity Gives Free Pro AI Power",
+    "Warren Buffett Rules Stop Autonomous AI Overpayments"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Claude Artifacts to Desktop Apps",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-25T23:47:18.679211+00:00"
-    },
     {
       "title": "MoE vs Dense: Local AI Architecture Showdown",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-11T18:09:07.358994+00:00"
+    },
+    {
+      "title": "Warren Buffett Rules Stop Autonomous AI Overpayments",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-11T23:53:51.976505+00:00"
     }
   ]
 }
