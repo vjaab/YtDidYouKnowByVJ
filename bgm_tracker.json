@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Upbeat.mp3",
+      "headline": "Microsoft warns of AI agents slipping control; Anthropic bans Claude for cyberat",
+      "topic_type": "auto",
+      "timestamp": "48679989581"
+    },
+    {
       "track": "jam_Confidence.mp3",
       "headline": "How Spotify Used Portal to Reduce Claude Code Tokens by 90%",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic: A Trending Open-Weight, Uncensore",
       "topic_type": "auto",
       "timestamp": "42383430932"
-    },
-    {
-      "track": "jam_Upbeat.mp3",
-      "headline": "Atlas of Intelligence: A First-Principles Roadmap to AI",
-      "topic_type": "auto",
-      "timestamp": "42246681460"
     }
   ],
   "usage_counts": {
@@ -190,7 +190,7 @@
     "Destiny.mp3": 3,
     "Defiance.mp3": 1,
     "jam_Confidence.mp3": 4,
-    "jam_Upbeat.mp3": 9,
+    "jam_Upbeat.mp3": 10,
     "modern_tech.mp3": 9,
     "jam_Elite.mp3": 7,
     "jam_Energetic_Pop.mp3": 7,
