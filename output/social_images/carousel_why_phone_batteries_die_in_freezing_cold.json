@@ -1,0 +1,154 @@
+{
+  "headline": "Why Phone Batteries Die in Freezing Cold",
+  "summary": "An analysis of MIT Energy Initiative research exploring electrolyte viscosity drops, internal resistance spikes, and lithium plating risks during sub-zero operation.",
+  "source": "Battery University & MIT Energy Initiative Research",
+  "source_url": "",
+  "date": "11 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "Why Freezing Kills Phone Batteries",
+      "subtitle": "Discover the hidden physical forces draining your device in winter.",
+      "body": "Sub-zero temperatures dramatically transform chemical reactions inside your battery, halting power delivery instantly.",
+      "deep_dive": "Like thick honey in winter, internal fluids slow down drastically.",
+      "key_fact": "Cold temperatures stall lithium ion transport.",
+      "why_it_matters": "Explains sudden shutdowns in cold weather."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Viscosity and Diffusion Failures",
+      "body": "Electrolyte fluid thickens significantly in the cold, causing lithium-ion diffusion kinetics to grind to a halt.",
+      "deep_dive": "Ions struggle to travel between electrodes.",
+      "key_fact": "Viscosity increases exponentially below freezing.",
+      "why_it_matters": "Prevents standard current flow under normal loads."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "Internal Resistance Spike",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Thermal Drop",
+          "desc": "Ambient cold chills the cell."
+        },
+        {
+          "step": "2",
+          "title": "Resistance Surge",
+          "desc": "Internal resistance jumps sharply."
+        },
+        {
+          "step": "3",
+          "title": "Voltage Sag",
+          "desc": "Device experiences sudden voltage drops."
+        }
+      ],
+      "body": "Increased resistance forces the system to drop voltage under load, triggering emergency shutdowns.",
+      "deep_dive": "Power demands exceed available kinetic output.",
+      "key_fact": "Voltage sags trick devices into empty readings.",
+      "why_it_matters": "Clarifies why warm phones regain battery life."
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Lithium Plating Hazards",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Anode Surface",
+            "sub": "Negative electrode"
+          },
+          {
+            "name": "Metallic Dendrites",
+            "sub": "Hazardous buildup"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Cold charging forms physical spikes instead of smooth intercalation"
+          }
+        ]
+      },
+      "body": "Forcing charge in sub-zero weather causes permanent structural damage via dendrite formation.",
+      "deep_dive": "Ions plate onto the surface rather than absorbing.",
+      "key_fact": "Cold charging permanently degrades capacity.",
+      "why_it_matters": "Prevents catastrophic short circuits."
+    },
+    {
+      "slide_number": 5,
+      "role": "experimental_results",
+      "layout_type": "metrics_cards",
+      "eyebrow": "EVALUATION DATA",
+      "title": "Smart BMS Mitigation",
+      "metrics": [
+        {
+          "label": "Thermal Control",
+          "value": "Active",
+          "delta": "Pre-heating"
+        },
+        {
+          "label": "Current Limit",
+          "value": "Adaptive",
+          "delta": "Safe bounds"
+        }
+      ],
+      "body": "Modern battery management systems use intelligent pre-heating and current throttling to protect cells.",
+      "deep_dive": "Software safeguards preserve hardware longevity.",
+      "key_fact": "BMS algorithms prevent cold plating.",
+      "why_it_matters": "Follow @vijayakumarj_ai for daily engineering insights."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "programming",
+    "primary_entity": "MIT Energy Initiative",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "embedded_engineers",
+      "mobile_developers",
+      "hardware_engineers"
+    ],
+    "key_questions": [
+      "How does low temperature affect electrolyte viscosity and lithium-ion diffusion kinetics?",
+      "Why does internal resistance spike and cause sudden voltage drops under load?",
+      "What risks, such as lithium plating and dendrite formation, occur during cold charging?",
+      "How do modern battery management systems (BMS) and software mitigation strategies handle sub-zero operation?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Phone Batteries Die in Freezing Cold",
+    "hook": "Did You Know why your smartphone dies instantly in the freezing cold \ud83e\udd76?",
+    "headline": "Winter Weather Turns Your Phone's Battery to Sluggish Molasses",
+    "fact_summary": "Inside every smartphone battery is a liquid chemical highway where tiny particles called lithium ions swim back and forth to create power. When the temperature drops below freezing, this chemical highway turns thick and sluggish like cold maple syrup, trapping the particles so they cannot swim fast enough to keep your phone alive. Once you bring the phone back into a warm room, the liquid thaws out and your battery miraculously gets its energy back!",
+    "source": "Battery University & MIT Energy Initiative Research",
+    "news_source_url": "",
+    "keywords": [
+      "smartphone battery",
+      "cold weather",
+      "lithium ion",
+      "did you know"
+    ],
+    "vector": "ai_secrets"
+  }
+}

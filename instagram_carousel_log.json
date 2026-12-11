@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "The ERF Safety Net: Tracking Without Mass Surveillance",
     "Mastering Multi-Agent Orchestration",
     "Claude's 5 Trending Developer Skills (Nov 2026)",
     "The Riemann Hypothesis Proof by Alp\u00f6ge and Claude,\u2026",
@@ -99,7 +98,8 @@
     "When AI Agents Fight, Who Wins?",
     "Why AI Coding Agents Just Broke Code Review",
     "Fixing Claude Code MCP Connection Failures",
-    "How Face Unlock Actually Recognizes You"
+    "How Face Unlock Actually Recognizes You",
+    "Why Phone Batteries Die in Freezing Cold"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "The ERF Safety Net: Tracking Without Mass Surveillance",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-24T01:41:19.932704+00:00"
-    },
     {
       "title": "Mastering Multi-Agent Orchestration",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-10T23:26:27.621741+00:00"
+    },
+    {
+      "title": "Why Phone Batteries Die in Freezing Cold",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-11T03:15:29.414781+00:00"
     }
   ]
 }
