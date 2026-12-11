@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Harness Engineering: The Operator's Reality",
     "Anthropic Claude Artifacts to Desktop Apps",
     "MoE vs Dense: Local AI Architecture Showdown",
     "9 LLM Evaluation Metrics: Production Architecture Pattern",
@@ -99,7 +98,8 @@
     "Scaling AI Agents Costs 1000x More",
     "Agentic AI Will Transform Indian Jobs",
     "Why Industrial AI Demands Verifiable Truth",
-    "AI's Leap: From Creation to Autonomy"
+    "AI's Leap: From Creation to Autonomy",
+    "Google Antigravity Gives Free Pro AI Power"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "Harness Engineering: The Operator's Reality",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-25T20:37:24.615029+00:00"
-    },
     {
       "title": "Anthropic Claude Artifacts to Desktop Apps",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-11T17:20:34.261912+00:00"
+    },
+    {
+      "title": "Google Antigravity Gives Free Pro AI Power",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-11T18:09:07.358994+00:00"
     }
   ]
 }
