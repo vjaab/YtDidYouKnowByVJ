@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "3 Zero-Server Utilities You Can Build This Weekend",
     "RAG from Scratch: Grounding LLMs in Your Data",
     "Harness Engineering: The Operator's Reality",
     "Anthropic Claude Artifacts to Desktop Apps",
@@ -99,7 +98,8 @@
     "How Teleporting Photos Through Sound Works",
     "Why RAG Pipelines Fail Before Queries Reach the LLM",
     "Scaling AI Agents Costs 1000x More",
-    "Agentic AI Will Transform Indian Jobs"
+    "Agentic AI Will Transform Indian Jobs",
+    "Why Industrial AI Demands Verifiable Truth"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "3 Zero-Server Utilities You Can Build This Weekend",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-25T00:03:11.661679+00:00"
-    },
     {
       "title": "RAG from Scratch: Grounding LLMs in Your Data",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-11T07:08:56.423014+00:00"
+    },
+    {
+      "title": "Why Industrial AI Demands Verifiable Truth",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-11T07:46:47.617394+00:00"
     }
   ]
 }
