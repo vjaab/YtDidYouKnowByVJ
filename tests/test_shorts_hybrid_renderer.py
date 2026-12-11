@@ -367,6 +367,40 @@ def test_lihnis_pkbe_full_bleed_evidence_with_cutaways(tmp_path, monkeypatch):
     assert payload["screenshots"] == []
 
 
+def test_build_shorts_job_payload_handles_string_llm_fields(tmp_path):
+    """Regression: LLM sometimes returns strings in retention_cues, metric_popups, infographic_data, or color_theme."""
+    audio = tmp_path / "voice.wav"
+    audio.write_bytes(b"RIFF0000WAVE")
+    chunks = [
+        {
+            "chunk_id": 1,
+            "text": "Test malformed fields",
+            "start": 0.0,
+            "end": 5.0,
+            "has_infographic": True,
+            "infographic_type": "definition",
+            "infographic_data": "not-a-dict",
+            "words": ["not-a-dict", {"word": "Test", "start": 0.0, "end": 0.5}],
+        }
+    ]
+    payload = svc.build_shorts_job_payload(
+        audio_path=str(audio),
+        mastered_audio_path=str(audio),
+        audio_duration=10.0,
+        script_json={
+            "title": "Malformed Test",
+            "color_theme": "cyber_neon",
+            "retention_cues": ["zoom_snap at 3s", {"timestamp": 3.5, "effect": "zoom_snap"}],
+            "metric_popups": ["10x faster"],
+        },
+        chunks=chunks,
+        output_path=str(tmp_path / "out.mp4"),
+        layout="invalid-layout-str",
+    )
+    assert len(payload["retentionCues"]) == 1
+    assert len(payload["chunks"][0]["words"]) == 1
+
+
 def test_pick_next_avatar_video_rotates_sequentially(tmp_path):
     vdir = tmp_path / "video"
     vdir.mkdir()

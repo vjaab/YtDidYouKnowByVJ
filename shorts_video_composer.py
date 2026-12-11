@@ -221,10 +221,12 @@ def _extract_hyperframes_cards(
             )
 
     # 2. Metric popups
-    for mp in script_json.get("metric_popups", []):
+    for mp in (script_json.get("metric_popups") or []):
         if len(cards) >= max_cards:
             break
-        ts_val = float(mp.get("timestamp", 0.0))
+        if not isinstance(mp, dict):
+            continue
+        ts_val = float(mp.get("timestamp", 0.0) or 0.0)
         val = str(mp.get("value") or mp.get("text") or "").strip()
         lbl = str(mp.get("label") or "Metric").strip()
         if val and 3.0 < ts_val < audio_duration - 2.2:
@@ -251,7 +253,8 @@ def _extract_hyperframes_cards(
         start_t = float(chunk.get("start", 0.0))
         if start_t < 3.0 or start_t >= audio_duration - 2.0:
             continue
-        idata = chunk.get("infographic_data") or {}
+        raw_idata = chunk.get("infographic_data")
+        idata = raw_idata if isinstance(raw_idata, dict) else {}
         if itype == "quiz_options":
             opts = idata.get("options") or [
                 idata.get("option_a", "Option A"),
@@ -710,8 +713,9 @@ def build_shorts_job_payload(
     is_longform: bool = False,
 ) -> Dict[str, Any]:
     """Build the JSON specification consumed by Hyperframes + Remotion (9:16 Shorts or 16:9 Longform)."""
-    layout = layout or {}
-    color_theme = script_json.get("color_theme", {})
+    layout = layout if isinstance(layout, dict) else {}
+    raw_theme = script_json.get("color_theme")
+    color_theme = raw_theme if isinstance(raw_theme, dict) else {}
     accent_hex = _normalize_hex(color_theme.get("accent"), "#00E5FF")
     bg_hex = _normalize_hex(color_theme.get("background"), "#0F111A")
 
@@ -809,7 +813,7 @@ def build_shorts_job_payload(
                 "end": float(w.get("end", end_t)),
             }
             for w in (ch.get("words") or [])
-            if str(w.get("word", "")).strip()
+            if isinstance(w, dict) and str(w.get("word", "")).strip()
         ]
         if is_motion:
             media_type = "motion"
@@ -897,10 +901,11 @@ def build_shorts_job_payload(
         "snapZoomTimestamps": snap_zooms,
         "retentionCues": [
             {
-                "timestamp": float(c.get("timestamp", 0)),
+                "timestamp": float(c.get("timestamp", 0) or 0),
                 "effect": str(c.get("effect", "")),
             }
             for c in (script_json.get("retention_cues") or [])
+            if isinstance(c, dict)
         ],
         "hyperframesCards": _extract_hyperframes_cards(script_json, chunks, audio_duration),
         "ctaHeadline": cta_headline,
@@ -1167,7 +1172,9 @@ def render_shorts_with_hyperframes_and_remotion(
         print(f"❌ [{label}] Output missing or empty: {output_path}")
         return None
     except Exception as exc:
+        import traceback
         print(f"❌ [{label}] Render exception: {exc}")
+        traceback.print_exc()
         return None
     finally:
         if os.environ.get("KEEP_SHORTS_JOB_DIR", "0") != "1":
