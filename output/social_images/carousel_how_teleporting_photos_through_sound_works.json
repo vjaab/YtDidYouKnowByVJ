@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone can teleport photos to another phone using high-pitched sound you cannot even hear? \ud83e\udd2f",
+  "headline": "How Teleporting Photos Through Sound Works",
+  "source": "IEEE Spectrum Ultrasonic Data Transmission Research",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Silent Photo Transfer \ud83d\udd0a",
+      "bubble": "Wait, can my phone really send pictures using silent sound waves?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Secret Modem Tones \ud83c\udfb6",
+      "bubble": "Yes! It turns your pictures into secret high frequency audio whistles.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Microphone Magic \ud83c\udfa4",
+      "bubble": "So the other phone hears these secret noises and makes the photo?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the Magic \ud83d\ude80",
+      "bubble": "Exactly! Share this with a friend who loves crazy tech facts!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Apps like AirDrop use radio waves, but some clever technologies actually convert data into high-frequency audio tones, like a secret modem sound. Your phone's microphone hears these silent whistles echoing in the room and instantly translates them back into pictures or contact info!",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your phone can teleport photos to another phone using high-pitched sound you cannot even hear? \ud83e\udd2f\n\n\ud83d\udca1 Apps like AirDrop use radio waves, but some clever technologies actually convert data into high-frequency audio tones, like a secret modem sound. Your phone's microphone hears these silent whistles echoing in the room and instantly translates them back into pictures or contact info!\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "everyday_tech_mysteries",
+  "characters": "auto"
+}
