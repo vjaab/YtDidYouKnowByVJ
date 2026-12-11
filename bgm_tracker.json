@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "modern_tech.mp3",
+      "headline": "Apple HomeView gets a major update \u2014 ChatGPT, Claude, Gemini and more are coming",
+      "topic_type": "auto",
+      "timestamp": "48847881163"
+    },
+    {
       "track": "jam_Elite.mp3",
       "headline": "Have You Filed Your Claim for Apple\u2019s $250M AI Settlement? Dec. 21 Is Your Last ",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "anthropics/claude-quickstarts: A collection of quickstart apps built with the Cl",
       "topic_type": "auto",
       "timestamp": "42675650472"
-    },
-    {
-      "track": "jam_The_Epic.mp3",
-      "headline": "HF Trending Model: Qwen3.5-4B-3D-Coder",
-      "topic_type": "auto",
-      "timestamp": "42512468329"
     }
   ],
   "usage_counts": {
@@ -191,7 +191,7 @@
     "Defiance.mp3": 1,
     "jam_Confidence.mp3": 4,
     "jam_Upbeat.mp3": 10,
-    "modern_tech.mp3": 9,
+    "modern_tech.mp3": 10,
     "jam_Elite.mp3": 8,
     "jam_Energetic_Pop.mp3": 7,
     "jam_Groovy_SIX.mp3": 6,
