@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know most developers are missing the actual power of AI terminals? \ud83e\udd2f",
+  "headline": "Stop Using Claude Code Like A Chatbot",
+  "source": "Medium - programming",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Terminal Secret \ud83d\ude80",
+      "bubble": "Why do people treat smart AI tools like basic chat windows?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Deep Code Power \ud83d\udcbb",
+      "bubble": "Because they miss out on full project folder control completely!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Smart Automation \u2728",
+      "bubble": "So advanced tools can write across multiple files automatically?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the Fix \ud83d\udce2",
+      "bubble": "Share this with a coder who needs to upgrade skills!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Most engineers treat AI coding assistants like simple chat windows instead of utilizing deep repository-level orchestration.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know most developers are missing the actual power of AI terminals? \ud83e\udd2f\n\n\ud83d\udca1 Most engineers treat AI coding assistants like simple chat windows instead of utilizing deep repository-level orchestration.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

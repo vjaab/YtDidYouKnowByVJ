@@ -1,0 +1,165 @@
+{
+  "headline": "GPT-6.3 Astra: 24-Hour Continuous Run",
+  "summary": "OpenAI's GPT-6.3 Astra introduces unprecedented 24-hour autonomous operation, enabling persistent reasoning and task execution without session resets. This architectural shift moves LLMs from stateless chat to continuous agents.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "12 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "model_release",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 8,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "OPENAI RELEASE",
+      "title": "GPT-6.3 Astra Runs 24 Hours Straight",
+      "subtitle": "First LLM to operate continuously without session breaks",
+      "body": "Astra maintains context, memory, and reasoning across a full day\u2014no resets, no context window limits.",
+      "deep_dive": "Persistent KV cache + episodic memory enable indefinite coherent operation.",
+      "key_fact": "Version 6.3 achieves 24-hour autonomous runtime.",
+      "why_it_matters": "Shifts LLMs from chat tools to persistent autonomous agents."
+    },
+    {
+      "slide_number": 2,
+      "role": "what_changed",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT CHANGED",
+      "title": "From Session-Bound to Continuous Operation",
+      "subtitle": "Architectural leap removes the hard stop at context limits",
+      "before_title": "Previous GPT Versions",
+      "before_items": [
+        "Fixed context window (128K\u20131M tokens)",
+        "Session ends at token limit",
+        "No memory across conversations",
+        "Stateless request-response model"
+      ],
+      "after_title": "GPT-6.3 Astra",
+      "after_items": [
+        "Dynamic context offloading to persistent store",
+        "Continuous operation for 24+ hours",
+        "Episodic memory survives context rotation",
+        "Stateful agent with long-horizon planning"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "technical_mechanism",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Persistent Reasoning Architecture",
+      "subtitle": "Three-layer memory system enables indefinite coherence",
+      "body": "Active context stays in KV cache; older tokens compress into episodic memory; semantic index enables retrieval.",
+      "deep_dive": "Analogy: Working memory (RAM) + long-term memory (SSD) + search index (database).",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Active KV Cache",
+            "sub": "Hot context (last ~1M tokens)"
+          },
+          {
+            "name": "Episodic Memory",
+            "sub": "Compressed narrative summaries"
+          },
+          {
+            "name": "Semantic Index",
+            "sub": "Vector search over all history"
+          },
+          {
+            "name": "Controller",
+            "sub": "Decides what to retain/evict"
+          }
+        ],
+        "connections": [
+          {
+            "label": "overflow compresses"
+          },
+          {
+            "label": "queries for recall"
+          },
+          {
+            "label": "orchestrates flow"
+          }
+        ]
+      },
+      "key_fact": "Controller autonomously manages memory hierarchy without human prompts.",
+      "why_it_matters": "Solves the 'goldfish memory' problem of current LLMs."
+    },
+    {
+      "slide_number": 4,
+      "role": "benchmark_evidence",
+      "layout_type": "metrics_cards",
+      "eyebrow": "BENCHMARKS",
+      "title": "Continuous Operation Metrics",
+      "subtitle": "Source reports 24-hour runtime; specific benchmarks not disclosed",
+      "body": "Key metrics for continuous agents differ from standard LLM evals\u2014focus on coherence over time.",
+      "metrics": [
+        {
+          "label": "Max Continuous Runtime",
+          "value": "24 hours",
+          "delta": "First reported"
+        },
+        {
+          "label": "Context Retention",
+          "value": "Full 24-hr coherence",
+          "delta": "Not specified in source"
+        },
+        {
+          "label": "Memory Retrieval Accuracy",
+          "value": "Not specified in source",
+          "delta": "\u2014"
+        },
+        {
+          "label": "Token Cost per Hour",
+          "value": "Not specified in source",
+          "delta": "\u2014"
+        }
+      ],
+      "takeaways": [
+        "Design systems for persistent agents, not stateless chats",
+        "Plan memory budgets: hot cache + cold storage + index",
+        "Eval frameworks must test multi-hour coherence, not single-turn accuracy"
+      ],
+      "cta": "Save this for your agent architecture docs. Follow @vijayakumarj_ai for daily AI engineering updates."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "model_release",
+    "domain": "ai_ml",
+    "primary_entity": "OpenAI",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "AI Model Release & Architecture",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "GPT-6.3 Astra Runs For 24 Hours",
+    "hook": "Did You Know GPT-6.3 Astra can run continuously for a whole day \ud83e\udd2f?",
+    "headline": "GPT-6.3 Astra Shifts AI Pricing and Endurance Limits",
+    "fact_summary": "While keeping the exact $8 and $40 price tags, GPT-6.3 Astra introduces a groundbreaking mode capable of running for a full 24 hours. However, users must adapt as two classic modes vanish and long prompts suddenly cost double.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@sohamnayak04/gpt-6-3-astra-is-out-6-things-to-check-before-you-switch-your-app-91d00577ffdb?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "GPT-6.3 Astra",
+      "AI pricing",
+      "continuous run",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}

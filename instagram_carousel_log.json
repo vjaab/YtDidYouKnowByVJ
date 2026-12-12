@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "9 LLM Evaluation Metrics: Production Architecture Pattern",
     "Building Legal Tech AI Evidence Indices",
     "Architecting Legal Tech AI Systems for Case Evidence",
     "AI Didn't Start in 2022: The Real 180-Year Story",
@@ -99,7 +98,8 @@
     "AI's Leap: From Creation to Autonomy",
     "Google Antigravity Gives Free Pro AI Power",
     "Warren Buffett Rules Stop Autonomous AI Overpayments",
-    "AI Financial APIs Powering 2027 Research"
+    "AI Financial APIs Powering 2027 Research",
+    "Stop Using Claude Code Like A Chatbot"
   ],
   "used_keywords": [
     "did you know",
@@ -298,22 +298,12 @@
     "did you know",
     "did you know",
     "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
+    "Claude Code",
+    "developer tools",
+    "AI coding",
     "did you know"
   ],
   "history": [
-    {
-      "title": "9 LLM Evaluation Metrics: Production Architecture Pattern",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-26T10:56:07.324149+00:00"
-    },
     {
       "title": "Building Legal Tech AI Evidence Indices",
       "news_source_url": "",
@@ -1303,6 +1293,19 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-12T03:11:18.806468+00:00"
+    },
+    {
+      "title": "Stop Using Claude Code Like A Chatbot",
+      "news_source_url": "https://medium.com/coding-unique/best-claude-code-skills-you-must-use-as-a-developer-6fb8da584ae7?source=rss------programming-5",
+      "keywords": [
+        "Claude Code",
+        "developer tools",
+        "AI coding",
+        "did you know"
+      ],
+      "source": "Medium - programming",
+      "platform": "facebook",
+      "timestamp": "2026-12-12T03:25:11.574202+00:00"
     }
   ]
 }
