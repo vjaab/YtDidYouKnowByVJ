@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Didn't Start in 2022: The Real 180-Year Story",
     "LLM Inference: The 57% Speedup Illusion",
     "Agent Evaluation \u2014 Medium Machine Learning",
     "Anthropic's Bold Python-to-Rust Migration",
@@ -99,10 +98,10 @@
     "AI Financial APIs Powering 2027 Research",
     "Stop Using Claude Code Like A Chatbot",
     "AI Agents Now Code For 24 Hours Straight",
-    "Most AI Lists Recommend Unloadable Models"
+    "Most AI Lists Recommend Unloadable Models",
+    "Running LLMs on 16GB Macs"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "OpenAI",
     "automation",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Didn't Start in 2022: The Real 180-Year Story",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-26T22:53:20.307888+00:00"
-    },
     {
       "title": "LLM Inference: The 57% Speedup Illusion",
       "news_source_url": "",
@@ -1309,6 +1299,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-12T07:00:29.968234+00:00"
+    },
+    {
+      "title": "Running LLMs on 16GB Macs",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-12T07:05:57.575145+00:00"
     }
   ]
 }

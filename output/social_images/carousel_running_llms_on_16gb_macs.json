@@ -1,0 +1,156 @@
+{
+  "headline": "Running LLMs on 16GB Macs",
+  "summary": "Exploring how Apple Silicon unifies memory architecture to execute local language models efficiently on 16GB machines using modern local runtimes.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "12 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "APPLE SILICON (M1/M2/M3/M4) UPDATE",
+      "title": "Can your 16GB Mac run modern AI?",
+      "subtitle": "Stop paying for cloud APIs when your hardware can handle local intelligence.",
+      "body": "Running large models locally usually requires expensive enterprise hardware. But unified memory changes the rules completely.",
+      "deep_dive": "Apple Silicon shares pool memory between CPU and GPU natively.",
+      "key_fact": "16GB unified memory changes local AI limits.",
+      "why_it_matters": "Unlocks private, offline AI development without cloud costs."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "Local LLM Execution Runtimes",
+      "subtitle": "Optimized engines that bring transformer models directly to desktop hardware.",
+      "body": "Tools like Ollama and llama.cpp bridge your hardware to open-weights models effortlessly.",
+      "before_title": "Cloud Bottlenecks",
+      "before_items": [
+        "Expensive API per-token pricing",
+        "Strict rate limits and latency",
+        "Privacy risks with sensitive code"
+      ],
+      "after_title": "Local Freedom",
+      "after_items": [
+        "Zero token costs on 16GB Macs",
+        "Instant response times offline",
+        "Complete data privacy for projects"
+      ],
+      "key_fact": "Runtimes execute models directly on local silicon.",
+      "why_it_matters": "Gives developers total control over their AI stack."
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "How 16GB Memory Handles AI",
+      "subtitle": "Quantization compresses model weights to fit cleanly inside your available RAM.",
+      "body": "Memory bandwidth streams tokens at high speeds directly through unified channels.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Model Selection",
+          "desc": "Choose a quantized model matching your 16GB budget."
+        },
+        {
+          "step": "2",
+          "title": "RAM Loading",
+          "desc": "Unified memory maps weights for CPU and GPU access."
+        },
+        {
+          "step": "3",
+          "title": "Token Generation",
+          "desc": "Memory bandwidth streams text responses instantly."
+        }
+      ],
+      "key_fact": "Quantization allows large models to fit in 16GB RAM.",
+      "why_it_matters": "Enables powerful models to run on standard developer laptops."
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "The Local Inference Stack",
+      "subtitle": "How your developer prompt travels from IDE to Apple Silicon cores.",
+      "body": "A streamlined pipeline leverages hardware acceleration for fast local inference.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Developer IDE",
+            "sub": "Prompt Input"
+          },
+          {
+            "name": "Local Runtime",
+            "sub": "Ollama / llama.cpp"
+          },
+          {
+            "name": "Unified Memory",
+            "sub": "16GB RAM Pool"
+          },
+          {
+            "name": "Apple Silicon",
+            "sub": "CPU / GPU Cores"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Query"
+          },
+          {
+            "label": "Process"
+          },
+          {
+            "label": "Compute"
+          }
+        ]
+      },
+      "key_fact": "Direct hardware mapping eliminates traditional PCIe latency.",
+      "why_it_matters": "Maximizes every gigabyte of your Mac for peak AI performance."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "ai_ml",
+    "primary_entity": "Apple Silicon (M1/M2/M3/M4)",
+    "content_depth": "intermediate",
+    "best_story_angle": "practical_guide",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "Which LLMs can realistically fit and run on 16GB of unified memory?",
+      "What quantization levels and runtimes (e.g., Ollama, llama.cpp) offer the best performance?",
+      "How does memory bandwidth on Apple Silicon impact token generation speed?",
+      "What are the practical limitations when running local models versus cloud APIs?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Running LLMs on 16GB Macs",
+    "hook": "Did You Know most AI lists recommend models your 16GB Mac can't even load \ud83e\udd2f?",
+    "headline": "The 2026 Reality Check for Local LLMs on Apple Silicon",
+    "fact_summary": "Many viral 'best local LLM' guides suggest massive weights that instantly trigger memory thrashing on standard 16GB MacBooks. Finding the sweet spot requires optimizing exact parameter sizes and quantization levels to fit within unified memory constraints without sacrificing reasoning capability.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@priyanshudotsol/best-local-llm-for-mac-in-2026-what-actually-fits-on-a-16gb-macbook-9f2317d4daf8?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "Local LLM",
+      "MacBook",
+      "Apple Silicon",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
