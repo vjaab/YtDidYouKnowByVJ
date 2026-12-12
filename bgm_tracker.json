@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Energetic_Pop.mp3",
+      "headline": "If You Visited Any of These Popular Websites Last Month, Your iPhone Might've Be",
+      "topic_type": "auto",
+      "timestamp": "48912227328"
+    },
+    {
       "track": "modern_tech.mp3",
       "headline": "Apple HomeView gets a major update \u2014 ChatGPT, Claude, Gemini and more are coming",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "The Python Side Project That Quietly Earns Me $2,400 a Month",
       "topic_type": "auto",
       "timestamp": "42900153147"
-    },
-    {
-      "track": "jam_Energy.mp3",
-      "headline": "anthropics/claude-quickstarts: A collection of quickstart apps built with the Cl",
-      "topic_type": "auto",
-      "timestamp": "42675650472"
     }
   ],
   "usage_counts": {
@@ -193,7 +193,7 @@
     "jam_Upbeat.mp3": 10,
     "modern_tech.mp3": 10,
     "jam_Elite.mp3": 8,
-    "jam_Energetic_Pop.mp3": 7,
+    "jam_Energetic_Pop.mp3": 8,
     "jam_Groovy_SIX.mp3": 6,
     "jam_Energetic_Rock.mp3": 1,
     "jam_Electronica.mp3": 1

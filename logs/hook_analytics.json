@@ -2022,14 +2022,29 @@
                 "recorded_at": "2026-12-10T06:14:15.880601"
               }
             ]
+          },
+          "C": {
+            "views": 0,
+            "retention": 0.0,
+            "engagement": 0.0,
+            "swipe_away_rate": 0.0,
+            "avg_view_percentage": 0.0,
+            "count": 1,
+            "hook_texts": [
+              {
+                "text": "Your patched iPhone still leaks data to attackers",
+                "video_id": "XcE8JuwZP3I",
+                "recorded_at": "2026-12-12T02:12:08.025752"
+              }
+            ]
           }
         },
         "total_views": 68,
-        "total_videos": 10,
-        "avg_retention": 0.13589015151515152,
-        "avg_engagement": 0.1361904761904762,
-        "avg_swipe_away": 0.25999,
-        "avg_view_percentage": 14.001
+        "total_videos": 11,
+        "avg_retention": 0.12353650137741047,
+        "avg_engagement": 0.12380952380952381,
+        "avg_swipe_away": 0.23635454545454546,
+        "avg_view_percentage": 12.728181818181817
       },
       "stat_contradiction": {
         "variants": {
@@ -2120,12 +2135,12 @@
     },
     "personal_stake": {
       "views": 1294,
-      "retention": 0.19416879559846112,
-      "engagement": 0.03255985544843867,
-      "count": 45,
-      "swipe_away_rate": 0.29062000000000004,
-      "avg_view_percentage": 37.89999999999999
+      "retention": 0.18994773482458152,
+      "engagement": 0.03185203250390739,
+      "count": 46,
+      "swipe_away_rate": 0.2843021739130435,
+      "avg_view_percentage": 37.07608695652173
     }
   },
-  "last_updated": "2026-12-11T19:08:38.339912"
+  "last_updated": "2026-12-12T02:12:08.025780"
 }
