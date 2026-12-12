@@ -640,9 +640,11 @@ def assign_hyperframes_remotion_visuals(
                     valid_evidence_paths.append(tv)
 
     if valid_evidence_paths and len(chunks) >= 2:
-        # ~30% evenly spaced cutaway slots (skipping chunk 0 so Frame 1 shows article evidence)
-        cutaway_ratio = float(os.environ.get("VISUAL_CUTAWAY_RATIO", "0.30"))
-        cutaway_ratio = max(0.15, min(0.50, cutaway_ratio))
+        # Balanced ~50/50 interleaved mix throughout the video:
+        # Frame 1 (chunk 0) shows full-bleed article evidence, then alternates cleanly with
+        # relevant 3D CAD/Pollinations/Stock images and Remotion motion graphics across the full timeline.
+        cutaway_ratio = float(os.environ.get("VISUAL_CUTAWAY_RATIO", "0.50"))
+        cutaway_ratio = max(0.20, min(0.65, cutaway_ratio))
         candidate_indices = [i for i in range(1, len(chunks))]
         target_cutaways = max(1, round(len(chunks) * cutaway_ratio))
         if target_cutaways >= len(candidate_indices):
@@ -650,7 +652,7 @@ def assign_hyperframes_remotion_visuals(
         else:
             step = len(candidate_indices) / float(target_cutaways)
             cutaway_set = {
-                candidate_indices[min(len(candidate_indices) - 1, int((k + 0.5) * step))]
+                candidate_indices[min(len(candidate_indices) - 1, int(k * step))]
                 for k in range(target_cutaways)
             }
 
