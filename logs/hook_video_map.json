@@ -2484,5 +2484,15 @@
     "title": "Did You Know This About BBC & CNN? \ud83e\udd2f",
     "uploaded_at": "2026-12-12T02:12:08.028855",
     "synced": false
+  },
+  "Mo708PuzCU0": {
+    "video_id": "Mo708PuzCU0",
+    "hook_pattern": "negative_warning",
+    "hook_variant": "C",
+    "hook_text": "Stop reading meeting notes the old way.",
+    "category": "Artificial Intelligence",
+    "title": "Why 99% Of People Use AI Wrong \u26a1",
+    "uploaded_at": "2026-12-12T07:59:51.194159",
+    "synced": false
   }
 }
