@@ -330,14 +330,20 @@ def upload_video(video_path, title, description, tags, thumbnail_path=None, cate
                 formatted_title = formatted_title[:90].rstrip()
             formatted_title = f"{formatted_title} #Shorts"
 
+    from config import SHORTS_LANGUAGE
+    is_tamil_short = (not is_longform) and str(SHORTS_LANGUAGE or "ta").lower().startswith("ta")
+    has_tamil_title = any("\u0b80" <= ch <= "\u0bff" for ch in formatted_title)
+    default_audio_lang = "ta" if is_tamil_short else "en-US"
+    default_text_lang = "ta" if (is_tamil_short and has_tamil_title) else "en-US"
+
     body = {
         "snippet": {
             "title":                formatted_title[:100],
             "description":          description[:5000],
             "tags":                 unique_tags[:30],
             "categoryId":           category_id,
-            "defaultLanguage":      "en-US",
-            "defaultAudioLanguage": "en-US",
+            "defaultLanguage":      default_text_lang,
+            "defaultAudioLanguage": default_audio_lang,
         },
         "status": {
             "privacyStatus":          "public",
