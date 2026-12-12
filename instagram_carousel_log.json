@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "LLM Inference: The 57% Speedup Illusion",
     "Agent Evaluation \u2014 Medium Machine Learning",
     "Anthropic's Bold Python-to-Rust Migration",
     "How an LLM Actually Works: Under the Hood",
@@ -99,10 +98,10 @@
     "Stop Using Claude Code Like A Chatbot",
     "AI Agents Now Code For 24 Hours Straight",
     "Most AI Lists Recommend Unloadable Models",
-    "Running LLMs on 16GB Macs"
+    "Running LLMs on 16GB Macs",
+    "Training custom LLMs directly on local laptop hardware"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "automation",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "LLM Inference: The 57% Speedup Illusion",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-26T23:02:56.264708+00:00"
-    },
     {
       "title": "Agent Evaluation \u2014 Medium Machine Learning",
       "news_source_url": "",
@@ -1309,6 +1299,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-12T07:05:57.575145+00:00"
+    },
+    {
+      "title": "Training custom LLMs directly on local laptop hardware",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-12T07:49:33.281557+00:00"
     }
   ]
 }

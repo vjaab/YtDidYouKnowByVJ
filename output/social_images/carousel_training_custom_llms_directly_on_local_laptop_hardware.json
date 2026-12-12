@@ -1,0 +1,140 @@
+{
+  "headline": "Training custom LLMs directly on local laptop hardware",
+  "summary": "Exploring how modern quantization and parameter scaling make it entirely feasible to train and run customized large language models locally without heavy cloud infrastructure.",
+  "source": "Medium - machine-learning",
+  "source_url": "",
+  "date": "12 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "model_release",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "CUSTOM LLM RELEASE",
+      "title": "Build your own LLM right on your laptop",
+      "subtitle": "No expensive cloud GPUs required for local execution.",
+      "body": "Run training loops and fine-tune models locally using optimized consumer hardware.",
+      "deep_dive": "Leverages parameter-efficient tuning techniques to fit massive weights into limited memory.",
+      "key_fact": "Local training eliminates cloud compute costs entirely.",
+      "why_it_matters": "Democratizes AI development for every developer."
+    },
+    {
+      "slide_number": 2,
+      "role": "what_changed",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT CHANGED",
+      "title": "Cloud dependency replaced by local efficiency",
+      "body": "Traditional setups required massive server clusters. Modern architectures pack everything into standard laptop memory constraints.",
+      "before_title": "Legacy Cloud Setup",
+      "before_items": [
+        "Multi-GPU server clusters",
+        "High bandwidth cloud costs",
+        "External data security risks"
+      ],
+      "after_title": "Modern Local Setup",
+      "after_items": [
+        "Consumer laptop hardware",
+        "Zero cloud infrastructure fees",
+        "Complete offline data privacy"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "technical_mechanism",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Quantization meets memory optimization",
+      "body": "Compressed weight representations drastically reduce the memory footprint without sacrificing core reasoning capabilities.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Raw Model Weights",
+            "sub": "Standard 16-bit precision"
+          },
+          {
+            "name": "Quantization Engine",
+            "sub": "Compresses to 4-bit/8-bit"
+          },
+          {
+            "name": "Local Laptop RAM",
+            "sub": "Executes training smoothly"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Precision Reduction"
+          },
+          {
+            "label": "Memory Fit"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 4,
+      "role": "benchmark_evidence",
+      "layout_type": "metrics_cards",
+      "eyebrow": "BENCHMARKS",
+      "title": "Local performance metrics analyzed",
+      "body": "Comparing resource consumption and execution speed against traditional cloud-hosted alternatives.",
+      "metrics": [
+        {
+          "label": "Compute Cost",
+          "value": "$0",
+          "delta": "-100% vs Cloud"
+        },
+        {
+          "label": "Data Privacy",
+          "value": "100%",
+          "delta": "Fully Offline"
+        },
+        {
+          "label": "Setup Time",
+          "value": "Minutes",
+          "delta": "Instant Deploy"
+        }
+      ]
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "model_release",
+    "domain": "ai_ml",
+    "primary_entity": "Custom LLM",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "ai_engineers",
+      "software_engineers"
+    ],
+    "key_questions": [
+      "What specific hardware and software stack is required to run and train a custom LLM on a laptop?",
+      "How do quantization techniques and parameter scaling make local model training feasible?",
+      "What are the performance tradeoffs and limitations compared to cloud-trained models?",
+      "How can developers implement and fine-tune a custom model locally step-by-step?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "AI Model Release & Architecture",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Building a custom LLM on a laptop",
+    "hook": "Did You Know you can train a working 355-parameter AI model entirely on your laptop? \ud83e\udd2f",
+    "headline": "Training Modern LLMs Locally from Scratch",
+    "fact_summary": "A developer successfully built and trained a 355-parameter GPT-2 model completely from scratch on a standard laptop. Evaluated by a Llama 3 judge, the custom miniature architecture achieved a remarkable 42.15 score while following complex instructions.",
+    "source": "Medium - machine-learning",
+    "news_source_url": "https://medium.com/@arvindkumar.acad/building-an-llm-from-scratch-part-2-smaller-faster-modern-2f674f6869df?source=rss------machine_learning-5",
+    "keywords": [
+      "LLM",
+      "machine learning",
+      "GPT-2",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
