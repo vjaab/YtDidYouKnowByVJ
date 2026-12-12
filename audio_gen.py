@@ -19,7 +19,7 @@ from google.genai import types
 import soundfile as sf
 
 
-def _apply_stable_ts(audio_path, text):
+def _apply_stable_ts(audio_path, text, language="en"):
     try:
         import stable_whisper
         import warnings
@@ -31,7 +31,7 @@ def _apply_stable_ts(audio_path, text):
 
         # Use 'tiny' model on CPU for speed (base hangs on GHA runners)
         model_size = 'tiny'
-        print(f"Running stable-ts ({model_size}) to extract REAL word timestamps...")
+        print(f"Running stable-ts ({model_size}, lang={language}) to extract REAL word timestamps...")
         model = stable_whisper.load_model(model_size)
 
         # Timeout mechanism to prevent infinite Cholesky loops on CPU
@@ -50,7 +50,7 @@ def _apply_stable_ts(audio_path, text):
             pass  # Windows or signal not available — skip timeout
 
         try:
-            result = model.align(audio_path, text, language='en')
+            result = model.align(audio_path, text, language=language)
         finally:
             # Cancel the alarm
             try:
@@ -716,21 +716,21 @@ def _generate_f5_clone(text, output_path):
 # ─────────────────────────────────────────────────────────────────────────────
 # FALLBACK: Edge TTS (Cloud-based, very reliable)
 # ─────────────────────────────────────────────────────────────────────────────
-async def _async_generate_edge_tts(text, output_path):
+async def _async_generate_edge_tts(text, output_path, language="en"):
     import edge_tts
-    # High-quality voice for tech/research content
-    VOICE = "en-US-AndrewNeural" 
-    communicate = edge_tts.Communicate(text, VOICE, rate="+5%")
+    if language == "ta":
+        communicate = edge_tts.Communicate(text, "ta-IN-ValluvarNeural", rate="+5%", pitch="+2Hz")
+    else:
+        VOICE = "en-US-AndrewNeural"
+        communicate = edge_tts.Communicate(text, VOICE, rate="+5%")
     await communicate.save(output_path)
 
-def _generate_edge_tts(text, output_path):
-    print(f"📡 Falling back to Edge TTS (Cloud)...")
+def _generate_edge_tts(text, output_path, language="en"):
+    print(f"📡 Falling back to Edge TTS (Cloud, lang={language})...")
     try:
-        asyncio.run(_async_generate_edge_tts(text, output_path))
+        asyncio.run(_async_generate_edge_tts(text, output_path, language=language))
         duration = get_audio_duration(output_path)
-        # For Edge TTS, estimate timestamps as stable-ts might be overkill/slow on cloud output
-        # unless user strictly wants real timestamps. Let's try stable-ts first.
-        word_timestamps = _apply_stable_ts(output_path, text)
+        word_timestamps = _apply_stable_ts(output_path, text, language=language)
         if not word_timestamps:
             word_timestamps = _estimate_timestamps(text, duration)
         
@@ -1666,20 +1666,102 @@ def restore_original_words(word_timestamps, original_text, custom_phonetic_map=N
                         
     return new_timestamps
 
-def _generate_elevenlabs(text, output_path):
-    print(f"📡 Using ElevenLabs Turbo v2.5 (High Quality Fallback)...")
-    from config import ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID
+def int_to_tamil_words(n: int) -> str:
+    """Convert a non-negative integer into natural spoken Tamil words (from vjaab/YtSimpleTips)."""
+    if n < 0:
+        return f"மைனஸ் {int_to_tamil_words(-n)}"
+    if n == 0:
+        return "பூஜ்ஜியம்"
+    ones = ["", "ஒன்று", "இரண்டு", "மூன்று", "நான்கு", "ஐந்து", "ஆறு", "ஏழு", "எட்டு", "ஒன்பது"]
+    teens = {
+        10: "பத்து", 11: "பதினொன்று", 12: "பன்னிரண்டு", 13: "பதிமூன்று",
+        14: "பதினான்கு", 15: "பதினைந்து", 16: "பதினாறு", 17: "பதினேழு",
+        18: "பதினெட்டு", 19: "பத்தொன்பது",
+    }
+    tens_exact = {20: "இருபது", 30: "முப்பது", 40: "நாற்பது", 50: "ஐம்பது", 60: "அறுபது", 70: "எழுபது", 80: "எண்பது", 90: "தொண்ணூறு"}
+    tens_prefix = {20: "இருபத்தி", 30: "முப்பத்தி", 40: "நாற்பத்தி", 50: "ஐம்பத்தி", 60: "அறுபத்தி", 70: "எழுபத்தி", 80: "எண்பத்தி", 90: "தொண்ணூற்றி"}
+    hundreds_exact = {1: "நூறு", 2: "இருநூறு", 3: "முன்னூறு", 4: "நானூறு", 5: "ஐநூறு", 6: "அறுநூறு", 7: "எழுநூறு", 8: "எண்ணூறு", 9: "தொள்ளாயிரம்"}
+    hundreds_prefix = {1: "நூற்று", 2: "இருநூற்று", 3: "முன்னூற்று", 4: "நானூற்று", 5: "ஐநூற்று", 6: "அறுநூற்று", 7: "எழுநூற்று", 8: "எண்ணூற்று", 9: "தொள்ளாயிரத்து"}
+    thousands_exact = {1: "ஆயிரம்", 2: "இரண்டாயிரம்", 3: "மூவாயிரம்", 4: "நான்காயிரம்", 5: "ஐந்தாயிரம்", 6: "ஆறாயிரம்", 7: "ஏழாயிரம்", 8: "எட்டாயிரம்", 9: "ஒன்பதாயிரம்"}
+    thousands_prefix = {1: "ஆயிரத்து", 2: "இரண்டாயிரத்து", 3: "மூவாயிரத்து", 4: "நான்காயிரத்து", 5: "ஐந்தாயிரத்து", 6: "ஆறாயிரத்து", 7: "ஏழாயிரத்து", 8: "எட்டாயிரத்து", 9: "ஒன்பதாயிரத்து"}
+    if n < 10:
+        return ones[n]
+    if n < 20:
+        return teens[n]
+    if n < 100:
+        t, r = (n // 10) * 10, n % 10
+        return tens_exact[t] if r == 0 else f"{tens_prefix[t]} {ones[r]}"
+    if n < 1000:
+        h, r = n // 100, n % 100
+        return hundreds_exact[h] if r == 0 else f"{hundreds_prefix[h]} {int_to_tamil_words(r)}"
+    if n < 100_000:
+        th, r = n // 1000, n % 1000
+        if th in thousands_exact:
+            return thousands_exact[th] if r == 0 else f"{thousands_prefix[th]} {int_to_tamil_words(r)}"
+        th_words = int_to_tamil_words(th)
+        return f"{th_words} ஆயிரம்" if r == 0 else f"{th_words} ஆயிரத்து {int_to_tamil_words(r)}"
+    if n < 10_000_000:
+        lk, r = n // 100_000, n % 100_000
+        lk_words = "ஒரு" if lk == 1 else int_to_tamil_words(lk)
+        return f"{lk_words} லட்சம்" if r == 0 else f"{lk_words} லட்சத்து {int_to_tamil_words(r)}"
+    cr, r = n // 10_000_000, n % 10_000_000
+    cr_words = "ஒரு" if cr == 1 else int_to_tamil_words(cr)
+    return f"{cr_words} கோடி" if r == 0 else f"{cr_words} கோடியே {int_to_tamil_words(r)}"
+
+
+def convert_numbers_to_tamil(text: str) -> str:
+    """Convert digits, percentages, rupees, and K/M/B into natural spoken Tamil words."""
+    if not text:
+        return text
+    dmap = {"0": "பூஜ்ஜியம்", "1": "ஒன்று", "2": "இரண்டு", "3": "மூன்று", "4": "நான்கு", "5": "ஐந்து", "6": "ஆறு", "7": "ஏழு", "8": "எட்டு", "9": "ஒன்பது"}
+
+    def _num_str_to_tamil(num_str: str) -> str:
+        clean = num_str.replace(",", "").strip()
+        if "." in clean:
+            ip, dp = clean.split(".", 1)
+            it = int_to_tamil_words(int(ip)) if ip.isdigit() else "பூஜ்ஜியம்"
+            dt = " ".join(dmap[ch] for ch in dp if ch in dmap)
+            return f"{it} புள்ளி {dt}".strip()
+        if len(clean) > 1 and clean.startswith("0"):
+            return " ".join(dmap[ch] for ch in clean if ch in dmap)
+        try:
+            return int_to_tamil_words(int(clean))
+        except ValueError:
+            return num_str
+
+    text = re.sub(r"(?:₹|Rs\.?\s*)(\d[\d,]*(?:\.\d+)?)", lambda m: f"{_num_str_to_tamil(m.group(1))} ரூபாய்", text, flags=re.IGNORECASE)
+    text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*%", lambda m: f"{_num_str_to_tamil(m.group(1))} சதவீதம்", text)
+    text = re.sub(
+        r"\b(\d[\d,]*(?:\.\d+)?)\s*([KMB])\b",
+        lambda m: f"{_num_str_to_tamil(m.group(1))} " + {"K": "ஆயிரம்", "M": "மில்லியன்", "B": "பில்லியன்"}[m.group(2).upper()],
+        text,
+    )
+    text = re.sub(r"\b\d[\d,]*(?:\.\d+)?\b", lambda m: _num_str_to_tamil(m.group(0)), text)
+    return text
+
+
+def _generate_elevenlabs(text, output_path, language="en", voice_id=None, model_id=None):
+    from config import (
+        ELEVENLABS_API_KEY,
+        ELEVENLABS_VOICE_ID,
+        TAMIL_ELEVENLABS_VOICE_ID,
+        TAMIL_ELEVENLABS_MODEL_ID,
+        TAMIL_ELEVENLABS_PRESERVE_ORIGINAL_VOICE,
+    )
+    is_tamil = str(language or "en").lower().startswith("ta")
+    target_voice_id = voice_id or (TAMIL_ELEVENLABS_VOICE_ID if is_tamil else ELEVENLABS_VOICE_ID)
+    target_model_id = model_id or (TAMIL_ELEVENLABS_MODEL_ID if is_tamil else "eleven_turbo_v2_5")
+    print(f"📡 Using ElevenLabs ({target_model_id}, lang={language}, voice={target_voice_id})...")
     if not ELEVENLABS_API_KEY:
         print("   ✗ ElevenLabs API Key missing.")
         return None, 0, []
-    if not ELEVENLABS_VOICE_ID:
-        print("   ✗ ElevenLabs Voice ID missing. Set ELEVENLABS_VOICE_ID in config/env.")
+    if not target_voice_id:
+        print("   ✗ ElevenLabs Voice ID missing. Set ELEVENLABS_VOICE_ID / TAMIL_ELEVENLABS_VOICE_ID in config/env.")
         return None, 0, []
     
     try:
         import requests
-        VOICE_ID = ELEVENLABS_VOICE_ID
-        url = f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}"
+        url = f"https://api.elevenlabs.io/v1/text-to-speech/{target_voice_id}"
         
         headers = {
             "Accept": "audio/mpeg",
@@ -1687,19 +1769,34 @@ def _generate_elevenlabs(text, output_path):
             "xi-api-key": ELEVENLABS_API_KEY
         }
         
-        # Dynamic voice settings based on content analysis
-        # Lower stability = more expressive, higher = more consistent
-        # Style = expressiveness (0-1)
-        data = {
-            "text": text,
-            "model_id": "eleven_turbo_v2_5",
-            "voice_settings": {
-                "stability": 0.52,        # Balanced stability for crisp cloned-voice pronunciation
-                "similarity_boost": 0.80,
-                "style": 0.18,            # Natural expressiveness without slurring or accent drift
-                "use_speaker_boost": True
+        if is_tamil and TAMIL_ELEVENLABS_PRESERVE_ORIGINAL_VOICE:
+            # Preserve VJ's exact Tamil cloned voice settings from ElevenLabs (matches vjaab/YtSimpleTips)
+            data = {
+                "text": text,
+                "model_id": target_model_id,
             }
-        }
+        elif is_tamil:
+            data = {
+                "text": text,
+                "model_id": target_model_id,
+                "voice_settings": {
+                    "stability": 0.40,
+                    "similarity_boost": 0.85,
+                    "style": 0.35,
+                    "use_speaker_boost": True,
+                },
+            }
+        else:
+            data = {
+                "text": text,
+                "model_id": target_model_id,
+                "voice_settings": {
+                    "stability": 0.52,
+                    "similarity_boost": 0.80,
+                    "style": 0.18,
+                    "use_speaker_boost": True,
+                },
+            }
         
         response = requests.post(url, json=data, headers=headers, timeout=60)
         if response.status_code == 200:
@@ -1707,7 +1804,7 @@ def _generate_elevenlabs(text, output_path):
                 f.write(response.content)
             
             duration = get_audio_duration(output_path)
-            word_timestamps = _apply_stable_ts(output_path, text)
+            word_timestamps = _apply_stable_ts(output_path, text, language="ta" if is_tamil else "en")
             if not word_timestamps:
                 word_timestamps = _estimate_timestamps(text, duration)
             return output_path, duration, word_timestamps
@@ -1767,12 +1864,14 @@ class AudioAuditEngine:
             print(f"⚠️ [AUDIO LOOP] Audit failed: {e}")
             return None
 
-def generate_voiceover(text, custom_phonetic_map=None, api_key=None):
+def generate_voiceover(text, custom_phonetic_map=None, api_key=None, language="en", voice_id=None):
     """
     Agentic Loop for Voiceover: Plan -> Act -> Observe -> Critique -> Refine
+    Supports English ('en') and Tamil ('ta', using vjaab/YtSimpleTips cloned voice).
     """
     original_raw_text = text
     current_phonetic_map = custom_phonetic_map.copy() if custom_phonetic_map else {}
+    is_tamil = str(language or "en").lower().startswith("ta")
     
     today = datetime.now().strftime("%Y-%m-%d")
     mp3_path = os.path.join(OUTPUT_DIR, f"audio_{today}.mp3")
@@ -1784,23 +1883,34 @@ def generate_voiceover(text, custom_phonetic_map=None, api_key=None):
     
     while iterations <= max_iters:
         # 1. ACT: Generate Audio (clean neural mode for ElevenLabs — no F5 hyphen mangling)
-        text_to_speak = clean_tts_text(
-            text,
-            phonetic=True,
-            custom_phonetic_map=current_phonetic_map,
-            engine="elevenlabs",
-        )
-        text_to_speak = _sanitize_tts_symbols(text_to_speak)
-        text_to_speak = _strip_ssml_for_elevenlabs(text_to_speak)
+        if is_tamil:
+            text_to_speak = sanitize_script_for_tts(text)
+            text_to_speak = convert_numbers_to_tamil(text_to_speak)
+            text_to_speak = _sanitize_tts_symbols(text_to_speak)
+            text_to_speak = _strip_ssml_for_elevenlabs(text_to_speak)
+        else:
+            text_to_speak = clean_tts_text(
+                text,
+                phonetic=True,
+                custom_phonetic_map=current_phonetic_map,
+                engine="elevenlabs",
+            )
+            text_to_speak = _sanitize_tts_symbols(text_to_speak)
+            text_to_speak = _strip_ssml_for_elevenlabs(text_to_speak)
         
-        print(f"🎙️ [AUDIO LOOP] Act: Generating iteration {iterations}...")
+        print(f"🎙️ [AUDIO LOOP] Act: Generating iteration {iterations} (lang={language})...")
         
         path, dur, word_timestamps = None, 0, []
         is_cloud = False
         elevenlabs_error = None
         try:
             # First Priority: ElevenLabs Cloned Voice
-            path, dur, word_timestamps = _generate_elevenlabs(text_to_speak, mp3_path)
+            path, dur, word_timestamps = _generate_elevenlabs(
+                text_to_speak,
+                mp3_path,
+                language=language,
+                voice_id=voice_id,
+            )
             if path:
                 is_cloud = True
         except Exception as e:
@@ -1821,11 +1931,12 @@ def generate_voiceover(text, custom_phonetic_map=None, api_key=None):
         
         # Post-process for alignment check
         if word_timestamps:
-            word_timestamps = restore_original_words(word_timestamps, original_raw_text, custom_phonetic_map=current_phonetic_map)
-            # Filter out ellipsis or purely non-alphanumeric words from subtitles/timestamps
+            if not is_tamil:
+                word_timestamps = restore_original_words(word_timestamps, original_raw_text, custom_phonetic_map=current_phonetic_map)
+            # Filter out ellipsis or purely punctuation tokens (preserving Tamil Unicode combining marks \u0B80-\u0BFF)
             word_timestamps = [
                 wt for wt in word_timestamps
-                if wt.get("word") and re.sub(r'[^\w]', '', wt["word"]) != ""
+                if wt.get("word") and any(c.isalnum() or "\u0b80" <= c <= "\u0bff" for c in wt["word"])
             ]
         if path and word_timestamps:
             is_estimated = any(wt.get("estimated", False) for wt in word_timestamps)

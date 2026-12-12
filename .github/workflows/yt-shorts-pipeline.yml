@@ -90,7 +90,7 @@ jobs:
       - name: Install System Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-roboto libglib2.0-0 libsm6 libxext6 libxrender1 espeak-ng wget jq tesseract-ocr
+          sudo apt-get install -y ffmpeg fonts-roboto fonts-noto-core libglib2.0-0 libsm6 libxext6 libxrender1 espeak-ng wget jq tesseract-ocr
 
       - name: Verify FFmpeg Installation
         run: ffmpeg -version
@@ -201,6 +201,8 @@ jobs:
           ORT_LOG_LEVEL: ERROR
           CI_LITE: "1"
           SHORTS_RENDER_ENGINE: "hybrid"
+          SHORTS_LANGUAGE: "ta"
+          TAMIL_ELEVENLABS_VOICE_ID: "8Oo4d9mNNwVwK369qOwl"
           HYPERFRAMES_TELEMETRY: "0"
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           MONEYPRINTER_API_URL: ${{ secrets.MONEYPRINTER_API_URL }}

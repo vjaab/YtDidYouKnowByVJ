@@ -903,9 +903,12 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
         script_data["avatar_video_path"] = selected_avatar
         log_message(f"🎭 Selected Sequential Avatar Video: {selected_avatar} (from {len(intro_videos)} options)")
         # ── Word Count Pre-Flight Gate ────────────────────────────────────────
+        from config import SHORTS_LANGUAGE, TAMIL_ELEVENLABS_VOICE_ID
+        is_tamil_short = str(SHORTS_LANGUAGE or "ta").lower().startswith("ta")
         script = script_data.get("script", "")
         word_count = len(script.split())
-        expected_dur = word_count / 2.33  # ~140 WPM (2.33 words per second)
+        wps_est = 1.95 if is_tamil_short else 2.33  # Tamil agglutinative words are slightly longer per word
+        expected_dur = word_count / wps_est
         
         if expected_dur < min_dur:
             log_message(f"⚠️ Script word count too low ({word_count} words, expected ~{expected_dur:.1f}s < {min_dur}s). Retrying script generation early to save GPU time.")
@@ -915,26 +918,30 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
                 log_message(f"⚠️ Topic '{failed_headline}' repeatedly too short. Skipping.")
                 extra_instruction = ""
             else:
-                extra_instruction = f"The previous script was too short at {word_count} words (expected ~{expected_dur:.0f}s). Make the script longer, aim for at least {int(min_dur * 2.4)} words (approx 25-35 seconds)."
+                extra_instruction = f"The previous script was too short at {word_count} words (expected ~{expected_dur:.0f}s). Make the script longer, aim for at least {int(min_dur * (2.0 if is_tamil_short else 2.4))} words (approx 25-35 seconds)."
             attempts += 1
             script_data = None
             continue
 
-        # Upper bound: long Shorts kill completion rate. Measured TTS pace is
-        # ~2.1-2.6 words/sec, so cap at ~85 words (≈ 33-40s). Retry at most
-        # twice per run, then accept to avoid starving the pipeline.
-        MAX_SCRIPT_WORDS = int(max_dur * 2.4)  # 35s → 84 words
+        # Upper bound: long Shorts kill completion rate.
+        MAX_SCRIPT_WORDS = int(max_dur * (2.15 if is_tamil_short else 2.4))
         if word_count > MAX_SCRIPT_WORDS and shorten_retries < 2:
             shorten_retries += 1
             log_message(f"⚠️ Script too long ({word_count} words > {MAX_SCRIPT_WORDS}). Asking for a tighter rewrite (shorten retry {shorten_retries}/2) before GPU work.")
             extra_instruction = (
-                f"The previous script was TOO LONG at {word_count} words. Rewrite it in {int(max_dur * 1.9)}-{MAX_SCRIPT_WORDS} words "
+                f"The previous script was TOO LONG at {word_count} words. Rewrite it in {int(max_dur * 1.6)}-{MAX_SCRIPT_WORDS} words "
                 f"(20-35 seconds). Keep the hook in the first 8 words, cut filler, keep the loop ending."
             )
             attempts += 1
             script_data = None
             continue
-        audio_path, duration, word_timestamps = generate_voiceover(script, custom_phonetic_map=custom_map, api_key=GEMINI_API_KEY)
+        audio_path, duration, word_timestamps = generate_voiceover(
+            script,
+            custom_phonetic_map=custom_map,
+            api_key=GEMINI_API_KEY,
+            language="ta" if is_tamil_short else "en",
+            voice_id=TAMIL_ELEVENLABS_VOICE_ID if is_tamil_short else None,
+        )
         
 
         if not audio_path:

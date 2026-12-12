@@ -107,7 +107,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
             <span
               key={`${w.word}_${idx}`}
               style={{
-                fontFamily: "Montserrat, Roboto, sans-serif",
+                fontFamily: "'Noto Sans Tamil', Montserrat, Roboto, sans-serif",
                 fontWeight: 900,
                 fontSize: isCurrent ? 58 : 52,
                 lineHeight: 1.15,

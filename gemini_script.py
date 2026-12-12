@@ -2221,6 +2221,20 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
         voice_profile = _load_channel_voice_profile()
         if voice_profile:
             selection_instruction += f"\n\n─── CHANNEL VOICE PROFILE (channel_voice.md) ───\n{voice_profile}\n"
+        try:
+            from config import SHORTS_LANGUAGE
+        except Exception:
+            SHORTS_LANGUAGE = "ta"
+        if str(SHORTS_LANGUAGE).lower().startswith("ta"):
+            selection_instruction += (
+                "\n\n─── TAMIL SHORTS AUDIO & SCRIPT REQUIREMENT (MANDATORY) ───\n"
+                "- Write the spoken 'script', 'hook_text', and 'subtitle_chunks[].text' in NATURAL SPOKEN TAMIL (தமிழ் — conversational Chennai/Coimbatore neutral Tamil like a smart tech friend).\n"
+                "- Target 50-72 Tamil words (~25-35 seconds spoken). Short punchy sentences (6-12 words per breath).\n"
+                "- NEVER use robotic Tamil intros ('வணக்கம் நண்பர்களே', 'இந்த வீடியோல நாம பார்க்க போறது', 'ஒரு விஷயம் தெரியுமா'). Start immediately in mid-tension using direct address ('உங்க', 'நீங்க', 'நம்ம').\n"
+                "- Write numbers naturally so they read cleanly in Tamil; keep tech brand names (Apple, Google, OpenAI, GitHub, AI, GPU) clear.\n"
+                "- Keep 'nano_visual_prompt', 'keywords', 'companies_mentioned', and 'original_news_headline' in ENGLISH so stock/image visual search stays 100% accurate.\n"
+                "- Keep 'custom_hook' short & punchy (2-4 words) for the thumbnail.\n"
+            )
         shorts_skill_text = _load_shorts_creator_skill()
         if shorts_skill_text:
             selection_instruction += (
