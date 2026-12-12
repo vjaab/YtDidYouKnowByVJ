@@ -2225,7 +2225,8 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
             from config import SHORTS_LANGUAGE
         except Exception:
             SHORTS_LANGUAGE = "ta"
-        if str(SHORTS_LANGUAGE).lower().startswith("ta"):
+        is_tamil_short = str(SHORTS_LANGUAGE).lower().startswith("ta")
+        if is_tamil_short:
             selection_instruction += (
                 "\n\n─── TAMIL SHORTS AUDIO & SCRIPT REQUIREMENT (MANDATORY) ───\n"
                 "- Write the spoken 'script', 'hook_text', and 'subtitle_chunks[].text' in NATURAL SPOKEN TAMIL (தமிழ் — conversational Chennai/Coimbatore neutral Tamil like a smart tech friend).\n"
@@ -2235,18 +2236,19 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
                 "- Keep 'nano_visual_prompt', 'keywords', 'companies_mentioned', and 'original_news_headline' in ENGLISH so stock/image visual search stays 100% accurate.\n"
                 "- Keep 'custom_hook' short & punchy (2-4 words) for the thumbnail.\n"
             )
-        shorts_skill_text = _load_shorts_creator_skill()
-        if shorts_skill_text:
-            selection_instruction += (
-                "\n\n─── SHORTS CREATOR SKILL PLAYBOOK (VOICE, HOOKS & PACKAGING) ───\n"
-                "Apply the conversational English tone, 0-3s hook styles (Resource / Mistake / Story-Stakes), "
-                "scannable value delivery, and SEO metadata standards from the skill below.\n"
-                "CRITICAL JSON & TTS PRECEDENCE RULES:\n"
-                "- Return ONLY the exact JSON schema requested below (never Markdown sections).\n"
-                "- Keep the spoken 'script' field to 55-75 words (~22-32s) of pure speakable English prose.\n"
-                "- NEVER put bracketed cues ([B-ROLL], [ON-SCREEN TEXT], [CUT / ZOOM]) or timestamps (0:00-0:04) inside 'script' or 'subtitle_chunks[].text'; place visual cues in 'subtitle_chunks[].nano_visual_prompt' instead.\n\n"
-                f"{shorts_skill_text}\n"
-            )
+        else:
+            shorts_skill_text = _load_shorts_creator_skill()
+            if shorts_skill_text:
+                selection_instruction += (
+                    "\n\n─── SHORTS CREATOR SKILL PLAYBOOK (VOICE, HOOKS & PACKAGING) ───\n"
+                    "Apply the conversational English tone, 0-3s hook styles (Resource / Mistake / Story-Stakes), "
+                    "scannable value delivery, and SEO metadata standards from the skill below.\n"
+                    "CRITICAL JSON & TTS PRECEDENCE RULES:\n"
+                    "- Return ONLY the exact JSON schema requested below (never Markdown sections).\n"
+                    "- Keep the spoken 'script' field to 55-75 words (~22-32s) of pure speakable English prose.\n"
+                    "- NEVER put bracketed cues ([B-ROLL], [ON-SCREEN TEXT], [CUT / ZOOM]) or timestamps (0:00-0:04) inside 'script' or 'subtitle_chunks[].text'; place visual cues in 'subtitle_chunks[].nano_visual_prompt' instead.\n\n"
+                    f"{shorts_skill_text}\n"
+                )
 
     engine = MultiAgentGenerationEngine(client, news_context, slot, category, strategy_enhancement, is_longform, raw_articles=articles, topic_type=topic_type, failed_topics=failed_topics, run_index=run_index)
     script_data = engine.execute(selection_instruction, prompt_requirements)
@@ -3013,9 +3015,20 @@ class MultiAgentGenerationEngine:
         if GEMINI_RPM_SLEEP > 0: time.sleep(GEMINI_RPM_SLEEP)
         if not narrative: return None
 
+        try:
+            from config import SHORTS_LANGUAGE
+        except Exception:
+            SHORTS_LANGUAGE = "ta"
+        is_tamil_short = (not self.is_longform) and str(SHORTS_LANGUAGE).lower().startswith("ta")
+        tamil_agent_guard = (
+            "\n\nCRITICAL LANGUAGE LOCK: Keep the ENTIRE spoken script, hook_text, and subtitle_chunks[].text "
+            "in NATURAL SPOKEN TAMIL (தமிழ் Unicode script — NEVER rewrite into English). "
+            "Keep only tech brand names (AI, Apple, Google, GitHub, GPU) and visual prompts/keywords in English."
+        ) if is_tamil_short else ""
+
         print("⚡ [AGENT 4] Retention Optimizer: Maximizing pacing and curiosity density...")
         retention_prompt = RETENTION_OPTIMIZER_TEMPLATE.format(
-            persona=self.persona,
+            persona=self.persona + tamil_agent_guard,
             narrative_json=json.dumps(narrative)
         )
         optimized = self._call_gemini(retention_prompt, model=GEMINI_PRO_MODEL)
@@ -3025,7 +3038,7 @@ class MultiAgentGenerationEngine:
         # ── PHASE 2: RETENTION SCIENTIST (Agent 4.5) ──────────────────────────
         print("🧬 [AGENT 4.5] Retention Scientist: Injecting proven retention patterns...")
         retention_sci_prompt = RETENTION_SCIENTIST_TEMPLATE.format(
-            persona=self.persona,
+            persona=self.persona + tamil_agent_guard,
             optimized_script=optimized.get("optimized_script", "")
         )
         retention_result = self._call_gemini(retention_sci_prompt, model=GEMINI_PRO_MODEL)
@@ -3051,10 +3064,10 @@ class MultiAgentGenerationEngine:
             refined_requirements = refined_requirements.replace('"original_news_url": "Direct article URL"', f'"original_news_url": "{selected_url}"')
 
         humanizer_prompt = HUMANIZER_AGENT_TEMPLATE.format(
-            persona=self.persona,
+            persona=self.persona + tamil_agent_guard,
             optimized_script=optimized.get("optimized_script", ""),
             news_context=selected_context,
-            schema_requirements=refined_requirements
+            schema_requirements=refined_requirements + tamil_agent_guard
         )
         final_script = self._call_gemini(humanizer_prompt, model=GEMINI_PRO_MODEL)
         if not final_script and optimized and optimized.get("optimized_script"):
@@ -3076,6 +3089,30 @@ class MultiAgentGenerationEngine:
             }
         
         if final_script:
+            # Hard Tamil Script Gate: if SHORTS_LANGUAGE='ta' and LLM still output English, translate to natural spoken Tamil
+            if is_tamil_short:
+                raw_sc = str(final_script.get("script") or "")
+                tamil_chars = sum(1 for ch in raw_sc if "\u0b80" <= ch <= "\u0bff")
+                latin_chars = sum(1 for ch in raw_sc if "a" <= ch.lower() <= "z")
+                if tamil_chars < max(30, int(0.4 * (tamil_chars + latin_chars))):
+                    print(f"⚠️ [Tamil Gate] Final script was not Tamil (ta={tamil_chars}, en={latin_chars}). Translating to natural spoken Tamil...")
+                    trans_prompt = (
+                        "Translate and adapt this YouTube Short voiceover script into natural, punchy SPOKEN TAMIL "
+                        "(தமிழ் — conversational Chennai/Coimbatore tech-creator style, 50-72 Tamil words, zero robotic intros like 'வணக்கம் நண்பர்களே').\n"
+                        "Keep short tech brand names (AI, Apple, Google, OpenAI, GitHub, GPU) clear.\n"
+                        "Return ONLY valid JSON with exact keys:\n"
+                        '{"script": "<full spoken Tamil script>", "hook_text": "<first 5-8 Tamil words of script>"}\n\n'
+                        f"Source script:\n{raw_sc}"
+                    )
+                    translated = self._call_gemini(trans_prompt, model=GEMINI_FLASH_MODEL or "gemini-2.5-flash")
+                    if isinstance(translated, dict) and translated.get("script"):
+                        tr_script = str(translated["script"]).strip()
+                        if sum(1 for ch in tr_script if "\u0b80" <= ch <= "\u0bff") >= 25:
+                            final_script["script"] = tr_script
+                            if translated.get("hook_text"):
+                                final_script["hook_text"] = str(translated["hook_text"]).strip()
+                            print("✅ [Tamil Gate] Successfully converted script to natural spoken Tamil!")
+
             # Final safety check: ensure the headline/url are set correctly in the final object
             if not final_script.get("original_news_headline") or final_script.get("original_news_headline") == "Exact headline":
                 final_script["original_news_headline"] = selected_headline

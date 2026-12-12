@@ -906,6 +906,17 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
         from config import SHORTS_LANGUAGE, TAMIL_ELEVENLABS_VOICE_ID
         is_tamil_short = str(SHORTS_LANGUAGE or "ta").lower().startswith("ta")
         script = script_data.get("script", "")
+        if is_tamil_short:
+            ta_chars = sum(1 for ch in script if "\u0b80" <= ch <= "\u0bff")
+            if ta_chars < 20:
+                log_message(f"⚠️ [Tamil Guard] Script has only {ta_chars} Tamil chars (English leaked). Retrying script generation in Tamil...")
+                extra_instruction = (
+                    "CRITICAL: The previous script was in English. You MUST write the ENTIRE 'script' and 'hook_text' "
+                    "in NATURAL SPOKEN TAMIL (தமிழ் Unicode script, 50-72 words)."
+                )
+                attempts += 1
+                script_data = None
+                continue
         word_count = len(script.split())
         wps_est = 1.95 if is_tamil_short else 2.33  # Tamil agglutinative words are slightly longer per word
         expected_dur = word_count / wps_est
