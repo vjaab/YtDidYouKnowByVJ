@@ -1960,11 +1960,11 @@
         "variants": {
           "B": {
             "views": 51,
-            "retention": 0.11515151515151516,
+            "retention": 0.09595959595959597,
             "engagement": 0.0,
-            "swipe_away_rate": 0.27728,
-            "avg_view_percentage": 12.272,
-            "count": 5,
+            "swipe_away_rate": 0.23106666666666667,
+            "avg_view_percentage": 10.226666666666667,
+            "count": 6,
             "hook_texts": [
               {
                 "text": "This skill file teaches AI to hack.",
@@ -1980,6 +1980,11 @@
                 "text": "This secret cloud rule blocks illegal AI hardware",
                 "video_id": "E4cf_yVgYfo",
                 "recorded_at": "2026-12-12T15:15:40.019661"
+              },
+              {
+                "text": "This invisible chip tracks your every rotation.",
+                "video_id": "52RvayhVgZI",
+                "recorded_at": "2026-12-12T16:43:53.132691"
               }
             ]
           },
@@ -2005,11 +2010,11 @@
           }
         },
         "total_views": 177,
-        "total_videos": 8,
-        "avg_retention": 0.1271167557932264,
-        "avg_engagement": 0.000992063492063492,
-        "avg_swipe_away": 0.24115,
-        "avg_view_percentage": 13.385
+        "total_videos": 9,
+        "avg_retention": 0.11299267181620125,
+        "avg_engagement": 0.0008818342151675485,
+        "avg_swipe_away": 0.21435555555555555,
+        "avg_view_percentage": 11.897777777777778
       },
       "personal_stake": {
         "variants": {
@@ -2141,11 +2146,11 @@
     },
     "result_first": {
       "views": 1551,
-      "retention": 0.18596331399652255,
-      "engagement": 0.004822340676186658,
-      "count": 49,
-      "swipe_away_rate": 0.2781020408163265,
-      "avg_view_percentage": 19.62591836734694
+      "retention": 0.18224404771659208,
+      "engagement": 0.004725893862662926,
+      "count": 50,
+      "swipe_away_rate": 0.27254,
+      "avg_view_percentage": 19.233400000000003
     },
     "stat_contradiction": {
       "views": 273,
@@ -2172,5 +2177,5 @@
       "avg_view_percentage": 37.07608695652173
     }
   },
-  "last_updated": "2026-12-12T15:15:40.019693"
+  "last_updated": "2026-12-12T16:43:53.132732"
 }
