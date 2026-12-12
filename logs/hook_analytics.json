@@ -1960,11 +1960,11 @@
         "variants": {
           "B": {
             "views": 51,
-            "retention": 0.14393939393939395,
+            "retention": 0.11515151515151516,
             "engagement": 0.0,
-            "swipe_away_rate": 0.3466,
-            "avg_view_percentage": 15.34,
-            "count": 4,
+            "swipe_away_rate": 0.27728,
+            "avg_view_percentage": 12.272,
+            "count": 5,
             "hook_texts": [
               {
                 "text": "This skill file teaches AI to hack.",
@@ -1975,6 +1975,11 @@
                 "text": "Stop treating your AI like Google search.",
                 "video_id": "UVpyqGIbRsY",
                 "recorded_at": "2026-10-24T13:55:24.088351"
+              },
+              {
+                "text": "This secret cloud rule blocks illegal AI hardware",
+                "video_id": "E4cf_yVgYfo",
+                "recorded_at": "2026-12-12T15:15:40.019661"
               }
             ]
           },
@@ -2000,11 +2005,11 @@
           }
         },
         "total_views": 177,
-        "total_videos": 7,
-        "avg_retention": 0.14527629233511588,
-        "avg_engagement": 0.0011337868480725624,
-        "avg_swipe_away": 0.2756,
-        "avg_view_percentage": 15.297142857142857
+        "total_videos": 8,
+        "avg_retention": 0.1271167557932264,
+        "avg_engagement": 0.000992063492063492,
+        "avg_swipe_away": 0.24115,
+        "avg_view_percentage": 13.385
       },
       "personal_stake": {
         "variants": {
@@ -2136,11 +2141,11 @@
     },
     "result_first": {
       "views": 1551,
-      "retention": 0.18983754970478342,
-      "engagement": 0.004922806106940547,
-      "count": 48,
-      "swipe_away_rate": 0.2838958333333333,
-      "avg_view_percentage": 20.034791666666667
+      "retention": 0.18596331399652255,
+      "engagement": 0.004822340676186658,
+      "count": 49,
+      "swipe_away_rate": 0.2781020408163265,
+      "avg_view_percentage": 19.62591836734694
     },
     "stat_contradiction": {
       "views": 273,
@@ -2167,5 +2172,5 @@
       "avg_view_percentage": 37.07608695652173
     }
   },
-  "last_updated": "2026-12-12T07:59:51.187928"
+  "last_updated": "2026-12-12T15:15:40.019693"
 }
