@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Architecting Legal Tech AI Systems for Case Evidence",
     "AI Didn't Start in 2022: The Real 180-Year Story",
     "LLM Inference: The 57% Speedup Illusion",
     "Agent Evaluation \u2014 Medium Machine Learning",
@@ -99,10 +98,10 @@
     "Warren Buffett Rules Stop Autonomous AI Overpayments",
     "AI Financial APIs Powering 2027 Research",
     "Stop Using Claude Code Like A Chatbot",
-    "AI Agents Now Code For 24 Hours Straight"
+    "AI Agents Now Code For 24 Hours Straight",
+    "Most AI Lists Recommend Unloadable Models"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "AI agents",
     "OpenAI",
     "automation",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Architecting Legal Tech AI Systems for Case Evidence",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-26T19:46:02.398193+00:00"
-    },
     {
       "title": "AI Didn't Start in 2022: The Real 180-Year Story",
       "news_source_url": "",
@@ -1309,6 +1299,16 @@
       "source": "Medium - programming",
       "platform": "threads",
       "timestamp": "2026-12-12T04:27:55.479820+00:00"
+    },
+    {
+      "title": "Most AI Lists Recommend Unloadable Models",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-12T07:00:29.968234+00:00"
     }
   ]
 }

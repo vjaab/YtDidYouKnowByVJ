@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know most 'best AI' lists suggest models your 16GB Mac can't even load \ud83e\udd2f?",
+  "headline": "Most AI Lists Recommend Unloadable Models",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Unloadable AI Models \ud83d\uded1",
+      "bubble": "Most top AI lists suggest models your Mac cannot even load!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "RAM Limits \ud83d\udcbb",
+      "bubble": "Popular benchmark lists recommend giant language models exceeding standard 16GB MacBooks.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "The Memory Wall \ud83e\udde0",
+      "bubble": "Why do these popular recommendation lists ignore normal laptop RAM limits?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Hardware-Aware Selection \u2699\ufe0f",
+      "bubble": "You need precise quantization to fit models into unified memory safely.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save Your Toolkit \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Popular benchmark lists frequently recommend massive language models that exceed the RAM limits of standard 16GB MacBooks, requiring precise quantization to run.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nMost 'best AI' lists suggest models your 16GB Mac can't even load!\n\nHere is the real breakdown:\n\ud83d\udd39 Popular benchmark lists frequently recommend massive language models.\n\ud83d\udd39 These models often exceed the RAM limits of standard 16GB MacBooks.\n\ud83d\udd39 Finding a working LLM requires precise quantization and hardware-aware selection to avoid crashes.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #ArtificialIntelligence #MacBook #MachineLearning #TechFacts",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
