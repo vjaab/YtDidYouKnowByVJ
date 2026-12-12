@@ -19,7 +19,8 @@ def build_chunks(word_timestamps, subtitle_chunks):
         return _fallback_build_chunks(word_timestamps, subtitle_chunks=subtitle_chunks)
 
     def strip_punc(s):
-        return re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+        # Preserve ASCII alphanumerics AND Unicode/Tamil letters & vowel signs (\u0B80-\u0BFF)
+        return re.sub(r'[^\w\u0B80-\u0BFF]', '', s).lower()
 
     word_idx = 0
     num_words = len(word_timestamps)
@@ -265,7 +266,8 @@ def build_chapter_aware_chunks(word_timestamps, chapters, subtitle_chunks=None, 
     final_chunks = []
     
     def strip_punc(s):
-        return re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+        # Preserve ASCII alphanumerics AND Unicode/Tamil letters & vowel signs (\u0B80-\u0BFF)
+        return re.sub(r'[^\w\u0B80-\u0BFF]', '', s).lower()
 
     # Calculate chapter time boundaries from approx_start_seconds
     chapter_boundaries = []

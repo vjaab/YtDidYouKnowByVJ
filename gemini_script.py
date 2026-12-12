@@ -2232,6 +2232,7 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
                 "- Write the spoken 'script', 'hook_text', and 'subtitle_chunks[].text' in NATURAL SPOKEN TAMIL (தமிழ் — conversational Chennai/Coimbatore neutral Tamil like a smart tech friend).\n"
                 "- Target 50-72 Tamil words (~25-35 seconds spoken). Short punchy sentences (6-12 words per breath).\n"
                 "- NEVER use robotic Tamil intros ('வணக்கம் நண்பர்களே', 'இந்த வீடியோல நாம பார்க்க போறது', 'ஒரு விஷயம் தெரியுமா'). Start immediately in mid-tension using direct address ('உங்க', 'நீங்க', 'நம்ம').\n"
+                "- PROPER FINISHED ENDING (CRITICAL): ALWAYS end the Tamil script with a COMPLETE, grammatically finished closing sentence and a crisp 1-line takeaway or question (e.g., 'இதை நீங்க ட்ரை பண்ணுவீங்களா? கமெண்ட்ல சொல்லுங்க!'). NEVER cut off mid-sentence or leave a hanging/abrupt clause.\n"
                 "- Write numbers naturally so they read cleanly in Tamil; keep tech brand names (Apple, Google, OpenAI, GitHub, AI, GPU) clear.\n"
                 "- Keep 'nano_visual_prompt', 'keywords', 'companies_mentioned', and 'original_news_headline' in ENGLISH so stock/image visual search stays 100% accurate.\n"
                 "- Keep 'custom_hook' short & punchy (2-4 words) for the thumbnail.\n"
@@ -3021,8 +3022,9 @@ class MultiAgentGenerationEngine:
             SHORTS_LANGUAGE = "ta"
         is_tamil_short = (not self.is_longform) and str(SHORTS_LANGUAGE).lower().startswith("ta")
         tamil_agent_guard = (
-            "\n\nCRITICAL LANGUAGE LOCK: Keep the ENTIRE spoken script, hook_text, and subtitle_chunks[].text "
+            "\n\nCRITICAL LANGUAGE & ENDING LOCK: Keep the ENTIRE spoken script, hook_text, and subtitle_chunks[].text "
             "in NATURAL SPOKEN TAMIL (தமிழ் Unicode script — NEVER rewrite into English). "
+            "ALWAYS end with a COMPLETE, grammatically finished Tamil closing sentence (e.g. a crisp payoff + short question like 'இதை நீங்க ட்ரை பண்ணுவீங்களா? கமெண்ட்ல சொல்லுங்க!') — NEVER end abruptly or mid-sentence. "
             "Keep only tech brand names (AI, Apple, Google, GitHub, GPU) and visual prompts/keywords in English."
         ) if is_tamil_short else ""
 
@@ -3099,6 +3101,7 @@ class MultiAgentGenerationEngine:
                     trans_prompt = (
                         "Translate and adapt this YouTube Short voiceover script into natural, punchy SPOKEN TAMIL "
                         "(தமிழ் — conversational Chennai/Coimbatore tech-creator style, 50-72 Tamil words, zero robotic intros like 'வணக்கம் நண்பர்களே').\n"
+                        "CRITICAL: End with a COMPLETE, grammatically finished Tamil closing sentence + short closing question (e.g. 'இதை நீங்க ட்ரை பண்ணுவீங்களா? கமெண்ட்ல சொல்லுங்க!'). Never leave the ending hanging or cut off.\n"
                         "Keep short tech brand names (AI, Apple, Google, OpenAI, GitHub, GPU) clear.\n"
                         "Return ONLY valid JSON with exact keys:\n"
                         '{"script": "<full spoken Tamil script>", "hook_text": "<first 5-8 Tamil words of script>"}\n\n'

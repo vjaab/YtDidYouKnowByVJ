@@ -160,13 +160,17 @@ export const ChunkBackground: React.FC<ChunkBackgroundProps> = ({
         }}
       >
         {chunks.map((chunk, idx) => {
-          const startFrame = Math.max(0, Math.round(chunk.start * fps));
+          const startFrame =
+            idx === 0 ? 0 : Math.max(0, Math.round(chunk.start * fps));
           const nextStart =
             idx + 1 < chunks.length ? chunks[idx + 1].start : audioDurationSec;
-          const endFrame = Math.min(
-            totalMainFrames,
-            Math.max(startFrame + 1, Math.round((nextStart + 0.25) * fps))
-          );
+          const endFrame =
+            idx === chunks.length - 1
+              ? totalMainFrames
+              : Math.min(
+                  totalMainFrames,
+                  Math.max(startFrame + 1, Math.round((nextStart + 0.25) * fps))
+                );
           const durationFrames = Math.max(1, endFrame - startFrame);
 
           return (
@@ -187,11 +191,11 @@ export const ChunkBackground: React.FC<ChunkBackgroundProps> = ({
         })}
       </AbsoluteFill>
 
-      {/* Top & bottom dark gradient scrims for readability */}
+      {/* Top & bottom subtle gradient scrims for caption readability (keeps center visual bright & clear) */}
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(6,8,14,0.68) 0%, rgba(6,8,14,0.10) 24%, rgba(6,8,14,0.08) 54%, rgba(6,8,14,0.82) 100%)",
+            "linear-gradient(180deg, rgba(6,8,14,0.48) 0%, rgba(6,8,14,0.04) 22%, rgba(6,8,14,0.04) 60%, rgba(6,8,14,0.68) 100%)",
           pointerEvents: "none",
         }}
       />
