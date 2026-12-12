@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Upbeat.mp3",
+      "headline": "Infisical Hits 33K Stars: Open-Source Secrets Management Built for AI Agent Acce",
+      "topic_type": "auto",
+      "timestamp": "48942871911"
+    },
+    {
       "track": "jam_Energetic_Pop.mp3",
       "headline": "If You Visited Any of These Popular Websites Last Month, Your iPhone Might've Be",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "Viggle-Remake Trending on Hugging Face: Open-Weight Video-to-Video Model Hits 15",
       "topic_type": "auto",
       "timestamp": "43261729084"
-    },
-    {
-      "track": "modern_tech.mp3",
-      "headline": "The Python Side Project That Quietly Earns Me $2,400 a Month",
-      "topic_type": "auto",
-      "timestamp": "42900153147"
     }
   ],
   "usage_counts": {
@@ -190,7 +190,7 @@
     "Destiny.mp3": 3,
     "Defiance.mp3": 1,
     "jam_Confidence.mp3": 4,
-    "jam_Upbeat.mp3": 10,
+    "jam_Upbeat.mp3": 11,
     "modern_tech.mp3": 10,
     "jam_Elite.mp3": 8,
     "jam_Energetic_Pop.mp3": 8,
