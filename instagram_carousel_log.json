@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "MoE vs Dense: Local AI Architecture Showdown",
     "9 LLM Evaluation Metrics: Production Architecture Pattern",
     "Building Legal Tech AI Evidence Indices",
     "Architecting Legal Tech AI Systems for Case Evidence",
@@ -99,7 +98,8 @@
     "Why Industrial AI Demands Verifiable Truth",
     "AI's Leap: From Creation to Autonomy",
     "Google Antigravity Gives Free Pro AI Power",
-    "Warren Buffett Rules Stop Autonomous AI Overpayments"
+    "Warren Buffett Rules Stop Autonomous AI Overpayments",
+    "AI Financial APIs Powering 2027 Research"
   ],
   "used_keywords": [
     "did you know",
@@ -304,16 +304,6 @@
     "did you know"
   ],
   "history": [
-    {
-      "title": "MoE vs Dense: Local AI Architecture Showdown",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-26T10:11:15.095347+00:00"
-    },
     {
       "title": "9 LLM Evaluation Metrics: Production Architecture Pattern",
       "news_source_url": "",
@@ -1303,6 +1293,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-11T23:53:51.976505+00:00"
+    },
+    {
+      "title": "AI Financial APIs Powering 2027 Research",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-12T03:11:18.806468+00:00"
     }
   ]
 }

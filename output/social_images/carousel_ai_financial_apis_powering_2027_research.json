@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI agents are already consuming raw market APIs via MCP by 2027? \ud83e\udd2f",
+  "headline": "AI Financial APIs Powering 2027 Research",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "AI Market Control \ud83d\ude80",
+      "bubble": "Did you know AI reads live financial markets in milliseconds?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Raw Data Pipelines \u26a1",
+      "bubble": "Yes, autonomous AI agents consume raw market feeds instantly now.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "The MCP Magic \ud83d\udd2e",
+      "bubble": "How do these smart models talk directly to stock exchanges?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Financial APIs Link \ud83d\udd17",
+      "bubble": "They use Model Context Protocol to query massive historical data safely.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Toolkit Summary \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Advanced AI research models now leverage specialized financial APIs like FMP and Alpha Vantage integrated directly via Model Context Protocol.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nAI agents are already consuming raw market APIs via MCP by 2027!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Advanced AI research models leverage specialized financial APIs like FMP and Alpha Vantage.\n\ud83d\udd39 Integrated directly via Model Context Protocol (MCP) for zero lag.\n\ud83d\udd39 Autonomous agents query massive historical datasets and real-time metrics in milliseconds to drive predictive financial modeling.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #ArtificialIntelligence #Fintech #TechFacts #MCP #FutureTech",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
