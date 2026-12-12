@@ -16,7 +16,8 @@ export type MotionTemplate =
   | "map_route"
   | "live_graph"
   | "stick_figure"
-  | "kurzgesagt";
+  | "kurzgesagt"
+  | "cad_mechanism";
 
 export interface ChunkItem {
   chunkId: number;

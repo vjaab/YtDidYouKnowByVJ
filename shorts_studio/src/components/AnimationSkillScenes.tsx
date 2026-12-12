@@ -584,3 +584,137 @@ export const KurzgesagtScene: React.FC<SceneProps> = ({
     </div>
   );
 };
+
+/**
+ * 7. Pivot & Pinion style 3D CAD Mechanism:
+ * Interlocking color-coded meshing gears + linear rack/piston + technical CAD leader lines.
+ */
+function buildGearPath(teeth: number, outerR: number, innerR: number): string {
+  const pts: string[] = [];
+  const step = (Math.PI * 2) / (teeth * 2);
+  for (let i = 0; i < teeth * 2; i++) {
+    const a1 = i * step;
+    const a2 = a1 + step * 0.55;
+    const r = i % 2 === 0 ? outerR : innerR;
+    pts.push(`${i === 0 ? "M" : "L"} ${(Math.cos(a1) * r).toFixed(1)} ${(Math.sin(a1) * r).toFixed(1)}`);
+    pts.push(`L ${(Math.cos(a2) * r).toFixed(1)} ${(Math.sin(a2) * r).toFixed(1)}`);
+  }
+  return pts.join(" ") + " Z";
+}
+
+export const CadMechanismScene: React.FC<SceneProps> = ({
+  chunk,
+  accentHex,
+  frame,
+  fps,
+}) => {
+  const enter = spring({ frame, fps, config: { damping: 16, stiffness: 115 } });
+  const driverAngle = frame * 2.4;
+  const pinionAngle = -driverAngle * 1.5 + 15; // 12-tooth driver : 8-tooth pinion exact mesh ratio
+  const pistonShift = Math.sin((frame * 2.4 * Math.PI) / 180) * 34;
+  const lines = splitLines(chunk.text, 24);
+  const driverPath = buildGearPath(12, 92, 72);
+  const pinionPath = buildGearPath(8, 62, 46);
+
+  return (
+    <div
+      style={{
+        width: 900,
+        padding: "36px 38px",
+        borderRadius: 28,
+        background: "linear-gradient(150deg, #0B101B 0%, #121A2B 100%)",
+        border: `2px solid ${accentHex}66`,
+        boxShadow: `0 28px 80px rgba(0,0,0,0.8), 0 0 36px ${accentHex}22`,
+        transform: `scale(${interpolate(enter, [0, 1], [0.95, 1])})`,
+        opacity: enter,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 18,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: "monospace",
+          fontSize: 22,
+          letterSpacing: 3,
+          color: accentHex,
+          fontWeight: 800,
+        }}
+      >
+        {chunk.eyebrow || "3D CAD // MECHANISM"}
+      </div>
+
+      <svg width="820" height="380" viewBox="0 0 820 380" fill="none">
+        {/* Blueprint grid */}
+        {[80, 180, 280, 380, 480, 580, 680].map((x) => (
+          <line key={x} x1={x} y1="20" x2={x} y2="360" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" />
+        ))}
+        {[70, 150, 230, 310].map((y) => (
+          <line key={y} x1="30" y1={y} x2="790" y2={y} stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" />
+        ))}
+
+        {/* Driver gear (Cyan) */}
+        <g transform={`translate(245, 200) rotate(${driverAngle.toFixed(1)})`}>
+          <path d={driverPath} fill={`${accentHex}2E`} stroke={accentHex} strokeWidth="4" />
+          <circle cx="0" cy="0" r="34" fill="#0B101B" stroke={accentHex} strokeWidth="4" />
+          <circle cx="0" cy="0" r="10" fill="#FFFFFF" />
+        </g>
+
+        {/* Driven pinion gear (Amber) */}
+        <g transform={`translate(384, 200) rotate(${pinionAngle.toFixed(1)})`}>
+          <path d={pinionPath} fill="rgba(255,183,0,0.28)" stroke="#FFB700" strokeWidth="4" />
+          <circle cx="0" cy="0" r="22" fill="#0B101B" stroke="#FFB700" strokeWidth="4" />
+          <circle cx="0" cy="0" r="7" fill="#FFFFFF" />
+        </g>
+
+        {/* Connecting rod + linear output piston (Violet/White) */}
+        <line
+          x1="384"
+          y1="200"
+          x2={550 + pistonShift}
+          y2="200"
+          stroke="#E2E8F0"
+          strokeWidth="8"
+          strokeLinecap="round"
+        />
+        <rect
+          x={548 + pistonShift}
+          y="164"
+          width="110"
+          height="72"
+          rx="14"
+          fill="rgba(168,85,247,0.3)"
+          stroke="#A855F7"
+          strokeWidth="4"
+        />
+        <rect
+          x="520"
+          y="150"
+          width="210"
+          height="100"
+          rx="18"
+          stroke="rgba(255,255,255,0.25)"
+          strokeWidth="2.5"
+          strokeDasharray="8 6"
+        />
+
+        {/* CAD Leader lines & labels */}
+        <polyline points="245,105 245,62 120,62" stroke={accentHex} strokeWidth="2.5" strokeDasharray="5 4" />
+        <text x="55" y="54" fill={accentHex} fontSize="18" fontWeight="800" fontFamily="monospace">INPUT DRIVE</text>
+
+        <polyline points="384,135 384,62 470,62" stroke="#FFB700" strokeWidth="2.5" strokeDasharray="5 4" />
+        <text x="478" y="68" fill="#FFB700" fontSize="18" fontWeight="800" fontFamily="monospace">PINION 1.5X</text>
+
+        <polyline points="625,252 625,318 710,318" stroke="#A855F7" strokeWidth="2.5" strokeDasharray="5 4" />
+        <text x="515" y="346" fill="#E9D5FF" fontSize="18" fontWeight="800" fontFamily="monospace">LINEAR OUTPUT</text>
+      </svg>
+
+      <div style={{ fontSize: 36, fontWeight: 800, color: "#FFFFFF", textAlign: "center", lineHeight: 1.15 }}>
+        {lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+      </div>
+    </div>
+  );
+};

@@ -446,16 +446,40 @@ def _fetch_hybrid_image_for_chunk(
     cid = chunk.get("chunk_id", chunk_idx + 1)
     out_jpg = os.path.join(OUTPUT_DIR, f"hybrid_img_{'lf_' if is_longform else ''}{cid}_{int(time.time() * 1000)}.jpg")
 
+    def _build_cad_cutaway_prompt(raw_visual: str, fallback_topic: str, idx: int) -> str:
+        # Prefer ASCII/English visual subject so Pollinations/FLUX renders accurate 3D CAD visuals even for Tamil Shorts
+        ascii_chars = sum(1 for c in raw_visual if ord(c) < 128)
+        subject = raw_visual if (raw_visual and ascii_chars >= len(raw_visual) * 0.5) else (fallback_topic or "modern tech device")
+        subject = subject.strip()[:140]
+        styles = [
+            (
+                f"Clean 3D CAD isometric cutaway render of {subject}, color-coded matte engineering components "
+                f"(electric cyan, warm amber, brushed aluminum, matte slate), studio softbox lighting, "
+                f"subtle dark engineering grid floor, Blender Cycles minimalist explainer aesthetic, 8k, no text, no letters, no watermark"
+            ),
+            (
+                f"Exploded 3D engineering assembly view of {subject}, internal components floating cleanly apart "
+                f"with precise alignment, vibrant color-coded matte textures, dark studio lighting, "
+                f"technical explainer animation aesthetic, crisp shadows, 8k, no text, no labels, no watermark"
+            ),
+            (
+                f"Macro 3D technical cross-section close-up of internal mechanism inside {subject}, "
+                f"precision interlocking parts and clean glowing signal paths, minimalist studio lighting, "
+                f"Cinema 4D octane render style, high contrast, 8k, no text, no letters, no watermark"
+            ),
+        ]
+        return styles[idx % len(styles)]
+
     def _try_pollinations_or_ai() -> Tuple[Optional[str], Optional[str]]:
-        prompt_str = f"Editorial tech photography, crisp lighting, {visual_prompt}, high detail, no text"
+        prompt_str = _build_cad_cutaway_prompt(visual_prompt, topic_context, chunk_idx)
         if hasattr(pf, "_generate_pollinations_image"):
             p = pf._generate_pollinations_image(prompt_str, out_jpg, aspect_ratio=aspect)
             if p and os.path.exists(p) and os.path.getsize(p) > 2048:
-                return p, "Pollinations"
+                return p, "Pollinations (3D CAD Cutaway)"
         if hasattr(pf, "_generate_fallback_image"):
             p, src = pf._generate_fallback_image(prompt_str, out_jpg, aspect_ratio=aspect)
             if p and os.path.exists(p) and os.path.getsize(p) > 2048:
-                return p, src or "AI Image"
+                return p, src or "AI Image (3D CAD Cutaway)"
         return None, None
 
     def _try_stock_photo() -> Tuple[Optional[str], Optional[str]]:
@@ -509,8 +533,9 @@ def assign_hyperframes_remotion_visuals(
 
     rotation = [
         "kinetic_spotlight",
-        "minimalistic_graphics",
+        "cad_mechanism",
         "exploded_breakdown",
+        "minimalistic_graphics",
         "live_graph",
         "map_route",
         "stick_figure",
@@ -523,7 +548,8 @@ def assign_hyperframes_remotion_visuals(
     ]
     prev_tpl: Optional[str] = None
 
-    _BREAKDOWN_KW = ("hardware", "chip", "gpu", "cpu", "device", "inside", "layer", "architecture", "sensor", "battery", "engine", "under the hood")
+    _CAD_MECH_KW = ("gear", "motor", "engine", "mechanism", "machine", "robot", "spring", "turbine", "pump", "how it works", "works inside", "mechanical")
+    _BREAKDOWN_KW = ("hardware", "chip", "gpu", "cpu", "device", "inside", "layer", "architecture", "sensor", "battery", "under the hood")
     _MAP_ROUTE_KW = ("country", "city", "china", "usa", "india", "europe", "global", "route", "map", "delivery", "flight", "travel", "region", "border")
     _MINIMAL_KW = ("habit", "compound", "rule", "focus", "mindset", "simple", "minimal", "strategy", "secret", "principle", "daily")
     _STICK_KW = ("what if", "imagine", "human", "person", "worker", "developer", "creator", "you ", "your ", "someone", "mistake")
@@ -554,6 +580,9 @@ def assign_hyperframes_remotion_visuals(
         elif any(k in low for k in _MAP_ROUTE_KW):
             tpl = "map_route"
             eyebrow = "GLOBAL // ROUTE"
+        elif any(k in low for k in _CAD_MECH_KW):
+            tpl = "cad_mechanism"
+            eyebrow = "3D CAD // MECHANISM"
         elif any(k in low for k in _BREAKDOWN_KW):
             tpl = "exploded_breakdown"
             eyebrow = "ARCHITECTURE // BREAKDOWN"
@@ -646,7 +675,7 @@ def assign_hyperframes_remotion_visuals(
                         chunk_idx=idx,
                         topic_context=topic_context,
                         is_longform=is_longform,
-                        prefer_pollinations=(cutaway_slot % 4 == 0),
+                        prefer_pollinations=True,
                     )
                     if img_path and os.path.exists(img_path):
                         ch["visual_path"] = img_path

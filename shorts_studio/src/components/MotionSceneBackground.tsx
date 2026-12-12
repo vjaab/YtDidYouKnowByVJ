@@ -14,6 +14,7 @@ import {
   LiveGraphScene,
   StickFigureScene,
   KurzgesagtScene,
+  CadMechanismScene,
 } from "./AnimationSkillScenes";
 
 interface MotionSceneBackgroundProps {
@@ -724,6 +725,7 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
 
   const templates: MotionTemplate[] = [
     "kinetic_spotlight",
+    "cad_mechanism",
     "minimalistic_graphics",
     "exploded_breakdown",
     "live_graph",
@@ -822,6 +824,8 @@ export const MotionSceneBackground: React.FC<MotionSceneBackgroundProps> = ({
           <StickFigureScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
         ) : template === "kurzgesagt" ? (
           <KurzgesagtScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
+        ) : template === "cad_mechanism" ? (
+          <CadMechanismScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
         ) : (
           <KineticSpotlightScene chunk={chunk} accentHex={accentHex} frame={frame} fps={fps} />
         )}
