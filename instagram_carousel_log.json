@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Building Legal Tech AI Evidence Indices",
     "Architecting Legal Tech AI Systems for Case Evidence",
     "AI Didn't Start in 2022: The Real 180-Year Story",
     "LLM Inference: The 57% Speedup Illusion",
@@ -99,13 +98,10 @@
     "Google Antigravity Gives Free Pro AI Power",
     "Warren Buffett Rules Stop Autonomous AI Overpayments",
     "AI Financial APIs Powering 2027 Research",
-    "Stop Using Claude Code Like A Chatbot"
+    "Stop Using Claude Code Like A Chatbot",
+    "AI Agents Now Code For 24 Hours Straight"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "Claude Code",
     "developer tools",
     "AI coding",
+    "did you know",
+    "AI agents",
+    "OpenAI",
+    "automation",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Building Legal Tech AI Evidence Indices",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-26T19:31:39.831190+00:00"
-    },
     {
       "title": "Architecting Legal Tech AI Systems for Case Evidence",
       "news_source_url": "",
@@ -1306,6 +1296,19 @@
       "source": "Medium - programming",
       "platform": "facebook",
       "timestamp": "2026-12-12T03:25:11.574202+00:00"
+    },
+    {
+      "title": "AI Agents Now Code For 24 Hours Straight",
+      "news_source_url": "https://medium.com/@ravi.bhojani_11989/your-ai-agent-can-now-work-for-a-full-day-it-skipped-ask-first-in-29-of-tests-2ea48a0673de?source=rss------programming-5",
+      "keywords": [
+        "AI agents",
+        "OpenAI",
+        "automation",
+        "did you know"
+      ],
+      "source": "Medium - programming",
+      "platform": "threads",
+      "timestamp": "2026-12-12T04:27:55.479820+00:00"
     }
   ]
 }
