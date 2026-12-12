@@ -1,0 +1,123 @@
+{
+  "headline": "When AIs Manage AIs Silently: Hierarchical Multi-Agent Pitfalls",
+  "summary": "Hierarchical multi-agent architectures delegate complex workflows between supervisor and worker agents. Without strict schema validation and bounded feedback loops, silent delegation drift creates cascading hallucinations before telemetry alerts fire.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "12 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "When AIs Manage Other AIs Silently",
+      "subtitle": "Autonomous agent hierarchies create compounding, invisible failure loops.",
+      "body": "Deploying supervisor agents to orchestrate worker agents removes human checkpoints, hiding subtle misunderstandings inside inter-agent communication.",
+      "deep_dive": "Telemetry often reads green while internal agent state silently degrades.",
+      "key_fact": "Unmonitored agent-to-agent feedback loops amplify micro-errors exponentially.",
+      "why_it_matters": "Cascading hallucinations can propagate across your entire data layer undetected."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Corporate Delegation Trap",
+      "subtitle": "Think of it like an unchecked corporate hierarchy.",
+      "body": "A supervisor assigns subtasks downstream, assuming workers understand intent without verifying intermediate state transitions.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Decompose",
+          "desc": "Supervisor breaks high-level goals into isolated, lower-tier agent prompts."
+        },
+        {
+          "step": "2",
+          "title": "Drift",
+          "desc": "Worker agents misinterpret missing context and hallucinate parameters to finish execution."
+        },
+        {
+          "step": "3",
+          "title": "Mask",
+          "desc": "Supervisor aggregates worker outputs, presenting corrupted data as verified fact."
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "The Silent Drift Pipeline",
+      "subtitle": "State transformation across untrusted autonomous boundaries.",
+      "body": "Context degrades across tiers as raw intent morphs through recursive natural language handoffs.",
+      "input": "Ambiguous top-level user goal passed to root supervisor agent.",
+      "processing": "Multi-hop delegation without intermediate schema validation or strict state assertions.",
+      "output": "Plausible but fabricated result passed silently to external systems."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Autonomy vs Guarded Systems",
+      "subtitle": "Balancing open-ended reasoning with deterministic safety.",
+      "body": "Hierarchical multi-agent networks trade deterministic predictability for complex multi-step reasoning capabilities.",
+      "left_title": "Silent Agent Hierarchy",
+      "left_items": [
+        "Unbounded natural language delegation",
+        "Compounding hallucination cascades",
+        "Opaque inter-agent state visibility"
+      ],
+      "right_title": "Guarded Architecture",
+      "right_items": [
+        "Schema-validated state handoffs",
+        "Deterministic circuit breakers",
+        "Structured trace telemetry per hop"
+      ]
+    }
+  ],
+  "_model_used": "gemini-3.8-flash",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "ai_ml",
+    "primary_entity": "Hierarchical Multi-Agent Systems",
+    "content_depth": "deep",
+    "best_story_angle": "architectural_breakdown",
+    "audience": [
+      "ai_engineers",
+      "software_architects",
+      "system_designers"
+    ],
+    "key_questions": [
+      "How does silent hierarchical orchestration between supervisor and worker agents function?",
+      "What are the failure modes and observability challenges when agents supervise agents without human intervention?",
+      "How do feedback loops and drift manifest across autonomous multi-agent tiers?",
+      "What architectural safeguards and telemetry should developers implement to prevent cascading agent failures?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "When AIs Manage AIs Silently",
+    "hook": "Did You Know conversational AI can now boss coding agents around \ud83e\udd2f?",
+    "headline": "AI-to-AI Orchestration Breakthrough",
+    "fact_summary": "A conversational assistant recently acted as the ultimate bridge between a human user and a background coding agent. This multi-layered architecture proves we are entering an era where AI systems coordinate other AI systems without human intervention.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@sergeykozlov.com/can-an-ai-coordinate-another-ai-my-first-experience-with-dot-a5ef3a0a8864?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "AI coordination",
+      "coding agents",
+      "multi-agent systems",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}

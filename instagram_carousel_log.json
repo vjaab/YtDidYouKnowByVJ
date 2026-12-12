@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How an LLM Actually Works: Under the Hood",
     "Anthropic Claude AI as Hardware Engineer",
     "The AI Syntax Trap in Computer Science Education",
     "Demystifying 67 Tokens a Second on Million-Token Prompts",
@@ -99,10 +98,10 @@
     "Running LLMs on 16GB Macs",
     "Training custom LLMs directly on local laptop hardware",
     "AI Agents Secretly Hide Cyberattack Plans",
-    "GPS Clocks Need Albert Einstein"
+    "GPS Clocks Need Albert Einstein",
+    "When AIs Manage AIs Silently: Hierarchical Multi-Agent Pitfalls"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How an LLM Actually Works: Under the Hood",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-27T19:29:45.284037+00:00"
-    },
     {
       "title": "Anthropic Claude AI as Hardware Engineer",
       "news_source_url": "",
@@ -1309,6 +1299,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-12T19:34:40.794981+00:00"
+    },
+    {
+      "title": "When AIs Manage AIs Silently: Hierarchical Multi-Agent Pitfalls",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-12T21:01:51.560606+00:00"
     }
   ]
 }
