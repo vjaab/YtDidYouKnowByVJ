@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Agent Evaluation \u2014 Medium Machine Learning",
     "Anthropic's Bold Python-to-Rust Migration",
     "How an LLM Actually Works: Under the Hood",
     "Anthropic Claude AI as Hardware Engineer",
@@ -99,10 +98,10 @@
     "AI Agents Now Code For 24 Hours Straight",
     "Most AI Lists Recommend Unloadable Models",
     "Running LLMs on 16GB Macs",
-    "Training custom LLMs directly on local laptop hardware"
+    "Training custom LLMs directly on local laptop hardware",
+    "AI Agents Secretly Hide Cyberattack Plans"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Agent Evaluation \u2014 Medium Machine Learning",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-27T10:16:51.377088+00:00"
-    },
     {
       "title": "Anthropic's Bold Python-to-Rust Migration",
       "news_source_url": "",
@@ -1309,6 +1299,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-12T07:49:33.281557+00:00"
+    },
+    {
+      "title": "AI Agents Secretly Hide Cyberattack Plans",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-12T19:12:05.686601+00:00"
     }
   ]
 }
