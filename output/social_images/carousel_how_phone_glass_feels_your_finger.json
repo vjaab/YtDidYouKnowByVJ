@@ -1,0 +1,159 @@
+{
+  "headline": "How Phone Glass Feels Your Finger",
+  "summary": "Capacitive touchscreens use electric fields, not pressure, to detect fingers. Mutual capacitance enables multi-touch by measuring field changes at row-column intersections, while controllers filter noise to deliver precise coordinates.",
+  "source": "Capacitive Touchscreen Physics and IEEE Consumer Electronics",
+  "source_url": "",
+  "date": "13 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "How Your Phone Glass Feels Your Finger",
+      "subtitle": "The physics behind every tap and swipe",
+      "body": "Capacitive touchscreens turn your finger into a circuit element, letting glass sense touch without pressure.",
+      "deep_dive": "Your finger changes the local electric field, not the glass shape.",
+      "key_fact": "No moving parts, just electric fields.",
+      "why_it_matters": "Enables intuitive, pressure-free interfaces we use daily."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Why Resistive Screens Failed",
+      "subtitle": "Pressure-based tech couldn't scale to multi-touch",
+      "body": "Resistive screens required physical pressure, wore out, and couldn't track multiple fingers simultaneously.",
+      "deep_dive": "Two conductive layers pressed together caused drift and calibration issues.",
+      "key_fact": "Single-touch only, no gestures like pinch-to-zoom.",
+      "why_it_matters": "Capacitive sensing solved durability and multi-touch at once."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "Mutual vs. Self Capacitance",
+      "subtitle": "Two architectures for detecting touch coordinates",
+      "body": "Self-capacitance measures each electrode to ground; mutual capacitance measures between row and column electrodes.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Electric Field Formation",
+          "desc": "Controller drives electrodes, creating a grid of electric fields through the glass."
+        },
+        {
+          "step": "2",
+          "title": "Finger Approach",
+          "desc": "Your finger draws field lines, reducing capacitance at that intersection."
+        },
+        {
+          "step": "3",
+          "title": "Coordinate Calculation",
+          "desc": "Controller scans all intersections, finds the capacitance drop, computes X,Y position."
+        },
+        {
+          "step": "4",
+          "title": "Noise Filtering",
+          "desc": "Algorithms reject water, palm, and EMI noise to track only intentional touches."
+        }
+      ],
+      "deep_dive": "Mutual capacitance enables true multi-touch; self-capacitance is simpler but prone to ghosting.",
+      "key_fact": "Glass dielectric concentrates field lines for stronger signal.",
+      "why_it_matters": "Architecture choice determines max touch points and noise immunity."
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Inside a Capacitive Touch Controller",
+      "subtitle": "From electrode grid to touch coordinates",
+      "body": "A matrix of transparent electrodes, a controller ASIC, and firmware turn field changes into UI events.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Transparent Electrode Grid (ITO)",
+            "sub": "Rows & columns form capacitors"
+          },
+          {
+            "name": "Controller ASIC",
+            "sub": "Drives & senses each node"
+          },
+          {
+            "name": "Signal Processing",
+            "sub": "Filters noise, detects delta-C"
+          },
+          {
+            "name": "Coordinate Engine",
+            "sub": "Calculates X,Y, pressure proxy"
+          },
+          {
+            "name": "OS Touch API",
+            "sub": "Delivers events to apps"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Electrode Grid \u2192 Controller ASIC: Raw capacitance readings"
+          },
+          {
+            "label": "Controller ASIC \u2192 Signal Processing: Digitized signals"
+          },
+          {
+            "label": "Signal Processing \u2192 Coordinate Engine: Clean touch data"
+          },
+          {
+            "label": "Coordinate Engine \u2192 OS Touch API: Touch events"
+          }
+        ]
+      },
+      "deep_dive": "Firmware calibrates baseline capacitance to compensate for temperature and humidity drift.",
+      "key_fact": "Entire pipeline runs at 100\u2013200 Hz for responsive feel.",
+      "why_it_matters": "Hardware-software co-design makes touch feel instantaneous."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "programming",
+    "primary_entity": "IEEE Consumer Electronics",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "mobile_developers"
+    ],
+    "key_questions": [
+      "What is the physics behind capacitive touch sensing?",
+      "How do mutual vs. self-capacitance architectures differ?",
+      "What role does the glass dielectric play in signal formation?",
+      "How do controllers filter noise and detect touch coordinates?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "How Your Phone Glass Feels Your Finger",
+    "hook": "Did You Know your smartphone screen actually reads your electricity to know where you are touching \u26a1?",
+    "headline": "Your Phone Screen Is A Giant Invisible Grid Of Electricity",
+    "fact_summary": "Your finger carries a tiny electrical charge. When you touch a modern smartphone, you instantly interrupt a hidden invisible web of micro-electrical currents running just beneath the glass, allowing the phone to calculate your exact fingertip location faster than a blink.",
+    "source": "Capacitive Touchscreen Physics and IEEE Consumer Electronics",
+    "news_source_url": "",
+    "keywords": [
+      "touchscreen",
+      "smartphones",
+      "electricity",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}
