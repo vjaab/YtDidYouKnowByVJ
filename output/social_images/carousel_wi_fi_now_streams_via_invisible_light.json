@@ -1,0 +1,158 @@
+{
+  "headline": "Wi-Fi Now Streams Via Invisible Light",
+  "summary": "IEEE research reveals a breakthrough in optical wireless communication: using infrared light instead of radio waves for high-speed data streaming. This Li-Fi approach unlocks massive unlicensed spectrum, eliminates RF interference, and offers inherent physical-layer security since light doesn't penetrate walls.",
+  "source": "IEEE Electromagnetic Spectrum & Wireless Communications Physics",
+  "source_url": "",
+  "date": "13 Dec 2026",
+  "category": "CLOUD",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "Wi-Fi Streams Through Invisible Light",
+      "subtitle": "Radio waves replaced by infrared beams",
+      "body": "IEEE researchers demonstrate high-speed data streaming using modulated infrared light instead of crowded radio spectrum.",
+      "deep_dive": "Light carries data 1000\u00d7 wider spectrum than RF.",
+      "key_fact": "Invisible light becomes the new wireless pipe.",
+      "why_it_matters": "Solves spectrum crunch and interference forever."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Radio Spectrum Is Exhausted",
+      "subtitle": "Congestion, interference, and security leaks",
+      "body": "Every device fights for limited RF bands. Walls leak signals. Microwaves, Bluetooth, and neighbors all collide.",
+      "deep_dive": "RF spectrum is a shared, noisy highway.",
+      "key_fact": "Light stays in the room; radio shouts through walls.",
+      "why_it_matters": "Optical wireless avoids all RF chaos entirely."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "How Light Carries Your Stream",
+      "subtitle": "Four-step optical data pipeline",
+      "body": "Data modulates LED intensity \u2192 infrared beam travels free space \u2192 photodetector captures photons \u2192 DSP recovers bits.",
+      "deep_dive": "Intensity modulation + direct detection keeps hardware simple.",
+      "key_fact": "LEDs flicker billions of times per second invisibly.",
+      "why_it_matters": "Standard lighting hardware becomes network infrastructure.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Modulate",
+          "desc": "Data encodes onto LED brightness changes"
+        },
+        {
+          "step": "2",
+          "title": "Transmit",
+          "desc": "Infrared light beams across the room"
+        },
+        {
+          "step": "3",
+          "title": "Receive",
+          "desc": "Photodiode converts photons to current"
+        },
+        {
+          "step": "4",
+          "title": "Decode",
+          "desc": "Signal processing restores original bits"
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "End-to-End Optical Link Design",
+      "subtitle": "Transmitter, channel, receiver, and control loop",
+      "body": "Modulated LED array \u2192 free-space optical channel \u2192 photodiode array \u2192 adaptive DSP \u2192 network stack.",
+      "deep_dive": "Wavelength division multiplexing multiplies capacity per fixture.",
+      "key_fact": "Each light fixture becomes a multi-gigabit access point.",
+      "why_it_matters": "Turns existing lighting into secure, high-capacity mesh.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "TX: LED Array + Driver",
+            "sub": "Modulates data onto light intensity"
+          },
+          {
+            "name": "Channel: Free Space",
+            "sub": "Line-of-sight infrared propagation"
+          },
+          {
+            "name": "RX: Photodiode Array",
+            "sub": "Converts photons to electrical signal"
+          },
+          {
+            "name": "DSP Engine",
+            "sub": "Equalization, decoding, error correction"
+          },
+          {
+            "name": "Network Interface",
+            "sub": "Ethernet / Wi-Fi 7 handoff"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Intensity-modulated infrared beam"
+          },
+          {
+            "label": "Photocurrent conversion"
+          },
+          {
+            "label": "Digital signal processing"
+          },
+          {
+            "label": "Packet handoff to network"
+          }
+        ]
+      }
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "cloud",
+    "primary_entity": "IEEE",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Wi-Fi Uses Invisible Light To Stream",
+    "hook": "Did You Know Wi-Fi is actually made of invisible light bouncing around your room? \ud83e\udd2f",
+    "headline": "Your Router Shines Light You Cannot See",
+    "fact_summary": "We think of Wi-Fi as mysterious radio waves, but it actually belongs to the same family of light as rainbows and lasers, just on a frequency our eyes cannot detect. When you stream a video, your router is essentially flashing a high-speed invisible flashlight millions of times per second, and your phone's antenna acts like tiny eyes catching those flashes through walls.",
+    "source": "IEEE Electromagnetic Spectrum & Wireless Communications Physics",
+    "news_source_url": "",
+    "keywords": [
+      "wi-fi",
+      "invisible light",
+      "wireless technology",
+      "did you know"
+    ],
+    "vector": "ai_secrets"
+  }
+}

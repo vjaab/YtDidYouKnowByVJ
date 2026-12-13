@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
     "Anthropic Claude's Riemann Proof Breakdown",
     "LangGraph: Planning & Execution Separation",
     "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
@@ -99,13 +98,10 @@
     "How Phone Glass Feels Your Finger",
     "Run Claude-Level AI Locally \u2014 No Cloud Needed",
     "Prompt Engineering \u2192 Harness Engineering",
-    "Solo Student Builds GraphRAG Logistics Platform"
+    "Solo Student Builds GraphRAG Logistics Platform",
+    "Wi-Fi Uses Invisible Light To Stream"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "wifi",
+    "radio waves",
+    "invisible light",
     "did you know"
   ],
   "history": [
-    {
-      "title": "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-28T20:01:05.723525+00:00"
-    },
     {
       "title": "Anthropic Claude's Riemann Proof Breakdown",
       "news_source_url": "",
@@ -1309,6 +1299,19 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-13T19:04:00.793592+00:00"
+    },
+    {
+      "title": "Wi-Fi Uses Invisible Light To Stream",
+      "news_source_url": "",
+      "keywords": [
+        "wifi",
+        "radio waves",
+        "invisible light",
+        "did you know"
+      ],
+      "source": "Federal Communications Commission (FCC) Electromagnetic Spectrum Physics",
+      "platform": "threads",
+      "timestamp": "2026-12-13T20:16:07.735537+00:00"
     }
   ]
 }
