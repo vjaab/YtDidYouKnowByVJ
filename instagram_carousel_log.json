@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Diagnosing RAG Architecture Failures",
     "What Do You Know That ChatGPT Doesn't? The Dev Shift",
     "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
     "Anthropic Claude's Riemann Proof Breakdown",
@@ -99,10 +98,10 @@
     "When AIs Manage AIs Silently: Hierarchical Multi-Agent Pitfalls",
     "OpenAI GPT-6.3 Astra: Architecture Leap",
     "How Phone Glass Feels Your Finger",
-    "Run Claude-Level AI Locally \u2014 No Cloud Needed"
+    "Run Claude-Level AI Locally \u2014 No Cloud Needed",
+    "Prompt Engineering \u2192 Harness Engineering"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Diagnosing RAG Architecture Failures",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-28T13:07:51.048603+00:00"
-    },
     {
       "title": "What Do You Know That ChatGPT Doesn't? The Dev Shift",
       "news_source_url": "",
@@ -1309,6 +1299,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-13T05:21:17.680532+00:00"
+    },
+    {
+      "title": "Prompt Engineering \u2192 Harness Engineering",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-13T18:46:53.897029+00:00"
     }
   ]
 }

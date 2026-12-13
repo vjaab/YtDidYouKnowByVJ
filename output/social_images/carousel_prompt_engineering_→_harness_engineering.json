@@ -1,0 +1,168 @@
+{
+  "headline": "Prompt Engineering \u2192 Harness Engineering",
+  "summary": "The industry is shifting from crafting individual prompts to building systematic harnesses that orchestrate, validate, and govern LLM behavior at scale. This architectural shift separates amateur tinkering from production-grade AI systems.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "13 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Prompt Engineering Doesn't Scale",
+      "subtitle": "Ad-hoc prompts break in production",
+      "body": "Single prompts work in notebooks. Real systems need repeatability, observability, and guardrails\u2014prompt engineering alone provides none.",
+      "deep_dive": "Prompt brittleness causes silent failures at scale.",
+      "key_fact": "Prompts are code without tests or version control.",
+      "why_it_matters": "Production AI demands engineering discipline, not trial-and-error."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "Harness Engineering: The Shift",
+      "subtitle": "From prompts to programmable pipelines",
+      "body": "A harness wraps LLMs in deterministic infrastructure: structured I/O, evaluation loops, fallback chains, and policy enforcement\u2014treating models as components, not oracles.",
+      "deep_dive": "Think CI/CD for probabilistic components.",
+      "key_fact": "Harnesses make LLM behavior testable and auditable.",
+      "why_it_matters": "Enables reliable AI products, not impressive demos.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Define Contracts",
+          "desc": "Schema-first input/output specifications"
+        },
+        {
+          "step": "2",
+          "title": "Build Evaluators",
+          "desc": "Automated quality gates for every call"
+        },
+        {
+          "step": "3",
+          "title": "Orchestrate Flow",
+          "desc": "Retry, fallback, and routing logic"
+        },
+        {
+          "step": "4",
+          "title": "Enforce Policies",
+          "desc": "Guardrails for safety, cost, latency"
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Harness Execution Path",
+      "subtitle": "Request flows through deterministic layers",
+      "body": "Input validates against schema \u2192 harness selects model/strategy \u2192 execution runs with observability \u2192 output validates or triggers fallback \u2192 telemetry captured for evaluation.",
+      "deep_dive": "Every path is observable and reproducible.",
+      "key_fact": "Deterministic infrastructure tames probabilistic models.",
+      "why_it_matters": "Failures become debuggable, not mysterious.",
+      "input": "Structured request + context + policy config",
+      "processing": "Validation \u2192 routing \u2192 execution \u2192 verification \u2192 fallback",
+      "output": "Validated response + telemetry + audit trail"
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Prompt vs Harness Architecture",
+      "subtitle": "Flexibility vs reliability tension",
+      "body": "Prompt engineering optimizes for iteration speed. Harness engineering optimizes for production guarantees. Both have a place\u2014know which phase you're in.",
+      "deep_dive": "Start with prompts, graduate to harnesses.",
+      "key_fact": "Harnesses add latency overhead for reliability gains.",
+      "why_it_matters": "Architectural choice determines failure modes.",
+      "left_title": "Prompt Engineering",
+      "left_items": [
+        "Fast iteration cycles",
+        "Low infrastructure cost",
+        "Brittle in production",
+        "Hard to test systematically",
+        "Implicit behavior"
+      ],
+      "right_title": "Harness Engineering",
+      "right_items": [
+        "Slower initial setup",
+        "Higher infra investment",
+        "Production-grade reliability",
+        "Built-in evaluation loops",
+        "Explicit contracts"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "role": "common_antipattern",
+      "layout_type": "common_mistake",
+      "eyebrow": "AVOID THIS MISTAKE",
+      "title": "Don't Build a Fragile Prompt Stack",
+      "subtitle": "Piling prompts without harness infrastructure",
+      "body": "Teams stack prompt templates, regex parsers, and retry logic into an unmaintainable mess. This 'prompt spaghetti' fails silently and resists debugging.",
+      "deep_dive": "Technical debt compounds faster with probabilistic components.",
+      "key_fact": "Ad-hoc prompt chains are legacy code on day one.",
+      "why_it_matters": "Harnesses prevent prompt spaghetti from shipping.",
+      "items": [
+        "\u274c String-concatenated prompt templates across services",
+        "\u274c No schema validation on model inputs/outputs",
+        "\u274c Manual testing as primary quality gate",
+        "\u274c Silent failures with no observability",
+        "\u2705 Schema-first contracts with automated validation",
+        "\u2705 Evaluation pipelines running on every deploy",
+        "\u2705 Fallback chains with circuit breakers",
+        "\u2705 Full telemetry: latency, cost, quality, errors"
+      ],
+      "takeaways": [
+        "Treat LLMs as unreliable components requiring deterministic wrappers",
+        "Invest in evaluation infrastructure before scaling prompt complexity",
+        "Migrate from prompt engineering to harness engineering when reliability matters"
+      ],
+      "cta": "Save this for your next AI architecture review. Follow @vijayakumarj_ai for daily engineering insights."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "ai_ml",
+    "primary_entity": "Community / Medium Author",
+    "content_depth": "medium",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What is Harness Engineering and how does it differ from prompt engineering?",
+      "What specific techniques or patterns define this approach?",
+      "What evidence or case studies support its effectiveness?",
+      "How should developers adopt or migrate to this methodology?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Prompt Engineering is Dead: Enter Harness Engineering",
+    "hook": "Did You Know prompts are officially taking a backseat to full system engineering \ud83e\udd2f?",
+    "headline": "Beyond Prompts: The GPT-6.3 Astra Architecture Shift",
+    "fact_summary": "The future of AI dominance relies on harness engineering rather than just tweaking text prompts. This paradigm shift means building robust computational wrappers and systems that completely redefine how we interact with frontier models like GPT-6.3 Astra.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@araceli.fradejas/beyond-prompt-engineering-gpt-6-3-astra-and-the-rise-of-harness-engineering-ae72bf85c2ee?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "GPT-6.3 Astra",
+      "harness engineering",
+      "AI systems",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
