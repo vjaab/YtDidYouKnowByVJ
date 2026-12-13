@@ -1586,11 +1586,11 @@
         "variants": {
           "B": {
             "views": 141,
-            "retention": 0.28207698476343224,
+            "retention": 0.2256615878107458,
             "engagement": 0.0,
-            "swipe_away_rate": 0.2092,
-            "avg_view_percentage": 29.080000000000005,
-            "count": 4,
+            "swipe_away_rate": 0.16736,
+            "avg_view_percentage": 23.264000000000003,
+            "count": 5,
             "hook_texts": [
               {
                 "text": "Your coding setup is secretly completely outdated.",
@@ -1601,6 +1601,11 @@
                 "text": "Your coding agent is secretly generating cinematic promos.",
                 "video_id": "3TBu2LGZVDk",
                 "recorded_at": "2026-11-08T16:22:11.198945"
+              },
+              {
+                "text": "Your calendar is secretly phishing",
+                "video_id": "To-hYeoZevs",
+                "recorded_at": "2026-12-13T06:14:50.131444"
               }
             ]
           },
@@ -1621,11 +1626,11 @@
           }
         },
         "total_views": 266,
-        "total_videos": 6,
-        "avg_retention": 0.2380513231756215,
-        "avg_engagement": 0.0013333333333333333,
-        "avg_swipe_away": 0.2555,
-        "avg_view_percentage": 24.450000000000003
+        "total_videos": 7,
+        "avg_retention": 0.20404399129338985,
+        "avg_engagement": 0.001142857142857143,
+        "avg_swipe_away": 0.219,
+        "avg_view_percentage": 20.95714285714286
       }
     },
     "Facts & Trivia": {
@@ -2177,11 +2182,11 @@
     },
     "curiosity_gap": {
       "views": 1149,
-      "retention": 0.1775422103870384,
-      "engagement": 0.03433532156313238,
-      "count": 48,
-      "swipe_away_rate": 0.2550583333333333,
-      "avg_view_percentage": 18.244166666666676
+      "retention": 0.1739188999709764,
+      "engagement": 0.03363460071490519,
+      "count": 49,
+      "swipe_away_rate": 0.24985306122448975,
+      "avg_view_percentage": 17.871836734693886
     },
     "personal_stake": {
       "views": 1294,
@@ -2192,5 +2197,5 @@
       "avg_view_percentage": 36.28723404255318
     }
   },
-  "last_updated": "2026-12-13T00:28:34.038782"
+  "last_updated": "2026-12-13T06:14:50.131479"
 }
