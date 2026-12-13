@@ -1458,14 +1458,29 @@
                 "recorded_at": "2026-10-10T19:37:58.584626"
               }
             ]
+          },
+          "B": {
+            "views": 0,
+            "retention": 0.0,
+            "engagement": 0.0,
+            "swipe_away_rate": 0.0,
+            "avg_view_percentage": 0.0,
+            "count": 1,
+            "hook_texts": [
+              {
+                "text": "Stop hunting menus for one simple tweak",
+                "video_id": "IS77lWuUhxM",
+                "recorded_at": "2026-12-13T00:28:34.038753"
+              }
+            ]
           }
         },
         "total_views": 787,
-        "total_videos": 6,
-        "avg_retention": 0.3656565656565656,
-        "avg_engagement": 0.0020632737276478678,
-        "avg_swipe_away": 0.2998166666666667,
-        "avg_view_percentage": 65.09
+        "total_videos": 7,
+        "avg_retention": 0.31341991341991343,
+        "avg_engagement": 0.0017685203379838867,
+        "avg_swipe_away": 0.25698571428571426,
+        "avg_view_percentage": 55.791428571428575
       },
       "negative_warning": {
         "variants": {
@@ -2170,12 +2185,12 @@
     },
     "personal_stake": {
       "views": 1294,
-      "retention": 0.18994773482458152,
-      "engagement": 0.03185203250390739,
-      "count": 46,
-      "swipe_away_rate": 0.2843021739130435,
-      "avg_view_percentage": 37.07608695652173
+      "retention": 0.18590629365810107,
+      "engagement": 0.03117432968467532,
+      "count": 47,
+      "swipe_away_rate": 0.27825319148936173,
+      "avg_view_percentage": 36.28723404255318
     }
   },
-  "last_updated": "2026-12-12T16:43:53.132732"
+  "last_updated": "2026-12-13T00:28:34.038782"
 }
