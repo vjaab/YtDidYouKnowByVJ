@@ -1,0 +1,23 @@
+{
+  "topic": "Solo Student Builds GraphRAG Logistics Platform",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 4,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Solo_Student_Builds_GraphRAG_L_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Solo_Student_Builds_GraphRAG_L_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Solo_Student_Builds_GraphRAG_L_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Solo_Student_Builds_GraphRAG_L_04_1080x1350.jpg"
+  ],
+  "facebook_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_solo_student_builds_graphrag_logistics_platform_01.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_solo_student_builds_graphrag_logistics_platform_02.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_solo_student_builds_graphrag_logistics_platform_03.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_solo_student_builds_graphrag_logistics_platform_04.jpg"
+  ],
+  "caption": "Solo Student Builds GraphRAG Logistics Platform\n\nA student developer built a production-grade GraphRAG system for logistics routing, replacing fragile keyword search with knowledge-graph reasoning. The architecture reveals how graph construction, hybrid retrieval, and agentic query routing solve real-world supply-chain ambiguity.\n\n\ud83d\udcc5 13 Dec 2026 | Source: Medium - artificial-intelligence\n\nWhat's your take \u2014 would you use this in your workflow? Drop a comment below!\n\n#MachineLearning #DeepLearning #AI\n\n\ud83d\udc49 Share this with your friends and family so they stay informed & safe!\n\ud83d\udcac Drop your reaction below!",
+  "hashtags": "#MachineLearning #DeepLearning #AI #ArtificialIntelligence #LLM #GenerativeAI #RAG #LangChain #PyTorch #TensorFlow #HuggingFace #MLOps #DataScience #Tech #Technology",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_solo_student_builds_graphrag_logistics_platform.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_solo_student_builds_graphrag_logistics_platform.json",
+  "generated_at": "2026-12-13T19:03:59.047793+00:00"
+}

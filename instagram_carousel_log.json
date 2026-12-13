@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "What Do You Know That ChatGPT Doesn't? The Dev Shift",
     "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
     "Anthropic Claude's Riemann Proof Breakdown",
     "LangGraph: Planning & Execution Separation",
@@ -99,10 +98,10 @@
     "OpenAI GPT-6.3 Astra: Architecture Leap",
     "How Phone Glass Feels Your Finger",
     "Run Claude-Level AI Locally \u2014 No Cloud Needed",
-    "Prompt Engineering \u2192 Harness Engineering"
+    "Prompt Engineering \u2192 Harness Engineering",
+    "Solo Student Builds GraphRAG Logistics Platform"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "What Do You Know That ChatGPT Doesn't? The Dev Shift",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-28T14:32:01.889293+00:00"
-    },
     {
       "title": "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
       "news_source_url": "",
@@ -1309,6 +1299,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-13T18:46:53.897029+00:00"
+    },
+    {
+      "title": "Solo Student Builds GraphRAG Logistics Platform",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-13T19:04:00.793592+00:00"
     }
   ]
 }

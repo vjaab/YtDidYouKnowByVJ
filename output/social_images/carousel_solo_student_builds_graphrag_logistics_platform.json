@@ -1,0 +1,182 @@
+{
+  "headline": "Solo Student Builds GraphRAG Logistics Platform",
+  "summary": "A student developer built a production-grade GraphRAG system for logistics routing, replacing fragile keyword search with knowledge-graph reasoning. The architecture reveals how graph construction, hybrid retrieval, and agentic query routing solve real-world supply-chain ambiguity.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "13 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "GRAPHRAG UPDATE",
+      "title": "Why Keyword Search Fails Logistics",
+      "subtitle": "Ambiguous queries break traditional RAG in supply chains",
+      "body": "A student found standard RAG hallucinates when drivers ask \"best route for fragile electronics\" \u2014 keywords miss context like temperature, vibration, and insurance tiers.",
+      "deep_dive": "Vector similarity cannot capture multi-hop constraints across regulations, carriers, and cargo types.",
+      "key_fact": "GraphRAG connects entities, not just text chunks.",
+      "why_it_matters": "Enables reasoning over complex logistics rules."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "GraphRAG Replaces Fragile Keyword Pipelines",
+      "subtitle": "Student built end-to-end system for carrier routing decisions",
+      "before_title": "Traditional RAG Pipeline",
+      "before_items": [
+        "Chunk documents blindly",
+        "Embed and vector search",
+        "Single-pass retrieval",
+        "LLM hallucinates missing links"
+      ],
+      "after_title": "GraphRAG Architecture",
+      "after_items": [
+        "Extract entities & relationships",
+        "Build domain knowledge graph",
+        "Hybrid vector + graph retrieval",
+        "Agent routes multi-hop queries"
+      ],
+      "body": "The platform ingests carrier contracts, customs rules, and sensor logs into a property graph \u2014 then an agent decides whether to traverse graph edges or vector search for each sub-question.",
+      "deep_dive": "Schema aligns with GS1 logistics standards for interoperability.",
+      "key_fact": "Graph construction is automated from unstructured docs.",
+      "why_it_matters": "Developers swap brittle prompts for structured reasoning."
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "How the Agent Routes Each Query",
+      "subtitle": "Hybrid retrieval chooses graph or vector per sub-task",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Decompose Query",
+          "desc": "LLM splits \"best route for fragile electronics\" into constraints: vibration limits, insurance, customs, carrier SLA"
+        },
+        {
+          "step": "2",
+          "title": "Classify Sub-Questions",
+          "desc": "Agent tags each constraint: graph lookup (regulations) vs vector search (carrier reviews)"
+        },
+        {
+          "step": "3",
+          "title": "Execute Hybrid Retrieval",
+          "desc": "Graph traversal for multi-hop rules; vector search for unstructured feedback"
+        },
+        {
+          "step": "4",
+          "title": "Synthesize Answer",
+          "desc": "LLM merges structured graph facts with semantic context into cited recommendation"
+        }
+      ],
+      "body": "The router agent learns which tool fits each sub-problem \u2014 graph for deterministic rules, vectors for fuzzy preferences \u2014 avoiding the \"everything in vector DB\" trap.",
+      "deep_dive": "Routing logic uses few-shot prompts with domain examples.",
+      "key_fact": "No manual query rewriting needed at inference.",
+      "why_it_matters": "Cuts latency by skipping graph traversal for simple lookups."
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "Editor \u2192 Local Agent \u2192 Code Index \u2192 Compiler/LLM",
+      "subtitle": "Modular design lets teams swap components per use case",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "IDE / Chat UI",
+            "sub": "Developer enters routing query"
+          },
+          {
+            "name": "Local Router Agent",
+            "sub": "Decomposes & classifies sub-tasks"
+          },
+          {
+            "name": "Knowledge Graph",
+            "sub": "Entities: carriers, lanes, regulations"
+          },
+          {
+            "name": "Vector Index",
+            "sub": "Embeddings for docs, reviews, logs"
+          },
+          {
+            "name": "LLM Synthesizer",
+            "sub": "Merges graph + vector evidence"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Query + context"
+          },
+          {
+            "label": "Graph traversal"
+          },
+          {
+            "label": "Vector search"
+          },
+          {
+            "label": "Structured + semantic evidence"
+          },
+          {
+            "label": "Cited recommendation"
+          }
+        ]
+      },
+      "body": "Each module is containerized \u2014 swap Neo4j for Kuzu, OpenAI for local Llama, or add a reranker without rewriting the agent loop.",
+      "deep_dive": "Graph schema versioned via Git for reproducible builds.",
+      "key_fact": "Student open-sourced the router agent template.",
+      "why_it_matters": "Production teams adopt incrementally, not big-bang.",
+      "takeaways": [
+        "Model logistics rules as graphs, not prompts \u2014 deterministic constraints need structure",
+        "Hybrid retrieval beats pure vector RAG when queries span rules and preferences",
+        "Start with a router agent that picks the right tool per sub-question"
+      ],
+      "cta": "Save this architecture pattern. Follow @vijayakumarj_ai for daily AI engineering deep-dives."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "ai_ml",
+    "primary_entity": "GraphRAG",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What architecture patterns enable GraphRAG in a logistics domain?",
+      "How does the student handle graph construction and query routing?",
+      "What are the latency and accuracy trade-offs vs. standard RAG?",
+      "What should developers consider when adapting this for production?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Solo Student Builds AI GraphRAG Logistics Platform",
+    "hook": "Did You Know a solo student built an AI that safely moves fragile pianos using GraphRAG? \ud83e\udd2f",
+    "headline": "Engineering CargoMatch: The Evidence-First Fragile Cargo Marketplace",
+    "fact_summary": "A solo student engineered CargoMatch, a groundbreaking GraphRAG-powered logistics platform designed to handle ultra-fragile cargo. Instead of blindly matching jobs, the system forces artificial intelligence to deeply explain its routing logic, ensuring maximum safety and precision for high-stakes transport.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@deepakkumarpatro2005/who-can-move-this-piano-building-cargomatch-an-evidence-first-marketplace-for-fragile-cargo-4639687add9f?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "GraphRAG",
+      "artificial intelligence",
+      "logistics platform",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
