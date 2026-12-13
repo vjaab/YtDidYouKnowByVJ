@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Demystifying 67 Tokens a Second on Million-Token Prompts",
     "Diagnosing RAG Architecture Failures",
     "What Do You Know That ChatGPT Doesn't? The Dev Shift",
     "7 Claude Prompt Habits to Unlearn (Anthropic Guide)",
@@ -99,10 +98,10 @@
     "GPS Clocks Need Albert Einstein",
     "When AIs Manage AIs Silently: Hierarchical Multi-Agent Pitfalls",
     "OpenAI GPT-6.3 Astra: Architecture Leap",
-    "How Phone Glass Feels Your Finger"
+    "How Phone Glass Feels Your Finger",
+    "Run Claude-Level AI Locally \u2014 No Cloud Needed"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Demystifying 67 Tokens a Second on Million-Token Prompts",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-27T23:40:29.964205+00:00"
-    },
     {
       "title": "Diagnosing RAG Architecture Failures",
       "news_source_url": "",
@@ -1309,6 +1299,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-13T04:22:47.234485+00:00"
+    },
+    {
+      "title": "Run Claude-Level AI Locally \u2014 No Cloud Needed",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-13T05:21:17.680532+00:00"
     }
   ]
 }
