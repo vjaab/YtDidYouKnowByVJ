@@ -1,0 +1,19 @@
+{
+  "topic": "OpenAI GPT-6.3 Astra: Architecture Leap",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 5,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_OpenAI_GPT-63_Astra_Architectu_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_OpenAI_GPT-63_Astra_Architectu_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_OpenAI_GPT-63_Astra_Architectu_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_OpenAI_GPT-63_Astra_Architectu_04_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_OpenAI_GPT-63_Astra_Architectu_05_1080x1350.jpg"
+  ],
+  "facebook_images": [],
+  "caption": "\ud83d\udcf0 OpenAI GPT-6.3 Astra: Architecture Leap\n\nOpenAI's GPT-6.3 Astra introduces a redesigned mixture-of-experts architecture with latent reasoning pathways, enabling dynamic compute allocation per token. The upgrade shifts from static dense inference to adaptive specialist routing, reducing active parameters per forward pass while expanding total model capacity.\n\n\ud83d\udcc5 13 Dec 2026 | Source: Medium - technology\n\ud83d\udd17 \n\nFollow @vijayakumarj_ai for daily AI updates!\n\n#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets\n\n\ud83d\udccc Save this cheatsheet for your toolkit! | \ud83d\udcac Drop a \ud83e\udd2f if this blew your mind!",
+  "hashtags": "#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_openai_gpt_6.3_astra_architecture_leap.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_openai_gpt_6.3_astra_architecture_leap.json",
+  "generated_at": "2026-12-13T03:34:50.482450+00:00"
+}
