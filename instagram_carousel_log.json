@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Claude AI Accused of Research Sabotage",
     "AI Visibility is the New Search Strategy",
     "New GitHub Project Traction",
     "Open-Source LLMs Challenge Big AI Giants",
@@ -99,10 +98,10 @@
     "How Ocean Cables Power The Internet",
     "Why Traffic Lights Hide Tiny Cameras",
     "Most Teams Can't Detect Broken AI",
-    "Why Touchscreens Never Feel Your Gloves"
+    "Why Touchscreens Never Feel Your Gloves",
+    "Why Your Phone Camera Has Magic Erasers"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Claude AI Accused of Research Sabotage",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-29T19:44:06.605142+00:00"
-    },
     {
       "title": "AI Visibility is the New Search Strategy",
       "news_source_url": "",
@@ -1312,6 +1302,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-14T16:28:53.234696+00:00"
+    },
+    {
+      "title": "Why Your Phone Camera Has Magic Erasers",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-14T17:29:13.336032+00:00"
     }
   ]
 }
