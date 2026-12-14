@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Anthropic Claude's Riemann Proof Breakdown",
     "LangGraph: Planning & Execution Separation",
     "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
     "Claude Code Limits: Workarounds That Keep You Coding",
@@ -99,10 +98,10 @@
     "Run Claude-Level AI Locally \u2014 No Cloud Needed",
     "Prompt Engineering \u2192 Harness Engineering",
     "Solo Student Builds GraphRAG Logistics Platform",
-    "Wi-Fi Uses Invisible Light To Stream"
+    "Wi-Fi Uses Invisible Light To Stream",
+    "How Ocean Cables Power The Internet"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "wifi",
     "radio waves",
     "invisible light",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Anthropic Claude's Riemann Proof Breakdown",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-28T21:08:57.779714+00:00"
-    },
     {
       "title": "LangGraph: Planning & Execution Separation",
       "news_source_url": "",
@@ -1312,6 +1302,16 @@
       "source": "Federal Communications Commission (FCC) Electromagnetic Spectrum Physics",
       "platform": "threads",
       "timestamp": "2026-12-13T20:16:07.735537+00:00"
+    },
+    {
+      "title": "How Ocean Cables Power The Internet",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-14T02:56:02.637126+00:00"
     }
   ]
 }

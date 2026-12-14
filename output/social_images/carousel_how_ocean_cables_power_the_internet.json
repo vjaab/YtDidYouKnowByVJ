@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know the entire internet runs on hair-thin glass wires sitting on the dark ocean floor \ud83c\udf0a? \ud83e\udd2f",
+  "headline": "How Ocean Cables Power The Internet",
+  "source": "Submarine Cable Networks and Telecommunications Industry Association",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Ocean Floor Internet \ud83c\udf0a",
+      "bubble": "Did you know the internet runs on wires deep on the dark ocean floor?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Hair-Thin Glass Tubes \ud83e\uddf5",
+      "bubble": "Yes! Your messages travel through flexible glass tubes as thick as a garden hose.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Lightspeed Travel \u26a1",
+      "bubble": "How do signals cross entire oceans without losing their speed or power?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Underwater Light Beams \ud83d\udca1",
+      "bubble": "They blast light signals at near-lightspeed across underwater mountains and deep ocean trenches.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save This Tech Fact \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you message someone globally, it travels through garden-hose thick glass cables on the dark ocean floor at near-lightspeed.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nThe entire internet runs on hair-thin glass wires sitting on the dark ocean floor \ud83c\udf0a!\n\nHere is how global communication really works:\n\ud83d\udd39 Messages travel through flexible glass tubes as thick as a garden hose.\n\ud83d\udd39 Light signals flash at near-lightspeed across underwater mountains and trenches.\n\ud83d\udd39 Tiny sharks sometimes swim past these vital global highways!\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech breakdowns!\n#DidYouKnow #OceanCables #InternetHistory #TechFacts #SpatialComputing",
+  "vector": "hardware_megastructures",
+  "characters": "auto"
+}
