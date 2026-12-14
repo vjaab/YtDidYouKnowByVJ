@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "LangGraph: Planning & Execution Separation",
     "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
     "Claude Code Limits: Workarounds That Keep You Coding",
     "Anthropic Claude AI Accused of Research Sabotage",
@@ -99,10 +98,10 @@
     "Prompt Engineering \u2192 Harness Engineering",
     "Solo Student Builds GraphRAG Logistics Platform",
     "Wi-Fi Uses Invisible Light To Stream",
-    "How Ocean Cables Power The Internet"
+    "How Ocean Cables Power The Internet",
+    "Why Traffic Lights Hide Tiny Cameras"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "radio waves",
     "invisible light",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "LangGraph: Planning & Execution Separation",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-11-29T12:53:02.639178+00:00"
-    },
     {
       "title": "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
       "news_source_url": "",
@@ -1312,6 +1302,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-14T02:56:02.637126+00:00"
+    },
+    {
+      "title": "Why Traffic Lights Hide Tiny Cameras",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-14T03:46:23.736038+00:00"
     }
   ]
 }
