@@ -852,20 +852,12 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
                         continue
         
         if not screenshot_captured:
-            # Screenshot is MANDATORY — reject this topic and try another
-            failed_headline = script_data.get("original_news_headline", title)
-            failed_url = news_url or "unknown"
-            failed_topics.append(failed_headline)
-            if failed_url != "unknown":
-                failed_topics.append(failed_url)
-            log_message(f"❌ Article screenshot FAILED for: {failed_headline}")
-            log_message(f"   URL was: {failed_url}")
-            log_message(f"   Rejecting this topic and picking a different one... ({len(failed_topics)} items rejected so far)")
-            
-            # Reset — skip audio generation entirely for this topic
-            script_data = None
-            attempts += 1
-            continue
+            # Best-effort screenshot mode: proceed with 3D CAD Cutaway + Remotion Motion visuals
+            script_data["screenshot_path"] = None
+            log_message(
+                f"ℹ️ Article screenshot unavailable for '{script_data.get('original_news_headline', title)}' "
+                f"— proceeding with 3D CAD Cutaway + Remotion Motion visuals."
+            )
 
         # ── STEP 3c: Capture Evidence Screenshot (optional) ──────────────────
         # Skip if we already captured a GitHub README
@@ -983,14 +975,14 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
         log_message("ERROR: Could not generate valid assets. Aborting.")
         return False
     
-    if not script_data.get("screenshot_path"):
-        log_message("ERROR: Could not capture article screenshot after all retries. Aborting.")
-        return False
-    from screenshot_gen import validate_evidence_screenshot
-    ss_ok, ss_reason = validate_evidence_screenshot(script_data.get("screenshot_path"))
-    if not ss_ok:
-        log_message(f"ERROR: Article evidence screenshot failed validation ({ss_reason}). Aborting.")
-        return False
+    if script_data.get("screenshot_path"):
+        from screenshot_gen import validate_evidence_screenshot
+        ss_ok, ss_reason = validate_evidence_screenshot(script_data.get("screenshot_path"))
+        if not ss_ok:
+            log_message(f"⚠️ Article evidence screenshot failed validation ({ss_reason}) — clearing and using 3D CAD + Remotion visuals.")
+            script_data["screenshot_path"] = None
+    else:
+        log_message("ℹ️ No article screenshot captured — rendering with 3D CAD Cutaway + Remotion Motion visuals.")
 
     # Store word_timestamps in script_data for evidence screenshot word highlighting
     script_data["word_timestamps"] = word_timestamps
