@@ -348,10 +348,11 @@ def test_lihnis_pkbe_full_bleed_evidence_with_cutaways(tmp_path, monkeypatch):
     ev_chunks = [c for c in assigned if c.get("source") == "Article Evidence (Full-Bleed)"]
     cutaway_chunks = [c for c in assigned if c.get("source") != "Article Evidence (Full-Bleed)"]
 
-    # Frame 1 (chunk 0) uses full-bleed article evidence, ~50% evidence + ~50% interleaved relevant visuals throughout
-    assert assigned[0]["source"] == "Article Evidence (Full-Bleed)"
-    assert len(ev_chunks) == 5
-    assert len(cutaway_chunks) == 5
+    # Frame 1 (chunk 0) opens on a 3D CAD cutaway visual, with ~15% (1-2 proof beats) article evidence
+    # and ~85% (8-9 beats) 3D CAD cutaway images + Remotion motion graphics.
+    assert assigned[0]["source"] != "Article Evidence (Full-Bleed)"
+    assert 1 <= len(ev_chunks) <= 2
+    assert len(cutaway_chunks) >= 8
 
     # Building job payload should NOT stack a duplicate floating EvidenceOverlay for the same full-bleed screenshot
     audio = tmp_path / "voice.wav"

@@ -640,28 +640,26 @@ def assign_hyperframes_remotion_visuals(
                     valid_evidence_paths.append(tv)
 
     if valid_evidence_paths and len(chunks) >= 2:
-        # Balanced ~50/50 interleaved mix throughout the video:
-        # Frame 1 (chunk 0) shows full-bleed article evidence, then alternates cleanly with
-        # relevant 3D CAD/Pollinations/Stock images and Remotion motion graphics across the full timeline.
-        cutaway_ratio = float(os.environ.get("VISUAL_CUTAWAY_RATIO", "0.50"))
-        cutaway_ratio = max(0.20, min(0.65, cutaway_ratio))
-        candidate_indices = [i for i in range(1, len(chunks))]
-        target_cutaways = max(1, round(len(chunks) * cutaway_ratio))
-        if target_cutaways >= len(candidate_indices):
-            cutaway_set = set(candidate_indices)
-        else:
-            step = len(candidate_indices) / float(target_cutaways)
-            cutaway_set = {
-                candidate_indices[min(len(candidate_indices) - 1, int(k * step))]
-                for k in range(target_cutaways)
-            }
+        # Pivot & Pinion "How Everyday Tech Works" visual mix:
+        #   - ~15% (1-2 proof beats, skipping Frame 1) = Validated Full-Bleed Article Evidence Screenshot
+        #   - ~60% (including Frame 1!) = 3D CAD Cutaway / Exploded-View AI Renders (Pollinations/FLUX)
+        #   - ~25% = Remotion Vector Animations (CadMechanismScene, ExplodedBreakdownScene, etc.)
+        ev_ratio = float(os.environ.get("EVIDENCE_CHUNK_RATIO", "0.15"))
+        ev_ratio = max(0.10, min(0.50, ev_ratio))
+        non_hook_indices = [i for i in range(1, len(chunks))]
+        target_ev = max(1, min(len(non_hook_indices), round(len(chunks) * ev_ratio)))
+        ev_step = len(non_hook_indices) / float(target_ev)
+        ev_set = {
+            non_hook_indices[min(len(non_hook_indices) - 1, int((k + 0.5) * ev_step))]
+            for k in range(target_ev)
+        }
 
         ev_count = 0
         photo_cutaways = 0
         motion_cutaways = 0
-        cutaway_slot = 0
+        visual_slot = 0
         for idx, ch in enumerate(chunks):
-            if idx not in cutaway_set:
+            if idx in ev_set:
                 ev_path = valid_evidence_paths[
                     min(len(valid_evidence_paths) - 1, int(idx * len(valid_evidence_paths) / max(1, len(chunks))))
                 ]
@@ -670,8 +668,9 @@ def assign_hyperframes_remotion_visuals(
                 ch["source"] = "Article Evidence (Full-Bleed)"
                 ev_count += 1
             else:
-                # Alternate between relevant Pollinations/Stock image and Remotion motion graphic
-                if cutaway_slot % 2 == 0:
+                # Frame 1 (visual_slot 0) + 2 of every 3 non-evidence slots (~60% total) = 3D CAD Cutaway AI render;
+                # every 3rd non-evidence slot (~25% total) = Remotion vector animation.
+                if visual_slot % 3 != 2:
                     img_path, img_src = _fetch_hybrid_image_for_chunk(
                         ch,
                         chunk_idx=idx,
@@ -682,18 +681,18 @@ def assign_hyperframes_remotion_visuals(
                     if img_path and os.path.exists(img_path):
                         ch["visual_path"] = img_path
                         ch["visual_type"] = "photo"
-                        ch["source"] = img_src or "Pollinations/Stock Cutaway"
+                        ch["source"] = img_src or "Pollinations (3D CAD Cutaway)"
                         photo_cutaways += 1
                     else:
                         motion_cutaways += 1
                 else:
                     # Keep the already-assigned Hyperframes + Remotion motion template
                     motion_cutaways += 1
-                cutaway_slot += 1
+                visual_slot += 1
 
         print(
-            f"📰 [LIHniS-PkbE Visual Mix] {ev_count}/{len(chunks)} Full-Bleed Article Evidence "
-            f"+ {photo_cutaways} Pollinations/Stock cutaways + {motion_cutaways} Remotion motion cutaways"
+            f"🎬 [3D Cutaway Visual Mix] {photo_cutaways}/{len(chunks)} 3D CAD/Image "
+            f"+ {motion_cutaways}/{len(chunks)} Remotion Motion + {ev_count}/{len(chunks)} Proof Screenshot"
         )
         return chunks
 

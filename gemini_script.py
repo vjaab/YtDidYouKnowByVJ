@@ -2228,14 +2228,24 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
         is_tamil_short = str(SHORTS_LANGUAGE).lower().startswith("ta")
         if is_tamil_short:
             selection_instruction += (
-                "\n\n─── TAMIL SHORTS AUDIO, TITLE & PACKAGING REQUIREMENT (MANDATORY) ───\n"
+                "\n\n─── TAMIL SHORTS NICHE & STYLE: 'HOW EVERYDAY TECH WORKS' (@PivotAndPinion STYLE) ───\n"
+                "- TOPIC PRIORITY (HIGH-VIEWS MASS APPEAL): Strongly prefer stories about HOW EVERYDAY TECH & MACHINES WORK "
+                "(ATMs, traffic cameras, phone sensors/gyroscopes/batteries/touchscreens, underwater internet cables, Wi-Fi/5G/GPS/Bluetooth, "
+                "QR/UPI scanners, elevators, escalators, washing machines, EV motors, smartwatches, hidden phone privacy/security settings, "
+                "or free everyday AI tools).\n"
+                "- REJECT LOW-VIEW TOPICS: Skip dry B2B/enterprise press releases, Silicon Valley VC funding/acquisitions, US-only retail deals, "
+                "or niche developer framework releases that everyday Tamil viewers won't relate to.\n"
+                "- STORYTELLING ARC (Pivot & Pinion Style): (1) 0-3s everyday curiosity hook about an object everyone uses -> "
+                "(2) Step-by-step 'inside the machine' mechanism breakdown using simple real-world Tamil analogies -> "
+                "(3) Surprising hidden engineering twist + complete finished closing question.\n"
                 "- Write 'title', 'hook_text', 'script', 'pinned_comment', and 'subtitle_chunks[].text' in NATURAL SPOKEN TAMIL (தமிழ் — conversational Chennai/Coimbatore tech-creator style).\n"
                 "- NEVER write an English 'title' or English 'hook_text' on a Tamil Short (language mismatch kills Stayed-to-Watch %).\n"
                 "- Target 50-72 Tamil words (~25-35 seconds spoken). Short punchy sentences (6-12 words per breath).\n"
                 "- NEVER use robotic Tamil intros ('வணக்கம் நண்பர்களே', 'இந்த வீடியோல நாம பார்க்க போறது', 'ஒரு விஷயம் தெரியுமா'). Start immediately in mid-tension using direct address ('உங்க', 'நீங்க', 'நம்ம').\n"
                 "- INDIA / RUPEES FRAMING: Convert any USD ($) prices into approximate Indian Rupees (₹, e.g. $20 -> ₹1,600) so Tamil viewers immediately relate.\n"
                 "- PROPER FINISHED ENDING (CRITICAL): ALWAYS end the Tamil script with a COMPLETE, grammatically finished closing sentence and a crisp 1-line takeaway or question (e.g., 'இதை நீங்க ட்ரை பண்ணுவீங்களா? கமெண்ட்ல சொல்லுங்க!'). NEVER cut off mid-sentence or leave a hanging/abrupt clause.\n"
-                "- Keep short tech brand names (Apple, Google, OpenAI, GitHub, AI, GPU, Android, iPhone) clear; keep 'nano_visual_prompt', 'keywords', 'companies_mentioned', and 'original_news_headline' in ENGLISH so stock/image visual search stays 100% accurate.\n"
+                "- Keep short tech brand names (Apple, Google, OpenAI, GitHub, AI, GPU, Android, iPhone) clear; keep 'nano_visual_prompt', 'keywords', 'companies_mentioned', and 'original_news_headline' in ENGLISH so 3D CAD cutaway image generation stays 100% accurate.\n"
+                "- For 'nano_visual_prompt', describe the INSIDE MECHANISM / 3D CUTAWAY of the object (e.g. 'inside cutaway of ATM cash dispenser rollers and optical sensor', 'cross-section of underwater fiber optic cable').\n"
                 "- Keep 'custom_hook' short & punchy (2-4 words) for the thumbnail.\n"
             )
         else:
