@@ -1828,11 +1828,11 @@
         "variants": {
           "B": {
             "views": 32,
-            "retention": 0.16462728551336148,
-            "engagement": 0.007407407407407407,
-            "swipe_away_rate": 0.23424,
-            "avg_view_percentage": 16.576,
-            "count": 5,
+            "retention": 0.1371894045944679,
+            "engagement": 0.006172839506172839,
+            "swipe_away_rate": 0.1952,
+            "avg_view_percentage": 13.813333333333333,
+            "count": 6,
             "hook_texts": [
               {
                 "text": "This free model replaces paid tools.",
@@ -1848,16 +1848,21 @@
                 "text": "This hidden AI feature is bypassing human security completely.",
                 "video_id": "fuPXbHyDdu4",
                 "recorded_at": "2026-12-09T05:46:44.682445"
+              },
+              {
+                "text": "This hidden toggle fixes blurry Android Auto.",
+                "video_id": "6fTRG146xu4",
+                "recorded_at": "2026-12-14T00:03:48.827778"
               }
             ]
           }
         },
         "total_views": 32,
-        "total_videos": 5,
-        "avg_retention": 0.16462728551336148,
-        "avg_engagement": 0.007407407407407407,
-        "avg_swipe_away": 0.23424,
-        "avg_view_percentage": 16.576
+        "total_videos": 6,
+        "avg_retention": 0.1371894045944679,
+        "avg_engagement": 0.006172839506172839,
+        "avg_swipe_away": 0.1952,
+        "avg_view_percentage": 13.813333333333333
       }
     },
     "Tech Gadgets & Inventions": {
@@ -2166,11 +2171,11 @@
     },
     "result_first": {
       "views": 1551,
-      "retention": 0.18224404771659208,
-      "engagement": 0.004725893862662926,
-      "count": 50,
-      "swipe_away_rate": 0.27254,
-      "avg_view_percentage": 19.233400000000003
+      "retention": 0.17867063501626676,
+      "engagement": 0.004633229277120515,
+      "count": 51,
+      "swipe_away_rate": 0.26719607843137255,
+      "avg_view_percentage": 18.856274509803924
     },
     "stat_contradiction": {
       "views": 273,
@@ -2197,5 +2202,5 @@
       "avg_view_percentage": 36.28723404255318
     }
   },
-  "last_updated": "2026-12-13T06:14:50.131479"
+  "last_updated": "2026-12-14T00:03:48.827809"
 }
