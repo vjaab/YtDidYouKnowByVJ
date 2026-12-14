@@ -2228,13 +2228,14 @@ This perspective MUST shape your hook, analysis, and solution framing. Do NOT ju
         is_tamil_short = str(SHORTS_LANGUAGE).lower().startswith("ta")
         if is_tamil_short:
             selection_instruction += (
-                "\n\n─── TAMIL SHORTS AUDIO & SCRIPT REQUIREMENT (MANDATORY) ───\n"
-                "- Write the spoken 'script', 'hook_text', and 'subtitle_chunks[].text' in NATURAL SPOKEN TAMIL (தமிழ் — conversational Chennai/Coimbatore neutral Tamil like a smart tech friend).\n"
+                "\n\n─── TAMIL SHORTS AUDIO, TITLE & PACKAGING REQUIREMENT (MANDATORY) ───\n"
+                "- Write 'title', 'hook_text', 'script', 'pinned_comment', and 'subtitle_chunks[].text' in NATURAL SPOKEN TAMIL (தமிழ் — conversational Chennai/Coimbatore tech-creator style).\n"
+                "- NEVER write an English 'title' or English 'hook_text' on a Tamil Short (language mismatch kills Stayed-to-Watch %).\n"
                 "- Target 50-72 Tamil words (~25-35 seconds spoken). Short punchy sentences (6-12 words per breath).\n"
                 "- NEVER use robotic Tamil intros ('வணக்கம் நண்பர்களே', 'இந்த வீடியோல நாம பார்க்க போறது', 'ஒரு விஷயம் தெரியுமா'). Start immediately in mid-tension using direct address ('உங்க', 'நீங்க', 'நம்ம').\n"
+                "- INDIA / RUPEES FRAMING: Convert any USD ($) prices into approximate Indian Rupees (₹, e.g. $20 -> ₹1,600) so Tamil viewers immediately relate.\n"
                 "- PROPER FINISHED ENDING (CRITICAL): ALWAYS end the Tamil script with a COMPLETE, grammatically finished closing sentence and a crisp 1-line takeaway or question (e.g., 'இதை நீங்க ட்ரை பண்ணுவீங்களா? கமெண்ட்ல சொல்லுங்க!'). NEVER cut off mid-sentence or leave a hanging/abrupt clause.\n"
-                "- Write numbers naturally so they read cleanly in Tamil; keep tech brand names (Apple, Google, OpenAI, GitHub, AI, GPU) clear.\n"
-                "- Keep 'nano_visual_prompt', 'keywords', 'companies_mentioned', and 'original_news_headline' in ENGLISH so stock/image visual search stays 100% accurate.\n"
+                "- Keep short tech brand names (Apple, Google, OpenAI, GitHub, AI, GPU, Android, iPhone) clear; keep 'nano_visual_prompt', 'keywords', 'companies_mentioned', and 'original_news_headline' in ENGLISH so stock/image visual search stays 100% accurate.\n"
                 "- Keep 'custom_hook' short & punchy (2-4 words) for the thumbnail.\n"
             )
         else:
@@ -3091,30 +3092,49 @@ class MultiAgentGenerationEngine:
             }
         
         if final_script:
-            # Hard Tamil Script Gate: if SHORTS_LANGUAGE='ta' and LLM still output English, translate to natural spoken Tamil
+            # Hard Tamil Packaging Gate: ensure script, title, AND hook_text are all in Tamil
             if is_tamil_short:
                 raw_sc = str(final_script.get("script") or "")
-                tamil_chars = sum(1 for ch in raw_sc if "\u0b80" <= ch <= "\u0bff")
-                latin_chars = sum(1 for ch in raw_sc if "a" <= ch.lower() <= "z")
-                if tamil_chars < max(30, int(0.4 * (tamil_chars + latin_chars))):
-                    print(f"⚠️ [Tamil Gate] Final script was not Tamil (ta={tamil_chars}, en={latin_chars}). Translating to natural spoken Tamil...")
+                raw_title = str(final_script.get("title") or "")
+                raw_hook = str(final_script.get("hook_text") or "")
+
+                def _ta_count(s: str) -> int:
+                    return sum(1 for ch in s if "\u0b80" <= ch <= "\u0bff")
+
+                sc_ta = _ta_count(raw_sc)
+                sc_en = sum(1 for ch in raw_sc if "a" <= ch.lower() <= "z")
+                need_sc = sc_ta < max(30, int(0.4 * (sc_ta + sc_en)))
+                need_title = _ta_count(raw_title) < 4
+                need_hook = _ta_count(raw_hook) < 4
+
+                if need_sc or need_title or need_hook:
+                    print(f"⚠️ [Tamil Gate] Fixing English leak (script={need_sc}, title={need_title}, hook={need_hook})...")
                     trans_prompt = (
-                        "Translate and adapt this YouTube Short voiceover script into natural, punchy SPOKEN TAMIL "
-                        "(தமிழ் — conversational Chennai/Coimbatore tech-creator style, 50-72 Tamil words, zero robotic intros like 'வணக்கம் நண்பர்களே').\n"
-                        "CRITICAL: End with a COMPLETE, grammatically finished Tamil closing sentence + short closing question (e.g. 'இதை நீங்க ட்ரை பண்ணுவீங்களா? கமெண்ட்ல சொல்லுங்க!'). Never leave the ending hanging or cut off.\n"
-                        "Keep short tech brand names (AI, Apple, Google, OpenAI, GitHub, GPU) clear.\n"
+                        "Adapt this YouTube Short into 100% natural, punchy SPOKEN TAMIL "
+                        "(தமிழ் — conversational Chennai/Coimbatore tech-creator style, zero robotic intros like 'வணக்கம் நண்பர்களே').\n"
+                        "- Convert any USD ($) amounts to approximate Indian Rupees (₹).\n"
+                        "- End 'script' with a COMPLETE, grammatically finished Tamil closing sentence + short question.\n"
+                        "- 'title' must be a scroll-stopping Tamil YouTube Short title (<= 55 chars, max 1 emoji, may keep short brand names like iPhone/AI/Samsung).\n"
+                        "- 'hook_text' must be the punchy first 4-7 Tamil words of the script.\n"
                         "Return ONLY valid JSON with exact keys:\n"
-                        '{"script": "<full spoken Tamil script>", "hook_text": "<first 5-8 Tamil words of script>"}\n\n'
+                        '{"title": "<Tamil title>", "hook_text": "<4-7 Tamil words>", "script": "<50-72 word spoken Tamil script>"}\n\n'
+                        f"Source title: {raw_title}\n"
+                        f"Source hook: {raw_hook}\n"
                         f"Source script:\n{raw_sc}"
                     )
                     translated = self._call_gemini(trans_prompt, model=GEMINI_FLASH_MODEL or "gemini-2.5-flash")
-                    if isinstance(translated, dict) and translated.get("script"):
-                        tr_script = str(translated["script"]).strip()
-                        if sum(1 for ch in tr_script if "\u0b80" <= ch <= "\u0bff") >= 25:
-                            final_script["script"] = tr_script
-                            if translated.get("hook_text"):
-                                final_script["hook_text"] = str(translated["hook_text"]).strip()
-                            print("✅ [Tamil Gate] Successfully converted script to natural spoken Tamil!")
+                    if isinstance(translated, dict):
+                        if need_sc and translated.get("script") and _ta_count(str(translated["script"])) >= 25:
+                            final_script["script"] = str(translated["script"]).strip()
+                        if need_title and translated.get("title") and _ta_count(str(translated["title"])) >= 4:
+                            final_script["title"] = str(translated["title"]).strip()
+                        if translated.get("hook_text") and _ta_count(str(translated["hook_text"])) >= 4:
+                            final_script["hook_text"] = str(translated["hook_text"]).strip()
+                        print("✅ [Tamil Gate] Aligned script, title, and hook_text to Tamil!")
+
+                # Fallback: if hook_text is STILL English, derive it from the first 6 Tamil words of script
+                if _ta_count(str(final_script.get("hook_text") or "")) < 4 and _ta_count(str(final_script.get("script") or "")) >= 15:
+                    final_script["hook_text"] = " ".join(str(final_script["script"]).split()[:6])
 
             # Final safety check: ensure the headline/url are set correctly in the final object
             if not final_script.get("original_news_headline") or final_script.get("original_news_headline") == "Exact headline":
@@ -3131,11 +3151,12 @@ class MultiAgentGenerationEngine:
             if 'script_data_hook_patterns' in locals() and script_data_hook_patterns:
                 final_script["hook_patterns_used"] = script_data_hook_patterns
             
-            # Attach selected hook info (from best_hook selection)
+            # Attach selected hook info (from best_hook selection — never overwrite a Tamil hook_text with English!)
             if 'hook_pattern' in locals() and 'hook_variant' in locals():
                 final_script["hook_pattern"] = hook_pattern
                 final_script["hook_variant"] = hook_variant
-                final_script["hook_text"] = hook_text
+                if not is_tamil_short or sum(1 for ch in str(hook_text) if "\u0b80" <= ch <= "\u0bff") >= 4:
+                    final_script["hook_text"] = hook_text
                 print(f"📊 Hook tracking: pattern={hook_pattern}, variant={hook_variant}")
             
             # ── PHASE 2: Attach retention_map to the final script for downstream use ──

@@ -121,8 +121,8 @@ export const ChunkBackground: React.FC<ChunkBackgroundProps> = ({
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
-  // Hook studio bokeh blur on 0 - 2.0s so Frame 0 hook card pops cleanly
-  const hookBlur = t < 2.0 ? Math.max(0, ((2.0 - t) / 2.0) * 8) : 0;
+  // Keep Frame 1 razor-sharp (no 0-2s blur) so viewers stop scrolling immediately
+  const hookBlur = 0;
 
   // 2.2s snap-zoom pattern interrupt pulse
   let snapZoom = 1.0;

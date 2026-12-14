@@ -150,7 +150,7 @@ function wrapCompositionHtml({ compId, duration, fontCss, styles, bodyHtml, scri
       height: ${HEIGHT}px;
       background: transparent !important;
       overflow: hidden;
-      font-family: 'VJMontserrat', 'Montserrat', 'VJRoboto', 'Roboto', sans-serif;
+      font-family: 'Noto Sans Tamil', 'VJMontserrat', 'Montserrat', 'VJRoboto', 'Roboto', sans-serif;
     }
     #root {
       position: relative;

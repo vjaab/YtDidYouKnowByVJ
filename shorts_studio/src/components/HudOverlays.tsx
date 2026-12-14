@@ -56,7 +56,7 @@ export const HudOverlays: React.FC<HudOverlaysProps> = ({
               color: "#FFFFFF",
               fontSize: 28,
               fontWeight: 800,
-              fontFamily: "Montserrat, Roboto, sans-serif",
+              fontFamily: "'Noto Sans Tamil', Montserrat, Roboto, sans-serif",
               textAlign: "center",
               maxWidth: 920,
               whiteSpace: "nowrap",
@@ -103,7 +103,7 @@ export const HudOverlays: React.FC<HudOverlaysProps> = ({
           color: "#E4EAFF",
           fontSize: 22,
           fontWeight: 700,
-          fontFamily: "Roboto, sans-serif",
+          fontFamily: "'Noto Sans Tamil', Roboto, sans-serif",
           textShadow: "0 2px 6px rgba(0,0,0,0.9)",
         }}
       >

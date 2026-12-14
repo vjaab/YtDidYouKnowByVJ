@@ -611,17 +611,20 @@ def get_optimized_metadata(
         if re.search(rf"\b{re.escape(niche.lower())}\b", full_text):
             matched_tags.append(niche)
  
-    # 5. Extract additional category matches to fill tag slots
-    has_ai = any(term in full_text for term in ["ai", "intelligence", "learning", "neural", "chatbot", "model", "llm"])
-    has_tech = any(term in full_text for term in ["tech", "coding", "software", "developer", "programming", "python", "automation", "robot"])
+    # 5. Extract additional category matches to fill tag slots (strict word-boundary AI check to prevent AI tag pollution on gadget Shorts)
+    topic_text_only = f"{title} {script}".lower()
+    has_ai = bool(re.search(r"\b(ai|artificial intelligence|llm|chatgpt|claude|gemini|openai|deepseek|machine learning|neural|chatbot|agent)\b", topic_text_only))
+    has_tech = bool(re.search(r"\b(tech|coding|software|developer|programming|python|automation|robot|iphone|android|samsung|windows|phone|app)\b", topic_text_only))
     has_facts = any(term in full_text for term in ["fact", "know", "amazing", "discover", "breakthrough", "scary", "secret"])
- 
+
+    if any("\u0b80" <= ch <= "\u0bff" for ch in f"{title} {script}"):
+        matched_tags.extend(["Tamil Tech", "Tech Tamil", "Tamil Shorts", "Did You Know Tamil"])
+
     if has_ai:
         matched_tags.extend(BROAD_AI_TAGS[:3])
-        matched_tags.extend(LONG_TAIL_TAGS[:6])
+        matched_tags.extend(LONG_TAIL_TAGS[:4])
     if has_tech:
         matched_tags.extend(TECHNOLOGY_TAGS[:3])
-        matched_tags.extend(LONG_TAIL_TAGS[6:10])
     if has_facts:
         matched_tags.extend(FACTS_STYLE_TAGS[:3])
         matched_tags.extend(VIRAL_HOOK_TAGS[:2])
