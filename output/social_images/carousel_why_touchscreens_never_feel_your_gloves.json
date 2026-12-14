@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "battery",
+  "speaker_right": "vj",
+  "hook": "Did You Know your smartphone screen actually reads electricity inside your body? \u26a1",
+  "headline": "Why Touchscreens Never Feel Your Gloves",
+  "source": "Capacitive Touchscreen Physics and Human Bioelectricity",
+  "slides": [
+    {
+      "speaker": "battery",
+      "emotion": "shocked",
+      "title": "Electric Glass Screens \u26a1",
+      "bubble": "Did you know your phone screen is full of hidden electricity?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Invisible Wire Grids \ud83d\udd78\ufe0f",
+      "bubble": "It holds a microscopic grid of wires carrying a safe electrical charge.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "battery",
+      "emotion": "curious",
+      "title": "Stealing Electricity \ud83d\udd90\ufe0f",
+      "bubble": "When I touch it, do I actually steal electricity?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Gloved Ghost Touches \ud83e\udde4",
+      "bubble": "Exactly! Cloth gloves block your body current, so the screen feels nothing.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "battery",
+      "emotion": "excited",
+      "title": "Mind-Blowing Fact \ud83d\udca1",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Your phone's screen contains a microscopic grid of invisible wires with a tiny electric charge. Touching it with a bare finger draws a microscopic bit of that electricity so the phone can track your exact position. Ordinary cloth gloves block this natural body current, which is why touchscreens cannot feel them.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour smartphone screen actually reads the electricity inside your body! \u26a1\n\nHere is how touchscreens really work:\n\ud83d\udd39 Screens are covered in a microscopic grid of invisible wires carrying a tiny electric charge.\n\ud83d\udd39 Your bare finger steals a microscopic bit of that electricity on contact.\n\ud83d\udd39 The phone calculates your exact touch point instantly.\n\ud83d\udd39 Cloth gloves block your body's natural electrical current, fooling the screen entirely!\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #SmartphonePhysics #TechFacts #MindBlowingFacts #Gadgets #ScienceDaily",
+  "vector": "visual_engineering",
+  "characters": "auto"
+}

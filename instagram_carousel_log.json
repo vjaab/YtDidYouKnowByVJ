@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Claude Code Limits: Workarounds That Keep You Coding",
     "Anthropic Claude AI Accused of Research Sabotage",
     "AI Visibility is the New Search Strategy",
     "New GitHub Project Traction",
@@ -99,10 +98,10 @@
     "Wi-Fi Uses Invisible Light To Stream",
     "How Ocean Cables Power The Internet",
     "Why Traffic Lights Hide Tiny Cameras",
-    "Most Teams Can't Detect Broken AI"
+    "Most Teams Can't Detect Broken AI",
+    "Why Touchscreens Never Feel Your Gloves"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Claude Code Limits: Workarounds That Keep You Coding",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-29T14:32:31.774269+00:00"
-    },
     {
       "title": "Anthropic Claude AI Accused of Research Sabotage",
       "news_source_url": "",
@@ -1312,6 +1302,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-14T04:32:32.507214+00:00"
+    },
+    {
+      "title": "Why Touchscreens Never Feel Your Gloves",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-14T16:28:53.234696+00:00"
     }
   ]
 }
