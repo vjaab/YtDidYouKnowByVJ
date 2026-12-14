@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Energetic_Pop.mp3",
+      "headline": "I gave my iPhone the Galaxy S26 Ultra's best feature for $20",
+      "topic_type": "auto",
+      "timestamp": "49217651135"
+    },
+    {
       "track": "modern_tech.mp3",
       "headline": "4 Android Auto settings that could be affecting your experience",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "Infisical GitHub Trending Platform for Securing Secrets",
       "topic_type": "auto",
       "timestamp": "47380030521"
-    },
-    {
-      "track": "jam_Energy.mp3",
-      "headline": "Arc Is Gone. These 7 Mac Apps Bring Back What You Loved About It (2026)",
-      "topic_type": "auto",
-      "timestamp": "44137871130"
     }
   ],
   "usage_counts": {
@@ -193,7 +193,7 @@
     "jam_Upbeat.mp3": 11,
     "modern_tech.mp3": 11,
     "jam_Elite.mp3": 9,
-    "jam_Energetic_Pop.mp3": 8,
+    "jam_Energetic_Pop.mp3": 9,
     "jam_Groovy_SIX.mp3": 7,
     "jam_Energetic_Rock.mp3": 1,
     "jam_Electronica.mp3": 1

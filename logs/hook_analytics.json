@@ -1678,16 +1678,21 @@
         "variants": {
           "B": {
             "views": 30,
-            "retention": 0.48,
+            "retention": 0.32,
             "engagement": 0.0,
-            "swipe_away_rate": 0.016149999999999998,
-            "avg_view_percentage": 48.385,
-            "count": 2,
+            "swipe_away_rate": 0.010766666666666666,
+            "avg_view_percentage": 32.25666666666667,
+            "count": 3,
             "hook_texts": [
               {
                 "text": "This hidden dataset is training your competitors",
                 "video_id": "mfB0j5_S5XQ",
                 "recorded_at": "2026-10-06T20:27:57.729141"
+              },
+              {
+                "text": "Your screen leaks secrets in public",
+                "video_id": "jcVNKtaaf_0",
+                "recorded_at": "2026-12-14T05:48:20.167154"
               }
             ]
           },
@@ -1728,11 +1733,11 @@
           }
         },
         "total_views": 121,
-        "total_videos": 8,
-        "avg_retention": 0.28216216216216217,
+        "total_videos": 9,
+        "avg_retention": 0.2508108108108108,
         "avg_engagement": 0.0,
-        "avg_swipe_away": 0.3385375,
-        "avg_view_percentage": 109.00375
+        "avg_swipe_away": 0.3009222222222222,
+        "avg_view_percentage": 96.89222222222222
       },
       "stat_contradiction": {
         "variants": {
@@ -2195,12 +2200,12 @@
     },
     "personal_stake": {
       "views": 1294,
-      "retention": 0.18590629365810107,
-      "engagement": 0.03117432968467532,
-      "count": 47,
-      "swipe_away_rate": 0.27825319148936173,
-      "avg_view_percentage": 36.28723404255318
+      "retention": 0.1820332458735573,
+      "engagement": 0.03052486448291125,
+      "count": 48,
+      "swipe_away_rate": 0.27245625,
+      "avg_view_percentage": 35.53124999999999
     }
   },
-  "last_updated": "2026-12-14T00:03:48.827809"
+  "last_updated": "2026-12-14T05:48:20.167174"
 }
