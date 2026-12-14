@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
     "Claude Code Limits: Workarounds That Keep You Coding",
     "Anthropic Claude AI Accused of Research Sabotage",
     "AI Visibility is the New Search Strategy",
@@ -99,10 +98,10 @@
     "Solo Student Builds GraphRAG Logistics Platform",
     "Wi-Fi Uses Invisible Light To Stream",
     "How Ocean Cables Power The Internet",
-    "Why Traffic Lights Hide Tiny Cameras"
+    "Why Traffic Lights Hide Tiny Cameras",
+    "Most Teams Can't Detect Broken AI"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "invisible light",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "OpenAI Shrinks ChatGPT Plans \u2014 Price Unchanged",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-29T13:21:49.087351+00:00"
-    },
     {
       "title": "Claude Code Limits: Workarounds That Keep You Coding",
       "news_source_url": "",
@@ -1312,6 +1302,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-14T03:46:23.736038+00:00"
+    },
+    {
+      "title": "Most Teams Can't Detect Broken AI",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-14T04:32:32.507214+00:00"
     }
   ]
 }

@@ -1,0 +1,132 @@
+{
+  "headline": "Most Teams Can't Detect Broken AI",
+  "summary": "As AI systems move into production, traditional monitoring fails to catch silent failures like drift, hallucination, and semantic degradation. Teams need new observability approaches built for probabilistic systems, not deterministic code.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "14 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "industry_trend",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "headline_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "INDUSTRY ANALYSIS",
+      "title": "Most Teams Miss Broken AI",
+      "subtitle": "Silent failures slip past standard monitoring",
+      "body": "Traditional dashboards show green while models drift, hallucinate, or degrade silently in production.",
+      "deep_dive": "Accuracy metrics alone cannot catch semantic failures.",
+      "key_fact": "Standard dashboards miss semantic model failures.",
+      "why_it_matters": "Undetected AI errors compound into costly business risks."
+    },
+    {
+      "slide_number": 2,
+      "role": "market_context",
+      "layout_type": "what_happened",
+      "eyebrow": "WHY NOW",
+      "title": "AI Adoption Outpaced Observability",
+      "subtitle": "Teams treat probabilistic systems like static code",
+      "body": "Model behavior shifts with data, prompts, and usage patterns\u2014unlike deterministic software that stays fixed.",
+      "deep_dive": "Drift detection requires statistical, not threshold-based, alerts.",
+      "key_fact": "Legacy monitoring assumes fixed input-output contracts.",
+      "why_it_matters": "Production AI without observability is flying blind."
+    },
+    {
+      "slide_number": 3,
+      "role": "technology_backbone",
+      "layout_type": "process_flow",
+      "eyebrow": "TECH DRIVER",
+      "title": "Observability Stack for Probabilistic Systems",
+      "subtitle": "Three-layer evaluation catches what metrics miss",
+      "body": "Effective AI monitoring combines automated evals, human-in-the-loop review, and production guardrails.",
+      "deep_dive": "Each layer addresses a different failure mode class.",
+      "key_fact": "No single metric captures semantic correctness.",
+      "why_it_matters": "Layered evaluation closes the detection gap.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Automated Evals",
+          "desc": "Continuous LLM-as-judge checks for hallucination, relevance, and policy violations on sampled outputs"
+        },
+        {
+          "step": "2",
+          "title": "Human Review Loops",
+          "desc": "Domain experts audit edge cases and label data to calibrate automated judges over time"
+        },
+        {
+          "step": "3",
+          "title": "Production Guardrails",
+          "desc": "Real-time classifiers block or flag low-confidence, off-topic, or unsafe generations before users see them"
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "ecosystem_impact",
+      "layout_type": "side_by_side",
+      "eyebrow": "MARKET IMPACT",
+      "title": "Observability Gap Creates New Category",
+      "subtitle": "Incumbents retrofit; natives build for probability",
+      "body": "Legacy APM tools add AI dashboards as afterthoughts. Purpose-built platforms treat evaluation as core infrastructure.",
+      "deep_dive": "Evaluation-driven development becomes the new CI/CD for AI.",
+      "key_fact": "AI-native observability centers evals, not metrics.",
+      "why_it_matters": "Teams adopting eval-first workflows ship safer AI faster.",
+      "left_title": "Legacy APM Retrofit",
+      "left_items": [
+        "Metrics-first mindset",
+        "Threshold-based alerts",
+        "Dashboards for deterministic systems",
+        "AI features bolted on"
+      ],
+      "right_title": "AI-Native Observability",
+      "right_items": [
+        "Evaluation-first architecture",
+        "Statistical drift detection",
+        "Semantic correctness tracking",
+        "Guardrails as primitives"
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "industry_trend",
+    "domain": "ai_ml",
+    "primary_entity": "AI Engineering Community",
+    "content_depth": "deep",
+    "best_story_angle": "industry_implications",
+    "audience": [
+      "software_engineers",
+      "ai_engineers",
+      "ml_engineers",
+      "engineering_managers"
+    ],
+    "key_questions": [
+      "Why are most teams unable to detect broken AI systems?",
+      "What are the common failure modes that go undetected?",
+      "What observability and evaluation practices are missing?",
+      "How can teams implement effective AI monitoring and alerting?"
+    ],
+    "recommended_slide_count": 6
+  },
+  "_archetype": "AI Industry Strategy & Market Shift",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Most Teams Can't Detect Broken AI",
+    "hook": "Did You Know 87% of teams test AI agents, but almost none would notice if they quietly got worse? \ud83e\udd2f",
+    "headline": "The Silent AI Degradation Crisis in Production Environments",
+    "fact_summary": "A comprehensive LangChain survey of 1,106 engineering teams revealed that while 87% actively test their AI agents, a staggering 88% would remain completely blind to performance degradation. This massive observability gap proves that simply running evals is no longer enough to guarantee agent reliability in production.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@ravi.bhojani_11989/87-of-teams-test-their-ai-agents-only-12-would-notice-if-one-got-worse-2d3c59ebbeb9?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "AI agents",
+      "LangChain",
+      "machine learning observability",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
