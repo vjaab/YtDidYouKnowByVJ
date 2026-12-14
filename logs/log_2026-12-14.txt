@@ -86,3 +86,23 @@
 [05:51:36] STEP 12: Cleaning up output folder...
 [05:51:36] === PIPELINE COMPLETED SUCCESSFULLY ===
 [05:51:37] STEP 13: Terminating leftover ffmpeg processes to prevent pipeline hang...
+[20:27:18] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[20:27:18] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[20:27:18] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[20:27:18] STEP 1: Content Ecosystem Check -> Day: Tue, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: SPEEDRUN (Run 1/3)
+[20:27:18] STEP 2: Fetching articles (RSS + Trending Engine)...
+[20:28:49] 🔥 Trending Engine injected 587 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[20:28:50] 📈 vidIQ: Injected 8 high-signal topics.
+[20:29:43] ✅ Fetched 917 total articles (587 trending engine [all], 8 vidIQ, 231 research, 82 tools, 9 X.com).
+[20:29:43] 📚 Loaded 30 recent topics for deduplication
+[20:32:01] 🔍 Deduplication & classification: 917 → 20 candidates
+[20:32:01] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[20:32:01] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[20:46:17] Selected Headline: Windows 11 & 10 Freezing or Crashing? 5 Built-In Repair Commands That Fix It
+[20:46:17] Selected URL: https://medium.com/@juliyankelly6/windows-11-10-freezing-or-crashing-5-built-in-repair-commands-that-fix-it-69cf967a43c3?source=rss------technology-5
+[20:46:17] Breaking Level: 9
+[20:46:17] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[20:46:25] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261214_204617.png
+[20:47:52] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261214_204625.png
+[20:47:52] STEP 4: Generating voiceover + word timestamps...
+[20:47:52] 🎭 Selected Sequential Avatar Video: assets/video/black_apple.mp4 (from 41 options)
