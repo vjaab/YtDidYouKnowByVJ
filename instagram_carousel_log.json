@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Run Free AI Tools Locally on Your Own Computer",
     "Why GitHub Copilot Bills Surged While AI Got Cheaper",
     "The Most Underrated AI Skill for 2027 Is Evals",
     "Transformers Architecture: The Engine of Modern AI",
@@ -99,10 +98,10 @@
     "Why Your Phone Camera Has Magic Erasers",
     "Why Airplane Mode Cannot Stop Your Wi-Fi",
     "TrueDepth: How Face ID Works in the Dark",
-    "Why Smartphone Batteries Forget Their Full Charge"
+    "Why Smartphone Batteries Forget Their Full Charge",
+    "Why Your Microwave Hates Your Wi-Fi"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "smartphone battery",
     "lithium ion",
     "battery chemistry",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Run Free AI Tools Locally on Your Own Computer",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-01T04:32:57.743868+00:00"
-    },
     {
       "title": "Why GitHub Copilot Bills Surged While AI Got Cheaper",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Battery University & Royal Society of Chemistry",
       "platform": "facebook",
       "timestamp": "2026-12-15T07:42:16.922520+00:00"
+    },
+    {
+      "title": "Why Your Microwave Hates Your Wi-Fi",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-15T08:50:18.093421+00:00"
     }
   ]
 }
