@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Long AI Chats Crash Your VRAM",
     "Your Phone Screen Actually Reads Your Fingerprint",
     "How Your Phone Tracks Location Anywhere",
     "How Wi-Fi Travels Through Solid Walls",
@@ -99,10 +98,10 @@
     "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
     "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
     "Why CD Scratches Don't Break Music",
-    "IEEE Spectrum: Why Camera Lenses Never Get Dusty"
+    "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
+    "Why Smartphone Lenses Never Fog Underwater"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Long AI Chats Crash Your VRAM",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-02T07:48:16.935994+00:00"
-    },
     {
       "title": "Your Phone Screen Actually Reads Your Fingerprint",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-15T21:02:21.381777+00:00"
+    },
+    {
+      "title": "Why Smartphone Lenses Never Fog Underwater",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-15T21:42:51.660575+00:00"
     }
   ]
 }
