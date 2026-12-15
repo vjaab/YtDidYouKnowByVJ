@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Transformers Architecture: The Engine of Modern AI",
     "21 AI Tools Doing One Job: Developer Workflow Guide",
     "Why Long AI Chats Crash Your VRAM",
     "Your Phone Screen Actually Reads Your Fingerprint",
@@ -99,10 +98,10 @@
     "Why Smartphone Batteries Forget Their Full Charge",
     "Why Your Microwave Hates Your Wi-Fi",
     "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
-    "Why Phone Screens Don't Shatter: Gorilla Glass Physics"
+    "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
+    "Why CD Scratches Don't Break Music"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Transformers Architecture: The Engine of Modern AI",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-01T19:12:54.061849+00:00"
-    },
     {
       "title": "21 AI Tools Doing One Job: Developer Workflow Guide",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-15T11:28:47.033021+00:00"
+    },
+    {
+      "title": "Why CD Scratches Don't Break Music",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-15T12:10:19.654883+00:00"
     }
   ]
 }

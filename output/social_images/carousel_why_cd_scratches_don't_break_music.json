@@ -1,0 +1,44 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your music plays perfectly even if your CD is scratched? \ud83d\udcbf\ud83e\udd2f",
+  "headline": "Why CD Scratches Don't Break Music",
+  "source": "Reed-Solomon Error Correction Code History",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Scratched CD Magic \ud83d\udcbf",
+      "bubble": "How does a scratched CD still play music without skipping?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Smart Math Guessing \ud83d\udd22",
+      "bubble": "Built-in math instantly guesses and fills in all the missing audio.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Mars Rover Tech \ud83d\ude80",
+      "bubble": "Wait, is this the same tech used to send photos from Mars?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Did you know CD math powers space travel too? Comment below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you scratch an old music CD, your player uses built-in math to instantly guess and fill in the missing audio data using the same error-correction codes used to send crystal-clear photos back from Mars.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your music plays perfectly even if your CD is scratched? \ud83d\udcbf\ud83e\udd2f\n\n\ud83d\udca1 When you scratch an old music CD, your player uses built-in math to instantly guess and fill in the missing audio data using the same error-correction codes used to send crystal-clear photos back from Mars.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "takeaway_title": "Takeaway \ud83d\ude80",
+  "vector": "ai_secrets",
+  "characters": "auto"
+}
