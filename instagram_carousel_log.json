@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "New GitHub Project Traction",
     "Open-Source LLMs Challenge Big AI Giants",
     "Run Free AI Tools Locally on Your Own Computer",
     "Why GitHub Copilot Bills Surged While AI Got Cheaper",
@@ -99,10 +98,10 @@
     "Most Teams Can't Detect Broken AI",
     "Why Touchscreens Never Feel Your Gloves",
     "Why Your Phone Camera Has Magic Erasers",
-    "Why Airplane Mode Cannot Stop Your Wi-Fi"
+    "Why Airplane Mode Cannot Stop Your Wi-Fi",
+    "TrueDepth: How Face ID Works in the Dark"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "New GitHub Project Traction",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-29T21:25:48.121264+00:00"
-    },
     {
       "title": "Open-Source LLMs Challenge Big AI Giants",
       "news_source_url": "",
@@ -1312,6 +1302,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-15T02:32:16.474954+00:00"
+    },
+    {
+      "title": "TrueDepth: How Face ID Works in the Dark",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-15T07:33:26.995101+00:00"
     }
   ]
 }
