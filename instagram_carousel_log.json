@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "21 AI Tools Doing One Job: Developer Workflow Guide",
     "Why Long AI Chats Crash Your VRAM",
     "Your Phone Screen Actually Reads Your Fingerprint",
     "How Your Phone Tracks Location Anywhere",
@@ -99,10 +98,10 @@
     "Why Your Microwave Hates Your Wi-Fi",
     "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
     "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
-    "Why CD Scratches Don't Break Music"
+    "Why CD Scratches Don't Break Music",
+    "IEEE Spectrum: Why Camera Lenses Never Get Dusty"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "21 AI Tools Doing One Job: Developer Workflow Guide",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-02T03:48:11.208394+00:00"
-    },
     {
       "title": "Why Long AI Chats Crash Your VRAM",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-15T12:10:19.654883+00:00"
+    },
+    {
+      "title": "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-15T21:02:21.381777+00:00"
     }
   ]
 }
