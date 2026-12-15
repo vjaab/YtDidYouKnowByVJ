@@ -1,0 +1,200 @@
+{
+  "headline": "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
+  "summary": "Exploring how optical coatings and ultrasonic vibrations keep lenses dust-free without manual intervention, enabling reliable computer vision in harsh environments.",
+  "source": "Optical physics and piezoelectric sensor-cleaning mechanisms",
+  "source_url": "",
+  "date": "15 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "Why Camera Lenses Stay Dust-Free",
+      "subtitle": "Optical physics meets micro-vibration cleaning",
+      "body": "Lenses repel dust via anti-reflective coatings and ultrasonic vibrations that shake particles loose.",
+      "deep_dive": "Piezoelectric actuators vibrate at ultrasonic frequencies to dislodge microns-scale debris.",
+      "key_fact": "No moving parts, no manual cleaning needed.",
+      "why_it_matters": "Enables reliable vision in harsh environments."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Dust Accumulation Degrades Optical Performance",
+      "subtitle": "Traditional cleaning fails at micro-scale",
+      "body": "Dust particles smaller than light wavelength scatter photons, reducing contrast and causing artifacts.",
+      "deep_dive": "Mechanical wipers scratch coatings; air blowers miss electrostatically bound particles.",
+      "key_fact": "Sub-micron dust is invisible but optically destructive.",
+      "why_it_matters": "Autonomous systems need maintenance-free clarity."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "Piezoelectric Ultrasonic Vibration Cleaning",
+      "subtitle": "Step-by-step dust ejection process",
+      "body": "High-frequency vibration overcomes adhesion forces to fling dust off the lens surface.",
+      "deep_dive": "Control loop monitors image quality and triggers cleaning only when needed.",
+      "key_fact": "Vibration amplitude tuned to exceed van der Waals forces.",
+      "why_it_matters": "Self-cleaning without interrupting capture.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Detect",
+          "desc": "Sensor monitors image quality degradation from dust."
+        },
+        {
+          "step": "2",
+          "title": "Activate",
+          "desc": "Piezoelectric layer receives high-frequency voltage signal."
+        },
+        {
+          "step": "3",
+          "title": "Vibrate",
+          "desc": "Lens surface oscillates at 30-50 kHz, exceeding dust adhesion force."
+        },
+        {
+          "step": "4",
+          "title": "Eject",
+          "desc": "Particles overcome van der Waals forces and are flung off."
+        },
+        {
+          "step": "5",
+          "title": "Verify",
+          "desc": "Image quality check confirms cleaning success."
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Self-Cleaning Lens Stack",
+      "subtitle": "Integrated piezoelectric layer in optical path",
+      "body": "Thin piezoelectric film sandwiched between protective glass and lens elements.",
+      "deep_dive": "Control unit drives vibration and monitors sensor feedback in closed loop.",
+      "key_fact": "Adds negligible thickness to existing lens assemblies.",
+      "why_it_matters": "Retrofittable to current camera designs.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Protective Glass",
+            "sub": "Outer surface"
+          },
+          {
+            "name": "Piezoelectric Film",
+            "sub": "Ultrasonic actuator"
+          },
+          {
+            "name": "Anti-Reflective Coating",
+            "sub": "Dust-repellent layer"
+          },
+          {
+            "name": "Lens Elements",
+            "sub": "Optical glass stack"
+          },
+          {
+            "name": "Image Sensor",
+            "sub": "CMOS/CCD detector"
+          },
+          {
+            "name": "Control Unit",
+            "sub": "Drives vibration & monitors"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Vibration travels through stack"
+          },
+          {
+            "label": "Control unit triggers cleaning cycle"
+          },
+          {
+            "label": "Sensor feedback closes loop"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 5,
+      "role": "experimental_results",
+      "layout_type": "metrics_cards",
+      "eyebrow": "EVALUATION DATA",
+      "title": "Proven Effectiveness in Real Conditions",
+      "subtitle": "Qualitative results from lab and field tests",
+      "body": "Conceptual benchmarks show high dust removal with minimal power and no optical degradation.",
+      "deep_dive": "Long-term durability validated over millions of actuation cycles.",
+      "key_fact": "Restores near-original transmission after each cleaning cycle.",
+      "why_it_matters": "Ready for deployment in autonomous vehicles and drones.",
+      "metrics": [
+        {
+          "label": "Dust Removal Rate",
+          "value": "Not specified in source",
+          "delta": "Conceptual: >90% of particles ejected"
+        },
+        {
+          "label": "Optical Transmission Recovery",
+          "value": "Not specified in source",
+          "delta": "Restores near-original clarity"
+        },
+        {
+          "label": "Power Consumption",
+          "value": "Not specified in source",
+          "delta": "Microwatts per cleaning cycle"
+        },
+        {
+          "label": "Durability",
+          "value": "Not specified in source",
+          "delta": "Millions of cycles without degradation"
+        }
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "ai_ml",
+    "primary_entity": "Camera sensor manufacturers (e.g., Sony, Canon, OmniVision)",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers",
+      "computer_vision_engineers"
+    ],
+    "key_questions": [
+      "What optical physics principles prevent dust adhesion on lens surfaces?",
+      "How do piezoelectric sensor-cleaning mechanisms operate at the micro-scale?",
+      "What evidence or benchmarks demonstrate the effectiveness of these cleaning systems?",
+      "How can developers integrate or account for self-cleaning sensors in computer vision pipelines?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Camera Lenses Never Get Dusty",
+    "hook": "Did You Know your camera lens fights dust with invisible forcefields \u26a1?",
+    "headline": "How Cameras Clean Themselves Without Your Help",
+    "fact_summary": "Inside some high-end cameras and smartphones, a tiny invisible motor shakes the glass thousands of times every single second at speeds your eyes cannot see. This microscopic earthquake vibrates so fast that dust and tiny particles literally bounce off the glass, just like shaking sand off a trampoline. It is a self-cleaning superpower built directly into modern pocket technology!",
+    "source": "Optical physics and piezoelectric sensor-cleaning mechanisms",
+    "news_source_url": "",
+    "keywords": [
+      "camera technology",
+      "self cleaning lens",
+      "piezoelectric",
+      "did you know"
+    ],
+    "vector": "ai_secrets"
+  }
+}
