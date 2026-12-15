@@ -17,7 +17,9 @@ export type MotionTemplate =
   | "live_graph"
   | "stick_figure"
   | "kurzgesagt"
-  | "cad_mechanism";
+  | "cad_mechanism"
+  | "xray_scanner"
+  | "split_timeline";
 
 export interface ChunkItem {
   chunkId: number;

@@ -429,16 +429,23 @@ def _fetch_hybrid_image_for_chunk(
     topic_context: str = "",
     is_longform: bool = False,
     prefer_pollinations: bool = True,
+    prefer_mode: str = "ai",
+    used_paths: Optional[set] = None,
 ) -> Tuple[Optional[str], Optional[str]]:
     """
-    Fetch a Pollinations AI image or Pexels/Pixabay stock photo for the 40% image
-    slots in the 60/40 Hyperframes+Remotion + Image visual mix.
+    Fetch a visually diverse asset for a chunk across multiple modalities:
+      - 'ai': Pollinations/FLUX rotating across 6 distinct art styles (3D CAD Cutaway,
+              Cinematic Macro Photo, Exploded Assembly, Kurzgesagt Vector, Neon Blueprint, Dark Hero)
+      - 'stock_video': Real HD moving stock video clips from Pexels/Pixabay (is_video=True)
+      - 'stock_photo': Real HD editorial stock photos from Pexels/Pixabay
+    Deduplicates via `used_paths` so the same visual asset is never repeated in one video.
     """
     try:
         import pexels_fetcher as pf
     except Exception:
         return None, None
 
+    used_paths = used_paths if used_paths is not None else set()
     aspect = "16:9" if is_longform else "9:16"
     dur = max(2.0, float(chunk.get("duration") or 2.5))
     text = str(chunk.get("text", "") or "").strip()
@@ -446,40 +453,89 @@ def _fetch_hybrid_image_for_chunk(
     cid = chunk.get("chunk_id", chunk_idx + 1)
     out_jpg = os.path.join(OUTPUT_DIR, f"hybrid_img_{'lf_' if is_longform else ''}{cid}_{int(time.time() * 1000)}.jpg")
 
-    def _build_cad_cutaway_prompt(raw_visual: str, fallback_topic: str, idx: int) -> str:
-        # Prefer ASCII/English visual subject so Pollinations/FLUX renders accurate 3D CAD visuals even for Tamil Shorts
+    _CAMERA_ANGLES = [
+        "wide establishing angle",
+        "dramatic low-angle close-up",
+        "isometric 45-degree overhead view",
+        "shallow depth-of-field macro focus",
+        "dynamic diagonal three-quarter view",
+        "clean symmetrical front elevation",
+    ]
+
+    def _build_diverse_visual_prompt(raw_visual: str, fallback_topic: str, idx: int) -> Tuple[str, str]:
         ascii_chars = sum(1 for c in raw_visual if ord(c) < 128)
         subject = raw_visual if (raw_visual and ascii_chars >= len(raw_visual) * 0.5) else (fallback_topic or "modern tech device")
-        subject = subject.strip()[:140]
-        styles = [
+        subject = subject.strip()[:130]
+        angle = _CAMERA_ANGLES[idx % len(_CAMERA_ANGLES)]
+        style_catalog = [
             (
-                f"Clean 3D CAD isometric cutaway render of {subject}, color-coded matte engineering components "
-                f"(electric cyan, warm amber, brushed aluminum, matte slate), studio softbox lighting, "
-                f"subtle dark engineering grid floor, Blender Cycles minimalist explainer aesthetic, 8k, no text, no letters, no watermark"
+                "3D CAD Cutaway",
+                f"Clean 3D CAD isometric cutaway render of {subject}, {angle}, color-coded matte engineering components "
+                f"(electric cyan, warm amber, brushed aluminum), soft studio lighting, Blender Cycles explainer style, 8k, no text, no watermark"
             ),
             (
-                f"Exploded 3D engineering assembly view of {subject}, internal components floating cleanly apart "
-                f"with precise alignment, vibrant color-coded matte textures, dark studio lighting, "
-                f"technical explainer animation aesthetic, crisp shadows, 8k, no text, no labels, no watermark"
+                "Cinematic Macro Photo",
+                f"Photorealistic editorial macro photography of {subject}, {angle}, warm natural daylight and crisp studio rim light, "
+                f"real-world human-scale context, Sony A7R IV 85mm lens, shallow bokeh, vibrant colors, 8k, no text, no watermark"
             ),
             (
-                f"Macro 3D technical cross-section close-up of internal mechanism inside {subject}, "
-                f"precision interlocking parts and clean glowing signal paths, minimalist studio lighting, "
-                f"Cinema 4D octane render style, high contrast, 8k, no text, no letters, no watermark"
+                "Exploded 3D Assembly",
+                f"Exploded 3D engineering assembly view of {subject}, {angle}, internal parts floating cleanly apart with precise alignment, "
+                f"vibrant matte plastic and metallic textures, crisp softbox lighting, 8k, no text, no labels, no watermark"
+            ),
+            (
+                "Flat-Vector Illustration",
+                f"Vibrant flat-vector science explainer illustration of {subject}, {angle}, Kurzgesagt inspired bold geometric shapes, "
+                f"rich teal coral gold and deep indigo palette, clean glowing accents, crisp vector art, no text, no watermark"
+            ),
+            (
+                "Neon Technical Blueprint",
+                f"Futuristic luminous architectural technical blueprint schematic of {subject}, {angle}, glowing electric cyan and white "
+                f"precision engineering lines on deep midnight navy grid, ultra-sharp isometric detail, no text, no letters, no watermark"
+            ),
+            (
+                "Dark Studio Hero Shot",
+                f"Dramatic dark studio product photography of {subject}, {angle}, volumetric rim lighting, glossy reflections, "
+                f"high-contrast obsidian backdrop with neon accent highlights, 8k octane render, no text, no watermark"
             ),
         ]
-        return styles[idx % len(styles)]
+        style_name, prompt = style_catalog[idx % len(style_catalog)]
+        return style_name, prompt
+
+    def _accept_path(p: Optional[str]) -> bool:
+        if not p or not os.path.exists(p) or os.path.getsize(p) <= 2048:
+            return False
+        abs_p = os.path.abspath(p)
+        if abs_p in used_paths:
+            return False
+        used_paths.add(abs_p)
+        return True
 
     def _try_pollinations_or_ai() -> Tuple[Optional[str], Optional[str]]:
-        prompt_str = _build_cad_cutaway_prompt(visual_prompt, topic_context, chunk_idx)
+        style_name, prompt_str = _build_diverse_visual_prompt(visual_prompt, topic_context, chunk_idx)
         if hasattr(pf, "_generate_pollinations_image"):
             p = pf._generate_pollinations_image(prompt_str, out_jpg, aspect_ratio=aspect)
-            if p and os.path.exists(p) and os.path.getsize(p) > 2048:
-                return p, "Pollinations (3D CAD Cutaway)"
+            if _accept_path(p):
+                return p, f"Pollinations ({style_name})"
         if hasattr(pf, "_generate_fallback_image"):
             p, src = pf._generate_fallback_image(prompt_str, out_jpg, aspect_ratio=aspect)
-            if p and os.path.exists(p) and os.path.getsize(p) > 2048:
-                return p, src or "AI Image (3D CAD Cutaway)"
+            if _accept_path(p):
+                return p, f"{src or 'AI Image'} ({style_name})"
+        return None, None
+
+    def _try_stock_video() -> Tuple[Optional[str], Optional[str]]:
+        if hasattr(pf, "_fetch_pexels_fallback"):
+            p, desc, _ = pf._fetch_pexels_fallback(
+                chunk, dur, is_video=True, is_longform=is_longform, topic_context=topic_context
+            )
+            if _accept_path(p):
+                return p, f"Pexels Video ({desc})"
+        if hasattr(pf, "_fetch_pixabay_primary"):
+            p, desc, _ = pf._fetch_pixabay_primary(
+                chunk, dur, is_video=True, is_longform=is_longform, topic_context=topic_context
+            )
+            if _accept_path(p):
+                return p, f"Pixabay Video ({desc})"
         return None, None
 
     def _try_stock_photo() -> Tuple[Optional[str], Optional[str]]:
@@ -487,17 +543,23 @@ def _fetch_hybrid_image_for_chunk(
             p, desc, _ = pf._fetch_pexels_fallback(
                 chunk, dur, is_video=False, is_longform=is_longform, topic_context=topic_context
             )
-            if p and os.path.exists(p) and os.path.getsize(p) > 2048:
+            if _accept_path(p):
                 return p, f"Pexels Stock ({desc})"
         if hasattr(pf, "_fetch_pixabay_primary"):
             p, desc, _ = pf._fetch_pixabay_primary(
                 chunk, dur, is_video=False, is_longform=is_longform, topic_context=topic_context
             )
-            if p and os.path.exists(p) and os.path.getsize(p) > 2048:
+            if _accept_path(p):
                 return p, f"Pixabay Stock ({desc})"
         return None, None
 
-    order = (_try_pollinations_or_ai, _try_stock_photo) if prefer_pollinations else (_try_stock_photo, _try_pollinations_or_ai)
+    if prefer_mode == "stock_video":
+        order = (_try_stock_video, _try_pollinations_or_ai, _try_stock_photo)
+    elif prefer_mode == "stock_photo" or not prefer_pollinations:
+        order = (_try_stock_photo, _try_pollinations_or_ai, _try_stock_video)
+    else:
+        order = (_try_pollinations_or_ai, _try_stock_video, _try_stock_photo)
+
     for fn in order:
         try:
             path, src = fn()
@@ -534,6 +596,8 @@ def assign_hyperframes_remotion_visuals(
     rotation = [
         "kinetic_spotlight",
         "cad_mechanism",
+        "xray_scanner",
+        "split_timeline",
         "exploded_breakdown",
         "minimalistic_graphics",
         "live_graph",
@@ -547,9 +611,12 @@ def assign_hyperframes_remotion_visuals(
         "before_after",
     ]
     prev_tpl: Optional[str] = None
+    used_motion_tpls: set = set()
 
     _CAD_MECH_KW = ("gear", "motor", "engine", "mechanism", "machine", "robot", "spring", "turbine", "pump", "how it works", "works inside", "mechanical")
-    _BREAKDOWN_KW = ("hardware", "chip", "gpu", "cpu", "device", "inside", "layer", "architecture", "sensor", "battery", "under the hood")
+    _XRAY_KW = ("scan", "x-ray", "xray", "hidden", "secret", "inside", "sensor", "microchip", "camera", "detect")
+    _TIMELINE_KW = ("step", "first", "then", "finally", "stage", "process", "evolution", "before", "next")
+    _BREAKDOWN_KW = ("hardware", "chip", "gpu", "cpu", "device", "layer", "architecture", "battery", "under the hood")
     _MAP_ROUTE_KW = ("country", "city", "china", "usa", "india", "europe", "global", "route", "map", "delivery", "flight", "travel", "region", "border")
     _MINIMAL_KW = ("habit", "compound", "rule", "focus", "mindset", "simple", "minimal", "strategy", "secret", "principle", "daily")
     _STICK_KW = ("what if", "imagine", "human", "person", "worker", "developer", "creator", "you ", "your ", "someone", "mistake")
@@ -583,6 +650,12 @@ def assign_hyperframes_remotion_visuals(
         elif any(k in low for k in _CAD_MECH_KW):
             tpl = "cad_mechanism"
             eyebrow = "3D CAD // MECHANISM"
+        elif any(k in low for k in _XRAY_KW):
+            tpl = "xray_scanner"
+            eyebrow = "X-RAY // INSIDE SCAN"
+        elif any(k in low for k in _TIMELINE_KW):
+            tpl = "split_timeline"
+            eyebrow = "STEP-BY-STEP // FLOW"
         elif any(k in low for k in _BREAKDOWN_KW):
             tpl = "exploded_breakdown"
             eyebrow = "ARCHITECTURE // BREAKDOWN"
@@ -602,9 +675,17 @@ def assign_hyperframes_remotion_visuals(
             tpl = rotation[idx % len(rotation)]
             eyebrow = sub_cat
 
-        # Avoid repeating the exact same visual template on back-to-back scenes
-        if tpl == prev_tpl:
-            tpl = rotation[(rotation.index(tpl) + 1) % len(rotation)]
+        # Enforce strong variety: avoid repeating any motion template until the rotation cycle completes
+        if tpl == prev_tpl or (tpl in used_motion_tpls and len(used_motion_tpls) < len(rotation)):
+            for cand in rotation:
+                if cand != prev_tpl and cand not in used_motion_tpls:
+                    tpl = cand
+                    break
+            else:
+                tpl = rotation[(rotation.index(tpl) + 1) % len(rotation)]
+        used_motion_tpls.add(tpl)
+        if len(used_motion_tpls) >= len(rotation):
+            used_motion_tpls.clear()
         prev_tpl = tpl
 
         ch["visual_type"] = "motion"
@@ -656,8 +737,13 @@ def assign_hyperframes_remotion_visuals(
 
         ev_count = 0
         photo_cutaways = 0
+        video_cutaways = 0
         motion_cutaways = 0
         visual_slot = 0
+        used_paths: set = set()
+        # 6-slot multi-modal visual cycle:
+        # AI (6 styles) -> HD Moving Stock Video -> Remotion Motion -> AI (next style) -> Stock Photo -> Remotion Motion
+        _MODALITY_CYCLE = ("ai", "stock_video", "motion", "ai", "stock_photo", "motion")
         for idx, ch in enumerate(chunks):
             if idx in ev_set:
                 ev_path = valid_evidence_paths[
@@ -668,31 +754,45 @@ def assign_hyperframes_remotion_visuals(
                 ch["source"] = "Article Evidence (Full-Bleed)"
                 ev_count += 1
             else:
-                # Frame 1 (visual_slot 0) + 2 of every 3 non-evidence slots (~60% total) = 3D CAD Cutaway AI render;
-                # every 3rd non-evidence slot (~25% total) = Remotion vector animation.
-                if visual_slot % 3 != 2:
-                    img_path, img_src = _fetch_hybrid_image_for_chunk(
-                        ch,
-                        chunk_idx=idx,
-                        topic_context=topic_context,
-                        is_longform=is_longform,
-                        prefer_pollinations=True,
-                    )
+                mode = _MODALITY_CYCLE[visual_slot % len(_MODALITY_CYCLE)]
+                if mode == "motion":
+                    motion_cutaways += 1
+                else:
+                    try:
+                        img_path, img_src = _fetch_hybrid_image_for_chunk(
+                            ch,
+                            chunk_idx=idx,
+                            topic_context=topic_context,
+                            is_longform=is_longform,
+                            prefer_pollinations=(mode == "ai"),
+                            prefer_mode=mode,
+                            used_paths=used_paths,
+                        )
+                    except TypeError:
+                        # Backwards compatibility for tests mocking the 5-arg signature
+                        img_path, img_src = _fetch_hybrid_image_for_chunk(
+                            ch,
+                            chunk_idx=idx,
+                            topic_context=topic_context,
+                            is_longform=is_longform,
+                            prefer_pollinations=(mode == "ai"),
+                        )
                     if img_path and os.path.exists(img_path):
                         ch["visual_path"] = img_path
-                        ch["visual_type"] = "photo"
-                        ch["source"] = img_src or "Pollinations (3D CAD Cutaway)"
-                        photo_cutaways += 1
+                        is_vid = img_path.lower().endswith((".mp4", ".mov", ".webm"))
+                        ch["visual_type"] = "video" if is_vid else "photo"
+                        ch["source"] = img_src or ("Stock Video" if is_vid else "AI Visual")
+                        if is_vid:
+                            video_cutaways += 1
+                        else:
+                            photo_cutaways += 1
                     else:
                         motion_cutaways += 1
-                else:
-                    # Keep the already-assigned Hyperframes + Remotion motion template
-                    motion_cutaways += 1
                 visual_slot += 1
 
         print(
-            f"🎬 [3D Cutaway Visual Mix] {photo_cutaways}/{len(chunks)} 3D CAD/Image "
-            f"+ {motion_cutaways}/{len(chunks)} Remotion Motion + {ev_count}/{len(chunks)} Proof Screenshot"
+            f"🎬 [Diverse Visual Mix] {photo_cutaways} AI/Photo + {video_cutaways} HD Stock Video "
+            f"+ {motion_cutaways} Remotion Motion + {ev_count} Proof Screenshot (total {len(chunks)} chunks)"
         )
         return chunks
 
@@ -709,20 +809,35 @@ def assign_hyperframes_remotion_visuals(
             chosen_indices = list(dict.fromkeys(chosen_indices))
 
         img_ok = 0
+        used_paths_fb: set = set()
+        _FB_MODES = ("ai", "stock_video", "stock_photo")
         for slot_i, c_idx in enumerate(chosen_indices):
             ch = chunks[c_idx]
+            mode = _FB_MODES[slot_i % len(_FB_MODES)]
             prefer_pollinations = (slot_i % 2 == 0)
-            img_path, img_src = _fetch_hybrid_image_for_chunk(
-                ch,
-                chunk_idx=c_idx,
-                topic_context=topic_context,
-                is_longform=is_longform,
-                prefer_pollinations=prefer_pollinations,
-            )
+            try:
+                img_path, img_src = _fetch_hybrid_image_for_chunk(
+                    ch,
+                    chunk_idx=c_idx,
+                    topic_context=topic_context,
+                    is_longform=is_longform,
+                    prefer_pollinations=prefer_pollinations,
+                    prefer_mode=mode,
+                    used_paths=used_paths_fb,
+                )
+            except TypeError:
+                img_path, img_src = _fetch_hybrid_image_for_chunk(
+                    ch,
+                    chunk_idx=c_idx,
+                    topic_context=topic_context,
+                    is_longform=is_longform,
+                    prefer_pollinations=prefer_pollinations,
+                )
             if img_path and os.path.exists(img_path):
                 ch["visual_path"] = img_path
-                ch["visual_type"] = "photo"
-                ch["source"] = img_src or "Pollinations/Stock"
+                is_vid = img_path.lower().endswith((".mp4", ".mov", ".webm"))
+                ch["visual_type"] = "video" if is_vid else "photo"
+                ch["source"] = img_src or ("Stock Video" if is_vid else "Pollinations/Stock")
                 img_ok += 1
         print(
             f"🎨 [Visual Mix] {len(chunks) - img_ok}/{len(chunks)} Hyperframes+Remotion motion "
