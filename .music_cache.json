@@ -602,6 +602,60 @@
       "license": "Jamendo Standard License",
       "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/jam_Eternal_Affection.mp3",
       "source": "jamendo"
+    },
+    "pixvid_3239": {
+      "title": "synthesizer",
+      "artist": "Pixabay",
+      "genre": "electronic",
+      "license": "Pixabay Content License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/pixabay_aud_3239_synthesizer.mp3",
+      "source": "pixabay_video",
+      "duration": 24
+    },
+    "pixvid_122746": {
+      "title": "electronic-keyboard",
+      "artist": "Pixabay",
+      "genre": "electronic",
+      "license": "Pixabay Content License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/pixabay_aud_122746_electronic-keyboard.mp3",
+      "source": "pixabay_video",
+      "duration": 8
+    },
+    "pixvid_24370": {
+      "title": "disco ball",
+      "artist": "Pixabay",
+      "genre": "electronic",
+      "license": "Pixabay Content License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/pixabay_aud_24370_disco ball.mp3",
+      "source": "pixabay_video",
+      "duration": 30
+    },
+    "pixvid_83866": {
+      "title": "woman",
+      "artist": "Pixabay",
+      "genre": "corporate",
+      "license": "Pixabay Content License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/pixabay_aud_83866_woman.mp3",
+      "source": "pixabay_video",
+      "duration": 20
+    },
+    "jam_1229086": {
+      "title": "Prometheus (Inspirational Electronic)",
+      "artist": "ANtarcticbreeze",
+      "genre": "cinematic",
+      "mood": "inspiring",
+      "license": "Jamendo Standard License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/jam_Prometheus_Inspirational_Electronic.mp3",
+      "source": "jamendo"
+    },
+    "jam_1207072": {
+      "title": "ANtarcticbreeze - Happy Time",
+      "artist": "ANtarcticbreeze",
+      "genre": "corporate",
+      "mood": "happy",
+      "license": "Jamendo Standard License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/jam_ANtarcticbreeze_-_Happy_Time.mp3",
+      "source": "jamendo"
     }
   },
   "last_fetch": 0,
