@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Action_Inspiration_Trailer.mp3",
+      "headline": "ChatGPT just added a feature nobody asked for \u2014 and I'd turn it off immediately",
+      "topic_type": "auto",
+      "timestamp": "49621261518"
+    },
+    {
       "track": "jam_Energetic_Pop.mp3",
       "headline": "I gave my iPhone the Galaxy S26 Ultra's best feature for $20",
       "topic_type": "auto",
@@ -173,17 +179,11 @@
       "headline": "Chrome Will Stop Trusting Some Website Certificates in 2027",
       "topic_type": "auto",
       "timestamp": "47545041191"
-    },
-    {
-      "track": "modern_tech.mp3",
-      "headline": "Infisical GitHub Trending Platform for Securing Secrets",
-      "topic_type": "auto",
-      "timestamp": "47380030521"
     }
   ],
   "usage_counts": {
     "jam_Energy.mp3": 14,
-    "jam_Action_Inspiration_Trailer.mp3": 9,
+    "jam_Action_Inspiration_Trailer.mp3": 10,
     "jam_The_Epic.mp3": 7,
     "jam_Escape_From_The_Machine_Planet.mp3": 5,
     "jam_Inspiring_Epic_Glory.mp3": 4,
