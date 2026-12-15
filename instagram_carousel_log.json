@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Open-Source LLMs Challenge Big AI Giants",
     "Run Free AI Tools Locally on Your Own Computer",
     "Why GitHub Copilot Bills Surged While AI Got Cheaper",
     "The Most Underrated AI Skill for 2027 Is Evals",
@@ -99,13 +98,10 @@
     "Why Touchscreens Never Feel Your Gloves",
     "Why Your Phone Camera Has Magic Erasers",
     "Why Airplane Mode Cannot Stop Your Wi-Fi",
-    "TrueDepth: How Face ID Works in the Dark"
+    "TrueDepth: How Face ID Works in the Dark",
+    "Why Smartphone Batteries Forget Their Full Charge"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "smartphone battery",
+    "lithium ion",
+    "battery chemistry",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Open-Source LLMs Challenge Big AI Giants",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-11-30T19:43:38.348861+00:00"
-    },
     {
       "title": "Run Free AI Tools Locally on Your Own Computer",
       "news_source_url": "",
@@ -1312,6 +1302,19 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-15T07:33:26.995101+00:00"
+    },
+    {
+      "title": "Why Smartphone Batteries Forget Their Full Charge",
+      "news_source_url": "",
+      "keywords": [
+        "smartphone battery",
+        "lithium ion",
+        "battery chemistry",
+        "did you know"
+      ],
+      "source": "Battery University & Royal Society of Chemistry",
+      "platform": "facebook",
+      "timestamp": "2026-12-15T07:42:16.922520+00:00"
     }
   ]
 }
