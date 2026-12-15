@@ -1,0 +1,125 @@
+{
+  "headline": "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
+  "summary": "Corning's fusion draw and ion-exchange process transforms fragile glass into damage-resistant armor. This materials breakthrough enabled the thin, edge-to-edge, and foldable devices we use daily.",
+  "source": "Corning Gorilla Glass Manufacturing Process & Ion-Exchange Physics",
+  "source_url": "",
+  "date": "15 Dec 2026",
+  "category": "DATA",
+  "topic_type": "industry_trend",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "headline_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "INDUSTRY ANALYSIS",
+      "title": "Why Phone Screens Survive Drops",
+      "subtitle": "Gorilla Glass turns fragile glass into armor",
+      "body": "Corning's fusion draw and ion exchange create compressive surface layers that resist cracks from daily impacts.",
+      "deep_dive": "Surface compression stops cracks before they propagate inward.",
+      "key_fact": "Ion exchange swaps sodium for larger potassium ions.",
+      "why_it_matters": "Enables thin, durable screens for modern devices."
+    },
+    {
+      "slide_number": 2,
+      "role": "market_context",
+      "layout_type": "what_happened",
+      "eyebrow": "WHY NOW",
+      "title": "Mobile Era Demanded Better Glass",
+      "subtitle": "Early smartphones shattered too easily for daily use",
+      "body": "As phones became primary computers, screen durability became a critical product differentiator and user expectation.",
+      "deep_dive": "Soda-lime glass fails at ~1m drops; Gorilla Glass survives repeated waist-height falls.",
+      "key_fact": "Consumer demand drove materials science breakthroughs.",
+      "why_it_matters": "Durability enables foldables, edge-to-edge designs, and longer device lifespans."
+    },
+    {
+      "slide_number": 3,
+      "role": "technology_backbone",
+      "layout_type": "process_flow",
+      "eyebrow": "TECH DRIVER",
+      "title": "Two-Step Physics: Fusion Draw + Ion Exchange",
+      "subtitle": "Flawless surfaces meet atomic-level strengthening",
+      "body": "Fusion draw creates pristine, thin sheets without rollers. Ion exchange then stuffs larger potassium ions into surface, creating compressive stress.",
+      "deep_dive": "Potassium ions crowd surface, pushing atoms together like a packed crowd.",
+      "key_fact": "Compressive layer absorbs impact energy that would crack glass.",
+      "why_it_matters": "Combines optical clarity with mechanical toughness impossible in standard glass.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Fusion Draw",
+          "desc": "Molten glass flows down both sides of a V-shaped trough, fusing into a single pristine sheet without roller contact."
+        },
+        {
+          "step": "2",
+          "title": "Ion Exchange",
+          "desc": "Glass bathes in molten potassium salt at ~400\u00b0C. Larger K+ ions replace smaller Na+ ions at surface, creating compressive stress layer."
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "ecosystem_impact",
+      "layout_type": "side_by_side",
+      "eyebrow": "MARKET IMPACT",
+      "title": "From Fragile Screens to Design Freedom",
+      "subtitle": "Gorilla Glass reshaped what phones could become",
+      "body": "Before: thick bezels, plastic screens, frequent cracks. After: edge-to-edge glass, foldables, ceramic shields\u2014all enabled by materials confidence.",
+      "deep_dive": "Each generation targets new failure modes: drops, scratches, sharp impacts.",
+      "key_fact": "Materials innovation unlocks form-factor innovation across the industry.",
+      "why_it_matters": "Your next device's design exists because glass got stronger.",
+      "left_title": "Before Gorilla Glass",
+      "left_items": [
+        "Plastic screens scratched instantly",
+        "Thick bezels protected fragile edges",
+        "Drops meant guaranteed cracks",
+        "Foldables were impossible"
+      ],
+      "right_title": "After Gorilla Glass",
+      "right_items": [
+        "Edge-to-edge glass designs",
+        "Survives repeated waist-high drops",
+        "Enables foldable & flexible displays",
+        "Thinner, lighter devices"
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "industry_trend",
+    "domain": "data",
+    "primary_entity": "Corning",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "hardware_engineers"
+    ],
+    "key_questions": [
+      "How does ion-exchange strengthening work at the atomic level?",
+      "What distinguishes Gorilla Glass from conventional soda-lime glass?",
+      "What are the key manufacturing steps in the fusion draw and ion-exchange processes?",
+      "How have successive Gorilla Glass generations improved drop and scratch performance?"
+    ],
+    "recommended_slide_count": 6
+  },
+  "_archetype": "AI Industry Strategy & Market Shift",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Smartphone Screens Don't Shatter Easily",
+    "hook": "Did You Know your phone screen is actually bathed in molten salt to survive drops \ud83e\uddc2?",
+    "headline": "The Chemical Magic That Supercharges Your Phone Glass",
+    "fact_summary": "Before your smartphone glass is cut, it takes a hot bath in a giant tank of molten potassium salt. Tiny glass atoms trade places with giant salt atoms, packing the surface so tightly that it creates an invisible shield of armor against everyday drops and scratches.",
+    "source": "Corning Gorilla Glass Manufacturing Process & Ion-Exchange Physics",
+    "news_source_url": "",
+    "keywords": [
+      "smartphone glass",
+      "gorilla glass",
+      "materials science",
+      "did you know"
+    ],
+    "vector": "everyday_tech_mysteries"
+  }
+}

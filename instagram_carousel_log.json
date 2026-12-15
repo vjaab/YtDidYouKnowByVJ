@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "The Most Underrated AI Skill for 2027 Is Evals",
     "Transformers Architecture: The Engine of Modern AI",
     "21 AI Tools Doing One Job: Developer Workflow Guide",
     "Why Long AI Chats Crash Your VRAM",
@@ -99,10 +98,10 @@
     "TrueDepth: How Face ID Works in the Dark",
     "Why Smartphone Batteries Forget Their Full Charge",
     "Why Your Microwave Hates Your Wi-Fi",
-    "Self-Cleaning Camera Lenses: Physics & Piezoelectrics"
+    "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
+    "Why Phone Screens Don't Shatter: Gorilla Glass Physics"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "battery chemistry",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "The Most Underrated AI Skill for 2027 Is Evals",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-01T18:12:56.078466+00:00"
-    },
     {
       "title": "Transformers Architecture: The Engine of Modern AI",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-15T11:19:20.929026+00:00"
+    },
+    {
+      "title": "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-15T11:28:47.033021+00:00"
     }
   ]
 }
