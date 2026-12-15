@@ -18,3 +18,23 @@
 [05:12:03] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261215_051136.png
 [05:12:03] STEP 4: Generating voiceover + word timestamps...
 [05:12:03] 🎭 Selected Sequential Avatar Video: assets/video/black_apple.mp4 (from 41 options)
+[11:42:42] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[11:42:42] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[11:42:42] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[11:42:42] STEP 1: Content Ecosystem Check -> Day: Tue, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: SPEEDRUN (Run 1/3)
+[11:42:42] STEP 2: Fetching articles (RSS + Trending Engine)...
+[11:44:53] 🔥 Trending Engine injected 632 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[11:44:54] 📈 vidIQ: Injected 8 high-signal topics.
+[11:46:08] ✅ Fetched 989 total articles (632 trending engine [all], 8 vidIQ, 257 research, 86 tools, 6 X.com).
+[11:46:08] 📚 Loaded 30 recent topics for deduplication
+[11:49:38] 🔍 Deduplication & classification: 989 → 20 candidates
+[11:49:38] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[11:49:38] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[12:09:54] Selected Headline: Claude Payment Declines in 2026: The Mistakes People Miss
+[12:09:54] Selected URL: https://aigrowthstack.medium.com/claude-payment-declines-in-2026-the-mistakes-people-miss-and-what-to-check-before-you-retry-525ea674e666?source=rss------technology-5
+[12:09:54] Breaking Level: 7
+[12:09:54] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[12:10:02] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261215_120954.png
+[12:10:09] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261215_121002.png
+[12:10:09] STEP 4: Generating voiceover + word timestamps...
+[12:10:09] 🎭 Selected Sequential Avatar Video: assets/video/black_apple.mp4 (from 41 options)
