@@ -1183,10 +1183,17 @@ def run_pipeline(topic_type="auto", dry_run=False, topic_source="auto"):
 
     # ── STEP 10: YouTube Upload ───────────────────────────────────────────────
     log_message("STEP 10: Uploading to YouTube...")
-    # Ensure variety in titles using the options if generated
+    # Ensure variety in titles using the options if generated (never overwrite Tamil title with English option!)
     ai_desc = script_data.get("description", "")
     if script_data.get("title_options"):
-        title = random.choice(script_data["title_options"])
+        from config import SHORTS_LANGUAGE
+        opts = [o for o in script_data["title_options"] if isinstance(o, str) and o.strip()]
+        if str(SHORTS_LANGUAGE or "ta").lower().startswith("ta"):
+            tamil_opts = [o for o in opts if sum(1 for ch in o if "\u0b80" <= ch <= "\u0bff") >= 4]
+            if tamil_opts:
+                title = random.choice(tamil_opts)
+        elif opts:
+            title = random.choice(opts)
     
     # Generate dynamic, optimized hashtags and tags
     raw_people = script_data.get("people", [])

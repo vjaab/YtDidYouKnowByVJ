@@ -3138,6 +3138,7 @@ class MultiAgentGenerationEngine:
                             final_script["script"] = str(translated["script"]).strip()
                         if need_title and translated.get("title") and _ta_count(str(translated["title"])) >= 4:
                             final_script["title"] = str(translated["title"]).strip()
+                            final_script["title_options"] = [final_script["title"]]
                         if translated.get("hook_text") and _ta_count(str(translated["hook_text"])) >= 4:
                             final_script["hook_text"] = str(translated["hook_text"]).strip()
                         print("✅ [Tamil Gate] Aligned script, title, and hook_text to Tamil!")

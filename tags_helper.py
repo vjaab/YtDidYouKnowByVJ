@@ -683,7 +683,17 @@ def get_optimized_metadata(
         for sht in reversed(STUDENT_HASHTAGS):
             if sht not in final_hashtags:
                 final_hashtags.insert(0, sht)
-        final_hashtags = final_hashtags[:12 if is_shorts else 15]
+
+    # YouTube Shorts best practice: keep 4-5 sharp, non-spammy hashtags (never 10+ auto-split title words)
+    if is_shorts:
+        is_tamil_content = any("\u0b80" <= ch <= "\u0bff" for ch in f"{title} {script}")
+        if is_tamil_content:
+            for core_ht in ("#TamilShorts", "#TamilTech", "#Shorts"):
+                if core_ht.lower() not in {h.lower() for h in final_hashtags}:
+                    final_hashtags.insert(0, core_ht)
+        final_hashtags = final_hashtags[:5]
+    else:
+        final_hashtags = final_hashtags[:12]
 
     return {
         "tags": final_tags,

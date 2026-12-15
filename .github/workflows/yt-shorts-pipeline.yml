@@ -2,11 +2,11 @@ name: Daily Tech News Shorts Pipeline
 
 on:
   schedule:
-    # AUDIENCE-OPTIMIZED SCHEDULE (IST & Global Peak Viewing Hours)
-    # Slot 1 (Lunch Peak): 1:30 PM IST / 9:00 AM CET / 4:00 AM EST -> 08:00 UTC
-    - cron: '0 8 * * *'
-    # Slot 2 (Evening Prime): 8:00 PM IST / 4:30 PM CET / 10:30 AM EST -> 14:30 UTC
-    - cron: '30 14 * * *'
+    # TAMIL NADU / IST PEAK SHORTS SCHEDULE (accounts for ~30-45m CI render time)
+    # Slot 1 (Lunch Peak): starts 12:30 PM IST (07:00 UTC) -> publishes ~1:00 PM IST
+    - cron: '0 7 * * *'
+    # Slot 2 (Evening Prime): starts 6:30 PM IST (13:00 UTC) -> publishes ~7:00 PM IST
+    - cron: '0 13 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
