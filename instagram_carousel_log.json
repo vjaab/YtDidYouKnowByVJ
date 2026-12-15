@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Visibility is the New Search Strategy",
     "New GitHub Project Traction",
     "Open-Source LLMs Challenge Big AI Giants",
     "Run Free AI Tools Locally on Your Own Computer",
@@ -99,10 +98,10 @@
     "Why Traffic Lights Hide Tiny Cameras",
     "Most Teams Can't Detect Broken AI",
     "Why Touchscreens Never Feel Your Gloves",
-    "Why Your Phone Camera Has Magic Erasers"
+    "Why Your Phone Camera Has Magic Erasers",
+    "Why Airplane Mode Cannot Stop Your Wi-Fi"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Visibility is the New Search Strategy",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-11-29T20:29:05.497415+00:00"
-    },
     {
       "title": "New GitHub Project Traction",
       "news_source_url": "",
@@ -1312,6 +1302,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-14T17:29:13.336032+00:00"
+    },
+    {
+      "title": "Why Airplane Mode Cannot Stop Your Wi-Fi",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-15T02:32:16.474954+00:00"
     }
   ]
 }

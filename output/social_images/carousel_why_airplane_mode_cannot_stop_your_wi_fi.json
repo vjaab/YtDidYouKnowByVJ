@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone's Airplane Mode doesn't actually turn off everything \u2708\ufe0f?",
+  "headline": "Why Airplane Mode Cannot Stop Your Wi-Fi",
+  "source": "Federal Aviation Administration (FAA) & In-Flight Connectivity Engineering",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Airplane Mode Lie \u2708\ufe0f",
+      "bubble": "Wait, does Airplane Mode actually leave some wireless features turned completely on?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Wi-Fi Stays Alive \ud83d\udcf6",
+      "bubble": "Yes! It only blocks ground cell towers to protect aircraft navigation signals.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Cabin Mini Towers \ud83d\udef0\ufe0f",
+      "bubble": "Modern planes have hidden mini cell towers beaming safe short-range radio signals inside.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Did you know Wi-Fi works at 35,000 feet? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you flip on Airplane Mode, your phone shuts off cellular towers to protect aircraft navigation, but modern planes now carry mini cell towers inside their cabins. Because this onboard Wi-Fi uses invisible, short-range radio beams completely separate from ground networks, airlines can safely beam the internet straight to your seat while flying at 35,000 feet.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your phone's Airplane Mode doesn't actually turn off everything \u2708\ufe0f?\n\n\ud83d\udca1 When you flip on Airplane Mode, your phone shuts off cellular towers to protect aircraft navigation, but modern planes now carry mini cell towers inside their cabins. Because this onboard Wi-Fi uses invisible, short-range radio beams completely separate from ground networks, airlines can safely beam the internet straight to your seat while flying at 35,000 feet.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "bizarre_tech_history",
+  "characters": "auto"
+}
