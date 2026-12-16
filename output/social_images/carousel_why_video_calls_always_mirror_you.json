@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know why video call apps always flip your image like a mirror \ud83e\ude9e?",
+  "headline": "Why Video Calls Always Mirror You",
+  "source": "Human Computer Interaction Studies on Self-Image Perception",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "The Mirror Paradox \ud83e\ude9e",
+      "bubble": "Why does my video call reflection always match a real mirror?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Brain Comfort Trick \ud83e\udde0",
+      "bubble": "Apps flip your image left to right to comfort your brain.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "How Others See You \ud83d\udc65",
+      "bubble": "Wait, do other people on the call see me completely backward?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "True Self Image \ud83d\udc40",
+      "bubble": "Yes! Because humans prefer their familiar mirrored reflection over reality.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save This Fact \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you look at yourself on a video call, the app flips the image left-to-right so it acts like a real mirror, making your brain feel comfortable. However, to everyone else on the call, you look completely backward because humans prefer seeing a mirrored reflection of themselves rather than their true, non-mirrored appearance.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nWhy do video call apps always flip your image like a mirror?\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Apps flip your image so it acts like a real bathroom mirror.\n\ud83d\udd39 This clever design choice prevents your brain from feeling uncomfortable.\n\ud83d\udd39 To everyone else on the call, your face actually looks completely backward!\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #TechFacts #Psychology #VideoCalls #MindBlowingFacts",
+  "vector": "hardware_megastructures",
+  "characters": "auto"
+}

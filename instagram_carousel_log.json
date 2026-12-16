@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Your Smartphone Camera Sees in the Dark",
     "How Your Phone Battery Remembers Temperature",
     "Why Ocean Sharks Eat Your Internet",
     "GPS Relativity: Why Satellite Clocks Run Fast",
@@ -99,10 +98,10 @@
     "Why Smartphone Lenses Never Fog Underwater",
     "How Face ID Works in Pitch Black",
     "Why Photos Travel Fast Through Air",
-    "Satellite Video Call Latency Explained"
+    "Satellite Video Call Latency Explained",
+    "Why Video Calls Always Mirror You"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Your Smartphone Camera Sees in the Dark",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-02T12:28:23.503741+00:00"
-    },
     {
       "title": "How Your Phone Battery Remembers Temperature",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-16T05:10:14.649677+00:00"
+    },
+    {
+      "title": "Why Video Calls Always Mirror You",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-16T06:56:55.868336+00:00"
     }
   ]
 }
