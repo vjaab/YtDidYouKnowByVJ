@@ -1,48 +1,6 @@
 {
   "source_history": [
     {
-      "source": "medium",
-      "articles_count": 3,
-      "timestamp": "2026-09-22T22:09:30.606949",
-      "video_number": 28
-    },
-    {
-      "source": "github",
-      "articles_count": 163,
-      "timestamp": "2026-09-22T22:09:30.608301",
-      "video_number": 29
-    },
-    {
-      "source": "medium",
-      "articles_count": 3,
-      "timestamp": "2026-09-22T22:12:08.100556",
-      "video_number": 30
-    },
-    {
-      "source": "github",
-      "articles_count": 163,
-      "timestamp": "2026-09-22T22:12:08.101676",
-      "video_number": 31
-    },
-    {
-      "source": "medium",
-      "articles_count": 5,
-      "timestamp": "2026-09-22T22:14:52.570091",
-      "video_number": 32
-    },
-    {
-      "source": "github",
-      "articles_count": 163,
-      "timestamp": "2026-09-22T22:14:52.571767",
-      "video_number": 33
-    },
-    {
-      "source": "medium",
-      "articles_count": 5,
-      "timestamp": "2026-09-22T22:16:07.500316",
-      "video_number": 34
-    },
-    {
       "source": "github",
       "articles_count": 163,
       "timestamp": "2026-09-22T22:16:07.501987",
@@ -599,7 +557,49 @@
       "articles_count": 23,
       "timestamp": "2026-12-12T07:20:13.825335",
       "video_number": 127
+    },
+    {
+      "source": "tech_news",
+      "articles_count": 454,
+      "timestamp": "2026-12-16T19:54:00.289384",
+      "video_number": 128
+    },
+    {
+      "source": "google_trends",
+      "articles_count": 2,
+      "timestamp": "2026-12-16T19:54:00.290278",
+      "video_number": 129
+    },
+    {
+      "source": "hackernews",
+      "articles_count": 27,
+      "timestamp": "2026-12-16T19:54:00.291403",
+      "video_number": 130
+    },
+    {
+      "source": "reddit",
+      "articles_count": 4,
+      "timestamp": "2026-12-16T19:54:00.292314",
+      "video_number": 131
+    },
+    {
+      "source": "github",
+      "articles_count": 166,
+      "timestamp": "2026-12-16T19:54:00.293119",
+      "video_number": 132
+    },
+    {
+      "source": "medium",
+      "articles_count": 13,
+      "timestamp": "2026-12-16T19:54:00.293914",
+      "video_number": 133
+    },
+    {
+      "source": "huggingface_hub",
+      "articles_count": 23,
+      "timestamp": "2026-12-16T19:54:00.294763",
+      "video_number": 134
     }
   ],
-  "video_count": 127
+  "video_count": 134
 }

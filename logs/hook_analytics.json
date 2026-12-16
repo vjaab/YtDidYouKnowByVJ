@@ -1910,26 +1910,31 @@
           },
           "C": {
             "views": 60,
-            "retention": 0.1527777777777778,
+            "retention": 0.10185185185185186,
             "engagement": 0.0,
-            "swipe_away_rate": 0.34609999999999996,
-            "avg_view_percentage": 15.39,
-            "count": 2,
+            "swipe_away_rate": 0.23073333333333332,
+            "avg_view_percentage": 10.26,
+            "count": 3,
             "hook_texts": [
               {
                 "text": "Stop buying overpriced hardware hacking tools.",
                 "video_id": "_YA11v0CKVA",
                 "recorded_at": "2026-10-17T13:09:25.530600"
+              },
+              {
+                "text": "\u0b89\u0b99\u0bcd\u0b95 iPhone \u0bb2\u0bbe\u0b95\u0bcd \u0bb8\u0bcd\u0b95\u0bbf\u0bb0\u0bc0\u0ba9\u0bcd \u0b89\u0ba3\u0bcd\u0bae\u0bc8\u0baf\u0bbf\u0bb2\u0bc7\u0baf\u0bc7",
+                "video_id": "0siXiRdf11M",
+                "recorded_at": "2026-12-16T20:43:45.881551"
               }
             ]
           }
         },
         "total_views": 106,
-        "total_videos": 9,
-        "avg_retention": 0.12237954946288279,
-        "avg_engagement": 0.11965811965811965,
-        "avg_swipe_away": 0.31657777777777774,
-        "avg_view_percentage": 12.786666666666669
+        "total_videos": 10,
+        "avg_retention": 0.11014159451659451,
+        "avg_engagement": 0.10769230769230768,
+        "avg_swipe_away": 0.28491999999999995,
+        "avg_view_percentage": 11.508000000000001
       },
       "curiosity_gap": {
         "variants": {
@@ -2173,11 +2178,11 @@
   "global": {
     "negative_warning": {
       "views": 810,
-      "retention": 0.18077105970593357,
-      "engagement": 0.03653584739177959,
-      "count": 50,
-      "swipe_away_rate": 0.29463600000000006,
-      "avg_view_percentage": 76.3016
+      "retention": 0.1772265291234643,
+      "engagement": 0.035819458227234896,
+      "count": 51,
+      "swipe_away_rate": 0.28885882352941183,
+      "avg_view_percentage": 74.80549019607842
     },
     "result_first": {
       "views": 1551,
@@ -2212,5 +2217,5 @@
       "avg_view_percentage": 35.53124999999999
     }
   },
-  "last_updated": "2026-12-15T19:32:40.739867"
+  "last_updated": "2026-12-16T20:43:45.881580"
 }
