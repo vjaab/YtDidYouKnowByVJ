@@ -1,0 +1,33 @@
+[17:56:32] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[17:56:32] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[17:56:32] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[17:56:32] STEP 1: Content Ecosystem Check -> Day: Wed, Slot: Slot A (Discovery), Category: Facts & Trivia, Format: PAUSE_AND_GUESS (Run 1/3)
+[17:56:32] STEP 2: Fetching articles (RSS + Trending Engine)...
+[17:57:47] 🔥 Trending Engine injected 554 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[17:57:48] 📈 vidIQ: Injected 8 high-signal topics.
+[17:58:37] ✅ Fetched 946 total articles (554 trending engine [all], 8 vidIQ, 279 research, 96 tools, 9 X.com).
+[17:58:37] 📚 Loaded 30 recent topics for deduplication
+[18:00:56] 🔍 Deduplication & classification: 946 → 20 candidates
+[18:00:56] 🏷️ Zero-shot re-categorized top candidate: Facts & Trivia → AI & Tech Tools
+[18:00:56] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[18:15:59] Selected Headline: GitHub Trending: KKKKhazix/khazix-skills — Digital Life Form Open-Sources 40+ AI Agent Skills
+[18:15:59] Selected URL: https://github.com/KKKKhazix/khazix-skills
+[18:15:59] Breaking Level: 9
+[18:15:59] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[18:17:12] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261216_181559.png
+[18:17:12] 🐙 GitHub repo detected — capturing README as evidence screenshot (MANDATORY)...
+[18:17:27] ✅ GitHub README captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_readme_20261216_181712.png
+[18:17:27] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
+[18:17:27] STEP 4: Generating voiceover + word timestamps...
+[18:17:27] 🎭 Selected Sequential Avatar Video: assets/video/black_coat.mp4 (from 41 options)
+[18:18:20] Audio OK: 41.0s | 71 word timestamps
+[18:18:20] STEP 4.5: Reserving topic in tracker to prevent reuse on failure...
+[18:18:20] STEP 5: Grouping words into visual chunks...
+[18:18:20] Built 11 visual chunks from 71 words.
+[18:18:20] Engagement Layers Active: ['kinetic_captions', 'audio_ducking', 'camera_cuts', 'pacing_mode']
+[18:18:20] STEP 7: Assigning native Hyperframes + Remotion motion-graphic visuals...
+[18:25:50] ✅ Assigned Hyperframes + Remotion motion visuals for 11 chunks.
+[18:25:50] ✅ Validated 11/11 chunks have visual assets.
+[18:25:50] STEP 8: Rendering final video with all engagement layers...
+[18:25:50] STEP 8: Calling video renderer...
+[18:27:42] ERROR: create_video returned None
