@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Your Phone Tracks Location Anywhere",
     "How Wi-Fi Travels Through Solid Walls",
     "Your Smartphone Camera Sees in the Dark",
     "How Your Phone Battery Remembers Temperature",
@@ -99,10 +98,10 @@
     "Why CD Scratches Don't Break Music",
     "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
     "Why Smartphone Lenses Never Fog Underwater",
-    "How Face ID Works in Pitch Black"
+    "How Face ID Works in Pitch Black",
+    "Why Photos Travel Fast Through Air"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Your Phone Tracks Location Anywhere",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-02T09:15:14.941641+00:00"
-    },
     {
       "title": "How Wi-Fi Travels Through Solid Walls",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-16T02:36:51.913325+00:00"
+    },
+    {
+      "title": "Why Photos Travel Fast Through Air",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-16T04:44:24.041564+00:00"
     }
   ]
 }

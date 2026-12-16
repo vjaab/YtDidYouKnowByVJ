@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone calls and selfies fly through thin air at the absolute speed of light \ud83e\udd33\u2728? \ud83e\udd2f",
+  "headline": "Why Photos Travel Fast Through Air",
+  "source": "Federal Communications Commission (FCC) Radio Wave Physics",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Speed of Light Selfies \u26a1",
+      "bubble": "Wait, do my selfies really fly through the air like starlight?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Invisible Light Beams \ud83c\udf1f",
+      "bubble": "Exactly! Your phone turns your selfie into invisible radio waves instantly.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Radio Waves Are Light \ud83d\udcfb",
+      "bubble": "Are radio waves actually related to real light beams?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Lower-Energy Cousins \ud83d\udd26",
+      "bubble": "Yes! They are just lower-energy cousins of visible flashlight beams.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "thinking",
+      "title": "Fast Across Continents \ud83c\udf0d",
+      "bubble": "\ud83d\udccc Tap Save so you have this mind-blowing tech toolkit saved!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you send a text or video to a friend, your phone turns that data into invisible radio waves that travel through the air at the speed of light.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour phone calls and selfies fly through thin air at the absolute speed of light \ud83e\udd33\u2728!\n\nHere is how it works:\n\ud83d\udd39 Phones convert data into invisible radio waves.\n\ud83d\udd39 These waves are a lower-energy cousin of visible light.\n\ud83d\udd39 They bounce to cell towers and cross continents in a split second.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #TechFacts #Physics #RadioWaves #SpeedOfLight",
+  "vector": "visual_engineering",
+  "characters": "auto"
+}
