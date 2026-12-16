@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know video games create entire fake towns just to trick your brain into thinking they are alive? \ud83e\udd2f",
+  "headline": "Why Video Game Worlds Never Feel Empty",
+  "source": "Game Developers Conference (GDC) Architectural Design Papers",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Fake Living Cities \ud83c\udfd9\ufe0f",
+      "bubble": "Are bustling video game streets packed with real thinking people?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "The Big Illusion \ud83c\udfae",
+      "bubble": "No way! Your computer cannot handle hundreds of thinking brains at once.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Movie Prop Buildings \ud83c\udfac",
+      "bubble": "Then how do massive open-world streets look so crowded?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Vanishing Pedestrians \ud83d\udeb6\u200d\u2642\ufe0f",
+      "bubble": "It uses fake pedestrians that completely vanish the second you look away.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "excited",
+      "title": "Smart Memory Saver \ud83d\udca1",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Video games trick your brain by rendering fake crowds and movie prop buildings that disappear when you look away, saving massive power.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nVideo games create entire fake towns just to trick your brain into thinking they are alive!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Computers cannot manage hundreds of thinking people at once in a busy street.\n\ud83d\udd39 They use movie prop buildings to fake massive cities.\n\ud83d\udd39 Pedestrians disappear the second you look away to save huge amounts of power.\n\n\ud83d\udccc Tap Save so you don't lose this!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #VideoGames #TechFacts #GameDev #MindBlowingFacts",
+  "vector": "visual_engineering",
+  "characters": "auto"
+}

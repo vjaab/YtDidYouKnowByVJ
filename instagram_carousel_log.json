@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Ocean Sharks Eat Your Internet",
     "GPS Relativity: Why Satellite Clocks Run Fast",
     "Seven Silent Python Bugs Kill AI Agents",
     "Why Touchscreens Never Get Confused by Grease",
@@ -99,10 +98,10 @@
     "Why Photos Travel Fast Through Air",
     "Satellite Video Call Latency Explained",
     "Why Video Calls Always Mirror You",
-    "NVIDIA RTX: Real-Time Ray Tracing Explained"
+    "NVIDIA RTX: Real-Time Ray Tracing Explained",
+    "Why Video Game Worlds Never Feel Empty"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Ocean Sharks Eat Your Internet",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-02T23:28:19.196806+00:00"
-    },
     {
       "title": "GPS Relativity: Why Satellite Clocks Run Fast",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-16T07:28:46.177870+00:00"
+    },
+    {
+      "title": "Why Video Game Worlds Never Feel Empty",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-16T12:57:30.778445+00:00"
     }
   ]
 }
