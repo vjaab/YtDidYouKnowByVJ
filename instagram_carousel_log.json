@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Touchscreens Never Get Confused by Grease",
     "How Your Phone Charges Without Cords",
     "Why Traffic Lights See You at Night",
     "Spotify Audio Analysis Pipeline & ML Architecture",
@@ -99,10 +98,10 @@
     "NVIDIA RTX: Real-Time Ray Tracing Explained",
     "Why Video Game Worlds Never Feel Empty",
     "Why elevators have mirrors inside them",
-    "Why Your Phone Vibrates Differently For Every Notification"
+    "Why Your Phone Vibrates Differently For Every Notification",
+    "Why Fast-Moving Traffic Lines Never Blur"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "smartphones",
     "haptics",
     "technology physics",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Touchscreens Never Get Confused by Grease",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-03T12:26:54.863180+00:00"
-    },
     {
       "title": "How Your Phone Charges Without Cords",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "IEEE Spectrum & Apple Engineering Whitepapers",
       "platform": "threads",
       "timestamp": "2026-12-16T17:34:01.065209+00:00"
+    },
+    {
+      "title": "Why Fast-Moving Traffic Lines Never Blur",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-16T20:26:08.178110+00:00"
     }
   ]
 }
