@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Your Phone Charges Without Cords",
     "Why Traffic Lights See You at Night",
     "Spotify Audio Analysis Pipeline & ML Architecture",
     "Engineering Fault Tolerance: Lessons from FAA & Boeing",
@@ -99,10 +98,10 @@
     "Why Video Game Worlds Never Feel Empty",
     "Why elevators have mirrors inside them",
     "Why Your Phone Vibrates Differently For Every Notification",
-    "Why Fast-Moving Traffic Lines Never Blur"
+    "Why Fast-Moving Traffic Lines Never Blur",
+    "Why GPS Requires Einstein's Relativity"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "haptics",
     "technology physics",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Your Phone Charges Without Cords",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-03T12:37:17.780800+00:00"
-    },
     {
       "title": "Why Traffic Lights See You at Night",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-16T20:26:08.178110+00:00"
+    },
+    {
+      "title": "Why GPS Requires Einstein's Relativity",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-16T22:46:26.371273+00:00"
     }
   ]
 }
