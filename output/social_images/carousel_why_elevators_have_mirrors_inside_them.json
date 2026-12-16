@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know elevators have mirrors because people used to get way too bored \ud83d\uded7\u2728? \ud83e\udd2f",
+  "headline": "Why elevators have mirrors inside them",
+  "source": "Architectural Digest & Smithsonian Magazine",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Elevator Mirror Mystery \ud83d\uded7",
+      "bubble": "Why do tall building elevators always have huge wall mirrors?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "The Panic Problem \ud83d\ude30",
+      "bubble": "Early skyscraper passengers panicked because slow rides made them dizzy.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "The Brain Trick \ud83e\udde0",
+      "bubble": "Mirrors distracted people by letting them fix hair and watch themselves.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the Secret \ud83d\udce2",
+      "bubble": "Share this amazing architectural trick with your friends today!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When skyscrapers first got fast elevators, passengers panicked because the ride felt painfully slow and made them dizzy.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know elevators have mirrors because people used to get way too bored \ud83d\uded7\u2728? \ud83e\udd2f\n\n\ud83d\udca1 When skyscrapers first got fast elevators, passengers panicked because the ride felt painfully slow and made them dizzy.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "ai_secrets",
+  "characters": "auto"
+}

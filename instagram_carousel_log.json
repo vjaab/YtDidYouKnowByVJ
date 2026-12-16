@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "GPS Relativity: Why Satellite Clocks Run Fast",
     "Seven Silent Python Bugs Kill AI Agents",
     "Why Touchscreens Never Get Confused by Grease",
     "How Your Phone Charges Without Cords",
@@ -99,10 +98,10 @@
     "Satellite Video Call Latency Explained",
     "Why Video Calls Always Mirror You",
     "NVIDIA RTX: Real-Time Ray Tracing Explained",
-    "Why Video Game Worlds Never Feel Empty"
+    "Why Video Game Worlds Never Feel Empty",
+    "Why elevators have mirrors inside them"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "GPS Relativity: Why Satellite Clocks Run Fast",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-03T00:26:34.375292+00:00"
-    },
     {
       "title": "Seven Silent Python Bugs Kill AI Agents",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-16T12:57:30.778445+00:00"
+    },
+    {
+      "title": "Why elevators have mirrors inside them",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-16T13:28:25.817787+00:00"
     }
   ]
 }
