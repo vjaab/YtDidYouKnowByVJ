@@ -1,0 +1,18 @@
+{
+  "topic": "Why Games Fake Lighting: The Rendering Reality",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 4,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Why_Games_Fake_Lighting_The_Re_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Why_Games_Fake_Lighting_The_Re_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Why_Games_Fake_Lighting_The_Re_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Why_Games_Fake_Lighting_The_Re_04_1080x1350.jpg"
+  ],
+  "facebook_images": [],
+  "caption": "\ud83d\udcf0 Why Games Fake Lighting: The Rendering Reality\n\nReal-time lighting calculations are computationally impossible at 60+ FPS. Games use baked lightmaps, screen-space tricks, and pre-computed approximations to simulate global illumination without melting GPUs. Understanding these trade-offs separates graphics engineers from casual developers.\n\n\ud83d\udcc5 16 Dec 2026 | Source: Computer Graphics History and Real-Time Rendering Principles\n\ud83d\udd17 \n\nFollow @vijayakumarj_ai for daily AI updates!\n\n#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets\n\n\ud83d\udcac Which side are you on? I'll drop my take in the replies \ud83d\udc47\n\ud83d\udd01 Repost to see what your friends think!",
+  "hashtags": "#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_why_games_fake_lighting_the_rendering_reality.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_why_games_fake_lighting_the_rendering_reality.json",
+  "generated_at": "2026-12-16T17:33:43.666838+00:00"
+}

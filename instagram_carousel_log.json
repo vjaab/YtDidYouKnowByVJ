@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Seven Silent Python Bugs Kill AI Agents",
     "Why Touchscreens Never Get Confused by Grease",
     "How Your Phone Charges Without Cords",
     "Why Traffic Lights See You at Night",
@@ -99,13 +98,10 @@
     "Why Video Calls Always Mirror You",
     "NVIDIA RTX: Real-Time Ray Tracing Explained",
     "Why Video Game Worlds Never Feel Empty",
-    "Why elevators have mirrors inside them"
+    "Why elevators have mirrors inside them",
+    "Why Your Phone Vibrates Differently For Every Notification"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "smartphones",
+    "haptics",
+    "technology physics",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Seven Silent Python Bugs Kill AI Agents",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-03T08:05:58.298395+00:00"
-    },
     {
       "title": "Why Touchscreens Never Get Confused by Grease",
       "news_source_url": "",
@@ -1315,6 +1305,19 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-16T13:28:25.817787+00:00"
+    },
+    {
+      "title": "Why Your Phone Vibrates Differently For Every Notification",
+      "news_source_url": "",
+      "keywords": [
+        "smartphones",
+        "haptics",
+        "technology physics",
+        "did you know"
+      ],
+      "source": "IEEE Spectrum & Apple Engineering Whitepapers",
+      "platform": "threads",
+      "timestamp": "2026-12-16T17:34:01.065209+00:00"
     }
   ]
 }

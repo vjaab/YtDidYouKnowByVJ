@@ -1,0 +1,139 @@
+{
+  "headline": "Why Games Fake Lighting: The Rendering Reality",
+  "summary": "Real-time lighting calculations are computationally impossible at 60+ FPS. Games use baked lightmaps, screen-space tricks, and pre-computed approximations to simulate global illumination without melting GPUs. Understanding these trade-offs separates graphics engineers from casual developers.",
+  "source": "Computer Graphics History and Real-Time Rendering Principles",
+  "source_url": "",
+  "date": "16 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Real-Time Lighting Is Mathematically Impossible",
+      "subtitle": "Billions of light bounces per frame cannot compute in 16ms",
+      "body": "A single photon bounces infinitely. Simulating true global illumination requires solving the rendering equation per pixel per frame\u2014computationally infeasible for interactive rates.",
+      "deep_dive": "The rendering equation has no closed-form solution; Monte Carlo integration needs thousands of samples.",
+      "key_fact": "True path tracing needs minutes per frame offline; games have 16ms.",
+      "why_it_matters": "Every game you play cheats lighting to hit 60 FPS."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "Fake Lighting = Pre-Computation + Runtime Approximation",
+      "body": "Shift expensive math offline. Bake static lighting into textures. Approximate dynamic effects with screen-space tricks. Trade memory for compute.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Offline Bake",
+          "desc": "Ray-trace static geometry into lightmaps\u2014once, during build."
+        },
+        {
+          "step": "2",
+          "title": "Runtime Lookup",
+          "desc": "Sample pre-baked textures instead of tracing rays every frame."
+        },
+        {
+          "step": "3",
+          "title": "Screen-Space Fill",
+          "desc": "Approximate reflections, AO, and GI using only visible pixels."
+        }
+      ],
+      "deep_dive": "Lightmaps store irradiance; probes capture directional lighting for moving objects.",
+      "key_fact": "Static worlds cost zero lighting compute at runtime.",
+      "why_it_matters": "This architecture pattern powers every modern engine from Unity to Unreal."
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "From Geometry to Fake Photons",
+      "body": "Input static meshes \u2192 bake global illumination \u2192 store in textures/probes \u2192 runtime samples textures + screen-space effects \u2192 final pixel color.",
+      "input": "Static geometry, light sources, material properties",
+      "processing": "Offline path tracing \u2192 lightmap UV unwrap \u2192 texel irradiance integration \u2192 probe volume generation",
+      "output": "Lightmap textures, irradiance volumes, screen-space buffers (SSAO, SSR, DDGI)",
+      "deep_dive": "Dynamic objects sample probe volumes; static geometry reads lightmaps directly.",
+      "key_fact": "Lightmap resolution directly trades memory for shadow detail.",
+      "why_it_matters": "Artists control quality via bake settings, not runtime sliders."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "What You Gain vs. What You Lose",
+      "body": "Baked lighting trades flexibility for performance. Every technique has a failure case\u2014knowing them prevents shipping broken scenes.",
+      "left_title": "GAINS (Why We Fake It)",
+      "left_items": [
+        "60+ FPS on consumer GPUs",
+        "Cinematic static lighting quality",
+        "Predictable frame budgets",
+        "Artist iteration via rebake",
+        "Scales to massive open worlds"
+      ],
+      "right_title": "LOSSES (The Hidden Costs)",
+      "right_items": [
+        "Static only\u2014no moving shadows",
+        "Lightmap UV seams visible",
+        "Memory grows with world size",
+        "Bake times block iteration",
+        "Screen-space artifacts at edges"
+      ],
+      "deep_dive": "Hybrid pipelines (DDGI, RTXGI) blend baked + real-time for dynamic GI.",
+      "key_fact": "No universal solution\u2014every engine picks different trade-offs.",
+      "why_it_matters": "Senior graphics engineers choose techniques per scene, not globally.",
+      "takeaways": [
+        "Bake static lighting offline; approximate dynamic at runtime",
+        "Lightmaps = memory for compute trade; probes = spatial interpolation",
+        "Screen-space effects fail off-screen\u2014design fallback paths"
+      ],
+      "cta": "Save this mental model. Follow @vijayakumarj_ai for daily graphics engineering deep dives."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "Graphics Engineers / Game Engine Developers",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "graphics_engineers",
+      "game_developers"
+    ],
+    "key_questions": [
+      "What are the fundamental limitations of real-time lighting calculations?",
+      "How do techniques like lightmaps, baked lighting, and screen-space approximations work?",
+      "What trade-offs do developers make between visual fidelity and performance?",
+      "How have fake lighting techniques evolved from early games to modern engines?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Video Games Use Fake Lighting",
+    "hook": "Did You Know video games cheat physics to look super realistic? \ud83c\udfae",
+    "headline": "How Ray Tracing Tricks Your Brain With Light",
+    "fact_summary": "In real life, light bounces off millions of surfaces to create realistic shadows and reflections, which would take regular computers hours to calculate for just one single image. To make video games run smoothly in real-time, graphics cards use clever shortcuts to guess where light goes, tricking your eyes into seeing a fully lit 3D world instantly.",
+    "source": "Computer Graphics History and Real-Time Rendering Principles",
+    "news_source_url": "",
+    "keywords": [
+      "video games",
+      "ray tracing",
+      "computer graphics",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}
