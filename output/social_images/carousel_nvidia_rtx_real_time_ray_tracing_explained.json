@@ -1,0 +1,177 @@
+{
+  "headline": "NVIDIA RTX: Real-Time Ray Tracing Explained",
+  "summary": "NVIDIA's RTX platform brings cinematic ray tracing to real-time graphics via dedicated RT cores. This hardware acceleration transforms how developers simulate light, enabling photorealistic reflections, shadows, and global illumination in games and engines.",
+  "source": "NVIDIA Ray Tracing Technology Overview",
+  "source_url": "",
+  "date": "16 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "NVIDIA UPDATE",
+      "title": "Why Your Game Lighting Still Looks Flat",
+      "subtitle": "Rasterization fakes light\u2014ray tracing calculates it.",
+      "body": "Traditional rendering paints polygons, then approximates shadows and reflections. It's fast but fundamentally guesses how light behaves.",
+      "deep_dive": "Ray tracing simulates actual photon paths for physical accuracy.",
+      "key_fact": "RT cores accelerate the math that made ray tracing too slow for real-time.",
+      "why_it_matters": "Photorealism without pre-baked lighting tricks."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "RTX Platform: Hardware Meets API",
+      "before_title": "Before RTX",
+      "before_items": [
+        "Software-only ray tracing on shader cores",
+        "Frames per second in minutes, not milliseconds",
+        "Limited to offline rendering or cinematics"
+      ],
+      "after_title": "With RTX",
+      "after_items": [
+        "Dedicated RT cores for bounding-volume traversal",
+        "Native Vulkan & DirectX 12 ray-tracing pipelines",
+        "Real-time global illumination at 60+ FPS"
+      ],
+      "body": "RTX couples fixed-function hardware with standard graphics APIs so engines adopt ray tracing without custom kernels.",
+      "deep_dive": "RT cores handle triangle intersection; shaders handle material logic.",
+      "key_fact": "Developers write once; hardware scales across GPU generations.",
+      "why_it_matters": "Unified pipeline eliminates render-path fragmentation."
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "A Ray's Journey Through the Pipeline",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Cast",
+          "desc": "Camera shoots primary rays through each pixel into the scene."
+        },
+        {
+          "step": "2",
+          "title": "Traverse",
+          "desc": "RT cores walk acceleration structures to find closest hit."
+        },
+        {
+          "step": "3",
+          "title": "Shade",
+          "desc": "Hit shader runs\u2014spawns reflection, shadow, or GI rays recursively."
+        },
+        {
+          "step": "4",
+          "title": "Accumulate",
+          "desc": "Results blend into pixel color; denoiser cleans noise."
+        }
+      ],
+      "body": "Each frame traces millions of rays in parallel. RT cores do the heavy geometry math; shaders decide surface behavior.",
+      "deep_dive": "Bounding-volume hierarchies let GPUs skip empty space instantly.",
+      "key_fact": "Recursive rays enable mirrors, glass, and soft shadows naturally.",
+      "why_it_matters": "One pipeline replaces separate shadow-map, SSR, and light-probe passes."
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "Engine \u2192 API \u2192 RT Cores \u2192 Pixels",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Game Engine",
+            "sub": "Scene graph, materials, camera"
+          },
+          {
+            "name": "Graphics API",
+            "sub": "Vulkan RT / DXR pipeline"
+          },
+          {
+            "name": "RT Cores",
+            "sub": "BVH traversal + triangle intersection"
+          },
+          {
+            "name": "Shader Cores",
+            "sub": "Hit/miss/closest-hit programs"
+          },
+          {
+            "name": "Denoiser",
+            "sub": "Temporal + spatial filtering"
+          },
+          {
+            "name": "Frame Buffer",
+            "sub": "Final photorealistic image"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Build acceleration structures"
+          },
+          {
+            "label": "Dispatch ray-gen shaders"
+          },
+          {
+            "label": "Hardware-accelerated intersection"
+          },
+          {
+            "label": "Execute material logic"
+          },
+          {
+            "label": "Clean Monte Carlo noise"
+          },
+          {
+            "label": "Present to display"
+          }
+        ]
+      },
+      "body": "Engine feeds geometry to API; API schedules work on RT and shader cores; denoiser turns noisy samples into clean frames.",
+      "deep_dive": "Acceleration structures rebuild only when geometry changes.",
+      "key_fact": "Standard APIs mean zero vendor lock-in for ray-tracing code.",
+      "why_it_matters": "Drop-in upgrade path for existing rasterization engines."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "programming",
+    "primary_entity": "NVIDIA",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed in real-time ray tracing technology?",
+      "How does the ray tracing pipeline operate under the hood on RTX GPUs?",
+      "What performance benchmarks and visual quality metrics support adoption?",
+      "What should graphics developers do to integrate ray tracing into their engines?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Video Game Graphics Look So Real",
+    "hook": "Did You Know video games use invisible light math to look real? \ud83e\udd2f",
+    "headline": "The Hidden Physics Engine Inside Every Modern Video Game",
+    "fact_summary": "Inside modern games, computers actually simulate billions of invisible light rays bouncing off virtual walls, floors, and characters just like sunlight in the real world. This technique, called ray tracing, calculates how light scatters off shiny metal or absorbs into wood, tricking your brain into thinking digital graphics are real photos.",
+    "source": "NVIDIA Ray Tracing Technology Overview",
+    "news_source_url": "",
+    "keywords": [
+      "video games",
+      "ray tracing",
+      "graphics",
+      "did you know"
+    ],
+    "vector": "threads_debates"
+  }
+}

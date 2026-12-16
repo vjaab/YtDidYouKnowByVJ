@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Your Phone Battery Remembers Temperature",
     "Why Ocean Sharks Eat Your Internet",
     "GPS Relativity: Why Satellite Clocks Run Fast",
     "Seven Silent Python Bugs Kill AI Agents",
@@ -99,10 +98,10 @@
     "How Face ID Works in Pitch Black",
     "Why Photos Travel Fast Through Air",
     "Satellite Video Call Latency Explained",
-    "Why Video Calls Always Mirror You"
+    "Why Video Calls Always Mirror You",
+    "NVIDIA RTX: Real-Time Ray Tracing Explained"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Your Phone Battery Remembers Temperature",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-02T13:13:37.331006+00:00"
-    },
     {
       "title": "Why Ocean Sharks Eat Your Internet",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-16T06:56:55.868336+00:00"
+    },
+    {
+      "title": "NVIDIA RTX: Real-Time Ray Tracing Explained",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-16T07:28:46.177870+00:00"
     }
   ]
 }
