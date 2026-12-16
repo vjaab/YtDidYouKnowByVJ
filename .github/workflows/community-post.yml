@@ -2,14 +2,15 @@ name: Community Post Scheduler
 
 on:
   schedule:
-    # Monday 10:00 IST (04:30 UTC)
-    - cron: '30 4 * * 1'
-    # Monday 16:00 IST (10:30 UTC)
-    - cron: '30 10 * * 1'
-    # Thursday 10:00 IST (04:30 UTC)
-    - cron: '30 4 * * 4'
-    # Thursday 16:00 IST (10:30 UTC)
-    - cron: '30 10 * * 4'
+    # Tamil Nadu / India (IST) Peak Windows: Lunch (12:50 PM IST) & Evening Prime (7:50 PM IST)
+    # Monday 12:50 PM IST (07:20 UTC)
+    - cron: '20 7 * * 1'
+    # Monday 7:50 PM IST (14:20 UTC)
+    - cron: '20 14 * * 1'
+    # Thursday 12:50 PM IST (07:20 UTC)
+    - cron: '20 7 * * 4'
+    # Thursday 7:50 PM IST (14:20 UTC)
+    - cron: '20 14 * * 4'
   workflow_dispatch:
     inputs:
       ai_flag:

@@ -2,11 +2,15 @@ name: Daily Tech News Shorts Pipeline
 
 on:
   schedule:
-    # TAMIL NADU / IST PEAK SHORTS SCHEDULE (accounts for ~30-45m CI render time)
-    # Slot 1 (Lunch Peak): starts 12:30 PM IST (07:00 UTC) -> publishes ~1:00 PM IST
-    - cron: '0 7 * * *'
-    # Slot 2 (Evening Prime): starts 6:30 PM IST (13:00 UTC) -> publishes ~7:00 PM IST
-    - cron: '0 13 * * *'
+    # TAMIL NADU / INDIA (IST = UTC+5:30) PEAK SHORTS SCHEDULE
+    # Uses off-minute crons (:15/:45) to avoid GitHub Actions top-of-hour queue delays
+    # and accounts for ~35m CI render time so videos go live right at peak scroll hours:
+    # Slot 1 (Morning Commute / Tea Peak): starts 7:15 AM IST (01:45 UTC) -> publishes ~7:50 AM IST
+    - cron: '45 1 * * *'
+    # Slot 2 (Lunch Break Peak): starts 12:15 PM IST (06:45 UTC) -> publishes ~12:50 PM IST
+    - cron: '45 6 * * *'
+    # Slot 3 (Evening Prime #1 Peak): starts 6:45 PM IST (13:15 UTC) -> publishes ~7:20 PM IST
+    - cron: '15 13 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

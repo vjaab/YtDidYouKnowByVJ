@@ -2,14 +2,14 @@ name: Instagram Carousel Post
 
 on:
   schedule:
-    # Peak engagement windows (IST)
-    # Weekday mornings (commute) + afternoons + evenings
-    - cron: '0 2 * * 1-5'   # 7:30 AM IST Mon-Fri
-    - cron: '0 10 * * 1-5'  # 3:30 PM IST Mon-Fri
-    - cron: '0 14 * * 1-5'  # 7:30 PM IST Mon-Fri
-    # Weekend: later mornings, earlier evenings
-    - cron: '0 4 * * 6,0'   # 9:30 AM IST Sat-Sun
-    - cron: '0 12 * * 6,0'  # 5:30 PM IST Sat-Sun
+    # Peak Tamil Nadu / India engagement windows (IST = UTC+5:30, off-minute crons avoid :00 lag)
+    # Weekday morning commute + lunch break + evening prime
+    - cron: '25 2 * * 1-5'   # 7:55 AM IST Mon-Fri (Morning Commute)
+    - cron: '25 7 * * 1-5'   # 12:55 PM IST Mon-Fri (Lunch Peak)
+    - cron: '25 14 * * 1-5'  # 7:55 PM IST Mon-Fri (Evening Prime)
+    # Weekend: late morning + prime evening
+    - cron: '25 4 * * 6,0'   # 9:55 AM IST Sat-Sun
+    - cron: '25 13 * * 6,0'  # 6:55 PM IST Sat-Sun
   workflow_dispatch:
     inputs:
       topic:
