@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Your Phone Screen Actually Reads Your Fingerprint",
     "How Your Phone Tracks Location Anywhere",
     "How Wi-Fi Travels Through Solid Walls",
     "Your Smartphone Camera Sees in the Dark",
@@ -99,10 +98,10 @@
     "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
     "Why CD Scratches Don't Break Music",
     "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
-    "Why Smartphone Lenses Never Fog Underwater"
+    "Why Smartphone Lenses Never Fog Underwater",
+    "How Face ID Works in Pitch Black"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Your Phone Screen Actually Reads Your Fingerprint",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-02T08:00:00.944835+00:00"
-    },
     {
       "title": "How Your Phone Tracks Location Anywhere",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-15T21:42:51.660575+00:00"
+    },
+    {
+      "title": "How Face ID Works in Pitch Black",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-16T02:36:51.913325+00:00"
     }
   ]
 }

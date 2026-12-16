@@ -1,0 +1,153 @@
+{
+  "headline": "How Face ID Works in Pitch Black",
+  "summary": "Apple's TrueDepth camera uses an infrared dot projector and on-device neural networks to build a 3D depth map of your face, enabling secure authentication without any visible light. This hardware-software co-design defeats spoofing while preserving privacy.",
+  "source": "Apple TrueDepth Camera Technology Whitepaper",
+  "source_url": "",
+  "date": "16 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "How Face ID Works in Total Darkness",
+      "subtitle": "Infrared dots and neural networks enable zero-light authentication.",
+      "body": "Apple's TrueDepth system projects 30,000+ invisible IR dots to map your face in 3D, even in pitch black.",
+      "deep_dive": "A dedicated neural engine processes the dot pattern into a depth map for secure matching.",
+      "key_fact": "No visible light required for Face ID to function.",
+      "why_it_matters": "Enables secure authentication in any lighting condition."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Why 2D Face Recognition Fails at Night",
+      "subtitle": "Traditional cameras need visible light; spoofing with photos is easy.",
+      "body": "2D systems rely on visible light, making them unusable in darkness and vulnerable to photos or masks.",
+      "deep_dive": "Lack of depth data allows spoofing with flat images or videos.",
+      "key_fact": "2D face unlock can be fooled by a printed photo.",
+      "why_it_matters": "Security and usability demand depth-aware, light-independent sensing."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "TrueDepth Pipeline: From IR Dots to Depth Map",
+      "subtitle": "Project, capture, compute, and verify in milliseconds on-device.",
+      "body": "The system projects infrared dots, captures their distortion, and uses a neural network to reconstruct a 3D face map.",
+      "deep_dive": "All processing happens on-device within the Secure Enclave for privacy.",
+      "key_fact": "Depth map creation and matching occur entirely on-device.",
+      "why_it_matters": "On-device inference ensures privacy and low latency.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Dot Projection",
+          "desc": "Projector emits 30,000+ invisible IR dots onto the user's face."
+        },
+        {
+          "step": "2",
+          "title": "Pattern Capture",
+          "desc": "Infrared camera photographs the distorted dot pattern."
+        },
+        {
+          "step": "3",
+          "title": "Depth Computation",
+          "desc": "Neural Engine calculates a dense depth map from dot displacements."
+        },
+        {
+          "step": "4",
+          "title": "Secure Matching",
+          "desc": "Secure Enclave compares the live depth map against the enrolled model."
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "TrueDepth Hardware & Software Stack",
+      "subtitle": "Dot projector, IR camera, neural engine, and Secure Enclave work in concert.",
+      "body": "Specialized hardware and on-device ML create a secure, light-independent 3D face recognition pipeline.",
+      "deep_dive": "The neural engine is optimized for real-time depth inference at low power.",
+      "key_fact": "TrueDepth integrates projector, sensor, and silicon for end-to-end security.",
+      "why_it_matters": "Hardware-software co-design enables Face ID's speed and security.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Dot Projector",
+            "sub": "Projects 30k+ IR dots"
+          },
+          {
+            "name": "IR Camera",
+            "sub": "Captures reflected pattern"
+          },
+          {
+            "name": "Neural Engine",
+            "sub": "Computes depth map"
+          },
+          {
+            "name": "Secure Enclave",
+            "sub": "Stores & matches face data"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Illuminates face"
+          },
+          {
+            "label": "Sends dot image"
+          },
+          {
+            "label": "Sends depth map"
+          }
+        ]
+      }
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "ai_ml",
+    "primary_entity": "Apple",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers",
+      "mobile_developers"
+    ],
+    "key_questions": [
+      "How does the TrueDepth camera system capture depth data in zero visible light?",
+      "What role do neural networks play in processing infrared dot patterns for face matching?",
+      "How does the system distinguish live faces from masks or photos using depth maps?",
+      "What are the power and latency constraints for on-device inference in Face ID?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Your Face ID Sees Through Pitch Black Darkness",
+    "hook": "Did You Know your smartphone shoots thirty thousand invisible laser dots at your face in total darkness? \ud83e\udd2f",
+    "headline": "The Hidden Laser Projector Living Right Inside Your Phone",
+    "fact_summary": "When you unlock your phone in a pitch-black room, it flashes a grid of over 30,000 infrared laser dots that human eyes cannot see. A special sensor reads how those dots bend across the unique curves of your face, creating a 3D map that even an identical twin cannot fool.",
+    "source": "Apple TrueDepth Camera Technology Whitepaper",
+    "news_source_url": "",
+    "keywords": [
+      "face id",
+      "infrared lasers",
+      "biometrics",
+      "did you know"
+    ],
+    "vector": "bizarre_tech_history"
+  }
+}
