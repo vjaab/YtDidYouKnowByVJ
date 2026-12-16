@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Wi-Fi Travels Through Solid Walls",
     "Your Smartphone Camera Sees in the Dark",
     "How Your Phone Battery Remembers Temperature",
     "Why Ocean Sharks Eat Your Internet",
@@ -99,10 +98,10 @@
     "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
     "Why Smartphone Lenses Never Fog Underwater",
     "How Face ID Works in Pitch Black",
-    "Why Photos Travel Fast Through Air"
+    "Why Photos Travel Fast Through Air",
+    "Satellite Video Call Latency Explained"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Wi-Fi Travels Through Solid Walls",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-02T12:20:14.460708+00:00"
-    },
     {
       "title": "Your Smartphone Camera Sees in the Dark",
       "news_source_url": "",
@@ -1315,6 +1305,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-16T04:44:24.041564+00:00"
+    },
+    {
+      "title": "Satellite Video Call Latency Explained",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-16T05:10:14.649677+00:00"
     }
   ]
 }

@@ -1,0 +1,140 @@
+{
+  "headline": "Satellite Video Call Latency Explained",
+  "summary": "Geostationary satellites impose a hard physics limit on video call latency. This carousel breaks down the light-speed bottleneck, mitigation techniques, and architectural trade-offs for real-time systems.",
+  "source": "NASA & International Telecommunication Union Satellite Communications Guide",
+  "source_url": "",
+  "date": "16 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Why Your Video Call Lags",
+      "subtitle": "Satellite distance creates unavoidable delay",
+      "body": "Geostationary satellites orbit 35,786 km up. Light-speed round-trip takes ~240ms minimum.",
+      "deep_dive": "Physics, not bandwidth, sets the floor.",
+      "key_fact": "Speed of light limits real-time feel.",
+      "why_it_matters": "Design for delay, not against it."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Light-Speed Bottleneck",
+      "subtitle": "Signal travels up, down, and back",
+      "body": "Each hop adds latency. User \u2192 Satellite \u2192 Ground \u2192 Satellite \u2192 User.",
+      "deep_dive": "Four hops, each at light speed.",
+      "key_fact": "Round-trip = 4 \u00d7 one-way delay.",
+      "why_it_matters": "Architecture must tolerate 240ms+.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "User speaks",
+          "desc": "Audio captured locally"
+        },
+        {
+          "step": "2",
+          "title": "Signal to satellite",
+          "desc": "~120ms one-way at light speed"
+        },
+        {
+          "step": "3",
+          "title": "Satellite to ground",
+          "desc": "Relay via ground station"
+        },
+        {
+          "step": "4",
+          "title": "Ground to satellite",
+          "desc": "Second uplink ~120ms"
+        },
+        {
+          "step": "5",
+          "title": "Satellite to recipient",
+          "desc": "Final downlink completes loop"
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Mitigating Perceived Latency",
+      "subtitle": "Techniques that hide the delay",
+      "body": "Predictive audio, local echo cancellation, and adaptive jitter buffers.",
+      "deep_dive": "Trade-off: algorithmic delay vs. quality.",
+      "key_fact": "Perception beats raw speed.",
+      "why_it_matters": "UX survives physics limits.",
+      "input": "Raw audio/video packets with variable delay",
+      "processing": "Jitter buffer smooths arrival; prediction fills gaps",
+      "output": "Smooth playback despite 240ms+ round-trip"
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Designing for Satellite Delay",
+      "subtitle": "Accept, adapt, or avoid the lag",
+      "deep_dive": "LEO cuts delay to ~20ms but needs many satellites.",
+      "key_fact": "Architecture choice depends on orbit.",
+      "why_it_matters": "Match protocol to physics.",
+      "left_title": "Accept & Adapt",
+      "left_items": [
+        "Predictive playback",
+        "Local echo cancellation",
+        "Generous jitter buffers"
+      ],
+      "right_title": "Avoid & Reduce",
+      "right_items": [
+        "Low-earth orbit constellations",
+        "Edge caching near users",
+        "Async-first workflows"
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "NASA & ITU",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "systems_engineers"
+    ],
+    "key_questions": [
+      "What physical constraints cause latency in satellite-based video calls?",
+      "How does geostationary orbit distance translate to minimum round-trip delay?",
+      "What protocols or techniques can mitigate perceived latency?",
+      "How should developers design real-time applications accounting for this delay?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Video Calls Have Tiny Delays",
+    "hook": "Did You Know your voice takes a cosmic trip through space just to talk to your neighbor \ud83c\udf0d? \ud83e\udd2f",
+    "headline": "The Hidden Space Journey Behind Every Video Call",
+    "fact_summary": "When you chat on a video call, your voice and face are converted into beams of light that race up into outer space and bounce off satellites thousands of miles above Earth. This incredible celestial journey happens in a fraction of a second, which is the real reason you sometimes talk over each other on screen!",
+    "source": "NASA & International Telecommunication Union Satellite Communications Guide",
+    "news_source_url": "",
+    "keywords": [
+      "satellites",
+      "video calls",
+      "space technology",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}
