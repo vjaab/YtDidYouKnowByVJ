@@ -1,0 +1,23 @@
+{
+  "topic": "Zero-Lag Typing: Apple vs Google Keyboard AI",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 4,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Zero-Lag_Typing_Apple_vs_Googl_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Zero-Lag_Typing_Apple_vs_Googl_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Zero-Lag_Typing_Apple_vs_Googl_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Zero-Lag_Typing_Apple_vs_Googl_04_1080x1350.jpg"
+  ],
+  "facebook_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_zero_lag_typing_apple_vs_google_keyboard_ai_01.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_zero_lag_typing_apple_vs_google_keyboard_ai_02.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_zero_lag_typing_apple_vs_google_keyboard_ai_03.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/facebook_zero_lag_typing_apple_vs_google_keyboard_ai_04.jpg"
+  ],
+  "caption": "Zero-Lag Typing: Apple vs Google Keyboard AI\n\nApple and Google achieve instant keystroke prediction by running compressed models on dedicated mobile silicon. Their architectures diverge\u2014Apple uses a unified transformer; Google chains specialized micro-models\u2014but both eliminate cloud latency for seamless typing.\n\n\ud83d\udcc5 17 Dec 2026 | Source: Apple and Google Mobile Keyboard AI Architecture Papers\n\nWhat's your take \u2014 would you use this in your workflow? Drop a comment below!\n\n#MachineLearning #DeepLearning #AI\n\n\ud83d\udc49 Share this with your friends and family so they stay informed & safe!\n\ud83d\udcac Drop your reaction below!",
+  "hashtags": "#MachineLearning #DeepLearning #AI #ArtificialIntelligence #LLM #GenerativeAI #RAG #LangChain #PyTorch #TensorFlow #HuggingFace #MLOps #DataScience #Tech #Technology",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_zero_lag_typing_apple_vs_google_keyboard_ai.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_zero_lag_typing_apple_vs_google_keyboard_ai.json",
+  "generated_at": "2026-12-17T08:54:53.366296+00:00"
+}

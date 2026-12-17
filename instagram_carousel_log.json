@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Spotify Audio Analysis Pipeline & ML Architecture",
     "Engineering Fault Tolerance: Lessons from FAA & Boeing",
     "How QR Codes Store Invisible Data",
     "Why Video Calls Lag: Physics of Latency",
@@ -99,10 +98,10 @@
     "Why Your Phone Vibrates Differently For Every Notification",
     "Why Fast-Moving Traffic Lines Never Blur",
     "Why GPS Requires Einstein's Relativity",
-    "Why Your Phone Screen Repels Fingerprints"
+    "Why Your Phone Screen Repels Fingerprints",
+    "Zero-Lag Typing: Apple vs Google Keyboard AI"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Spotify Audio Analysis Pipeline & ML Architecture",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-03T16:23:44.162819+00:00"
-    },
     {
       "title": "Engineering Fault Tolerance: Lessons from FAA & Boeing",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-17T08:42:15.768864+00:00"
+    },
+    {
+      "title": "Zero-Lag Typing: Apple vs Google Keyboard AI",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-17T08:54:55.401658+00:00"
     }
   ]
 }
