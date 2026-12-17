@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How NTSB Black Boxes Survive Extreme Crashes",
     "Self-Healing Glass Polymer Mechanics",
     "LLMs Lack Concept of Word Position",
     "Why Airplane Black Boxes Never Melt",
@@ -99,10 +98,10 @@
     "Why Fast Typing Never Lagging Behind",
     "Phone AI Learns Like a Toddler",
     "Why Your Phone Screen Never Crushes Your Food",
-    "Why Your Phone Camera Never Blurs Motion"
+    "Why Your Phone Camera Never Blurs Motion",
+    "Why Your Phone Knows You Are Walking"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How NTSB Black Boxes Survive Extreme Crashes",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-04T15:17:21.807822+00:00"
-    },
     {
       "title": "Self-Healing Glass Polymer Mechanics",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-17T19:17:26.132350+00:00"
+    },
+    {
+      "title": "Why Your Phone Knows You Are Walking",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-17T19:55:16.117732+00:00"
     }
   ]
 }

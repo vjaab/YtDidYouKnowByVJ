@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone tracks every step using microscopic invisible diving boards? \ud83e\udd2f",
+  "headline": "Why Your Phone Knows You Are Walking",
+  "source": "IEEE Spectrum",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Invisible Diving Boards \ud83c\udfca\u200d\u2642\ufe0f",
+      "bubble": "Can tiny invisible diving boards inside your phone track your body?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Microscopic Springs \ud83d\udd2c",
+      "bubble": "Yes! Tiny silicon springs bend whenever your body moves around.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Electrical Signals \u26a1",
+      "bubble": "That bending creates tiny electrical signals showing your exact movement.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Creepy or brilliant tech? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Inside every smartphone, tiny silicon springs act like microscopic diving boards. Your steps bend these boards, generating electrical signals that tell your phone how you move.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your phone tracks every step using microscopic invisible diving boards? \ud83e\udd2f\n\n\ud83d\udca1 Inside every smartphone, tiny silicon springs act like microscopic diving boards. Your steps bend these boards, generating electrical signals that tell your phone how you move.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "threads_debates",
+  "characters": "auto"
+}
