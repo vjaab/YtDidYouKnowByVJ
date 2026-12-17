@@ -3,42 +3,6 @@
     {
       "source": "github",
       "articles_count": 163,
-      "timestamp": "2026-09-22T22:16:07.501987",
-      "video_number": 35
-    },
-    {
-      "source": "medium",
-      "articles_count": 5,
-      "timestamp": "2026-09-22T22:16:54.742384",
-      "video_number": 36
-    },
-    {
-      "source": "github",
-      "articles_count": 163,
-      "timestamp": "2026-09-22T22:16:54.744009",
-      "video_number": 37
-    },
-    {
-      "source": "medium",
-      "articles_count": 5,
-      "timestamp": "2026-09-22T22:17:47.324297",
-      "video_number": 38
-    },
-    {
-      "source": "github",
-      "articles_count": 163,
-      "timestamp": "2026-09-22T22:17:47.325193",
-      "video_number": 39
-    },
-    {
-      "source": "medium",
-      "articles_count": 5,
-      "timestamp": "2026-09-22T22:18:35.524380",
-      "video_number": 40
-    },
-    {
-      "source": "github",
-      "articles_count": 163,
       "timestamp": "2026-09-22T22:18:35.525414",
       "video_number": 41
     },
@@ -599,7 +563,43 @@
       "articles_count": 23,
       "timestamp": "2026-12-16T19:54:00.294763",
       "video_number": 134
+    },
+    {
+      "source": "tech_news",
+      "articles_count": 448,
+      "timestamp": "2026-12-17T07:54:21.365556",
+      "video_number": 135
+    },
+    {
+      "source": "hackernews",
+      "articles_count": 30,
+      "timestamp": "2026-12-17T07:54:21.366520",
+      "video_number": 136
+    },
+    {
+      "source": "reddit",
+      "articles_count": 4,
+      "timestamp": "2026-12-17T07:54:21.367442",
+      "video_number": 137
+    },
+    {
+      "source": "github",
+      "articles_count": 166,
+      "timestamp": "2026-12-17T07:54:21.368291",
+      "video_number": 138
+    },
+    {
+      "source": "medium",
+      "articles_count": 14,
+      "timestamp": "2026-12-17T07:54:21.369173",
+      "video_number": 139
+    },
+    {
+      "source": "huggingface_hub",
+      "articles_count": 23,
+      "timestamp": "2026-12-17T07:54:21.369994",
+      "video_number": 140
     }
   ],
-  "video_count": 134
+  "video_count": 140
 }

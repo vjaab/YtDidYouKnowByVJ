@@ -1974,7 +1974,7 @@
             "engagement": 0.0,
             "swipe_away_rate": 0.0,
             "avg_view_percentage": 0.0,
-            "count": 2,
+            "count": 3,
             "hook_texts": [
               {
                 "text": "Your Chrome browser secretly became an AI agent",
@@ -1985,16 +1985,21 @@
                 "text": "Your Apple Watch is lying.",
                 "video_id": "t7hfyGca8NA",
                 "recorded_at": "2026-12-08T16:26:54.369472"
+              },
+              {
+                "text": "\u0ba8\u0bc0\u0b99\u0bcd\u0b95 \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe LG Expo 301-\u0bb2",
+                "video_id": "2HTVTEhTL0I",
+                "recorded_at": "2026-12-17T09:20:49.428413"
               }
             ]
           }
         },
         "total_views": 120,
-        "total_videos": 9,
-        "avg_retention": 0.12116402116402115,
-        "avg_engagement": 0.004629629629629629,
-        "avg_swipe_away": 0.20850000000000002,
-        "avg_view_percentage": 12.483333333333334
+        "total_videos": 10,
+        "avg_retention": 0.10904761904761903,
+        "avg_engagement": 0.004166666666666667,
+        "avg_swipe_away": 0.18765,
+        "avg_view_percentage": 11.235000000000001
       },
       "result_first": {
         "variants": {
@@ -2202,11 +2207,11 @@
     },
     "curiosity_gap": {
       "views": 1149,
-      "retention": 0.1739188999709764,
-      "engagement": 0.03363460071490519,
-      "count": 49,
-      "swipe_away_rate": 0.24985306122448975,
-      "avg_view_percentage": 17.871836734693886
+      "retention": 0.17044052197155687,
+      "engagement": 0.032961908700607084,
+      "count": 50,
+      "swipe_away_rate": 0.24485599999999993,
+      "avg_view_percentage": 17.51440000000001
     },
     "personal_stake": {
       "views": 1294,
@@ -2217,5 +2222,5 @@
       "avg_view_percentage": 35.53124999999999
     }
   },
-  "last_updated": "2026-12-16T20:43:45.881580"
+  "last_updated": "2026-12-17T09:20:49.428451"
 }
