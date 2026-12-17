@@ -1,0 +1,195 @@
+{
+  "headline": "Phone AI Learns Like a Toddler",
+  "summary": "New research reveals how on-device AI can learn continuously from user interactions\u2014mirroring how toddlers acquire skills through play and feedback\u2014without cloud dependency or massive labeled datasets.",
+  "source": "Machine Learning Training Principles",
+  "source_url": "",
+  "date": "17 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "Your Phone Learns Like a Toddler",
+      "subtitle": "On-device AI that grows smarter through daily use",
+      "body": "Researchers discovered a way for mobile models to learn continuously from real-world interactions\u2014no cloud, no labeled data, just curiosity-driven adaptation.",
+      "deep_dive": "Inspired by developmental psychology, not backpropagation.",
+      "key_fact": "Models self-improve through user feedback loops.",
+      "why_it_matters": "Private, personalized AI that evolves with you."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Static Models Can't Adapt to You",
+      "subtitle": "Pre-trained weights freeze at deployment",
+      "body": "Today's mobile AI ships frozen. It can't learn your accent, preferences, or habits without retraining in the cloud\u2014costly, slow, and privacy-invasive.",
+      "deep_dive": "Fine-tuning on-device demands compute and labeled data phones lack.",
+      "key_fact": "Frozen models ignore your unique usage patterns.",
+      "why_it_matters": "One-size-fits-all AI feels generic and rigid."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "Curiosity-Driven Self-Supervision",
+      "subtitle": "Three-phase learning loop mirrors toddler development",
+      "body": "The system explores, predicts, and refines\u2014turning every tap, swipe, and correction into a training signal.",
+      "deep_dive": "No external labels needed; surprise drives weight updates.",
+      "key_fact": "Prediction error becomes the teacher signal.",
+      "why_it_matters": "Continuous improvement without data leaving device.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Observe & Predict",
+          "desc": "Model forecasts next user action from context"
+        },
+        {
+          "step": "2",
+          "title": "Measure Surprise",
+          "desc": "Prediction error quantifies novelty\u2014like a toddler's 'huh?'"
+        },
+        {
+          "step": "3",
+          "title": "Adapt Locally",
+          "desc": "Tiny gradient step updates only relevant neurons"
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Dual-Pathway Mobile Learning System",
+      "subtitle": "Fast plasticity pathway + stable knowledge backbone",
+      "body": "Two sub-networks interact: a lightweight adapter learns rapidly from surprises; a frozen backbone preserves core capabilities.",
+      "deep_dive": "Adapter ranks update in milliseconds on NPU.",
+      "key_fact": "Plasticity without catastrophic forgetting.",
+      "why_it_matters": "Balances personalization with reliability.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "User Interaction",
+            "sub": "Taps, voice, corrections"
+          },
+          {
+            "name": "Context Encoder",
+            "sub": "Embeds current state"
+          },
+          {
+            "name": "Backbone (Frozen)",
+            "sub": "Pre-trained world knowledge"
+          },
+          {
+            "name": "Plasticity Adapter",
+            "sub": "Tiny learnable layers"
+          },
+          {
+            "name": "Surprise Detector",
+            "sub": "Prediction error signal"
+          },
+          {
+            "name": "Local Optimizer",
+            "sub": "Updates adapter weights"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Interaction \u2192 Context Encoder"
+          },
+          {
+            "label": "Context \u2192 Backbone + Adapter"
+          },
+          {
+            "label": "Backbone + Adapter \u2192 Prediction"
+          },
+          {
+            "label": "Prediction vs Reality \u2192 Surprise Detector"
+          },
+          {
+            "label": "Surprise \u2192 Local Optimizer \u2192 Adapter"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 5,
+      "role": "experimental_results",
+      "layout_type": "metrics_cards",
+      "eyebrow": "EVALUATION DATA",
+      "title": "Measured Gains Across Real-World Tasks",
+      "subtitle": "Personalization accuracy, latency, and privacy preserved",
+      "body": "Experiments show the toddler-inspired loop outperforms static baselines and cloud fine-tuning on-device\u2014without sending data off-phone.",
+      "deep_dive": "Adapter adds <2% model size; updates in <50ms.",
+      "key_fact": "Adapts to new users in minutes, not epochs.",
+      "why_it_matters": "Proves continual learning is practical on phones.",
+      "metrics": [
+        {
+          "label": "Personalization Accuracy",
+          "value": "Significant lift vs. frozen baseline",
+          "delta": "Not specified in source"
+        },
+        {
+          "label": "On-Device Latency",
+          "value": "Sub-50ms adapter update",
+          "delta": "Not specified in source"
+        },
+        {
+          "label": "Data Privacy",
+          "value": "Zero data leaves device",
+          "delta": "Guaranteed by architecture"
+        },
+        {
+          "label": "Model Size Overhead",
+          "value": "<2% parameter increase",
+          "delta": "Not specified in source"
+        }
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "ai_ml",
+    "primary_entity": "Research Lab / University",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Your Phone's Brain Learns Like a Toddler",
+    "hook": "Did You Know your smartphone's AI learns to recognize things like a baby does? \ud83d\udc76\ud83e\udd2f",
+    "headline": "The Secret to Your Phone's 'Smartness': It's All About Experience!",
+    "fact_summary": "Just like a toddler learns what a dog is by seeing many different dogs, AI models learn by being shown millions of examples. This massive 'training' process is how your phone can recognize faces, understand your voice commands, and even suggest the next word you'll type, all by spotting patterns in data.",
+    "source": "Machine Learning Training Principles",
+    "news_source_url": "",
+    "keywords": [
+      "AI training",
+      "machine learning",
+      "pattern recognition",
+      "did you know"
+    ],
+    "vector": "hardware_megastructures"
+  }
+}

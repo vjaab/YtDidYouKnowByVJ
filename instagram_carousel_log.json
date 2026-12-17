@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How QR Codes Store Invisible Data",
     "Why Video Calls Lag: Physics of Latency",
     "How Netflix Predicts What You Watch",
     "How NTSB Black Boxes Survive Extreme Crashes",
@@ -99,10 +98,10 @@
     "Why GPS Requires Einstein's Relativity",
     "Why Your Phone Screen Repels Fingerprints",
     "Zero-Lag Typing: Apple vs Google Keyboard AI",
-    "Why Fast Typing Never Lagging Behind"
+    "Why Fast Typing Never Lagging Behind",
+    "Phone AI Learns Like a Toddler"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How QR Codes Store Invisible Data",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-03T17:27:02.969592+00:00"
-    },
     {
       "title": "Why Video Calls Lag: Physics of Latency",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-17T13:42:10.206121+00:00"
+    },
+    {
+      "title": "Phone AI Learns Like a Toddler",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-17T14:32:56.762077+00:00"
     }
   ]
 }
