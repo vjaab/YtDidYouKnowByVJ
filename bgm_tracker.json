@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Elite.mp3",
+      "headline": "Google Adds Free New Features to Gemini Desktop App for Windows and MacOS",
+      "topic_type": "auto",
+      "timestamp": "50125950865"
+    },
+    {
       "track": "jam_Escape_From_The_Machine_Planet.mp3",
       "headline": "Opensky \u2013 Open-source alternative to OpenAI Skydive",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "10 Hacks Every Google Calendar User Should Know",
       "topic_type": "auto",
       "timestamp": "47980815900"
-    },
-    {
-      "track": "jam_Elite.mp3",
-      "headline": "I'm hesitant about giving my phone to strangers because I'm afraid of being scam",
-      "topic_type": "auto",
-      "timestamp": "47925208097"
     }
   ],
   "usage_counts": {
@@ -192,7 +192,7 @@
     "jam_Confidence.mp3": 4,
     "jam_Upbeat.mp3": 12,
     "modern_tech.mp3": 11,
-    "jam_Elite.mp3": 9,
+    "jam_Elite.mp3": 10,
     "jam_Energetic_Pop.mp3": 9,
     "jam_Groovy_SIX.mp3": 7,
     "jam_Energetic_Rock.mp3": 1,

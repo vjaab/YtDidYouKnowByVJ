@@ -1665,14 +1665,29 @@
                 "recorded_at": "2026-11-12T22:20:29.313792"
               }
             ]
+          },
+          "C": {
+            "views": 0,
+            "retention": 0.0,
+            "engagement": 0.0,
+            "swipe_away_rate": 0.0,
+            "avg_view_percentage": 0.0,
+            "count": 1,
+            "hook_texts": [
+              {
+                "text": "\u0b95\u0bae\u0bcd\u0baa\u0bcd\u0baf\u0bc2\u0b9f\u0bcd\u0b9f\u0bb0\u0bcd\u0bb2 \u0b92\u0bb0\u0bc1 \u0baa\u0bb5\u0bb0\u0bcd\u0baa\u0bc1\u0bb2\u0bcd AI",
+                "video_id": "hdE_5VuyHLQ",
+                "recorded_at": "2026-12-17T19:17:52.105466"
+              }
+            ]
           }
         },
         "total_views": 347,
-        "total_videos": 8,
-        "avg_retention": 0.17175751879699247,
-        "avg_engagement": 0.1879416961130742,
-        "avg_swipe_away": 0.324925,
-        "avg_view_percentage": 17.5075
+        "total_videos": 9,
+        "avg_retention": 0.15267335004177107,
+        "avg_engagement": 0.16705928543384374,
+        "avg_swipe_away": 0.28882222222222226,
+        "avg_view_percentage": 15.562222222222223
       },
       "personal_stake": {
         "variants": {
@@ -2212,11 +2227,11 @@
     },
     "curiosity_gap": {
       "views": 1149,
-      "retention": 0.17044052197155687,
-      "engagement": 0.032961908700607084,
-      "count": 50,
-      "swipe_away_rate": 0.24485599999999993,
-      "avg_view_percentage": 17.51440000000001
+      "retention": 0.16709855095250672,
+      "engagement": 0.03231559676530107,
+      "count": 51,
+      "swipe_away_rate": 0.24005490196078427,
+      "avg_view_percentage": 17.17098039215687
     },
     "personal_stake": {
       "views": 1294,
@@ -2227,5 +2242,5 @@
       "avg_view_percentage": 34.80612244897958
     }
   },
-  "last_updated": "2026-12-17T15:07:16.357321"
+  "last_updated": "2026-12-17T19:17:52.105500"
 }

@@ -3,42 +3,6 @@
     {
       "source": "medium",
       "articles_count": 4,
-      "timestamp": "2026-09-23T01:22:46.399857",
-      "video_number": 48
-    },
-    {
-      "source": "github",
-      "articles_count": 163,
-      "timestamp": "2026-09-23T01:22:46.401126",
-      "video_number": 49
-    },
-    {
-      "source": "huggingface_hub",
-      "articles_count": 23,
-      "timestamp": "2026-09-23T01:22:46.401994",
-      "video_number": 50
-    },
-    {
-      "source": "medium",
-      "articles_count": 4,
-      "timestamp": "2026-09-23T01:25:16.742901",
-      "video_number": 51
-    },
-    {
-      "source": "github",
-      "articles_count": 163,
-      "timestamp": "2026-09-23T01:25:16.744581",
-      "video_number": 52
-    },
-    {
-      "source": "huggingface_hub",
-      "articles_count": 23,
-      "timestamp": "2026-09-23T01:25:16.745805",
-      "video_number": 53
-    },
-    {
-      "source": "medium",
-      "articles_count": 4,
       "timestamp": "2026-09-23T01:27:25.437076",
       "video_number": 54
     },
@@ -599,7 +563,43 @@
       "articles_count": 23,
       "timestamp": "2026-12-17T13:55:15.314107",
       "video_number": 147
+    },
+    {
+      "source": "tech_news",
+      "articles_count": 461,
+      "timestamp": "2026-12-17T18:35:27.023288",
+      "video_number": 148
+    },
+    {
+      "source": "google_trends",
+      "articles_count": 1,
+      "timestamp": "2026-12-17T18:35:27.024174",
+      "video_number": 149
+    },
+    {
+      "source": "hackernews",
+      "articles_count": 23,
+      "timestamp": "2026-12-17T18:35:27.024945",
+      "video_number": 150
+    },
+    {
+      "source": "github",
+      "articles_count": 44,
+      "timestamp": "2026-12-17T18:35:27.025679",
+      "video_number": 151
+    },
+    {
+      "source": "medium",
+      "articles_count": 2,
+      "timestamp": "2026-12-17T18:35:27.026468",
+      "video_number": 152
+    },
+    {
+      "source": "huggingface_hub",
+      "articles_count": 23,
+      "timestamp": "2026-12-17T18:35:27.027261",
+      "video_number": 153
     }
   ],
-  "video_count": 147
+  "video_count": 153
 }
