@@ -1,0 +1,181 @@
+{
+  "headline": "Why Your Phone Screen Repels Fingerprints",
+  "summary": "Corning's oleophobic coating uses fluorinated monolayers to lower surface energy, causing oils to bead up and roll off. This materials science breakthrough keeps screens clean without constant wiping.",
+  "source": "Corning Gorilla Glass Material Science & Surface Physics",
+  "source_url": "",
+  "date": "17 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "Why Your Screen Repels Fingerprints",
+      "subtitle": "Molecular coating turns oils into beads",
+      "body": "Fluorinated monolayers create ultra-low surface energy, forcing oils to bead up instead of spreading.",
+      "deep_dive": "Perfluoropolyether chains orient outward, presenting non-polar surface.",
+      "key_fact": "Oleophobic coating is a nanoscale fluorinated layer.",
+      "why_it_matters": "Enables clean screens without constant wiping."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Bare Glass Loves Oil, Not You",
+      "subtitle": "High surface energy spreads fingerprints",
+      "body": "Clean glass has high surface energy; skin oils spread into thin, visible films that scatter light.",
+      "deep_dive": "Hydroxyl groups on glass attract polar oil molecules.",
+      "key_fact": "Untreated glass shows fingerprints instantly.",
+      "why_it_matters": "Smudges degrade readability and aesthetics."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "Molecular Engineering Creates Oil Repellency",
+      "subtitle": "Four-step self-assembly builds the barrier",
+      "body": "Four steps turn glass into an oil-repelling surface.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Silane Anchoring",
+          "desc": "Silane molecules covalently bond to glass hydroxyl groups"
+        },
+        {
+          "step": "2",
+          "title": "Chain Alignment",
+          "desc": "Fluorinated chains self-assemble vertically via van der Waals forces"
+        },
+        {
+          "step": "3",
+          "title": "Energy Reduction",
+          "desc": "Surface energy drops below oil's surface tension threshold"
+        },
+        {
+          "step": "4",
+          "title": "Oil Rejection",
+          "desc": "Oils bead into spheres and roll off with minimal contact"
+        }
+      ],
+      "deep_dive": "Fluorine's electronegativity creates the lowest known solid surface energy.",
+      "key_fact": "Coating thickness is ~1-2 nanometers.",
+      "why_it_matters": "Molecular design beats mechanical cleaning."
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Four-Layer Stack: Glass to Air",
+      "subtitle": "Covalent base, fluorinated top, oil interface",
+      "body": "Nanoscale layers bond covalently then repel oils physically.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Glass Substrate",
+            "sub": "Silica network with -OH groups"
+          },
+          {
+            "name": "Silane Coupling Layer",
+            "sub": "Organosilane monolayer, covalent bonds"
+          },
+          {
+            "name": "Fluorinated Polymer Layer",
+            "sub": "Perfluoropolyether chains, oriented outward"
+          },
+          {
+            "name": "Oil Droplet",
+            "sub": "Skin oils, non-polar, high contact angle"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Covalent Si-O-Si bonds"
+          },
+          {
+            "label": "Van der Waals packing"
+          },
+          {
+            "label": "Repulsive non-polar interface"
+          }
+        ]
+      },
+      "deep_dive": "Each layer ~1nm; total coating <5nm thick.",
+      "key_fact": "Architecture separates adhesion from repellency functions.",
+      "why_it_matters": "Modular design enables durability + optical clarity."
+    },
+    {
+      "slide_number": 5,
+      "role": "experimental_results",
+      "layout_type": "metrics_cards",
+      "eyebrow": "EVALUATION DATA",
+      "title": "Validated by Surface Science, Not Marketing",
+      "subtitle": "Standardized tests quantify real-world performance",
+      "body": "Standardized tests verify repellency, durability, and optical clarity.",
+      "metrics": [
+        {
+          "label": "Oleophobicity",
+          "value": "Contact angle goniometry",
+          "delta": "Quantifies oil repellency"
+        },
+        {
+          "label": "Abrasion Resistance",
+          "value": "Taber/steel wool cycles",
+          "delta": "Predicts real-world lifespan"
+        },
+        {
+          "label": "Optical Impact",
+          "value": "Haze & transmittance",
+          "delta": "Ensures display quality"
+        }
+      ],
+      "deep_dive": "Tests follow ASTM & ISO standards for consumer electronics.",
+      "key_fact": "Coating survives thousands of abrasion cycles.",
+      "why_it_matters": "Science-backed durability meets UX demands."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "programming",
+    "primary_entity": "Corning",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What material science principles keep screens clean?",
+      "How do oleophobic coatings work at the molecular level?",
+      "What testing methods validate durability and smudge resistance?",
+      "How can developers leverage this knowledge for better UX?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Your Phone Screen Never Stays Dirty",
+    "hook": "Did You Know your smartphone screen literally cleans itself of fingerprints while you use it? \ud83e\udd2f",
+    "headline": "The Invisible Oil-Repelling Shield on Your Glass",
+    "fact_summary": "Every modern phone screen is coated with a microscopic layer called an oleophobic coating, which translates to oil-fearing. This invisible shield pushes away the natural oils from your skin, making smudges bead up and wipe away effortlessly instead of smearing into a permanent mess.",
+    "source": "Corning Gorilla Glass Material Science & Surface Physics",
+    "news_source_url": "",
+    "keywords": [
+      "smartphone screen",
+      "oleophobic coating",
+      "phone cleaning",
+      "did you know"
+    ],
+    "vector": "visual_engineering"
+  }
+}

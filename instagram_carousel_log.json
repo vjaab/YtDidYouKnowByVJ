@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Traffic Lights See You at Night",
     "Spotify Audio Analysis Pipeline & ML Architecture",
     "Engineering Fault Tolerance: Lessons from FAA & Boeing",
     "How QR Codes Store Invisible Data",
@@ -99,10 +98,10 @@
     "Why elevators have mirrors inside them",
     "Why Your Phone Vibrates Differently For Every Notification",
     "Why Fast-Moving Traffic Lines Never Blur",
-    "Why GPS Requires Einstein's Relativity"
+    "Why GPS Requires Einstein's Relativity",
+    "Why Your Phone Screen Repels Fingerprints"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "technology physics",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Traffic Lights See You at Night",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-03T13:40:28.353769+00:00"
-    },
     {
       "title": "Spotify Audio Analysis Pipeline & ML Architecture",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-16T22:46:26.371273+00:00"
+    },
+    {
+      "title": "Why Your Phone Screen Repels Fingerprints",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-17T08:42:15.768864+00:00"
     }
   ]
 }
