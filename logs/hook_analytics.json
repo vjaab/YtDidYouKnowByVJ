@@ -2065,11 +2065,11 @@
         "variants": {
           "B": {
             "views": 68,
-            "retention": 0.13589015151515152,
-            "engagement": 0.1361904761904762,
-            "swipe_away_rate": 0.25999,
-            "avg_view_percentage": 14.001,
-            "count": 10,
+            "retention": 0.12353650137741047,
+            "engagement": 0.12380952380952381,
+            "swipe_away_rate": 0.23635454545454546,
+            "avg_view_percentage": 12.728181818181817,
+            "count": 11,
             "hook_texts": [
               {
                 "text": "Your video editor is stealing your data",
@@ -2100,6 +2100,11 @@
                 "text": "Your AI writes with stolen library books",
                 "video_id": "kL08UxdclW8",
                 "recorded_at": "2026-12-10T06:14:15.880601"
+              },
+              {
+                "text": "\u0ba8\u0bae\u0bcd\u0baa \u0bae\u0bbe\u0b9f\u0bcd\u0b9f\u0bc0\u0b99\u0bcd\u0b95, \u0b92\u0bb0\u0bc1 \u0b95\u0bae\u0bbe\u0ba3\u0bcd\u0b9f\u0bcd\u0bb2 \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd",
+                "video_id": "FnpXzxgWmIQ",
+                "recorded_at": "2026-12-17T15:07:16.357283"
               }
             ]
           },
@@ -2120,11 +2125,11 @@
           }
         },
         "total_views": 68,
-        "total_videos": 11,
-        "avg_retention": 0.12353650137741047,
-        "avg_engagement": 0.12380952380952381,
-        "avg_swipe_away": 0.23635454545454546,
-        "avg_view_percentage": 12.728181818181817
+        "total_videos": 12,
+        "avg_retention": 0.11324179292929293,
+        "avg_engagement": 0.11349206349206349,
+        "avg_swipe_away": 0.21665833333333331,
+        "avg_view_percentage": 11.667499999999999
       },
       "stat_contradiction": {
         "variants": {
@@ -2215,12 +2220,12 @@
     },
     "personal_stake": {
       "views": 1294,
-      "retention": 0.1820332458735573,
-      "engagement": 0.03052486448291125,
-      "count": 48,
-      "swipe_away_rate": 0.27245625,
-      "avg_view_percentage": 35.53124999999999
+      "retention": 0.17831828167205613,
+      "engagement": 0.029901908064892655,
+      "count": 49,
+      "swipe_away_rate": 0.26689591836734694,
+      "avg_view_percentage": 34.80612244897958
     }
   },
-  "last_updated": "2026-12-17T09:20:49.428451"
+  "last_updated": "2026-12-17T15:07:16.357321"
 }

@@ -1,6 +1,6 @@
 {
-  "last_source": "tech_news",
-  "next_source": "google_trends",
+  "last_source": "github",
+  "next_source": "medium",
   "sequence": [
     "tech_news",
     "google_trends",
@@ -11,5 +11,5 @@
     "medium",
     "huggingface_hub"
   ],
-  "last_updated": "2026-12-17T08:20:51.496403"
+  "last_updated": "2026-12-17T14:37:22.307200"
 }
