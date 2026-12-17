@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Engineering Fault Tolerance: Lessons from FAA & Boeing",
     "How QR Codes Store Invisible Data",
     "Why Video Calls Lag: Physics of Latency",
     "How Netflix Predicts What You Watch",
@@ -99,10 +98,10 @@
     "Why Fast-Moving Traffic Lines Never Blur",
     "Why GPS Requires Einstein's Relativity",
     "Why Your Phone Screen Repels Fingerprints",
-    "Zero-Lag Typing: Apple vs Google Keyboard AI"
+    "Zero-Lag Typing: Apple vs Google Keyboard AI",
+    "Why Fast Typing Never Lagging Behind"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Engineering Fault Tolerance: Lessons from FAA & Boeing",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-03T16:59:47.868139+00:00"
-    },
     {
       "title": "How QR Codes Store Invisible Data",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-17T08:54:55.401658+00:00"
+    },
+    {
+      "title": "Why Fast Typing Never Lagging Behind",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-17T13:42:10.206121+00:00"
     }
   ]
 }

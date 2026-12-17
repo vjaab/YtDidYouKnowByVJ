@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone predicts the next letter before you even finish typing \ud83d\udcf1\u2728?",
+  "headline": "Why Fast Typing Never Lagging Behind",
+  "source": "IEEE Spectrum & Mobile AI Processor Research",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Instant Typing Mind Trick \u26a1",
+      "bubble": "Did you know your phone guesses your next letter before you even finish typing?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Tiny AI Magic \ud83e\udde0",
+      "bubble": "Yes! Pocket AI models anticipate your exact words in mere microseconds.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Lightning Speed Pattern Matching \u2699\ufe0f",
+      "bubble": "It works like an invisible co-pilot so text appears instantly without any lag.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Did you notice this smart co-pilot? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you type on your smartphone, tiny built-in AI models anticipate your exact words using lightning-fast pattern matching in mere microseconds.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your phone predicts the next letter before you even finish typing \ud83d\udcf1\u2728?\n\n\ud83d\udca1 When you type on your smartphone, tiny built-in AI models anticipate your exact words using lightning-fast pattern matching in mere microseconds.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "cybersecurity_secrets",
+  "characters": "auto"
+}
