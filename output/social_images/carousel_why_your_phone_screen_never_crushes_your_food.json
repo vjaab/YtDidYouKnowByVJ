@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Does your phone screen feel your finger's weight?",
+  "headline": "Why Your Phone Screen Never Crushes Your Food",
+  "source": "Capacitive Touchscreen Physics & Human Conductivity",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "thinking",
+      "title": "Weightless Touch? \ud83e\udd14",
+      "bubble": "My holographic eyes detect no pressure. How does it know?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Electric Fields \u26a1",
+      "bubble": "Your screen has an invisible electric field covering it.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "thinking",
+      "title": "Human Conductivity \ud83e\uddd1\u200d\ud83d\udd2c",
+      "bubble": "My body's natural electricity changes that field slightly!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "curious",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Finger vs. nail: Does it matter? Tell me below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Your phone screen uses invisible electrical currents. Your body's conductivity changes the field, not your touch pressure.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDoes your phone screen feel your finger's weight?\n\n\ud83d\udca1 Your phone screen uses invisible electrical currents. Your body's conductivity changes the field, not your touch pressure.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "cybersecurity_secrets",
+  "characters": "auto"
+}

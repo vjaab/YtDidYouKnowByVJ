@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Video Calls Lag: Physics of Latency",
     "How Netflix Predicts What You Watch",
     "How NTSB Black Boxes Survive Extreme Crashes",
     "Self-Healing Glass Polymer Mechanics",
@@ -99,10 +98,10 @@
     "Why Your Phone Screen Repels Fingerprints",
     "Zero-Lag Typing: Apple vs Google Keyboard AI",
     "Why Fast Typing Never Lagging Behind",
-    "Phone AI Learns Like a Toddler"
+    "Phone AI Learns Like a Toddler",
+    "Why Your Phone Screen Never Crushes Your Food"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Video Calls Lag: Physics of Latency",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-04T02:52:33.115975+00:00"
-    },
     {
       "title": "How Netflix Predicts What You Watch",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-17T14:32:56.762077+00:00"
+    },
+    {
+      "title": "Why Your Phone Screen Never Crushes Your Food",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-17T17:18:26.351327+00:00"
     }
   ]
 }
