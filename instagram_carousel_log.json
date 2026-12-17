@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Netflix Predicts What You Watch",
     "How NTSB Black Boxes Survive Extreme Crashes",
     "Self-Healing Glass Polymer Mechanics",
     "LLMs Lack Concept of Word Position",
@@ -99,10 +98,10 @@
     "Zero-Lag Typing: Apple vs Google Keyboard AI",
     "Why Fast Typing Never Lagging Behind",
     "Phone AI Learns Like a Toddler",
-    "Why Your Phone Screen Never Crushes Your Food"
+    "Why Your Phone Screen Never Crushes Your Food",
+    "Why Your Phone Camera Never Blurs Motion"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Netflix Predicts What You Watch",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-04T03:10:06.956205+00:00"
-    },
     {
       "title": "How NTSB Black Boxes Survive Extreme Crashes",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-17T17:18:26.351327+00:00"
+    },
+    {
+      "title": "Why Your Phone Camera Never Blurs Motion",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-17T19:17:26.132350+00:00"
     }
   ]
 }
