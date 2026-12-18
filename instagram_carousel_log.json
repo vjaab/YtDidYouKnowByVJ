@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Rolls-Royce & Boeing Stream Jet Engine Data",
     "How Digital Photos Weigh Nothing",
     "How Traffic Cameras Read Plates at 100 MPH",
     "How Your Voice Travels Across Oceans in Seconds",
@@ -99,10 +98,10 @@
     "German CPAs Debug ChatGPT in Audits",
     "Why Your Phone Screen Works With Gloves Off",
     "Hack Bill Negotiations With ChatGPT Prompts",
-    "Agentic RAG Cures AI Hallucinations Forever"
+    "Agentic RAG Cures AI Hallucinations Forever",
+    "How Teleporting Light Powers Your Internet"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Rolls-Royce & Boeing Stream Jet Engine Data",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-05T14:41:32.941959+00:00"
-    },
     {
       "title": "How Digital Photos Weigh Nothing",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-18T19:07:34.844686+00:00"
+    },
+    {
+      "title": "How Teleporting Light Powers Your Internet",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-18T19:16:39.125845+00:00"
     }
   ]
 }
