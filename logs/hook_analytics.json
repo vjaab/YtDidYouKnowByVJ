@@ -1733,26 +1733,31 @@
           },
           "C": {
             "views": 37,
-            "retention": 0.5,
+            "retention": 0.3333333333333333,
             "engagement": 0.0,
-            "swipe_away_rate": 0.5,
-            "avg_view_percentage": 371.43,
-            "count": 2,
+            "swipe_away_rate": 0.3333333333333333,
+            "avg_view_percentage": 247.62,
+            "count": 3,
             "hook_texts": [
               {
                 "text": "Your code misses core intelligence principles",
                 "video_id": "SI-nOgpFMrs",
                 "recorded_at": "2026-11-06T17:18:30.722698"
+              },
+              {
+                "text": "\u0b9c\u0ba9\u0bb5\u0bb0\u0bbf 2027-\u0bb2\u0bcd Google \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd Gmail-\u0bb2",
+                "video_id": "0ZE4n5sUXYU",
+                "recorded_at": "2026-12-18T08:26:04.403507"
               }
             ]
           }
         },
         "total_views": 121,
-        "total_videos": 9,
-        "avg_retention": 0.2508108108108108,
+        "total_videos": 10,
+        "avg_retention": 0.22572972972972974,
         "avg_engagement": 0.0,
-        "avg_swipe_away": 0.3009222222222222,
-        "avg_view_percentage": 96.89222222222222
+        "avg_swipe_away": 0.27083,
+        "avg_view_percentage": 87.203
       },
       "stat_contradiction": {
         "variants": {
@@ -2235,12 +2240,12 @@
     },
     "personal_stake": {
       "views": 1294,
-      "retention": 0.17831828167205613,
-      "engagement": 0.029901908064892655,
-      "count": 49,
-      "swipe_away_rate": 0.26689591836734694,
-      "avg_view_percentage": 34.80612244897958
+      "retention": 0.174751916038615,
+      "engagement": 0.029303869903594803,
+      "count": 50,
+      "swipe_away_rate": 0.261558,
+      "avg_view_percentage": 34.109999999999985
     }
   },
-  "last_updated": "2026-12-17T19:17:52.105500"
+  "last_updated": "2026-12-18T08:26:04.403540"
 }

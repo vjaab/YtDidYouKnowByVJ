@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Energetic_Pop.mp3",
+      "headline": "Gmail Kills Open Email Protocols: POP, IMAP & 'Send As' Removed to Lock You In",
+      "topic_type": "auto",
+      "timestamp": "50245958681"
+    },
+    {
       "track": "jam_Elite.mp3",
       "headline": "Google Adds Free New Features to Gemini Desktop App for Windows and MacOS",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "Apple Watch Series 12 is back on sale at its record-low Black Friday price of $2",
       "topic_type": "auto",
       "timestamp": "48098237398"
-    },
-    {
-      "track": "jam_Energy.mp3",
-      "headline": "10 Hacks Every Google Calendar User Should Know",
-      "topic_type": "auto",
-      "timestamp": "47980815900"
     }
   ],
   "usage_counts": {
@@ -193,7 +193,7 @@
     "jam_Upbeat.mp3": 12,
     "modern_tech.mp3": 11,
     "jam_Elite.mp3": 10,
-    "jam_Energetic_Pop.mp3": 9,
+    "jam_Energetic_Pop.mp3": 10,
     "jam_Groovy_SIX.mp3": 7,
     "jam_Energetic_Rock.mp3": 1,
     "jam_Electronica.mp3": 1
