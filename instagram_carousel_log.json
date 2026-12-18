@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Airplane Windows Always Have Tiny Holes",
     "How Spotify Learns Your Musical Taste",
     "How Face ID Recognizes You in Total Darkness",
     "How Rolls-Royce & Boeing Stream Jet Engine Data",
@@ -99,10 +98,10 @@
     "Why Underwater Cables Carry The Internet",
     "Why Wi-Fi Doesn't Knock Down Walls",
     "How NFC Powers Invisible Chips Without Batteries",
-    "German CPAs Debug ChatGPT in Audits"
+    "German CPAs Debug ChatGPT in Audits",
+    "Why Your Phone Screen Works With Gloves Off"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Airplane Windows Always Have Tiny Holes",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-04T22:42:29.564956+00:00"
-    },
     {
       "title": "How Spotify Learns Your Musical Taste",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-18T14:11:44.472672+00:00"
+    },
+    {
+      "title": "Why Your Phone Screen Works With Gloves Off",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-18T14:22:25.546856+00:00"
     }
   ]
 }
