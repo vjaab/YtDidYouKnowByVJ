@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Airplane Black Boxes Never Melt",
     "How Your Phone Camera Counts Heartbeats",
     "Why Airplane Windows Always Have Tiny Holes",
     "How Spotify Learns Your Musical Taste",
@@ -99,10 +98,10 @@
     "Why Your Phone Camera Never Blurs Motion",
     "Why Your Phone Knows You Are Walking",
     "Why Underwater Cables Carry The Internet",
-    "Why Wi-Fi Doesn't Knock Down Walls"
+    "Why Wi-Fi Doesn't Knock Down Walls",
+    "How NFC Powers Invisible Chips Without Batteries"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Airplane Black Boxes Never Melt",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-04T21:53:04.479629+00:00"
-    },
     {
       "title": "How Your Phone Camera Counts Heartbeats",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-18T08:47:09.300027+00:00"
+    },
+    {
+      "title": "How NFC Powers Invisible Chips Without Batteries",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-18T13:17:45.803264+00:00"
     }
   ]
 }
