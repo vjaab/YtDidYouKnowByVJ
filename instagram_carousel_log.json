@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Face ID Recognizes You in Total Darkness",
     "How Rolls-Royce & Boeing Stream Jet Engine Data",
     "How Digital Photos Weigh Nothing",
     "How Traffic Cameras Read Plates at 100 MPH",
@@ -99,10 +98,10 @@
     "How NFC Powers Invisible Chips Without Batteries",
     "German CPAs Debug ChatGPT in Audits",
     "Why Your Phone Screen Works With Gloves Off",
-    "Hack Bill Negotiations With ChatGPT Prompts"
+    "Hack Bill Negotiations With ChatGPT Prompts",
+    "Agentic RAG Cures AI Hallucinations Forever"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Face ID Recognizes You in Total Darkness",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-05T13:22:11.996936+00:00"
-    },
     {
       "title": "How Rolls-Royce & Boeing Stream Jet Engine Data",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-18T16:55:31.169642+00:00"
+    },
+    {
+      "title": "Agentic RAG Cures AI Hallucinations Forever",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-18T19:07:34.844686+00:00"
     }
   ]
 }

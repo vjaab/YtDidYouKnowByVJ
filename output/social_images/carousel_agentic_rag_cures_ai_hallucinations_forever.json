@@ -1,0 +1,174 @@
+{
+  "headline": "Agentic RAG Cures AI Hallucinations Forever",
+  "summary": "Agentic RAG transforms naive document retrieval into an autonomous reasoning loop, replacing static searches with multi-step verification and dynamic query reformulation.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "18 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "framework_update",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "AGENTIC RAG UPDATE",
+      "title": "Stop AI Blind Guesswork",
+      "subtitle": "Traditional RAG just guesses once. Agentic RAG reasons, checks, and searches again.",
+      "body": "Naive search pipelines fail when documents are ambiguous. Autonomous agent loops solve this by verifying answers before responding.",
+      "deep_dive": "Eliminates static retrieval failure modes through dynamic loop governance.",
+      "key_fact": "Replaces single-shot prompts with multi-step reasoning.",
+      "why_it_matters": "Stops costly hallucinations in mission-critical production apps."
+    },
+    {
+      "slide_number": 2,
+      "role": "whats_new",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT'S NEW",
+      "title": "The Evolution of Retrieval",
+      "subtitle": "Moving from passive matching to active investigation",
+      "body": "Modern AI frameworks now support stateful loops that let models judge their own findings.",
+      "before_title": "Naive RAG",
+      "before_items": [
+        "Single static vector query",
+        "Blindly trusts top results",
+        "Fails on complex questions"
+      ],
+      "after_title": "Agentic RAG",
+      "after_items": [
+        "Dynamic query rewriting",
+        "Self-critique and verification",
+        "Iterative source validation"
+      ],
+      "key_fact": "Agents act like junior researchers vetting sources.",
+      "why_it_matters": "Significantly boosts accuracy on multi-part technical queries."
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_graph",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "GRAPH ARCHITECTURE",
+      "title": "Inside the Agent Loop",
+      "subtitle": "How the model inspects and refines its own output",
+      "body": "The system breaks down a query, retrieves data, inspects gaps, and searches again until verified.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "User Query",
+            "sub": "Initial input"
+          },
+          {
+            "name": "Agent Evaluator",
+            "sub": "Decides next step"
+          },
+          {
+            "name": "Document Store",
+            "sub": "Retrieves context"
+          },
+          {
+            "name": "Verification Gate",
+            "sub": "Checks for truth"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Decompose"
+          },
+          {
+            "label": "Fetch"
+          },
+          {
+            "label": "Critique"
+          }
+        ]
+      },
+      "key_fact": "Continuous evaluation prevents unchecked error propagation.",
+      "why_it_matters": "Provides transparent audit trails for every generated answer."
+    },
+    {
+      "slide_number": 4,
+      "role": "capability_breakdown",
+      "layout_type": "side_by_side",
+      "eyebrow": "CAPABILITY UPGRADE",
+      "title": "Speed vs. Accuracy Trade-offs",
+      "subtitle": "Balancing robust verification with execution overhead",
+      "body": "While multi-step reasoning adds minor latency, it prevents catastrophic downstream failures.",
+      "left_title": "Old Bottlenecks",
+      "left_items": [
+        "Rigid chunk boundaries",
+        "No fallback when context misses",
+        "High hallucination rates"
+      ],
+      "right_title": "New Primitives",
+      "right_items": [
+        "Adaptive search depth",
+        "Automated self-correction",
+        "High-throughput caching"
+      ],
+      "key_fact": "Trading milliseconds of latency for absolute factual reliability.",
+      "why_it_matters": "Essential for enterprise AI deployments requiring strict compliance."
+    },
+    {
+      "slide_number": 5,
+      "role": "migration_comparison",
+      "layout_type": "before_after",
+      "eyebrow": "MIGRATION GUIDE",
+      "title": "Upgrading Your Architecture",
+      "subtitle": "Moving from linear pipelines to stateful agent graphs",
+      "body": "Refactor your retrieval logic into modular state machines that handle retries automatically.",
+      "before_title": "Linear Pipeline",
+      "before_items": [
+        "Embed query -> Search -> Generate",
+        "Zero error recovery",
+        "Fragile prompt chaining"
+      ],
+      "after_title": "Agentic Graph",
+      "after_items": [
+        "Plan -> Search -> Critique -> Loop",
+        "Built-in state persistence",
+        "Robust fallback routing"
+      ],
+      "key_fact": "Stateful agent loops represent the future of reliable enterprise RAG.",
+      "why_it_matters": "Follow @vijayakumarj_ai for daily AI engineering updates."
+    }
+  ],
+  "_model_used": "gemini-2.5-flash",
+  "_topic_intelligence": {
+    "topic_type": "framework_update",
+    "domain": "ai_ml",
+    "primary_entity": "Agentic RAG",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "ai_engineers",
+      "software_engineers"
+    ],
+    "key_questions": [
+      "How does Agentic RAG differ from traditional naive RAG?",
+      "What loop mechanisms prevent hallucinations during generation?",
+      "What are the latency and cost trade-offs of multi-step agentic retrieval?",
+      "How should developers architect fallback and verification steps?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Framework & Agent SDK Release",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Agentic RAG Cures AI Hallucinations Forever",
+    "hook": "Did You Know AI can now fact-check itself before speaking \ud83e\udd16?",
+    "headline": "From Simple Pipelines to Autonomous Agentic RAG",
+    "fact_summary": "Traditional LLMs either confess ignorance or confidently lie when asked about private documents. By evolving into Agentic RAG systems, AI can now autonomously search, retrieve, verify, and reason through enterprise data in real-time loops.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@johnnikhil383/rag-explained-from-a-simple-pipeline-to-agentic-rag-3d98715f7147?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "Agentic RAG",
+      "LLM",
+      "AI Hallucinations",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
