@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Self-Healing Glass Polymer Mechanics",
     "LLMs Lack Concept of Word Position",
     "Why Airplane Black Boxes Never Melt",
     "How Your Phone Camera Counts Heartbeats",
@@ -99,10 +98,10 @@
     "Phone AI Learns Like a Toddler",
     "Why Your Phone Screen Never Crushes Your Food",
     "Why Your Phone Camera Never Blurs Motion",
-    "Why Your Phone Knows You Are Walking"
+    "Why Your Phone Knows You Are Walking",
+    "Why Underwater Cables Carry The Internet"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Self-Healing Glass Polymer Mechanics",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-04T18:59:29.447474+00:00"
-    },
     {
       "title": "LLMs Lack Concept of Word Position",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-17T19:55:16.117732+00:00"
+    },
+    {
+      "title": "Why Underwater Cables Carry The Internet",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-18T08:33:08.849872+00:00"
     }
   ]
 }
