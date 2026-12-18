@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "jam_Upbeat.mp3",
+      "headline": "Apple Vision Pro availability has reportedly dried up at most of Apple\u2019s stores",
+      "topic_type": "auto",
+      "timestamp": "50356891365"
+    },
+    {
       "track": "modern_tech.mp3",
       "headline": "The fastest way to delete Android apps you don't need \u2013 and why you must",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "Google's new Nano Banana 3 could be a Photoshop killer",
       "topic_type": "auto",
       "timestamp": "48150869566"
-    },
-    {
-      "track": "jam_Groovy_SIX.mp3",
-      "headline": "Apple Watch Series 12 is back on sale at its record-low Black Friday price of $2",
-      "topic_type": "auto",
-      "timestamp": "48098237398"
     }
   ],
   "usage_counts": {
@@ -190,7 +190,7 @@
     "Destiny.mp3": 3,
     "Defiance.mp3": 1,
     "jam_Confidence.mp3": 4,
-    "jam_Upbeat.mp3": 12,
+    "jam_Upbeat.mp3": 13,
     "modern_tech.mp3": 12,
     "jam_Elite.mp3": 10,
     "jam_Energetic_Pop.mp3": 10,
