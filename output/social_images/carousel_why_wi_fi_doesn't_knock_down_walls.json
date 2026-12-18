@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your Wi-Fi travels through solid concrete walls using invisible ripples like ocean waves? \ud83c\udf0a",
+  "headline": "Why Wi-Fi Doesn't Knock Down Walls",
+  "source": "Federal Communications Commission (FCC) Radio Frequency Physics",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Solid Wall Mystery \ud83e\uddf1",
+      "bubble": "How does Wi-Fi reach my room through thick concrete walls?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Invisible Light Waves \u2728",
+      "bubble": "It uses invisible radio waves that are actually hidden light!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Bending Around Pillars \ud83c\udf0a",
+      "bubble": "Do they crash into walls like a bouncing tennis ball?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share The Magic \ud83d\udce2",
+      "bubble": "No, they bend around gaps like water flowing past bridges. Share this!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Wi-Fi uses invisible radio waves that pass through solid walls by bending around tiny spaces like water flowing past bridge pillars.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your Wi-Fi travels through solid concrete walls using invisible ripples like ocean waves? \ud83c\udf0a\n\n\ud83d\udca1 Wi-Fi uses invisible radio waves that pass through solid walls by bending around tiny spaces like water flowing past bridge pillars.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "cybersecurity_secrets",
+  "characters": "auto"
+}

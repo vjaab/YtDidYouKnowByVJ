@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "LLMs Lack Concept of Word Position",
     "Why Airplane Black Boxes Never Melt",
     "How Your Phone Camera Counts Heartbeats",
     "Why Airplane Windows Always Have Tiny Holes",
@@ -99,10 +98,10 @@
     "Why Your Phone Screen Never Crushes Your Food",
     "Why Your Phone Camera Never Blurs Motion",
     "Why Your Phone Knows You Are Walking",
-    "Why Underwater Cables Carry The Internet"
+    "Why Underwater Cables Carry The Internet",
+    "Why Wi-Fi Doesn't Knock Down Walls"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "LLMs Lack Concept of Word Position",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-04T19:52:29.883104+00:00"
-    },
     {
       "title": "Why Airplane Black Boxes Never Melt",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-18T08:33:08.849872+00:00"
+    },
+    {
+      "title": "Why Wi-Fi Doesn't Knock Down Walls",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-18T08:47:09.300027+00:00"
     }
   ]
 }
