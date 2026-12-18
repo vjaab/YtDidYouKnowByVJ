@@ -1,6 +1,12 @@
 {
   "history": [
     {
+      "track": "modern_tech.mp3",
+      "headline": "The fastest way to delete Android apps you don't need \u2013 and why you must",
+      "topic_type": "auto",
+      "timestamp": "50304041106"
+    },
+    {
       "track": "jam_Energetic_Pop.mp3",
       "headline": "Gmail Kills Open Email Protocols: POP, IMAP & 'Send As' Removed to Lock You In",
       "topic_type": "auto",
@@ -173,12 +179,6 @@
       "headline": "Apple Watch Series 12 is back on sale at its record-low Black Friday price of $2",
       "topic_type": "auto",
       "timestamp": "48098237398"
-    },
-    {
-      "track": "modern_tech.mp3",
-      "headline": "Apple Watch Series 12 is back on sale at its record-low Black Friday price of $2",
-      "topic_type": "auto",
-      "timestamp": "48098237398"
     }
   ],
   "usage_counts": {
@@ -191,7 +191,7 @@
     "Defiance.mp3": 1,
     "jam_Confidence.mp3": 4,
     "jam_Upbeat.mp3": 12,
-    "modern_tech.mp3": 11,
+    "modern_tech.mp3": 12,
     "jam_Elite.mp3": 10,
     "jam_Energetic_Pop.mp3": 10,
     "jam_Groovy_SIX.mp3": 7,

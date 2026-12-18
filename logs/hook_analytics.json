@@ -1803,11 +1803,11 @@
         "variants": {
           "C": {
             "views": 76,
-            "retention": 0.3269230769230769,
-            "engagement": 0.0038461538461538464,
-            "swipe_away_rate": 0.420525,
-            "avg_view_percentage": 249.9525,
-            "count": 4,
+            "retention": 0.26153846153846155,
+            "engagement": 0.003076923076923077,
+            "swipe_away_rate": 0.33642,
+            "avg_view_percentage": 199.962,
+            "count": 5,
             "hook_texts": [
               {
                 "text": "Don't write another line of code alone.",
@@ -1818,6 +1818,11 @@
                 "text": "Stop ignoring multimodal AI.",
                 "video_id": "5L71VRRfgyA",
                 "recorded_at": "2026-11-01T20:11:22.413181"
+              },
+              {
+                "text": "\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0baa\u0bc7\u0b99\u0bcd\u0b95\u0bcd \u0b9f\u0bc7\u0b9f\u0bcd\u0b9f\u0bbe, \u0ba4\u0bbf\u0bb1\u0b95\u0bcd\u0b95\u0bbe\u0ba4 \u0b86\u0baa\u0bcd\u0baa\u0bc1\u0b95\u0bb3\u0bcd",
+                "video_id": "VozU3ZtOy-4",
+                "recorded_at": "2026-12-18T14:36:46.639645"
               }
             ]
           },
@@ -1848,11 +1853,11 @@
           }
         },
         "total_views": 116,
-        "total_videos": 9,
-        "avg_retention": 0.2325045325045325,
-        "avg_engagement": 0.01181041181041181,
-        "avg_swipe_away": 0.3210777777777778,
-        "avg_view_percentage": 119.89444444444445
+        "total_videos": 10,
+        "avg_retention": 0.20925407925407927,
+        "avg_engagement": 0.01062937062937063,
+        "avg_swipe_away": 0.28897,
+        "avg_view_percentage": 107.905
       },
       "result_first": {
         "variants": {
@@ -2208,11 +2213,11 @@
   "global": {
     "negative_warning": {
       "views": 810,
-      "retention": 0.1772265291234643,
-      "engagement": 0.035819458227234896,
-      "count": 51,
-      "swipe_away_rate": 0.28885882352941183,
-      "avg_view_percentage": 74.80549019607842
+      "retention": 0.17381832664032076,
+      "engagement": 0.03513062249209576,
+      "count": 52,
+      "swipe_away_rate": 0.28330384615384624,
+      "avg_view_percentage": 73.36692307692307
     },
     "result_first": {
       "views": 1551,
@@ -2247,5 +2252,5 @@
       "avg_view_percentage": 34.109999999999985
     }
   },
-  "last_updated": "2026-12-18T08:26:04.403540"
+  "last_updated": "2026-12-18T14:36:46.639673"
 }
