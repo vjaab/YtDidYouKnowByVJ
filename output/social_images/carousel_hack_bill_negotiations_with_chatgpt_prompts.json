@@ -1,0 +1,152 @@
+{
+  "headline": "Hack Bill Negotiations With ChatGPT Prompts",
+  "summary": "Discover how software engineers and indie hackers use structured 15-minute ChatGPT prompts to parse complex financial bills, spot hidden charges, and automate negotiation workflows.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "18 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "CHATGPT UPDATE",
+      "title": "Tired of overpaying complex monthly bills?",
+      "subtitle": "Stop wasting hours manually auditing dense utility, cloud, and vendor invoices.",
+      "body": "Buried fee structures drain revenue while manual reviews waste hours of engineering and operational bandwidth.",
+      "deep_dive": "Unstructured financial text makes auditing tedious without programmatic parsing.",
+      "key_fact": "Dense bills hide costly line items in plain sight.",
+      "why_it_matters": "Automating financial review protects your bottom line instantly."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "Turn unstructured PDFs into data",
+      "subtitle": "Leverage LLMs as intelligent financial parsers for any vendor invoice.",
+      "body": "Extract itemized charges, uncover contractual anomalies, and generate pushback talking points in minutes.",
+      "deep_dive": "Converts dense legal and financial text into clear, actionable bullet points.",
+      "before_title": "Manual Audit",
+      "before_items": [
+        "Hours reading fine print",
+        "Missed hidden surcharges",
+        "Emotional negotiations"
+      ],
+      "after_title": "ChatGPT Workflow",
+      "after_items": [
+        "Instant text parsing",
+        "Flagged anomaly detection",
+        "Data-driven leverage"
+      ],
+      "key_fact": "Structured prompting isolates actionable pricing data effortlessly.",
+      "why_it_matters": "Transforms a painful chore into a repeatable automated process."
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "The 15-minute prompt pipeline",
+      "subtitle": "A repeatable three-step sequence to dissect and counter any invoice.",
+      "body": "Feed raw invoice text into a constrained prompt, isolate fee anomalies, and output negotiation scripts.",
+      "deep_dive": "Systematic constraints prevent hallucinations during financial data extraction.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Data Ingestion",
+          "desc": "Upload or paste the target bill text into the model."
+        },
+        {
+          "step": "2",
+          "title": "Anomaly Audit",
+          "desc": "Prompt the LLM to flag unusual fees and rate hikes."
+        },
+        {
+          "step": "3",
+          "title": "Script Generation",
+          "desc": "Request a polite yet firm vendor negotiation script."
+        }
+      ],
+      "key_fact": "Clear prompt constraints ensure accurate financial data isolation.",
+      "why_it_matters": "Turns raw documents into structured negotiation leverage."
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "From raw PDF to vendor rebuttal",
+      "subtitle": "See how input documents transform into targeted negotiation strategies.",
+      "body": "The system ingests raw files, indexes key clauses, and synthesizes arguments for your next call.",
+      "deep_dive": "Modular pipeline design keeps data processing secure and deterministic.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "PDF Invoice",
+            "sub": "Raw unstructured bill text"
+          },
+          {
+            "name": "Local LLM Agent",
+            "sub": "Parsed itemized ledger"
+          },
+          {
+            "name": "Rebuttal Engine",
+            "sub": "Actionable negotiation script"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Extract text"
+          },
+          {
+            "label": "Analyze anomalies"
+          }
+        ]
+      },
+      "key_fact": "Structured agent pipelines automate tedious financial reviews.",
+      "why_it_matters": "Save this workflow and follow @vijayakumarj_ai for daily engineering insights."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "ai_ml",
+    "primary_entity": "ChatGPT",
+    "content_depth": "practical",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "indie_hackers"
+    ],
+    "key_questions": [
+      "What specific prompt structures are used to analyze bills?",
+      "How reliable is ChatGPT for parsing legal and financial data?",
+      "What are the limitations of using LLMs for negotiation tasks?",
+      "How can developers automate this workflow into a reusable tool?"
+    ],
+    "recommended_slide_count": 6
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Hack Bill Negotiations With 15-Minute ChatGPT Prompts",
+    "hook": "Did You Know AI can eliminate stressful billing calls in just 15 minutes? \ud83e\udd2f",
+    "headline": "Zero-Stress Financial Negotiation via Large Language Model Automation",
+    "fact_summary": "A specialized four-prompt ChatGPT routine instantly transforms dreaded subscription and utility renewal confrontations into calm, structured scripts. By leveraging targeted prompt engineering, users can completely bypass corporate retention tactics and secure better rates with zero friction.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/financial-freedom-pro/use-chatgpt-to-prep-for-bill-negotiation-calls-in-15-minutes-with-copy-paste-prompts-e4f08c5f4440?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "ChatGPT prompts",
+      "bill negotiation",
+      "financial hack",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}

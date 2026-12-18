@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Spotify Learns Your Musical Taste",
     "How Face ID Recognizes You in Total Darkness",
     "How Rolls-Royce & Boeing Stream Jet Engine Data",
     "How Digital Photos Weigh Nothing",
@@ -99,10 +98,10 @@
     "Why Wi-Fi Doesn't Knock Down Walls",
     "How NFC Powers Invisible Chips Without Batteries",
     "German CPAs Debug ChatGPT in Audits",
-    "Why Your Phone Screen Works With Gloves Off"
+    "Why Your Phone Screen Works With Gloves Off",
+    "Hack Bill Negotiations With ChatGPT Prompts"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Spotify Learns Your Musical Taste",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-05T12:52:33.032478+00:00"
-    },
     {
       "title": "How Face ID Recognizes You in Total Darkness",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-18T14:22:25.546856+00:00"
+    },
+    {
+      "title": "Hack Bill Negotiations With ChatGPT Prompts",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-18T16:55:31.169642+00:00"
     }
   ]
 }
