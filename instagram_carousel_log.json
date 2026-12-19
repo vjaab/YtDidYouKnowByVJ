@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Traffic Cameras Read Plates at 100 MPH",
     "How Your Voice Travels Across Oceans in Seconds",
     "How Shazam Recognizes Songs Instantly",
     "How Touchless Elevator Buttons Actually Work Under the Hood",
@@ -99,10 +98,10 @@
     "Hack Bill Negotiations With ChatGPT Prompts",
     "Agentic RAG Cures AI Hallucinations Forever",
     "How Teleporting Light Powers Your Internet",
-    "How Your Phone Screen Recognizes Swipes"
+    "How Your Phone Screen Recognizes Swipes",
+    "Persistent AI OS: Architecture Pattern for Continuous Agents"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Traffic Cameras Read Plates at 100 MPH",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-05T20:27:20.265004+00:00"
-    },
     {
       "title": "How Your Voice Travels Across Oceans in Seconds",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-19T10:15:50.642110+00:00"
+    },
+    {
+      "title": "Persistent AI OS: Architecture Pattern for Continuous Agents",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-19T11:00:53.044266+00:00"
     }
   ]
 }
