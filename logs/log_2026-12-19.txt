@@ -1,0 +1,22 @@
+[07:04:59] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[07:04:59] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[07:04:59] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[07:04:59] STEP 1: Content Ecosystem Check -> Day: Sat, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: PAUSE_AND_GUESS (Run 1/3)
+[07:04:59] STEP 2: Fetching articles (RSS + Trending Engine)...
+[07:06:31] 🔥 Trending Engine injected 631 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[07:06:32] 📈 vidIQ: Injected 8 high-signal topics.
+[07:07:22] ✅ Fetched 933 total articles (631 trending engine [all], 8 vidIQ, 208 research, 77 tools, 9 X.com).
+[07:07:23] 📚 Loaded 30 recent topics for deduplication
+[07:10:56] 🔍 Deduplication & classification: 933 → 20 candidates
+[07:10:56] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[07:10:56] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[07:19:41] Selected Headline: Anthropic Open-Sources Rattle: Verified eBPF Language
+[07:19:41] Selected URL: https://github.com/anthropics/rattle
+[07:19:41] Breaking Level: 9
+[07:19:41] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[07:19:52] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261219_071941.png
+[07:19:52] 🐙 GitHub repo detected — capturing README as evidence screenshot (MANDATORY)...
+[07:19:58] ✅ GitHub README captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_readme_20261219_071952.png
+[07:19:58] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
+[07:19:58] STEP 4: Generating voiceover + word timestamps...
+[07:19:58] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
