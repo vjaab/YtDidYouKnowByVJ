@@ -1,0 +1,149 @@
+{
+  "headline": "OpenAI framework update reshapes agentic workflows",
+  "summary": "OpenAI released a framework update introducing new agent state management primitives. The change enables developers to trace and persist decisions across API calls without custom scaffolding.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "19 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "framework_update",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "OPENAI UPDATE",
+      "title": "OpenAI framework update",
+      "subtitle": "Native agent state persistence built-in",
+      "body": "The update introduces native agent state persistence, eliminating manual scaffolding for decision tracking.",
+      "deep_dive": "Decision pathways now traceable via API endpoints",
+      "key_fact": "Agents persist state across API calls natively",
+      "why_it_matters": "Developers skip custom state-management layers"
+    },
+    {
+      "slide_number": 2,
+      "role": "whats_new",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT'S NEW",
+      "title": "New API methods & primitives",
+      "body": "New endpoints for state persistence, streaming, and decision tracing appear.",
+      "before_title": "Previous approach",
+      "before_items": [
+        "Manual state serialization",
+        "Custom loop orchestration",
+        "Fragmented decision tracing"
+      ],
+      "after_title": "New capabilities",
+      "after_items": [
+        "API-level state hooks",
+        "Automatic decision logs",
+        "Real-time streaming primitives"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_graph",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "GRAPH ARCHITECTURE",
+      "title": "Agent execution flow",
+      "body": "A state machine routes prompts through decision nodes iteratively.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Input",
+            "sub": "User prompt entered"
+          },
+          {
+            "name": "Generator",
+            "sub": "Token-level decision point"
+          },
+          {
+            "name": "Validator",
+            "sub": "Context check executed"
+          },
+          {
+            "name": "State",
+            "sub": "Persistent decision record"
+          },
+          {
+            "name": "Output",
+            "sub": "Response returned"
+          }
+        ],
+        "connections": [
+          {
+            "label": "feeds into"
+          },
+          {
+            "label": "validates"
+          },
+          {
+            "label": "updates state"
+          },
+          {
+            "label": "returns result"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 4,
+      "role": "capability_breakdown",
+      "layout_type": "side_by_side",
+      "eyebrow": "CAPABILITY UPGRADE",
+      "title": "Bottlenecks vs primitives",
+      "body": "Prior frameworks lacked native tracing; new update adds high-throughput primitives.",
+      "left_title": "Legacy framework limits",
+      "left_items": [
+        "Ad-hoc state management",
+        "Manual decision logging",
+        "Rate-limited routing"
+      ],
+      "right_title": "New update primitives",
+      "right_items": [
+        "Atomic decision commits",
+        "Persistent memory layers",
+        "Parallel execution primitives"
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "framework_update",
+    "domain": "ai_ml",
+    "primary_entity": "OpenAI",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Framework & Agent SDK Release",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Tracing Trillions of Invisible AI Decisions",
+    "hook": "Did You Know autonomous AI agents make millions of hidden tool-call decisions you can't see? \ud83e\udd2f",
+    "headline": "Agent Execution Tracing & Observability Revolution",
+    "fact_summary": "As autonomous AI systems begin executing complex multi-step workflows, developers are deploying deep observability pipelines to monitor every single tool-call and performance metric in real time. Without this radical new level of tracing, debugging why an AI agent failed becomes an impossible black box.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@jeevesh2910/ai-agent-observability-understanding-what-autonomous-agents-actually-do-13a659a133ad?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "AI agents",
+      "observability",
+      "execution tracing",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
