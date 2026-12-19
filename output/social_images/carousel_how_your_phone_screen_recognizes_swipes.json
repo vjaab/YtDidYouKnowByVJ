@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "battery",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone screen feels the electricity inside your body \u26a1?",
+  "headline": "How Your Phone Screen Recognizes Swipes",
+  "source": "IEEE Spectrum / Capacitive Touchscreen Physics",
+  "slides": [
+    {
+      "speaker": "battery",
+      "emotion": "shocked",
+      "title": "Your Body Has Electricity! \u26a1",
+      "bubble": "Did you know your phone screen feels your body electricity?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Invisible Electric Grid \ud83d\udd78\ufe0f",
+      "bubble": "Your touchscreen is constantly coated with an invisible electric grid.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "battery",
+      "emotion": "curious",
+      "title": "Mini Lightning Strike \ud83c\udf29\ufe0f",
+      "bubble": "When you touch it, your natural electricity changes that grid instantly!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Why Gloves Fail \ud83e\udde4",
+      "bubble": "This is why regular gloves fail because fabric blocks electric charges.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "battery",
+      "emotion": "excited",
+      "title": "Master Your Tech \ud83d\udca1",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Your phone's touchscreen is constantly coated with a grid of invisible electrical charges. When you touch it, your body's natural electricity slightly changes that grid, allowing the phone to instantly pinpoint your finger like a mini lightning strike!",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour phone screen actually feels the electricity inside your body!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Your touchscreen is constantly coated with an invisible grid of electrical charges.\n\ud83d\udd39 Your body's natural electricity slightly alters this grid upon touch.\n\ud83d\udd39 The phone pinpoints your exact finger location like a mini lightning strike.\n\ud83d\udd39 Regular gloves block this charge, which is why standard winter gloves do not work on touchscreens.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #TechFacts #SmartphonePhysics #Touchscreen #Vijayakumarj_ai",
+  "vector": "hardware_megastructures",
+  "characters": "auto"
+}

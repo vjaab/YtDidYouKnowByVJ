@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Digital Photos Weigh Nothing",
     "How Traffic Cameras Read Plates at 100 MPH",
     "How Your Voice Travels Across Oceans in Seconds",
     "How Shazam Recognizes Songs Instantly",
@@ -99,10 +98,10 @@
     "Why Your Phone Screen Works With Gloves Off",
     "Hack Bill Negotiations With ChatGPT Prompts",
     "Agentic RAG Cures AI Hallucinations Forever",
-    "How Teleporting Light Powers Your Internet"
+    "How Teleporting Light Powers Your Internet",
+    "How Your Phone Screen Recognizes Swipes"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Digital Photos Weigh Nothing",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-05T19:42:16.486873+00:00"
-    },
     {
       "title": "How Traffic Cameras Read Plates at 100 MPH",
       "news_source_url": "",
@@ -1318,6 +1308,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-18T19:16:39.125845+00:00"
+    },
+    {
+      "title": "How Your Phone Screen Recognizes Swipes",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-19T10:15:50.642110+00:00"
     }
   ]
 }
