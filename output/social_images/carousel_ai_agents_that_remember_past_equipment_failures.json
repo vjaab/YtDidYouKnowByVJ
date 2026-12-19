@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI predictive maintenance agents can now remember historical sensor data to prevent catastrophic equipment failures? \ud83e\udd2f",
+  "headline": "AI Agents That Remember Past Equipment Failures",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Smart AI Memory \ud83e\udde0",
+      "bubble": "Did you know AI can now remember past machine breakdowns to stop new ones?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Context Matters Most \u2699\ufe0f",
+      "bubble": "Traditional AI only looks at single sensor readings without any historical context.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Looking Backwards \ud83d\udd0d",
+      "bubble": "How do these new smart agents actually track old equipment data?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Predictive Power \u26a1",
+      "bubble": "They analyze past failure timelines to give technicians exact warnings before disaster strikes.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save This Tech Tool \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Traditional machine learning models analyze isolated sensor readings to predict breakdowns without context. New predictive maintenance agents integrate historical memory timelines, giving technicians exact contextual insights before critical infrastructure fails.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nAI predictive maintenance agents can now remember historical sensor data to prevent catastrophic equipment failures!\n\nHere is how this game-changing tech works:\n\ud83d\udd39 Traditional models inspect isolated sensor spikes without broader context.\n\ud83d\udd39 New AI agents integrate complete historical timelines of machine wear.\n\ud83d\udd39 Technicians get exact warnings before critical infrastructure breaks down.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#ArtificialIntelligence #TechFacts #PredictiveMaintenance #MachineLearning #Innovation",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
