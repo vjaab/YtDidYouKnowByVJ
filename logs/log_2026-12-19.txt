@@ -20,3 +20,35 @@
 [07:19:58] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
 [07:19:58] STEP 4: Generating voiceover + word timestamps...
 [07:19:58] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[12:53:10] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[12:53:10] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[12:53:10] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[12:53:10] STEP 1: Content Ecosystem Check -> Day: Sat, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: PAUSE_AND_GUESS (Run 1/3)
+[12:53:10] STEP 2: Fetching articles (RSS + Trending Engine)...
+[12:54:40] 🔥 Trending Engine injected 629 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[12:54:40] 📈 vidIQ: Injected 8 high-signal topics.
+[12:55:33] ✅ Fetched 920 total articles (629 trending engine [all], 8 vidIQ, 199 research, 75 tools, 9 X.com).
+[12:55:33] 📚 Loaded 30 recent topics for deduplication
+[12:58:36] 🔍 Deduplication & classification: 920 → 20 candidates
+[12:58:36] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[12:58:36] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[13:15:20] Selected Headline: Anthropic Open-Sources 'Rattle': A New Language for Agent Orchestration
+[13:15:20] Selected URL: https://github.com/anthropics/rattle
+[13:15:20] Breaking Level: 9
+[13:15:20] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[13:21:03] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261219_131520.png
+[13:21:03] 🐙 GitHub repo detected — capturing README as evidence screenshot (MANDATORY)...
+[13:22:47] ✅ GitHub README captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_readme_20261219_132103.png
+[13:22:47] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
+[13:22:47] STEP 4: Generating voiceover + word timestamps...
+[13:22:47] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[13:22:47] ⚠️ Script too long (76 words > 75). Asking for a tighter rewrite (shorten retry 1/2) before GPU work.
+[13:22:47] STEP 3 (Attempt 2/10): Gemini Searching & Generating Script...
+[13:42:32] Selected Headline: Your Apple Watch just got ChatGPT Dots to handle calls, texts, and even tasks
+[13:42:32] Selected URL: https://www.zdnet.com/innovation/chatgpt-dots-apple-watch-launch/
+[13:42:32] Breaking Level: 9
+[13:42:32] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[13:44:27] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261219_134232.png
+[13:44:37] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261219_134427.png
+[13:44:37] STEP 4: Generating voiceover + word timestamps...
+[13:44:37] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
