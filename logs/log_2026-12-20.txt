@@ -36,3 +36,22 @@
 [14:01:22] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261220_140106.png
 [14:01:22] STEP 4: Generating voiceover + word timestamps...
 [14:01:22] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[17:53:16] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[17:53:16] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[17:53:16] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[17:53:16] STEP 1: Content Ecosystem Check -> Day: Sun, Slot: Slot A (Discovery), Category: AI & Tech Tools, Format: SPEEDRUN (Run 1/3)
+[17:53:16] STEP 2: Fetching articles (RSS + Trending Engine)...
+[17:55:23] 🔥 Trending Engine injected 509 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[17:55:24] 📈 vidIQ: Injected 8 high-signal topics.
+[17:56:47] ✅ Fetched 707 total articles (509 trending engine [all], 8 vidIQ, 137 research, 44 tools, 9 X.com).
+[17:56:47] 📚 Loaded 30 recent topics for deduplication
+[18:00:53] 🔍 Deduplication & classification: 707 → 20 candidates
+[18:00:53] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[18:11:03] Selected Headline: Four AI Agents Just Beat Sixteen. The Difference Was Learning to Work Together.
+[18:11:03] Selected URL: https://inamdaraditya.medium.com/four-ai-agents-just-beat-sixteen-the-difference-was-learning-to-work-together-eea0472c5e84?source=rss------artificial_intelligence-5
+[18:11:03] Breaking Level: 9
+[18:11:03] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[18:11:43] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261220_181103.png
+[18:11:47] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261220_181143.png
+[18:11:47] STEP 4: Generating voiceover + word timestamps...
+[18:11:47] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
