@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Microwave Ovens Heat Food from Within",
     "How Your Phone Hears Your Whisper",
     "How Wi-Fi Waves Bounce Around Your Home",
     "Intel Confirms Massive Hyper-Threading CPU Flaw",
@@ -99,10 +98,10 @@
     "AI Agents That Remember Past Equipment Failures",
     "Autonomous AI Agents Need Execution Tracing",
     "Touchscreen Input Architecture: Preventing Accidental Presses",
-    "Smartphone Batteries Age Even While Sleeping"
+    "Smartphone Batteries Age Even While Sleeping",
+    "Phone Camera Sees In Total Darkness"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "execution tracing",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Microwave Ovens Heat Food from Within",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-06T19:41:22.021328+00:00"
-    },
     {
       "title": "How Your Phone Hears Your Whisper",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-20T11:07:28.262582+00:00"
+    },
+    {
+      "title": "Phone Camera Sees In Total Darkness",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-20T17:56:55.957446+00:00"
     }
   ]
 }

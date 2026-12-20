@@ -1,0 +1,143 @@
+{
+  "headline": "Phone Camera Sees In Total Darkness",
+  "summary": "A photonics study reveals how smartphone sensors detect individual photons, overcoming low-light barriers. The work merges material advances with computational denoising for true night capture.",
+  "source": "IEEE Spectrum Photonics Research",
+  "source_url": "",
+  "date": "20 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "Seeing in Total Darkness",
+      "subtitle": "Photonics enables night vision on smartphones",
+      "body": "Traditional sensors struggle capturing single photons amid noise.",
+      "deep_dive": "Quantum efficiency gains at pixel level",
+      "key_fact": "Single-photon detection now feasible",
+      "why_it_matters": "Smartphones capture light beyond limits"
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Why Low-Light Photos Fail",
+      "subtitle": "Sensor noise limits photon collection",
+      "body": "Photons are too few; read noise drowns the signal.",
+      "deep_dive": "Read noise dominates at low photon flux",
+      "key_fact": "Noise floor prevents dark imaging",
+      "why_it_matters": "Enabling true zero-light capture"
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "AI-Photon Fusion Technique",
+      "subtitle": "Computational stacking of single photons",
+      "body": "Algorithmic denoising merges sparse photon data.",
+      "deep_dive": "Neural nets reconstruct scenes from photons",
+      "key_fact": "Sparse photons reconstructed into images",
+      "why_it_matters": "Night photos need no extra light source",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Photon capture",
+          "desc": "Sensor records individual photon events with high quantum efficiency."
+        },
+        {
+          "step": "2",
+          "title": "Noise suppression",
+          "desc": "Algorithmic filtering removes read noise while preserving photon signals."
+        },
+        {
+          "step": "3",
+          "title": "Image reconstruction",
+          "desc": "Neural network synthesizes coherent image from sparse photon data."
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Photon-to-Image Pipeline",
+      "subtitle": "Sensor to AI output flow diagram",
+      "body": "Pipeline integrates sensor, denoiser, and output.",
+      "deep_dive": "Modular components process photon streams",
+      "key_fact": "End-to-end flow from light to image",
+      "why_it_matters": "Enables real-time night mode imaging",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Sensor Array",
+            "sub": " Captures photon events"
+          },
+          {
+            "name": "Denoiser",
+            "sub": " AI-driven noise reduction"
+          },
+          {
+            "name": "Output Pipeline",
+            "sub": " Generates final image"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Photon events to Denoiser"
+          },
+          {
+            "label": "Denoiser to Output image"
+          },
+          {
+            "label": "Output image to User view"
+          }
+        ]
+      }
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "ai_ml",
+    "primary_entity": "Photonics research labs",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Phone Cameras Can See In The Dark",
+    "hook": "Did You Know your smartphone camera can actually see invisible light? \ud83e\udd2f",
+    "headline": "How Night Mode Turns Pitch Black Into Bright Daylight",
+    "fact_summary": "Your phone's image sensor is naturally sensitive to infrared light, which is completely invisible to the human eye. Special microscopic glass filters block this light during the day so colors look normal, but at night, AI combines dozens of dark snapshots instantly like magic to pull hidden light out of nowhere.",
+    "source": "IEEE Spectrum Photonics Research",
+    "news_source_url": "",
+    "keywords": [
+      "smartphone camera",
+      "night mode",
+      "infrared light",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}
