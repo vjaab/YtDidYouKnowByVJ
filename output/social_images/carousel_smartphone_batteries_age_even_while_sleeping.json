@@ -1,0 +1,119 @@
+{
+  "headline": "Smartphone Batteries Age Even While Sleeping",
+  "summary": "Smartphone batteries undergo chemical degradation during standby due to ongoing electrochemical side reactions. This calendar aging reduces capacity and lifespan regardless of user interaction.",
+  "source": "Battery University & Modern Smartphone OS Power Management Studies",
+  "source_url": "",
+  "date": "20 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Why Batteries Age While Idle",
+      "subtitle": "Lithium ions drift even at rest calendar aging explained",
+      "body": "Phone batteries chemically degrade during standby due to continuous side reactions at the electrode electrolyte interface.",
+      "deep_dive": "Side reactions proceed regardless of user activity.",
+      "key_fact": "Calendar aging occurs even at rest.",
+      "why_it_matters": "Degrades reliability of always on IoT and edge devices."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "How Standby Aging Works",
+      "body": "Understanding the chemical processes that degrade batteries during rest.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Interphase Evolution",
+          "desc": "Solid electrolyte interphase continuously thickens even when the phone sleeps."
+        },
+        {
+          "step": "2",
+          "title": "Lithium Plating Risk",
+          "desc": "Trace lithium deposits form at low voltages accumulating over days of standby."
+        },
+        {
+          "step": "3",
+          "title": "Thermal Crossover",
+          "desc": "Mild ambient heat accelerates side reactions inside the battery cell."
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Input State Output Path",
+      "body": "Battery voltage and temperature inputs trigger aging state changes during idle periods.",
+      "input": "Standby voltage ambient temperature",
+      "processing": "Continuous solid electrolyte interphase growth and ion drift at electrode electrolyte interfaces",
+      "output": "Progressive capacity loss and increased internal resistance."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Tradeoffs in Standby Management",
+      "body": "Balancing battery longevity with device connectivity requirements.",
+      "left_title": "Antipatterns to Avoid",
+      "left_items": [
+        "Leaving devices at very low charge for weeks",
+        "Ignoring ambient temperature effects on cell chemistry",
+        "Frequent full discharge cycles during standby"
+      ],
+      "right_title": "Recommended Strategies",
+      "right_items": [
+        "Schedule periodic shallow charge cycles",
+        "Maintain partial charge for long term storage",
+        "Limit background network polling duration"
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "Google / Apple",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Smartphone Batteries Age While Sleeping",
+    "hook": "Did You Know your phone ages faster when plugged in overnight \ud83d\udd0b? \ud83e\udd2f",
+    "headline": "The Hidden Stress Inside Your Phone Battery While You Sleep",
+    "fact_summary": "When your phone reaches 100% plugged into a charger overnight, it sits in a high-voltage state that acts like stretching a rubber band to its absolute limit for hours. Modern phones now use artificial intelligence to learn your daily wake-up routine, pausing the charge at 80% and only finishing the final push right before your alarm rings to keep the battery healthy.",
+    "source": "Battery University & Modern Smartphone OS Power Management Studies",
+    "news_source_url": "",
+    "keywords": [
+      "smartphone battery",
+      "artificial intelligence",
+      "battery health",
+      "did you know"
+    ],
+    "vector": "threads_debates"
+  }
+}
