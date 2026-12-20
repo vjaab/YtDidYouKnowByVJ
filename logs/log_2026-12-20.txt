@@ -17,3 +17,22 @@
 [07:46:50] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261220_074637.png
 [07:46:50] STEP 4: Generating voiceover + word timestamps...
 [07:46:50] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[12:59:39] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[12:59:39] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[12:59:39] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[12:59:39] STEP 1: Content Ecosystem Check -> Day: Sun, Slot: Slot A (Discovery), Category: AI & Tech Tools, Format: SPEEDRUN (Run 1/3)
+[12:59:39] STEP 2: Fetching articles (RSS + Trending Engine)...
+[13:01:22] 🔥 Trending Engine injected 546 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[13:01:23] 📈 vidIQ: Injected 8 high-signal topics.
+[13:02:23] ✅ Fetched 750 total articles (546 trending engine [all], 8 vidIQ, 141 research, 46 tools, 9 X.com).
+[13:02:23] 📚 Loaded 30 recent topics for deduplication
+[13:06:32] 🔍 Deduplication & classification: 750 → 20 candidates
+[13:06:32] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[13:58:43] Selected Headline: I'll never clean my bathroom floors the same way again after learning this genius cleaning method on TikTok
+[13:58:43] Selected URL: https://www.tomsguide.com/home/cleaning/ill-never-clean-my-bathroom-floors-the-same-way-again-after-learning-this-genius-cleaning-method-on-tiktok
+[13:58:43] Breaking Level: 7
+[13:58:43] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[14:01:06] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261220_135843.png
+[14:01:22] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261220_140106.png
+[14:01:22] STEP 4: Generating voiceover + word timestamps...
+[14:01:22] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
