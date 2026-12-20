@@ -1,0 +1,145 @@
+{
+  "headline": "Touchscreen Input Architecture: Preventing Accidental Presses",
+  "summary": "Capacitive touchscreens rely on electrical properties rather than pressure to register input. This architecture prevents mistaken presses by distinguishing finger touches from accidental contact. Engineers can optimize sampling and filtering for reliable performance.",
+  "source": "IEEE Spectrum Touchscreen Physics",
+  "source_url": "",
+  "date": "20 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Accidental Touches Blocked",
+      "subtitle": "Capacitive screens use electrical properties to distinguish intent",
+      "body": "Touchscreens detect charge patterns, not just pressure, to filter accidental contact",
+      "deep_dive": "Electrical capacitance change indicates finger vs object",
+      "key_fact": "Screen ignores touches without valid capacitance signature",
+      "why_it_matters": "Prevents false inputs and improves usability"
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "How Screens Discern Intent",
+      "body": "Capacitive grids sense charge disruption from living tissue",
+      "deep_dive": "Threshold logic filters noise from accidental contact",
+      "key_fact": "Intentional touches exceed noise floor deliberately",
+      "why_it_matters": "Enables palm rejection and multi-touch accuracy",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Field standby",
+          "desc": "Grid holds steady electrostatic potential"
+        },
+        {
+          "step": "2",
+          "title": "Contact disruption",
+          "desc": "Finger draws current, lowering local capacitance"
+        },
+        {
+          "step": "3",
+          "title": "Decision logic",
+          "desc": "Controller compares delta to intent thresholds"
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Touch-to-Action Pathway",
+      "body": "Screen registers capacitance drop, controller initiates touch mapping",
+      "deep_dive": "Processing converts analog shift to discrete touch coordinates",
+      "key_fact": "Response fits human perception thresholds",
+      "why_it_matters": "Feels instantaneous, supports gestures",
+      "input": "Capacitive grid analog signal",
+      "processing": "Noise filtering and coordinate calculation",
+      "output": "Touch event trigger dispatched to UI layer"
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Latency vs Accuracy Balance",
+      "body": "Architectural choices shape touch response speed and reliability",
+      "deep_dive": "Higher sampling rates improve responsiveness but consume more power",
+      "key_fact": "Sampling rate dictates minimum touch response time",
+      "why_it_matters": "Engineers balance responsiveness versus battery life",
+      "left_title": "High Sampling Rate",
+      "left_items": [
+        "Faster gesture response",
+        "Higher touch accuracy",
+        "Increased power draw"
+      ],
+      "right_title": "Low Sampling Rate",
+      "right_items": [
+        "Extended battery life",
+        "Reduced false triggers",
+        "Potential gesture lag"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "role": "common_antipattern",
+      "layout_type": "takeaway",
+      "eyebrow": "AVOID THIS MISTAKE",
+      "title": "Don't Rely on Pressure Alone",
+      "body": "Pressure-only touch ignores electrical intent, causing false inputs",
+      "deep_dive": "Naive designs treat all touches equally",
+      "key_fact": "Capacitive signature distinguishes intent reliably",
+      "why_it_matters": "Misinputs degrade user trust and efficiency",
+      "takeaways": [
+        "Use capacitance thresholds to filter accidental touches",
+        "Implement palm-rejection algorithms in firmware",
+        "Calibrate sampling rate for your use case"
+      ],
+      "cta": "Save this carousel and follow @vijayakumarj_ai for more engineering concepts"
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "Touchscreen Technology",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Capacitive Screens Never Press Mistakenly",
+    "hook": "Did You Know your smartphone screen actually reads electricity living inside your own skin \u26a1? \ud83e\udd2f",
+    "headline": "Your Fingers Are Tiny Living Batteries",
+    "fact_summary": "Your phone screen is coated with an invisible grid of microscopic electrical sensors that constantly measure tiny electrical charges. When you touch it, your body's natural electricity slightly changes that charge, acting like a secret key that tells the phone exactly where your finger is dancing.",
+    "source": "IEEE Spectrum Touchscreen Physics",
+    "news_source_url": "",
+    "keywords": [
+      "smartphones",
+      "touchscreens",
+      "electronics",
+      "did you know"
+    ],
+    "vector": "hardware_megastructures"
+  }
+}

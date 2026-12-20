@@ -1,0 +1,19 @@
+{
+  "topic": "Touchscreen Input Architecture: Preventing Accidental Presses",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 5,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Touchscreen_Input_Architecture_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Touchscreen_Input_Architecture_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Touchscreen_Input_Architecture_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Touchscreen_Input_Architecture_04_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Touchscreen_Input_Architecture_05_1080x1350.jpg"
+  ],
+  "facebook_images": [],
+  "caption": "\ud83d\udcf0 Touchscreen Input Architecture: Preventing Accidental Presses\n\nCapacitive touchscreens rely on electrical properties rather than pressure to register input. This architecture prevents mistaken presses by distinguishing finger touches from accidental contact. Engineers can optimize sampling and filtering for reliable performance.\n\n\ud83d\udcc5 20 Dec 2026 | Source: IEEE Spectrum Touchscreen Physics\n\ud83d\udd17 \n\nFollow @vijayakumarj_ai for daily AI updates!\n\n#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets\n\n\ud83d\udccc Save this cheatsheet for your toolkit! | \ud83d\udcac Drop a \ud83e\udd2f if this blew your mind!",
+  "hashtags": "#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_touchscreen_input_architecture_preventing_accidental_presses.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_touchscreen_input_architecture_preventing_accidental_presses.json",
+  "generated_at": "2026-12-20T10:22:51.056031+00:00"
+}

@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Touchless Elevator Buttons Actually Work Under the Hood",
     "How Automatic Doors See You Coming: The Sensor Architecture",
     "How Microwave Ovens Heat Food from Within",
     "How Your Phone Hears Your Whisper",
@@ -99,10 +98,10 @@
     "How Your Phone Screen Recognizes Swipes",
     "Persistent AI OS: Architecture Pattern for Continuous Agents",
     "AI Agents That Remember Past Equipment Failures",
-    "Autonomous AI Agents Need Execution Tracing"
+    "Autonomous AI Agents Need Execution Tracing",
+    "Touchscreen Input Architecture: Preventing Accidental Presses"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "AI agents",
     "observability",
     "execution tracing",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Touchless Elevator Buttons Actually Work Under the Hood",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-06T13:27:24.679833+00:00"
-    },
     {
       "title": "How Automatic Doors See You Coming: The Sensor Architecture",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Medium - artificial-intelligence",
       "platform": "facebook",
       "timestamp": "2026-12-19T17:57:50.202232+00:00"
+    },
+    {
+      "title": "Touchscreen Input Architecture: Preventing Accidental Presses",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-20T10:22:53.655682+00:00"
     }
   ]
 }
