@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Intel Confirms Massive Hyper-Threading CPU Flaw",
     "How Elevator Doors See Your Hands",
     "How Automatic Soap Dispensers See You",
     "DoorDash Breach Exposes 274 Million Accounts",
@@ -99,10 +98,10 @@
     "Smartphone Batteries Age Even While Sleeping",
     "Phone Camera Sees In Total Darkness",
     "Why Camera Flashes Don't Blind You",
-    "Why Your Smartphone Knows Your Every Step"
+    "Why Your Smartphone Knows Your Every Step",
+    "Smartphone AI Shifts Battery Management"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Intel Confirms Massive Hyper-Threading CPU Flaw",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-07T11:31:33.015542+00:00"
-    },
     {
       "title": "How Elevator Doors See Your Hands",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-21T09:42:10.972633+00:00"
+    },
+    {
+      "title": "Smartphone AI Shifts Battery Management",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-21T16:07:30.379470+00:00"
     }
   ]
 }
