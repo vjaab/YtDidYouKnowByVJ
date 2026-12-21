@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "earbuds",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone's Airplane Mode doesn't actually turn off your antennas? \u2708\ufe0f\ud83d\udcf1",
+  "headline": "Why Airplane Mode Still Tracks You",
+  "source": "Federal Aviation Administration & Consumer Technology Association",
+  "slides": [
+    {
+      "speaker": "earbuds",
+      "emotion": "shocked",
+      "title": "Secret Flight Tracking \u2708\ufe0f",
+      "bubble": "Does Airplane Mode really hide me completely?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Radio Silence Activated \ud83d\udce1",
+      "bubble": "It stops cell towers and Wi-Fi to protect plane navigation.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "earbuds",
+      "emotion": "curious",
+      "title": "Silent Motion Trackers \ud83c\udfc3",
+      "bubble": "Then why are my steps still being counted?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Soundproof Dance Room \ud83d\udc83",
+      "bubble": "Internal chips track movement like dancing in a soundproof room.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "earbuds",
+      "emotion": "excited",
+      "title": "Toolkit Savvy \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you flip on Airplane Mode, your phone stops talking to cell towers and Wi-Fi routers, but offline sensors like accelerometers still silently track your steps and movement.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour phone's Airplane Mode doesn't actually turn off all your internal sensors!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Radio signals to cell towers and Wi-Fi routers are safely disabled.\n\ud83d\udd39 Internal offline microchips like accelerometers continue tracking your steps.\n\ud83d\udd39 It is like sitting in a soundproof room while still dancing around inside!\n\n\ud83d\udccc Tap Save so you don't lose this!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #TechFacts #MindBlowingFacts #Smartphones #Privacy",
+  "vector": "visual_engineering",
+  "characters": "auto"
+}

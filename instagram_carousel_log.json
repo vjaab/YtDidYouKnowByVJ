@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Elevator Doors See Your Hands",
     "How Automatic Soap Dispensers See You",
     "DoorDash Breach Exposes 274 Million Accounts",
     "When Tesla and SpaceX Almost Merged",
@@ -99,10 +98,10 @@
     "Phone Camera Sees In Total Darkness",
     "Why Camera Flashes Don't Blind You",
     "Why Your Smartphone Knows Your Every Step",
-    "Smartphone AI Shifts Battery Management"
+    "Smartphone AI Shifts Battery Management",
+    "Why Airplane Mode Still Tracks You"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Elevator Doors See Your Hands",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-07T20:08:44.057487+00:00"
-    },
     {
       "title": "How Automatic Soap Dispensers See You",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-21T16:07:30.379470+00:00"
+    },
+    {
+      "title": "Why Airplane Mode Still Tracks You",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-21T17:00:15.770795+00:00"
     }
   ]
 }
