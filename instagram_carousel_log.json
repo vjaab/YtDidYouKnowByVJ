@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Cameras Focus Like Human Eyes",
     "Linux Kernel: Unprivileged Port Hijacking",
     "AI Agents Playing Costly Game of Telephone",
     "GPS Relativity: Why Your Phone Needs Einstein",
@@ -99,10 +98,10 @@
     "Why Airplane Mode Still Tracks You",
     "Why Your Face Unlocks In The Dark",
     "When AI Agents Choose Connection Over Tasks",
-    "Why Microchips Are Made From Sand"
+    "Why Microchips Are Made From Sand",
+    "Claude AI Faces Its Toughest Tech Era Yet"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Cameras Focus Like Human Eyes",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-08T03:25:57.345088+00:00"
-    },
     {
       "title": "Linux Kernel: Unprivileged Port Hijacking",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-21T22:12:42.196284+00:00"
+    },
+    {
+      "title": "Claude AI Faces Its Toughest Tech Era Yet",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-21T22:45:47.231967+00:00"
     }
   ]
 }
