@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Automatic Soap Dispensers See You",
     "DoorDash Breach Exposes 274 Million Accounts",
     "When Tesla and SpaceX Almost Merged",
     "How Cameras Focus Like Human Eyes",
@@ -99,10 +98,10 @@
     "Why Camera Flashes Don't Blind You",
     "Why Your Smartphone Knows Your Every Step",
     "Smartphone AI Shifts Battery Management",
-    "Why Airplane Mode Still Tracks You"
+    "Why Airplane Mode Still Tracks You",
+    "Why Your Face Unlocks In The Dark"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Automatic Soap Dispensers See You",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-07T23:44:30.334897+00:00"
-    },
     {
       "title": "DoorDash Breach Exposes 274 Million Accounts",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-21T17:00:15.770795+00:00"
+    },
+    {
+      "title": "Why Your Face Unlocks In The Dark",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-21T17:11:32.979543+00:00"
     }
   ]
 }

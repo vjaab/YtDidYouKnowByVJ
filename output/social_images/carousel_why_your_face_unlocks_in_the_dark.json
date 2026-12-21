@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your smartphone uses invisible laser dots to recognize your face in total darkness \ud83d\udd26? \ud83e\udd2f",
+  "headline": "Why Your Face Unlocks In The Dark",
+  "source": "Apple TrueDepth Camera Technology Whitepaper",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Dark Room Mystery \ud83c\udf11",
+      "bubble": "How do you see me clearly in a pitch black room?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Invisible Laser Dots \ud83d\udd26",
+      "bubble": "I shoot over thirty thousand invisible infrared light dots instantly.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "3D Topographic Map \ud83d\uddfa\ufe0f",
+      "bubble": "You read those dots like a mountain and valley map?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the Tech \ud83d\udce2",
+      "bubble": "Share this with someone who unlocks their phone in bed!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you unlock your phone in a pitch-black room, it doesn't need light because it projects over 30,000 invisible infrared light dots onto your face, reading a 3D topographic map.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your smartphone uses invisible laser dots to recognize your face in total darkness \ud83d\udd26? \ud83e\udd2f\n\n\ud83d\udca1 When you unlock your phone in a pitch-black room, it doesn't need light because it projects over 30,000 invisible infrared light dots onto your face, reading a 3D topographic map.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "ai_secrets",
+  "characters": "auto"
+}
