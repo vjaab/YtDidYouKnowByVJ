@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Wi-Fi Waves Bounce Around Your Home",
     "Intel Confirms Massive Hyper-Threading CPU Flaw",
     "How Elevator Doors See Your Hands",
     "How Automatic Soap Dispensers See You",
@@ -99,10 +98,10 @@
     "Touchscreen Input Architecture: Preventing Accidental Presses",
     "Smartphone Batteries Age Even While Sleeping",
     "Phone Camera Sees In Total Darkness",
-    "Why Camera Flashes Don't Blind You"
+    "Why Camera Flashes Don't Blind You",
+    "Why Your Smartphone Knows Your Every Step"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Wi-Fi Waves Bounce Around Your Home",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-07T10:38:23.287281+00:00"
-    },
     {
       "title": "Intel Confirms Massive Hyper-Threading CPU Flaw",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-21T09:16:07.669313+00:00"
+    },
+    {
+      "title": "Why Your Smartphone Knows Your Every Step",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-21T09:42:10.972633+00:00"
     }
   ]
 }

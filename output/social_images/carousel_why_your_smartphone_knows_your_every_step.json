@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone has a microscopic trampoline inside it that counts your steps \ud83d\udc5f? \ud83e\udd2f",
+  "headline": "Why Your Smartphone Knows Your Every Step",
+  "source": "IEEE Spectrum Microelectromechanical Systems (MEMS) Technology",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Secret Step Counter \ud83d\udc5f",
+      "bubble": "Wait, how does my phone count steps without turning on GPS?!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Microscopic Trampoline \ud83e\udd38",
+      "bubble": "It uses a tiny silicon chip with microscopic springs and weights!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Bouncing Motion \u26a1",
+      "bubble": "As you walk, those tiny structures bounce like a trampoline.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the Secret \ud83d\udce2",
+      "bubble": "Share this amazing tech fact with your walking partner today!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Inside your pocket sits an accelerometer, a tiny silicon chip featuring microscopic springs and weights that flex as you move, turning your physical motion into electrical pulses without using the GPS.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your phone has a microscopic trampoline inside it that counts your steps \ud83d\udc5f? \ud83e\udd2f\n\n\ud83d\udca1 Inside your pocket sits an accelerometer, a tiny silicon chip featuring microscopic springs and weights that flex as you move, turning your physical motion into electrical pulses without using the GPS.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "ai_secrets",
+  "characters": "auto"
+}
