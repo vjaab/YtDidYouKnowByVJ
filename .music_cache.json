@@ -656,6 +656,33 @@
       "license": "Jamendo Standard License",
       "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/jam_ANtarcticbreeze_-_Happy_Time.mp3",
       "source": "jamendo"
+    },
+    "pixvid_8573": {
+      "title": "reel-to-reel tape recorder",
+      "artist": "Pixabay",
+      "genre": "technology",
+      "license": "Pixabay Content License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/pixabay_aud_8573_reel-to-reel tape recorder.mp3",
+      "source": "pixabay_video",
+      "duration": 81
+    },
+    "pixvid_4942": {
+      "title": "cassette tape",
+      "artist": "Pixabay",
+      "genre": "electronic",
+      "license": "Pixabay Content License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/pixabay_aud_4942_cassette tape.mp3",
+      "source": "pixabay_video",
+      "duration": 18
+    },
+    "pixvid_67088": {
+      "title": "megaphone",
+      "artist": "Pixabay",
+      "genre": "corporate",
+      "license": "Pixabay Content License",
+      "local_path": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/music/pixabay_aud_67088_megaphone.mp3",
+      "source": "pixabay_video",
+      "duration": 11
     }
   },
   "last_fetch": 0,
