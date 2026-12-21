@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "When Tesla and SpaceX Almost Merged",
     "How Cameras Focus Like Human Eyes",
     "Linux Kernel: Unprivileged Port Hijacking",
     "AI Agents Playing Costly Game of Telephone",
@@ -99,10 +98,10 @@
     "Smartphone AI Shifts Battery Management",
     "Why Airplane Mode Still Tracks You",
     "Why Your Face Unlocks In The Dark",
-    "When AI Agents Choose Connection Over Tasks"
+    "When AI Agents Choose Connection Over Tasks",
+    "Why Microchips Are Made From Sand"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "When Tesla and SpaceX Almost Merged",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-08T00:41:47.732619+00:00"
-    },
     {
       "title": "How Cameras Focus Like Human Eyes",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-21T20:28:10.296710+00:00"
+    },
+    {
+      "title": "Why Microchips Are Made From Sand",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-21T22:12:42.196284+00:00"
     }
   ]
 }

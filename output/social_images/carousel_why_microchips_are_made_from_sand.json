@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your smartphone is powered by ordinary beach sand \ud83c\udfd6\ufe0f? \ud83e\udd2f",
+  "headline": "Why Microchips Are Made From Sand",
+  "source": "Semiconductor Industry Association",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Beach Sand Power \ud83c\udfd6\ufe0f",
+      "bubble": "Your high-tech phone is literally built using ordinary beach sand!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Pure Quartz Crystals \ud83d\udc8e",
+      "bubble": "Engineers extract pure silicon from quartz sand to make microchips.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Extreme Heat Melting \ud83d\udd25",
+      "bubble": "How do they turn cheap sand into a computer brain?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Flawless Silicon Cylinders \u2699\ufe0f",
+      "bubble": "They melt the sand at extreme heat and grow flawless crystal cylinders.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "thinking",
+      "title": "Microscopic Billion Switches \ud83d\udca1",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Computer chips inside your devices are made from silicon extracted from pure quartz sand. Manufacturers melt this sand and grow flawless crystals, slicing them thinner than hair to build billions of microscopic switches.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour smartphone and laptop are powered by ordinary beach sand!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Computer chips are made from silicon extracted from pure quartz sand.\n\ud83d\udd39 Manufacturers melt the sand at extreme temperatures into flawless crystal cylinders.\n\ud83d\udd39 These cylinders are sliced thinner than a human hair to create billions of microscopic switches.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #Microchips #TechFacts #Semiconductors #Engineering #MindBlowingFacts",
+  "vector": "hardware_megastructures",
+  "characters": "auto"
+}
