@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone camera predicts the future before taking a photo \ud83d\udcf8? \ud83e\udd2f",
+  "headline": "Why Camera Flashes Don't Blind You",
+  "source": "Computational Photography and Image Sensor Technology Standards",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Predicting the Future \ud83d\udd2e",
+      "bubble": "Wait, how does my optical lens capture the exact perfect moment?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Hidden Video Stream \ud83c\udfac",
+      "bubble": "Your phone continuously records a hidden video stream of the past.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Beating Your Blink \ud83d\ude09",
+      "bubble": "Does it really save frames before I even tap the button?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Instant AI Blending \u26a1",
+      "bubble": "Yes! AI instantly blends sharp frames, removing blurs and closed eyes.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "excited",
+      "title": "Save This Tech Toolkit \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you tap the shutter button, your phone's AI continuously records a hidden video stream of the past few seconds, instantly blending sharpest frames to remove blurs and closed eyes.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour phone camera predicts the future before you even take a photo!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Tapping the shutter captures a hidden video stream of the past seconds.\n\ud83d\udd39 AI instantly blends the sharpest frames together.\n\ud83d\udd39 It removes blurs and closed eyes before you realize you blinked.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #CameraTech #ComputationalPhotography #SmartphoneHacks #TechFacts",
+  "vector": "everyday_tech_mysteries",
+  "characters": "auto"
+}
