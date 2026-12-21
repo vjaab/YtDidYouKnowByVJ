@@ -18,3 +18,33 @@
 [08:26:02] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261221_082315.png
 [08:26:02] STEP 4: Generating voiceover + word timestamps...
 [08:26:02] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[16:21:24] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[16:21:24] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[16:21:24] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[16:21:24] STEP 1: Content Ecosystem Check -> Day: Mon, Slot: Slot A (Discovery), Category: Facts & Trivia, Format: SOLO_EXPLAINER (Run 1/3)
+[16:21:24] STEP 2: Fetching articles (RSS + Trending Engine)...
+[16:23:09] 🔥 Trending Engine injected 425 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[16:23:10] 📈 vidIQ: Injected 8 high-signal topics.
+[16:24:17] ✅ Fetched 707 total articles (425 trending engine [all], 8 vidIQ, 196 research, 69 tools, 9 X.com).
+[16:24:17] 📚 Loaded 30 recent topics for deduplication
+[16:26:39] 🔍 Deduplication & classification: 707 → 20 candidates
+[16:26:39] 🏷️ Zero-shot re-categorized top candidate: Facts & Trivia → AI & Tech Tools
+[16:26:39] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[17:08:28] Selected Headline: OpenAI claims to have solved a Millennium Prize mathematics problem
+[17:08:28] Selected URL: https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem
+[17:08:28] Breaking Level: 9
+[17:08:28] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[17:08:38] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261221_170828.png
+[17:09:54] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261221_170838.png
+[17:09:54] STEP 4: Generating voiceover + word timestamps...
+[17:09:54] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[17:09:54] ⚠️ Script too long (76 words > 75). Asking for a tighter rewrite (shorten retry 1/2) before GPU work.
+[17:09:54] STEP 3 (Attempt 2/10): Gemini Searching & Generating Script...
+[17:53:43] Selected Headline: U.S. Senate unanimously votes for mandatory AI chip location tracking
+[17:53:43] Selected URL: https://mashable.com/tech/ai-chip-export-control-tracking-restriction-legislation-senate
+[17:53:43] Breaking Level: 9
+[17:53:43] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[17:53:52] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261221_175343.png
+[17:54:00] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261221_175352.png
+[17:54:00] STEP 4: Generating voiceover + word timestamps...
+[17:54:00] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
