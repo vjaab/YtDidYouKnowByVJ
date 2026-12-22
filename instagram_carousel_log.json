@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Linux Kernel: Unprivileged Port Hijacking",
     "AI Agents Playing Costly Game of Telephone",
     "GPS Relativity: Why Your Phone Needs Einstein",
     "How Touchscreens 'Teleport' Your Finger",
@@ -99,10 +98,10 @@
     "Why Your Face Unlocks In The Dark",
     "When AI Agents Choose Connection Over Tasks",
     "Why Microchips Are Made From Sand",
-    "Claude AI Faces Its Toughest Tech Era Yet"
+    "Claude AI Faces Its Toughest Tech Era Yet",
+    "GPS Relativity Corrections In Satellite Firmware"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Linux Kernel: Unprivileged Port Hijacking",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-08T03:33:05.098830+00:00"
-    },
     {
       "title": "AI Agents Playing Costly Game of Telephone",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-21T22:45:47.231967+00:00"
+    },
+    {
+      "title": "GPS Relativity Corrections In Satellite Firmware",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-22T09:17:20.825997+00:00"
     }
   ]
 }
