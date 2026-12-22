@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone unlocks in total darkness using invisible dots your eyes cannot see? \ud83e\udd2f",
+  "headline": "Why Smartphone Face Unlock Works In Pitch Darkness",
+  "source": "Apple Face ID Technology Architecture & Infrared Sensor Physics",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Darkness Magic \ud83c\udf11",
+      "bubble": "How do I see your face when the room is pitch black?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Invisible Spiderweb \ud83d\udd78\ufe0f",
+      "bubble": "I shoot over thirty thousand invisible infrared light dots onto you!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "3D Contours \ud83d\udcd0",
+      "bubble": "Those hidden dots wrap around your face like a custom 3D map.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Did you know infrared tech was hiding in your pocket? Drop your thoughts below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you unlock your phone in a dark room, it projects over 30,000 invisible infrared light dots onto your face to create a precise 3D map.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your phone unlocks in total darkness using invisible dots your eyes cannot see? \ud83e\udd2f\n\n\ud83d\udca1 When you unlock your phone in a dark room, it projects over 30,000 invisible infrared light dots onto your face to create a precise 3D map.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "cybersecurity_secrets",
+  "characters": "auto"
+}

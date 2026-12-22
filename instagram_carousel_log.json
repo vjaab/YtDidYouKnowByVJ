@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Donald Knuth's Legendary Claude Shannon Tribute",
     "Changing Context Explodes AI Agent Accuracy",
     "Boost AI Agent Accuracy by 51%",
     "How Traffic Systems Route City Concurrency",
@@ -99,10 +98,10 @@
     "GPS Requires Einstein's Physics Daily",
     "Why Night Photos Look Real: AI Breakthrough",
     "Your Brain's AI Can Predict What You'll See",
-    "Why Your Phone Autocorrect Reads Minds"
+    "Why Your Phone Autocorrect Reads Minds",
+    "Why Smartphone Face Unlock Works In Pitch Darkness"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Donald Knuth's Legendary Claude Shannon Tribute",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-08T22:32:21.184904+00:00"
-    },
     {
       "title": "Changing Context Explodes AI Agent Accuracy",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-22T20:33:23.499637+00:00"
+    },
+    {
+      "title": "Why Smartphone Face Unlock Works In Pitch Darkness",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-22T21:00:39.385364+00:00"
     }
   ]
 }
