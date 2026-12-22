@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Donald Knuth's Legendary Computer Science Masterpiece",
     "Donald Knuth's Legendary Claude Shannon Tribute",
     "Changing Context Explodes AI Agent Accuracy",
     "Boost AI Agent Accuracy by 51%",
@@ -99,10 +98,10 @@
     "The Hidden Secret To RAG Chatbot Accuracy",
     "GPS Requires Einstein's Physics Daily",
     "Why Night Photos Look Real: AI Breakthrough",
-    "Your Brain's AI Can Predict What You'll See"
+    "Your Brain's AI Can Predict What You'll See",
+    "Why Your Phone Autocorrect Reads Minds"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Donald Knuth's Legendary Computer Science Masterpiece",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-08T21:58:50.651688+00:00"
-    },
     {
       "title": "Donald Knuth's Legendary Claude Shannon Tribute",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-22T18:14:57.267665+00:00"
+    },
+    {
+      "title": "Why Your Phone Autocorrect Reads Minds",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-22T20:33:23.499637+00:00"
     }
   ]
 }

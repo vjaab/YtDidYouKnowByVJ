@@ -1,0 +1,131 @@
+{
+  "headline": "Why Your Phone Autocorrect Reads Minds",
+  "summary": "Modern mobile keyboards combine touch-coordinate geometry with lightweight on-device language models. This dual-engine pipeline decodes messy taps into accurate text in milliseconds without cloud latency.",
+  "source": "Natural Language Processing and Predictive Text Engineering Principles",
+  "source_url": "",
+  "date": "22 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "How Autocorrect Reads Your Mind",
+      "subtitle": "Your phone solves two probability puzzles before your finger lifts.",
+      "body": "Typing on glass is inherently inaccurate. Keyboards resolve messy physical touches into coherent language instantly.",
+      "deep_dive": "Decouples touch-target geometry from sequence probability models.",
+      "key_fact": "Combines spatial coordinate maps with local linguistic matrices.",
+      "why_it_matters": "Enables fluid typing on tiny screens without lag."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Dual-Engine Pipeline",
+      "body": "Autocorrect fuses two distinct systems to decipher your exact intent in real time.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Spatial Touch Model",
+          "desc": "Converts touch coordinates into a Gaussian probability cloud over nearby virtual keys."
+        },
+        {
+          "step": "2",
+          "title": "Language Probability Matrix",
+          "desc": "Evaluates candidate words using preceding sentence context, grammar, and user history."
+        },
+        {
+          "step": "3",
+          "title": "Candidate Beam Search",
+          "desc": "Multiplies spatial and linguistic probabilities to rank and surface top suggestions."
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "From Screen Tap to Final Word",
+      "body": "Every keystroke executes a fast state transformation within tight edge-device latency budgets.",
+      "input": "Continuous (X, Y) touch points, touch radius, and preceding n-gram context.",
+      "processing": "Levenshtein distance graph search pruned by on-device token probability tables.",
+      "output": "Ranked word candidates dynamically sorted for inline replacement."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Edge Models vs Cloud Inference",
+      "body": "Keyboards require ultra-low latency, forcing deliberate trade-offs between model size and accuracy.",
+      "left_title": "On-Device Engine",
+      "left_items": [
+        "Sub-millisecond latency per tap",
+        "Total data privacy with offline execution",
+        "Restricted vocabulary and memory footprint"
+      ],
+      "right_title": "Cloud-Assisted LLM",
+      "right_items": [
+        "Vast vocabulary and nuanced context",
+        "Variable network latency and jitter",
+        "Requires streaming user keystrokes externally"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "role": "common_antipattern",
+      "layout_type": "common_mistake",
+      "eyebrow": "AVOID THIS MISTAKE",
+      "title": "Naive Dictionary Matching",
+      "body": "Simple string distance algorithms fail because human typing errors are spatial, not alphabetical.",
+      "bad_approach": "Using simple edit distance against a static dictionary without touch coordinate awareness.",
+      "good_approach": "Weighting character substitution costs by physical key distances and personalized frequency caches.",
+      "why_it_matters": "Prevents erratic word swaps and preserves user typing rhythm."
+    }
+  ],
+  "_model_used": "gemini-3.8-flash",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "ai_ml",
+    "primary_entity": "Predictive Text Engines (Gboard / Apple QuickType)",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers",
+      "mobile_developers"
+    ],
+    "key_questions": [
+      "How do modern predictive keyboards combine spatial models with language models?",
+      "How does the Levenshtein distance algorithm interact with n-gram and transformer probability matrices?",
+      "How are low-latency constraints (<20ms) met on edge devices with limited compute and memory?",
+      "How do local personalization caches update dynamically without causing catastrophic forgetting or privacy leaks?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Your Phone Autocorrect Reads Minds",
+    "hook": "Did You Know your phone guesses your next word using a giant game of prediction \ud83d\udcf1?",
+    "headline": "How Smart Phone Keyboards Predict Your Thoughts",
+    "fact_summary": "Every time you type, your keyboard uses a lightweight artificial intelligence that acts like a game of 'finish the sentence' based on billions of conversations. Instead of reading your actual thoughts, it calculates the mathematical probability of which letter or word logically comes next in human language.",
+    "source": "Natural Language Processing and Predictive Text Engineering Principles",
+    "news_source_url": "",
+    "keywords": [
+      "autocorrect",
+      "predictive text",
+      "smartphone ai",
+      "did you know"
+    ],
+    "vector": "visual_engineering"
+  }
+}
