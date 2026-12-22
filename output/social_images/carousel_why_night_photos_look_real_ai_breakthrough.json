@@ -1,0 +1,159 @@
+{
+  "headline": "Why Night Photos Look Real: AI Breakthrough",
+  "summary": "New computational photography research reveals how learned priors reconstruct plausible detail from photon-starved bursts, breaking the single-frame noise floor without manual tuning.",
+  "source": "IEEE Spectrum Computational Photography Research",
+  "source_url": "",
+  "date": "22 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "Why Night Photos Finally Look Real",
+      "subtitle": "New research reveals how AI reconstructs darkness",
+      "body": "Computational photography now recovers detail from near-total darkness without artificial brightening artifacts.",
+      "deep_dive": "Neural priors replace traditional denoising pipelines.",
+      "key_fact": "Photons are scarce; algorithms must hallucinate plausibly.",
+      "why_it_matters": "Enables usable photos in previously impossible conditions."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Traditional Low-Light Photography Fails Two Ways",
+      "subtitle": "Noise amplification destroys detail; long exposures blur motion",
+      "body": "High ISO amplifies sensor noise exponentially. Long exposures capture motion blur. Both lose scene fidelity.",
+      "deep_dive": "Photon shot noise follows Poisson distribution; read noise adds Gaussian floor.",
+      "key_fact": "Single-frame denoising cannot distinguish noise from texture.",
+      "why_it_matters": "Fundamental physics limit requires multi-frame or learned priors."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "Learned Priors Guide Photon-Starved Reconstruction",
+      "subtitle": "Network predicts clean image from noisy burst using learned statistics",
+      "body": "Align burst frames \u2192 estimate motion \u2192 fuse with learned prior \u2192 reconstruct plausible detail.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Burst Capture",
+          "desc": "Rapid sequence captures multiple noisy frames"
+        },
+        {
+          "step": "2",
+          "title": "Motion Alignment",
+          "desc": "Optical flow registers frames to reference"
+        },
+        {
+          "step": "3",
+          "title": "Noise Fusion",
+          "desc": "Weighted average suppresses uncorrelated sensor noise"
+        },
+        {
+          "step": "4",
+          "title": "Prior Reconstruction",
+          "desc": "Learned prior restores plausible high-frequency detail"
+        }
+      ],
+      "deep_dive": "Self-supervised loss avoids paired ground-truth requirement.",
+      "key_fact": "Prior learned from millions of natural images constrains hallucination.",
+      "why_it_matters": "Breaks single-frame noise floor without manual tuning."
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Burst Alignment \u2192 Fusion \u2192 Reconstruction Pipeline",
+      "subtitle": "Modular stages each handle distinct uncertainty source",
+      "body": "Alignment corrects motion. Fusion averages noise. Prior network injects plausible high-frequency detail.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Burst Input",
+            "sub": "Raw noisy frames"
+          },
+          {
+            "name": "Alignment Module",
+            "sub": "Motion estimation & warping"
+          },
+          {
+            "name": "Fusion Core",
+            "sub": "Uncertainty-weighted averaging"
+          },
+          {
+            "name": "Prior Network",
+            "sub": "Learned natural image statistics"
+          },
+          {
+            "name": "Clean Output",
+            "sub": "Reconstructed high-fidelity image"
+          }
+        ],
+        "connections": [
+          {
+            "label": "frame sequence"
+          },
+          {
+            "label": "aligned frames"
+          },
+          {
+            "label": "fused latent"
+          },
+          {
+            "label": "detail injection"
+          }
+        ]
+      },
+      "deep_dive": "Uncertainty propagation weights fusion by alignment confidence.",
+      "key_fact": "End-to-end differentiable pipeline enables joint optimization.",
+      "why_it_matters": "Modular design allows swapping components for new sensors."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "ai_ml",
+    "primary_entity": "IEEE Spectrum",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Photos Look Real In The Dark",
+    "hook": "Did You Know your phone takes photos in the dark by stacking invisible pictures \ud83d\udcf8\u2728? \ud83e\udd2f",
+    "headline": "How Computational Photography Sees What Your Eyes Cannot",
+    "fact_summary": "When you snap a picture in a dim room, your phone actually captures a rapid burst of multiple dark images and uses artificial intelligence like a digital puzzle solver to glue them together. It strips away the fuzziness and boosts hidden light, turning a pitch-black scene into a bright photo faster than you can blink. Instead of just recording a single click, your camera acts like a time-traveling artist painting with invisible light.",
+    "source": "IEEE Spectrum Computational Photography Research",
+    "news_source_url": "",
+    "keywords": [
+      "smartphone cameras",
+      "computational photography",
+      "artificial intelligence",
+      "did you know"
+    ],
+    "vector": "everyday_tech_mysteries"
+  }
+}

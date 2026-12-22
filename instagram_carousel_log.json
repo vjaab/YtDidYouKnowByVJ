@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Donald Knuth Unveils Claude AI Secrets",
     "Why QR Codes Never Lose Focus",
     "Donald Knuth's Legendary Computer Science Masterpiece",
     "Donald Knuth's Legendary Claude Shannon Tribute",
@@ -99,10 +98,10 @@
     "GPS Relativity Corrections In Satellite Firmware",
     "Smartphone Thermal Engineering: Why Your Phone Doesn't Melt",
     "The Hidden Secret To RAG Chatbot Accuracy",
-    "GPS Requires Einstein's Physics Daily"
+    "GPS Requires Einstein's Physics Daily",
+    "Why Night Photos Look Real: AI Breakthrough"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Donald Knuth Unveils Claude AI Secrets",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-08T18:59:46.714232+00:00"
-    },
     {
       "title": "Why QR Codes Never Lose Focus",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-22T15:10:25.233026+00:00"
+    },
+    {
+      "title": "Why Night Photos Look Real: AI Breakthrough",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-22T15:20:41.490864+00:00"
     }
   ]
 }
