@@ -18,3 +18,23 @@
 [08:17:10] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261222_081659.png
 [08:17:10] STEP 4: Generating voiceover + word timestamps...
 [08:17:10] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[14:46:14] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[14:46:14] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[14:46:14] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[14:46:14] STEP 1: Content Ecosystem Check -> Day: Tue, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: SPEEDRUN (Run 1/3)
+[14:46:14] STEP 2: Fetching articles (RSS + Trending Engine)...
+[14:47:58] 🔥 Trending Engine injected 646 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[14:47:59] 📈 vidIQ: Injected 8 high-signal topics.
+[14:48:59] ✅ Fetched 1009 total articles (646 trending engine [all], 8 vidIQ, 264 research, 82 tools, 9 X.com).
+[14:48:59] 📚 Loaded 30 recent topics for deduplication
+[14:51:11] 🔍 Deduplication & classification: 1009 → 20 candidates
+[14:51:11] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[14:51:11] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[15:04:39] Selected Headline: DeepSeek's Price War Forces Anthropic Into Government Lobbying
+[15:04:39] Selected URL: https://mutable.cc/blog/deepseek-is-crushing-anthropic/
+[15:04:39] Breaking Level: 9
+[15:04:39] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[15:04:52] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261222_150439.png
+[15:05:01] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261222_150452.png
+[15:05:01] STEP 4: Generating voiceover + word timestamps...
+[15:05:01] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
