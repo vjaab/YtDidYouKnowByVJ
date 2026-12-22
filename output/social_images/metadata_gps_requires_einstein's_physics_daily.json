@@ -1,0 +1,19 @@
+{
+  "topic": "GPS Requires Einstein's Physics Daily",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 5,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Requires_Einsteins_Physics_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Requires_Einsteins_Physics_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Requires_Einsteins_Physics_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Requires_Einsteins_Physics_04_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_GPS_Requires_Einsteins_Physics_05_1080x1350.jpg"
+  ],
+  "facebook_images": [],
+  "caption": "\ud83d\udcf0 GPS Requires Einstein's Physics Daily\n\nGPS satellites orbit at 14,000 km/h in weaker gravity, causing clocks to drift 38 microseconds daily. Without relativistic corrections baked into firmware, positioning errors would accumulate at ~10 km/day. Ground control uploads offsets; satellites broadcast corrected time for trilateration.\n\n\ud83d\udcc5 22 Dec 2026 | Source: NASA & U.S. Naval Observatory Relativity Corrections\n\ud83d\udd17 \n\nFollow @vijayakumarj_ai for daily AI updates!\n\n#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets\n\n\ud83d\udccc Save this cheatsheet for your toolkit! | \ud83d\udcac Drop a \ud83e\udd2f if this blew your mind!",
+  "hashtags": "#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_gps_requires_einstein's_physics_daily.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_gps_requires_einstein's_physics_daily.json",
+  "generated_at": "2026-12-22T15:10:23.379363+00:00"
+}

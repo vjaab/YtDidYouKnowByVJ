@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Touchscreens 'Teleport' Your Finger",
     "Donald Knuth Unveils Claude AI Secrets",
     "Why QR Codes Never Lose Focus",
     "Donald Knuth's Legendary Computer Science Masterpiece",
@@ -99,10 +98,10 @@
     "Claude AI Faces Its Toughest Tech Era Yet",
     "GPS Relativity Corrections In Satellite Firmware",
     "Smartphone Thermal Engineering: Why Your Phone Doesn't Melt",
-    "The Hidden Secret To RAG Chatbot Accuracy"
+    "The Hidden Secret To RAG Chatbot Accuracy",
+    "GPS Requires Einstein's Physics Daily"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Touchscreens 'Teleport' Your Finger",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-08T13:14:42.718460+00:00"
-    },
     {
       "title": "Donald Knuth Unveils Claude AI Secrets",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-22T14:33:13.642580+00:00"
+    },
+    {
+      "title": "GPS Requires Einstein's Physics Daily",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-22T15:10:25.233026+00:00"
     }
   ]
 }
