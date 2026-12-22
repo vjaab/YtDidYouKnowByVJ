@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "GPS Relativity: Why Your Phone Needs Einstein",
     "How Touchscreens 'Teleport' Your Finger",
     "Donald Knuth Unveils Claude AI Secrets",
     "Why QR Codes Never Lose Focus",
@@ -99,10 +98,10 @@
     "Why Microchips Are Made From Sand",
     "Claude AI Faces Its Toughest Tech Era Yet",
     "GPS Relativity Corrections In Satellite Firmware",
-    "Smartphone Thermal Engineering: Why Your Phone Doesn't Melt"
+    "Smartphone Thermal Engineering: Why Your Phone Doesn't Melt",
+    "The Hidden Secret To RAG Chatbot Accuracy"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "GPS Relativity: Why Your Phone Needs Einstein",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-08T12:34:42.174283+00:00"
-    },
     {
       "title": "How Touchscreens 'Teleport' Your Finger",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-22T09:36:01.940051+00:00"
+    },
+    {
+      "title": "The Hidden Secret To RAG Chatbot Accuracy",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-22T14:33:13.642580+00:00"
     }
   ]
 }
