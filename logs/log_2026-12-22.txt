@@ -1,0 +1,20 @@
+[08:04:44] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[08:04:44] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[08:04:44] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[08:04:44] STEP 1: Content Ecosystem Check -> Day: Tue, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: SPEEDRUN (Run 1/3)
+[08:04:44] STEP 2: Fetching articles (RSS + Trending Engine)...
+[08:06:52] 🔥 Trending Engine injected 581 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[08:06:53] 📈 vidIQ: Injected 8 high-signal topics.
+[08:08:16] ✅ Fetched 892 total articles (581 trending engine [all], 8 vidIQ, 213 research, 81 tools, 9 X.com).
+[08:08:16] 📚 Loaded 30 recent topics for deduplication
+[08:10:27] 🔍 Deduplication & classification: 892 → 20 candidates
+[08:10:27] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[08:10:27] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[08:16:02] Selected Headline: OpenAI's Skydive lets ChatGPT control your Windows PC — here's why you should say no
+[08:16:02] Selected URL: https://www.tomsguide.com/ai/chatgpt/openais-skydive-lets-chatgpt-control-your-windows-pc-heres-why-im-not-ready-to-trust-it
+[08:16:02] Breaking Level: 9
+[08:16:02] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[08:16:59] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261222_081602.png
+[08:17:10] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261222_081659.png
+[08:17:10] STEP 4: Generating voiceover + word timestamps...
+[08:17:10] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
