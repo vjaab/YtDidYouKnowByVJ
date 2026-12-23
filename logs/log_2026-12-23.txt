@@ -38,3 +38,23 @@
 [15:42:00] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261223_154125.png
 [15:42:00] STEP 4: Generating voiceover + word timestamps...
 [15:42:00] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[19:44:44] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[19:44:44] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[19:44:44] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[19:44:44] STEP 1: Content Ecosystem Check -> Day: Thu, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: MYTH_BUSTER (Run 1/3)
+[19:44:44] STEP 2: Fetching articles (RSS + Trending Engine)...
+[19:46:24] 🔥 Trending Engine injected 676 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[19:46:25] 📈 vidIQ: Injected 8 high-signal topics.
+[19:47:23] ✅ Fetched 1011 total articles (676 trending engine [all], 8 vidIQ, 241 research, 77 tools, 9 X.com).
+[19:47:23] 📚 Loaded 30 recent topics for deduplication
+[19:50:05] 🔍 Deduplication & classification: 1011 → 20 candidates
+[19:50:05] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[19:50:05] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[20:18:38] Selected Headline: Google's Privacy-First AI Eyewear Replaces Meta's 'Pervert Glasses' as Smart Glasses Go Mainstream
+[20:18:38] Selected URL: https://mashable.com/tech/google-intelligent-eyewear-review-smart-glasses-warby-parker-gentle-monster
+[20:18:38] Breaking Level: 9
+[20:18:38] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[20:18:46] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261223_201838.png
+[20:19:11] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261223_201846.png
+[20:19:11] STEP 4: Generating voiceover + word timestamps...
+[20:19:11] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
