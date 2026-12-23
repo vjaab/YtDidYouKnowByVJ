@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Traffic Systems Route City Concurrency",
     "AI Agents Will Transform Epic EHR By 2027",
     "How Video Calls Defy Time Zones Instantly",
     "How Data Crosses Oceans: Subsea Fiber Architecture",
@@ -99,10 +98,10 @@
     "Why Your Phone Autocorrect Reads Minds",
     "Why Smartphone Face Unlock Works In Pitch Darkness",
     "Why Your Phone Shakes When You Type",
-    "You Probably Don't Need Vector Databases"
+    "You Probably Don't Need Vector Databases",
+    "Prime Intellect 284B Recursive Agent"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Traffic Systems Route City Concurrency",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-09T01:26:41.413058+00:00"
-    },
     {
       "title": "AI Agents Will Transform Epic EHR By 2027",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-23T09:08:22.749868+00:00"
+    },
+    {
+      "title": "Prime Intellect 284B Recursive Agent",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-23T14:28:21.928164+00:00"
     }
   ]
 }

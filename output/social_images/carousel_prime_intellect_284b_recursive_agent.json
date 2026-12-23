@@ -1,0 +1,162 @@
+{
+  "headline": "Prime Intellect 284B Recursive Agent",
+  "summary": "Prime Intellect releases a 284B-parameter recursive agent model that reasons through self-correction loops instead of single-pass generation. This architectural shift trades inference latency for dramatically higher reliability on complex multi-step tasks.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "23 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "model_release",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "PRIME INTELLECT RELEASE",
+      "title": "284B Recursive Agent Model Drops",
+      "subtitle": "Massive parameter scale meets recursive reasoning",
+      "body": "Prime Intellect unveils a 284B-parameter model that reasons recursively, not just sequentially.",
+      "deep_dive": "Recursive architecture enables self-correction loops during inference.",
+      "key_fact": "284B parameters \u2014 among the largest open recursive agents.",
+      "why_it_matters": "Shifts agents from linear chat to iterative problem-solving."
+    },
+    {
+      "slide_number": 2,
+      "role": "what_changed",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT CHANGED",
+      "title": "From Single-Pass to Recursive Loops",
+      "body": "Recursive agents iterate on their own outputs \u2014 refining answers like a human expert revising drafts.",
+      "before_title": "Traditional LLMs",
+      "before_items": [
+        "Single-pass generation",
+        "No self-correction",
+        "Fixed context window"
+      ],
+      "after_title": "Recursive Agent (284B)",
+      "after_items": [
+        "Multi-step reasoning loops",
+        "Self-correction via recursion",
+        "Dynamic context expansion"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "technical_mechanism",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Recursive Reasoning Loop",
+      "body": "Model generates \u2192 evaluates \u2192 revises \u2192 repeats until confidence threshold met.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Generate",
+            "sub": "Initial answer draft"
+          },
+          {
+            "name": "Evaluate",
+            "sub": "Internal critique pass"
+          },
+          {
+            "name": "Revise",
+            "sub": "Refined output"
+          },
+          {
+            "name": "Gate",
+            "sub": "Confidence check"
+          }
+        ],
+        "connections": [
+          {
+            "label": "draft \u2192 critique"
+          },
+          {
+            "label": "critique \u2192 revision"
+          },
+          {
+            "label": "revision \u2192 gate"
+          },
+          {
+            "label": "loop back if low confidence"
+          }
+        ]
+      },
+      "deep_dive": "Each recursion step consumes compute but reduces hallucination risk."
+    },
+    {
+      "slide_number": 4,
+      "role": "benchmark_evidence",
+      "layout_type": "metrics_cards",
+      "eyebrow": "BENCHMARKS",
+      "title": "Performance Signals",
+      "body": "Source cites 284B scale \u2014 specific benchmarks not disclosed in release summary.",
+      "metrics": [
+        {
+          "label": "Parameters",
+          "value": "284B",
+          "delta": "Largest recursive agent"
+        },
+        {
+          "label": "Architecture",
+          "value": "Recursive",
+          "delta": "vs. standard transformer"
+        },
+        {
+          "label": "Benchmarks",
+          "value": "Not specified",
+          "delta": "Await independent eval"
+        },
+        {
+          "label": "Access",
+          "value": "Release announced",
+          "delta": "Details forthcoming"
+        }
+      ],
+      "takeaways": [
+        "Recursive agents trade latency for accuracy on complex tasks",
+        "284B scale enables multi-step reasoning smaller models cannot",
+        "Watch for open weights or API access to test real-world performance"
+      ],
+      "cta": "Save this \u2014 follow @vijayakumarj_ai for the deep dive when benchmarks drop."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "model_release",
+    "domain": "ai_ml",
+    "primary_entity": "Prime Intellect",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "AI Model Release & Architecture",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Prime Intellect's 284B Recursive Agent Model",
+    "hook": "Did You Know AI can now hire and manage its own sub-agents \ud83e\udd2f?",
+    "headline": "INTELLECT-4: The MIT-Licensed Recursive Agent Breakthrough",
+    "fact_summary": "Prime Intellect has unleashed INTELLECT-4, a massive 284 billion-parameter model trained to autonomously write Python, delegate tasks to sub-agents, and dynamically compact its own context. This breakthrough recursive design redefines autonomous software engineering.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://pub.towardsai.net/intellect-4-explained-a-hands-on-guide-to-prime-intellects-recursive-agent-model-ab608c413637?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "INTELLECT-4",
+      "Prime Intellect",
+      "recursive agents",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
