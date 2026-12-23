@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Agents Will Transform Epic EHR By 2027",
     "How Video Calls Defy Time Zones Instantly",
     "How Data Crosses Oceans: Subsea Fiber Architecture",
     "Never Delete Photos: Cloud Storage Optimization",
@@ -99,10 +98,10 @@
     "Why Smartphone Face Unlock Works In Pitch Darkness",
     "Why Your Phone Shakes When You Type",
     "You Probably Don't Need Vector Databases",
-    "Prime Intellect 284B Recursive Agent"
+    "Prime Intellect 284B Recursive Agent",
+    "Your Wi-Fi Signal is a Ghostly Echo!"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Agents Will Transform Epic EHR By 2027",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-09T13:50:55.594448+00:00"
-    },
     {
       "title": "How Video Calls Defy Time Zones Instantly",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-23T14:28:21.928164+00:00"
+    },
+    {
+      "title": "Your Wi-Fi Signal is a Ghostly Echo!",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-23T15:02:41.944614+00:00"
     }
   ]
 }

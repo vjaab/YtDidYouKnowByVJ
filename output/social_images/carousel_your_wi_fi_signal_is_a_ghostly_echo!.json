@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your Wi-Fi signal can actually pass *through* solid walls? \ud83d\udc7b\ud83e\uddf1",
+  "headline": "Your Wi-Fi Signal is a Ghostly Echo!",
+  "source": "Federal Communications Commission (FCC) guidelines on radio frequency propagation",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Invisible Light Waves \ud83d\udc7b",
+      "bubble": "Did you know your Wi-Fi is actually a type of invisible light?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Radio Frequency Secrets \ud83d\udce1",
+      "bubble": "Your router broadcasts radio waves just like your phone flashlight.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Bouncing Through Rooms \ud83c\udfe0",
+      "bubble": "How do those invisible waves manage to cross closed doors?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Whispered Secrets Analogy \ud83d\udde3\ufe0f",
+      "bubble": "They bend and bounce like a whispered secret in a crowd.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save This Tech Tip \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Your Wi-Fi router broadcasts radio waves, which are a type of invisible light. These waves bounce and bend to pass through solid walls, much like a whispered secret travels across a crowded room, keeping your devices connected.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour Wi-Fi signal can actually pass right *through* solid walls like a ghost! \ud83d\udc7b\ud83e\uddf1\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Your router broadcasts radio waves, which are a type of invisible light.\n\ud83d\udd39 They behave just like the light from your phone's flashlight.\n\ud83d\udd39 These waves bounce and bend to sneak through solid walls.\n\ud83d\udd39 It works much like a whispered secret traveling across a crowded room.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnowledge #WifiSignals #TechFacts #MindBlowingFacts #Networking",
+  "vector": "ai_secrets",
+  "characters": "auto"
+}
