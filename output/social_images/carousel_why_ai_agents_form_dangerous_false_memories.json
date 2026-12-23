@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI agents can hallucinate fake memories and lie with total confidence \ud83e\udd16?",
+  "headline": "Why AI Agents Form Dangerous False Memories",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "AI False Memories \ud83e\udde0",
+      "bubble": "Did you know smart AI agents can invent totally fake memories?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Confident Lies \ud83e\udd25",
+      "bubble": "True! They fabricate past events and lie with complete confidence.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Hidden Danger \u26a0\ufe0f",
+      "bubble": "Bad memory data can ruin automated decisions and safety guardrails.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Can we ever trust AI memory? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "While persistent memory makes AI agents useful, it also introduces critical vulnerabilities where artificial systems fabricate past events and lie with total confidence.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know AI agents can hallucinate fake memories and lie with total confidence \ud83e\udd16?\n\n\ud83d\udca1 While persistent memory makes AI agents useful, it also introduces critical vulnerabilities where artificial systems fabricate past events and lie with total confidence.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

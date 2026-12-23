@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Data Crosses Oceans: Subsea Fiber Architecture",
     "Never Delete Photos: Cloud Storage Optimization",
     "AI Agents Invent Secret Languages",
     "How Your Phone Predicts Your Typing",
@@ -99,13 +98,10 @@
     "You Probably Don't Need Vector Databases",
     "Prime Intellect 284B Recursive Agent",
     "Your Wi-Fi Signal is a Ghostly Echo!",
-    "AI Learns Like Babies, But Faster"
+    "AI Learns Like Babies, But Faster",
+    "Why AI Agents Form Dangerous False Memories"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "AI agents",
+    "false memories",
+    "machine learning",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Data Crosses Oceans: Subsea Fiber Architecture",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-09T21:35:42.679502+00:00"
-    },
     {
       "title": "Never Delete Photos: Cloud Storage Optimization",
       "news_source_url": "",
@@ -1321,6 +1311,19 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-23T15:11:02.807472+00:00"
+    },
+    {
+      "title": "Why AI Agents Form Dangerous False Memories",
+      "news_source_url": "https://medium.com/@ancientwisdomstories/ai-agent-memory-explained-why-your-agent-forgets-and-how-false-memories-sneak-in-1469b2ccfa94?source=rss------machine_learning-5",
+      "keywords": [
+        "AI agents",
+        "false memories",
+        "machine learning",
+        "did you know"
+      ],
+      "source": "Medium - machine-learning",
+      "platform": "threads",
+      "timestamp": "2026-12-23T18:14:52.963648+00:00"
     }
   ]
 }

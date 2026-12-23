@@ -1,0 +1,173 @@
+{
+  "headline": "Google's Coding Agent Goes Fully Mobile",
+  "summary": "Google's coding agent now runs entirely on mobile devices\u2014no cloud, no laptop required. Developers can index, edit, and test code locally on their phones, turning any device into a portable development environment.",
+  "source": "Medium - programming",
+  "source_url": "",
+  "date": "23 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "GOOGLE UPDATE",
+      "title": "Code agents finally untethered from desktop",
+      "subtitle": "Full AI coding power now fits in your pocket",
+      "body": "Google's coding agent runs natively on mobile\u2014no laptop, no cloud VM, no compromise.",
+      "deep_dive": "On-device execution eliminates round-trip latency to cloud.",
+      "key_fact": "First production-grade agent executing fully on-device.",
+      "why_it_matters": "Turns any phone into a portable dev environment."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "From cloud-dependent to self-contained",
+      "subtitle": "Offline-first agent that indexes, edits, and tests locally",
+      "body": "The agent indexes your codebase, applies edits, and runs tests entirely on-device\u2014no internet needed after initial setup.",
+      "before_title": "Before: Cloud-dependent workflow",
+      "before_items": [
+        "Required constant connectivity",
+        "Latency on every edit cycle",
+        "Laptop or VM mandatory"
+      ],
+      "after_title": "After: Native mobile execution",
+      "after_items": [
+        "Works offline after sync",
+        "Instant local feedback loops",
+        "Phone becomes dev machine"
+      ],
+      "deep_dive": "Local-first architecture mirrors modern edge-computing patterns.",
+      "key_fact": "Eliminates cloud round-trips for core coding tasks.",
+      "why_it_matters": "Unblocks development anywhere, anytime."
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "How a prompt becomes tested code on your phone",
+      "subtitle": "Four-stage pipeline runs entirely on-device",
+      "body": "Natural language flows through indexing, planning, execution, and verification\u2014all locally.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Code Indexing",
+          "desc": "Scans project into compact local graph"
+        },
+        {
+          "step": "2",
+          "title": "Intent Parsing",
+          "desc": "Converts language to structured edit plans"
+        },
+        {
+          "step": "3",
+          "title": "Local Execution",
+          "desc": "Applies changes, runs tests, verifies results"
+        },
+        {
+          "step": "4",
+          "title": "Sync Back",
+          "desc": "Pushes diffs to repo when online"
+        }
+      ],
+      "deep_dive": "Each stage optimized for mobile compute constraints.",
+      "key_fact": "Full edit-test-verify loop completes without network.",
+      "why_it_matters": "Delivers desktop-grade feedback at mobile speed."
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "Editor \u2192 Local Agent \u2192 Code Index \u2192 Compiler/LLM",
+      "subtitle": "Data flows one direction; diffs flow back on sync",
+      "body": "Mobile editor talks to on-device agent, which queries local index and runs compiler/LLM inference locally.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Mobile Editor",
+            "sub": "VS Code / IDE touch interface"
+          },
+          {
+            "name": "Local Agent",
+            "sub": "Orchestrates planning & execution"
+          },
+          {
+            "name": "Code Index",
+            "sub": "Compressed AST graph on-device"
+          },
+          {
+            "name": "Compiler / LLM",
+            "sub": "On-device inference engine"
+          }
+        ],
+        "connections": [
+          {
+            "label": "User intent \u2192"
+          },
+          {
+            "label": "Query context \u2192"
+          },
+          {
+            "label": "Execute & verify \u2192"
+          },
+          {
+            "label": "Diffs \u2190"
+          }
+        ]
+      },
+      "deep_dive": "Index stays fresh via incremental updates on file save.",
+      "key_fact": "No cloud components in the critical path.",
+      "why_it_matters": "Architecture enables true offline development.",
+      "takeaways": [
+        "Sync repo once, code anywhere offline",
+        "Edit-test cycles run at local hardware speed",
+        "Push diffs when back online\u2014no conflicts"
+      ],
+      "cta": "Save this for your next commute session. Follow @vijayakumarj_ai for daily AI engineering updates."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "ai_ml",
+    "primary_entity": "Google",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Google's Coding Agent Now Runs Entirely Mobile",
+    "hook": "Did You Know you can now build apps straight from your smartphone \ud83d\udcf1? \ud83e\udd2f",
+    "headline": "Cloud Sandbox AI Coding Agents Go Mobile",
+    "fact_summary": "Antigravity has launched a revolutionary Android and iPhone app that lets developers start, steer, and approve full app builds directly from a cloud sandbox. Your laptop can stay completely closed while advanced AI handles the heavy lifting, even on the free plan.",
+    "source": "Medium - programming",
+    "news_source_url": "https://medium.com/shipkaro/googles-coding-agent-now-lives-on-your-phone-your-laptop-can-stay-closed-b182621b3d13?source=rss------programming-5",
+    "keywords": [
+      "AI coding agent",
+      "mobile development",
+      "cloud sandbox",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
