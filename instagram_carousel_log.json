@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Boost AI Agent Accuracy by 51%",
     "How Traffic Systems Route City Concurrency",
     "AI Agents Will Transform Epic EHR By 2027",
     "How Video Calls Defy Time Zones Instantly",
@@ -99,10 +98,10 @@
     "Your Brain's AI Can Predict What You'll See",
     "Why Your Phone Autocorrect Reads Minds",
     "Why Smartphone Face Unlock Works In Pitch Darkness",
-    "Why Your Phone Shakes When You Type"
+    "Why Your Phone Shakes When You Type",
+    "You Probably Don't Need Vector Databases"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Boost AI Agent Accuracy by 51%",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-09T00:43:17.173721+00:00"
-    },
     {
       "title": "How Traffic Systems Route City Concurrency",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-23T08:57:48.027400+00:00"
+    },
+    {
+      "title": "You Probably Don't Need Vector Databases",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-23T09:08:22.749868+00:00"
     }
   ]
 }
