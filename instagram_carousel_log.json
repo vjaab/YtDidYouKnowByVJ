@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Agents Invent Secret Languages",
     "How Your Phone Predicts Your Typing",
     "Google AI Ultra Supercharges OpenCode Agents",
     "When AI Agents Fight, Who Wins?",
@@ -99,10 +98,10 @@
     "Your Wi-Fi Signal is a Ghostly Echo!",
     "AI Learns Like Babies, But Faster",
     "Why AI Agents Form Dangerous False Memories",
-    "Unlock Supercharged AI Coding With Claude Tricks"
+    "Unlock Supercharged AI Coding With Claude Tricks",
+    "AI Job Applications Are Fully Automated Now"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "false memories",
     "machine learning",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Agents Invent Secret Languages",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-10T00:56:39.205207+00:00"
-    },
     {
       "title": "How Your Phone Predicts Your Typing",
       "news_source_url": "",
@@ -1324,6 +1314,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-23T20:09:07.901829+00:00"
+    },
+    {
+      "title": "AI Job Applications Are Fully Automated Now",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-23T20:54:36.177310+00:00"
     }
   ]
 }
