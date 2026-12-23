@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Video Calls Defy Time Zones Instantly",
     "How Data Crosses Oceans: Subsea Fiber Architecture",
     "Never Delete Photos: Cloud Storage Optimization",
     "AI Agents Invent Secret Languages",
@@ -99,10 +98,10 @@
     "Why Your Phone Shakes When You Type",
     "You Probably Don't Need Vector Databases",
     "Prime Intellect 284B Recursive Agent",
-    "Your Wi-Fi Signal is a Ghostly Echo!"
+    "Your Wi-Fi Signal is a Ghostly Echo!",
+    "AI Learns Like Babies, But Faster"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Video Calls Defy Time Zones Instantly",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-09T14:48:58.582846+00:00"
-    },
     {
       "title": "How Data Crosses Oceans: Subsea Fiber Architecture",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-23T15:02:41.944614+00:00"
+    },
+    {
+      "title": "AI Learns Like Babies, But Faster",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-23T15:11:02.807472+00:00"
     }
   ]
 }
