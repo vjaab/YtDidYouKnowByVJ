@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone has a tiny invisible speaker inside that only shakes to trick your fingers \ud83d\udcf1?",
+  "headline": "Why Your Phone Shakes When You Type",
+  "source": "IEEE Spectrum on Haptic Actuator Technology",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Invisible Shaking Speaker \ud83d\udcf1",
+      "bubble": "Did you know your phone tricks your fingers with hidden vibrations?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Zero Moving Buttons \ud83d\udc46",
+      "bubble": "Your glass screen has absolutely zero moving mechanical buttons underneath.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Tiny Microscopic Speaker \ud83d\udd0a",
+      "bubble": "So how do I feel a real click on flat glass?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Electromagnetic Magic \u26a1",
+      "bubble": "A tiny electromagnetic motor vibrates like a speaker to fool your brain.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Master Your Tech \ud83d\udca1",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When you type on your smartphone glass screen and feel a physical click, there are actually no moving buttons at all. Your phone uses a specialized electromagnetic motor that acts like a microscopic speaker, playing a rapid physical vibration that tricks your brain into thinking you just pressed a real mechanical key.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nWhen you type on your phone and feel a physical click, you are actually experiencing a clever illusion!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Your smartphone screen has zero moving parts or mechanical buttons.\n\ud83d\udd39 A specialized electromagnetic motor acts like a microscopic speaker.\n\ud83d\udd39 It plays rapid physical vibrations that successfully trick your brain into feeling a real click.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #Smartphone #TechFacts #Haptics #Engineering #Gadgets",
+  "vector": "visual_engineering",
+  "characters": "auto"
+}

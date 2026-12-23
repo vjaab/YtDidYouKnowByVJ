@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Changing Context Explodes AI Agent Accuracy",
     "Boost AI Agent Accuracy by 51%",
     "How Traffic Systems Route City Concurrency",
     "AI Agents Will Transform Epic EHR By 2027",
@@ -99,10 +98,10 @@
     "Why Night Photos Look Real: AI Breakthrough",
     "Your Brain's AI Can Predict What You'll See",
     "Why Your Phone Autocorrect Reads Minds",
-    "Why Smartphone Face Unlock Works In Pitch Darkness"
+    "Why Smartphone Face Unlock Works In Pitch Darkness",
+    "Why Your Phone Shakes When You Type"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Changing Context Explodes AI Agent Accuracy",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-09T00:36:44.958360+00:00"
-    },
     {
       "title": "Boost AI Agent Accuracy by 51%",
       "news_source_url": "",
@@ -1321,6 +1311,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-22T21:00:39.385364+00:00"
+    },
+    {
+      "title": "Why Your Phone Shakes When You Type",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-23T08:57:48.027400+00:00"
     }
   ]
 }
