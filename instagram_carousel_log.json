@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Never Delete Photos: Cloud Storage Optimization",
     "AI Agents Invent Secret Languages",
     "How Your Phone Predicts Your Typing",
     "Google AI Ultra Supercharges OpenCode Agents",
@@ -99,10 +98,10 @@
     "Prime Intellect 284B Recursive Agent",
     "Your Wi-Fi Signal is a Ghostly Echo!",
     "AI Learns Like Babies, But Faster",
-    "Why AI Agents Form Dangerous False Memories"
+    "Why AI Agents Form Dangerous False Memories",
+    "Unlock Supercharged AI Coding With Claude Tricks"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "AI agents",
     "false memories",
     "machine learning",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Never Delete Photos: Cloud Storage Optimization",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-10T00:46:39.572419+00:00"
-    },
     {
       "title": "AI Agents Invent Secret Languages",
       "news_source_url": "",
@@ -1324,6 +1314,16 @@
       "source": "Medium - machine-learning",
       "platform": "threads",
       "timestamp": "2026-12-23T18:14:52.963648+00:00"
+    },
+    {
+      "title": "Unlock Supercharged AI Coding With Claude Tricks",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-23T20:09:07.901829+00:00"
     }
   ]
 }

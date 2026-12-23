@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "battery",
+  "speaker_right": "vj",
+  "hook": "Did You Know 5 hidden Claude tricks give developers an unfair advantage \ud83e\udd2f",
+  "headline": "Unlock Supercharged AI Coding With Claude Tricks",
+  "source": "Medium - programming",
+  "slides": [
+    {
+      "speaker": "battery",
+      "emotion": "shocked",
+      "title": "Unfair Coding Advantage \u26a1",
+      "bubble": "Did you know 5 hidden Claude tricks give developers unfair superpowers?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Secret Prompting Frameworks \ud83d\udee0\ufe0f",
+      "bubble": "Elite coders use secret prompt workflows to squeeze maximum AI performance.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "battery",
+      "emotion": "curious",
+      "title": "Instant Productivity Boost \ud83d\ude80",
+      "bubble": "How do these tactical prompts instantly skyrocket your daily coding speed?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Zero Error Workflow \ud83d\udca1",
+      "bubble": "They structure inputs so the AI writes flawless code on the first try.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "battery",
+      "emotion": "excited",
+      "title": "Master Your Workflow \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Discover the exact prompt engineering techniques and undocumented workflows used by elite developers to squeeze maximum performance out of Claude.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\n5 hidden Claude tricks give developers an unfair coding advantage!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Elite developers use undocumented prompt frameworks to boost coding output.\n\ud83d\udd39 Strategic instructions eliminate hallucinations and debugging headaches.\n\ud83d\udd39 These exact hacks instantly multiply your daily coding productivity.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #ClaudeAI #CodingTips #DeveloperLife #TechFacts",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
