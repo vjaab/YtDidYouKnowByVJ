@@ -1,0 +1,20 @@
+[07:57:34] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[07:57:34] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[07:57:34] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[07:57:34] STEP 1: Content Ecosystem Check -> Day: Wed, Slot: Slot A (Discovery), Category: Facts & Trivia, Format: PAUSE_AND_GUESS (Run 1/3)
+[07:57:34] STEP 2: Fetching articles (RSS + Trending Engine)...
+[07:59:08] 🔥 Trending Engine injected 544 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[07:59:08] 📈 vidIQ: Injected 8 high-signal topics.
+[08:00:15] ✅ Fetched 881 total articles (544 trending engine [all], 8 vidIQ, 243 research, 77 tools, 9 X.com).
+[08:00:15] 📚 Loaded 30 recent topics for deduplication
+[08:02:18] 🔍 Deduplication & classification: 881 → 20 candidates
+[08:02:18] 🏷️ Zero-shot re-categorized top candidate: Facts & Trivia → AI & Tech Tools
+[08:02:18] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[08:16:21] Selected Headline: Pervert glasses are just the start of the wearable surveillance nightmare
+[08:16:21] Selected URL: https://arstechnica.com/tech-policy/2026/12/pervert-glasses-are-just-the-start-of-the-wearable-surveillance-nightmare/
+[08:16:21] Breaking Level: 9
+[08:16:21] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[08:16:32] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261223_081621.png
+[08:16:53] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261223_081632.png
+[08:16:53] STEP 4: Generating voiceover + word timestamps...
+[08:16:53] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
