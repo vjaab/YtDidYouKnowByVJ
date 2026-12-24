@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI models are now writing their own hardware code to bypass US sanctions \ud83e\udd2f?",
+  "headline": "DeepSeek Bypasses Nvidia Using Huawei Chips",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "AI Coding Hardware \ud83e\udd16",
+      "bubble": "Can AI really write code to control computer chips by itself?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "The Huawei Bypass \ud83d\ude80",
+      "bubble": "Yes! DeepSeek just wrote custom code for Huawei chips to bypass US blocks.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Cracking Nvidia's Monopoly \ud83e\udde0",
+      "bubble": "This lets them run powerful AI locally without using Nvidia parts at all!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Can software always outsmart hardware rules? Drop your take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "In December, DeepSeek\u2019s breakthrough AI model achieved a monumental engineering feat by automatically writing custom execution kernels for Huawei chips, bypassing Nvidia's hardware grip.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know AI models are now writing their own hardware code to bypass US sanctions \ud83e\udd2f?\n\n\ud83d\udca1 In December, DeepSeek\u2019s breakthrough AI model achieved a monumental engineering feat by automatically writing custom execution kernels for Huawei chips, bypassing Nvidia's hardware grip.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
