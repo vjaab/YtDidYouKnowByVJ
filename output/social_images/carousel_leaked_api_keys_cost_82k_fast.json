@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know a single leaked API key can burn a luxury car budget in just two days \ud83e\udd2f?",
+  "headline": "Leaked API Keys Cost $82K Fast",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Luxury Car Burn \ud83d\udcb8",
+      "bubble": "Can a tiny leaked code really cost a luxury car price?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Unreal 48 Hours \ud83d\udcc9",
+      "bubble": "Yes! One leaked key burned eighty-two thousand dollars in forty-eight hours.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Bot Traffic Flood \ud83e\udd16",
+      "bubble": "Automated bots hijacked the key and drained tokens endlessly.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Guardrails Needed \ud83d\udee1\ufe0f",
+      "bubble": "How do you secure your AI apps? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "A single leaked Gemini API key racked up an astronomical $82,000 in token costs in just 48 hours, proving why automated AI guardrails and strict spending limits are now essential.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know a single leaked API key can burn a luxury car budget in just two days \ud83e\udd2f?\n\n\ud83d\udca1 A single leaked Gemini API key racked up an astronomical $82,000 in token costs in just 48 hours, proving why automated AI guardrails and strict spending limits are now essential.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

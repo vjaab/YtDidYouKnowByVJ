@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "battery",
+  "speaker_right": "vj",
+  "hook": "Did You Know a single leaked API key can rack up the price of a luxury car in just 48 hours? \ud83e\udd2f",
+  "headline": "Leaked API Key Costs $82K in Hours",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "battery",
+      "emotion": "shocked",
+      "title": "Costly Key Leak \ud83d\udcb8",
+      "bubble": "Can a tiny copied password really cost more than a brand new sports car?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Massive AI Bill \u26a1",
+      "bubble": "Yes! One exposed Gemini key racked up eighty-two thousand dollars in just two days!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "battery",
+      "emotion": "curious",
+      "title": "How It Happens \ud83e\udd16",
+      "bubble": "Bots stole the secret code and instantly made millions of automated smart assistant requests.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Should AI platforms block spending limits automatically? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "A single exposed Gemini key generated over $82,000 in LLM token charges in just 48 hours. As generative AI scales, implementing strict client wrappers, ledgers, and real-time guardrails has become mission-critical to prevent catastrophic cloud spend.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know a single leaked API key can rack up the price of a luxury car in just 48 hours? \ud83e\udd2f\n\n\ud83d\udca1 A single exposed Gemini key generated over $82,000 in LLM token charges in just 48 hours. As generative AI scales, implementing strict client wrappers, ledgers, and real-time guardrails has become mission-critical to prevent catastrophic cloud spend.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
