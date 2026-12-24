@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Phone Batteries Die in Freezing Cold",
     "How Teleporting Photos Through Sound Works",
     "Why RAG Pipelines Fail Before Queries Reach the LLM",
     "Scaling AI Agents Costs 1000x More",
@@ -99,13 +98,10 @@
     "Leaked API Keys Cost $82K Fast",
     "Building AI Privacy Tools Without Using AI",
     "Basic LLM Blocklists Fail Against Injection",
-    "Cloudflare staging sites 3000% spike"
+    "Cloudflare staging sites 3000% spike",
+    "Freelancers Recover $2,500 Monthly Using AI"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "freelance ai",
+    "scope creep",
+    "chatgpt automation",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Phone Batteries Die in Freezing Cold",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-11T03:15:29.414781+00:00"
-    },
     {
       "title": "How Teleporting Photos Through Sound Works",
       "news_source_url": "",
@@ -1330,6 +1320,19 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-24T20:10:35.993272+00:00"
+    },
+    {
+      "title": "Freelancers Recover $2,500 Monthly Using AI",
+      "news_source_url": "https://medium.com/@silentfees/worked-example-how-freelancers-small-agencies-recover-2-500-month-in-unbilled-scope-creep-with-f99ad897c90b?source=rss------artificial_intelligence-5",
+      "keywords": [
+        "freelance ai",
+        "scope creep",
+        "chatgpt automation",
+        "did you know"
+      ],
+      "source": "Medium - artificial-intelligence",
+      "platform": "facebook",
+      "timestamp": "2026-12-24T20:18:29.654386+00:00"
     }
   ]
 }

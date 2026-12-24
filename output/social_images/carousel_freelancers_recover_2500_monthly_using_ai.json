@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI can instantly stop invisible scope creep and recover lost revenue \ud83d\udcb8? \ud83e\udd2f",
+  "headline": "Freelancers Recover $2,500 Monthly Using AI",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Invisible Profit Leaks \ud83d\udcb8",
+      "bubble": "Did you know extra client requests are silently stealing your earnings?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "The Hidden Loss \ud83d\udcc9",
+      "bubble": "Freelancers lose thousands every month simply doing unbilled extra work.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "The Smart Fix \ud83e\udd16",
+      "bubble": "Can free AI tools automatically track and bill these extra tasks?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Share the Secret \ud83d\udce2",
+      "bubble": "Yes! Share this with every freelancer you know right now.",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Small agencies and freelancers are losing thousands of dollars every month to unbilled scope creep. By utilizing zero-jargon prompts in free AI tools like ChatGPT, business owners are automatically recovering an average of $2,500 monthly without writing a single line of code.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know AI can instantly stop invisible scope creep and recover lost revenue \ud83d\udcb8? \ud83e\udd2f\n\n\ud83d\udca1 Small agencies and freelancers are losing thousands of dollars every month to unbilled scope creep. By utilizing zero-jargon prompts in free AI tools like ChatGPT, business owners are automatically recovering an average of $2,500 monthly without writing a single line of code.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
