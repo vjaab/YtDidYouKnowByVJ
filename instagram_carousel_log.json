@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why AI Coding Agents Just Broke Code Review",
     "Fixing Claude Code MCP Connection Failures",
     "How Face Unlock Actually Recognizes You",
     "Why Phone Batteries Die in Freezing Cold",
@@ -99,10 +98,10 @@
     "AI Job Applications Are Fully Automated Now",
     "OpenAI Advances Symbolic Math in Neural Networks",
     "How Touchscreens Actually Feel Textures",
-    "Leaked API Keys Cost $82K Fast"
+    "Leaked API Keys Cost $82K Fast",
+    "Building AI Privacy Tools Without Using AI"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "LLM FinOps",
     "API security",
     "token tracking",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why AI Coding Agents Just Broke Code Review",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-10T16:07:51.408345+00:00"
-    },
     {
       "title": "Fixing Claude Code MCP Connection Failures",
       "news_source_url": "",
@@ -1330,6 +1320,16 @@
       "source": "Medium - artificial-intelligence",
       "platform": "threads",
       "timestamp": "2026-12-24T14:18:12.440315+00:00"
+    },
+    {
+      "title": "Building AI Privacy Tools Without Using AI",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-24T15:09:18.147302+00:00"
     }
   ]
 }
