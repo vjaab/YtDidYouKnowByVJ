@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Google AI Ultra Supercharges OpenCode Agents",
     "When AI Agents Fight, Who Wins?",
     "Why AI Coding Agents Just Broke Code Review",
     "Fixing Claude Code MCP Connection Failures",
@@ -99,13 +98,10 @@
     "Why AI Agents Form Dangerous False Memories",
     "Unlock Supercharged AI Coding With Claude Tricks",
     "AI Job Applications Are Fully Automated Now",
-    "OpenAI Advances Symbolic Math in Neural Networks"
+    "OpenAI Advances Symbolic Math in Neural Networks",
+    "How Touchscreens Actually Feel Textures"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "touchscreen",
+    "haptics",
+    "smartphones",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Google AI Ultra Supercharges OpenCode Agents",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-10T04:59:12.516209+00:00"
-    },
     {
       "title": "When AI Agents Fight, Who Wins?",
       "news_source_url": "",
@@ -1324,6 +1314,19 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-24T09:08:16.152285+00:00"
+    },
+    {
+      "title": "How Touchscreens Actually Feel Textures",
+      "news_source_url": "",
+      "keywords": [
+        "touchscreen",
+        "haptics",
+        "smartphones",
+        "did you know"
+      ],
+      "source": "IEEE Spectrum and Human-Computer Interaction Research",
+      "platform": "facebook",
+      "timestamp": "2026-12-24T09:31:33.349092+00:00"
     }
   ]
 }
