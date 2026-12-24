@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "computer",
+  "speaker_right": "vj",
+  "hook": "Did You Know standard prompt filters block only 68% of attacks \ud83e\udd2f",
+  "headline": "Basic LLM Blocklists Fail Against Injection",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "computer",
+      "emotion": "shocked",
+      "title": "Blocklists Miss Attacks \ud83d\udea8",
+      "bubble": "Basic prompt blocklists only stop sixty eight percent of attacks!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "False Security \ud83d\udee1\ufe0f",
+      "bubble": "That leaves a massive security blind spot for AI apps.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "computer",
+      "emotion": "curious",
+      "title": "Smart Hackers \ud83e\udde0",
+      "bubble": "Attackers easily bypass simple rule stacks using clever wording tricks.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Can simple blocklists ever truly secure AI? Drop your thoughts below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Every LLM application's first instinct is to deploy a basic phrase blocklist to stop malicious inputs. However, empirical measurements reveal that even the best rule stacks only manage to block 68% of prompt injection attempts, leaving a massive security blind spot for AI systems.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know standard prompt filters block only 68% of attacks \ud83e\udd2f\n\n\ud83d\udca1 Every LLM application's first instinct is to deploy a basic phrase blocklist to stop malicious inputs. However, empirical measurements reveal that even the best rule stacks only manage to block 68% of prompt injection attempts, leaving a massive security blind spot for AI systems.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

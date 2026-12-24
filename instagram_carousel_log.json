@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Fixing Claude Code MCP Connection Failures",
     "How Face Unlock Actually Recognizes You",
     "Why Phone Batteries Die in Freezing Cold",
     "How Teleporting Photos Through Sound Works",
@@ -99,10 +98,10 @@
     "OpenAI Advances Symbolic Math in Neural Networks",
     "How Touchscreens Actually Feel Textures",
     "Leaked API Keys Cost $82K Fast",
-    "Building AI Privacy Tools Without Using AI"
+    "Building AI Privacy Tools Without Using AI",
+    "Basic LLM Blocklists Fail Against Injection"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "API security",
     "token tracking",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Fixing Claude Code MCP Connection Failures",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-10T16:51:06.176449+00:00"
-    },
     {
       "title": "How Face Unlock Actually Recognizes You",
       "news_source_url": "",
@@ -1330,6 +1320,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-24T15:09:18.147302+00:00"
+    },
+    {
+      "title": "Basic LLM Blocklists Fail Against Injection",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-24T17:53:34.493803+00:00"
     }
   ]
 }
