@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Your Phone Predicts Your Typing",
     "Google AI Ultra Supercharges OpenCode Agents",
     "When AI Agents Fight, Who Wins?",
     "Why AI Coding Agents Just Broke Code Review",
@@ -99,10 +98,10 @@
     "AI Learns Like Babies, But Faster",
     "Why AI Agents Form Dangerous False Memories",
     "Unlock Supercharged AI Coding With Claude Tricks",
-    "AI Job Applications Are Fully Automated Now"
+    "AI Job Applications Are Fully Automated Now",
+    "OpenAI Advances Symbolic Math in Neural Networks"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "machine learning",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Your Phone Predicts Your Typing",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-10T01:39:44.279454+00:00"
-    },
     {
       "title": "Google AI Ultra Supercharges OpenCode Agents",
       "news_source_url": "",
@@ -1324,6 +1314,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-23T20:54:36.177310+00:00"
+    },
+    {
+      "title": "OpenAI Advances Symbolic Math in Neural Networks",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-24T09:08:16.152285+00:00"
     }
   ]
 }
