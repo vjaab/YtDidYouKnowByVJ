@@ -18,3 +18,23 @@
 [09:05:28] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261224_090032.png
 [09:05:28] STEP 4: Generating voiceover + word timestamps...
 [09:05:28] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[14:30:18] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[14:30:18] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[14:30:18] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[14:30:18] STEP 1: Content Ecosystem Check -> Day: Thu, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: MYTH_BUSTER (Run 3/3)
+[14:30:18] STEP 2: Fetching articles (RSS + Trending Engine)...
+[14:32:05] 🔥 Trending Engine injected 660 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[14:32:05] 📈 vidIQ: Injected 8 high-signal topics.
+[14:33:06] ✅ Fetched 973 total articles (660 trending engine [all], 8 vidIQ, 228 research, 68 tools, 9 X.com).
+[14:33:06] 📚 Loaded 30 recent topics for deduplication
+[14:34:57] 🔍 Deduplication & classification: 973 → 20 candidates
+[14:34:57] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[14:34:57] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[15:56:05] Selected Headline: Netherlands bans sales of Meta's smart glasses over privacy concerns
+[15:56:05] Selected URL: https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands
+[15:56:05] Breaking Level: 9
+[15:56:05] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[15:56:14] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261224_155605.png
+[15:56:22] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261224_155614.png
+[15:56:22] STEP 4: Generating voiceover + word timestamps...
+[15:56:22] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
