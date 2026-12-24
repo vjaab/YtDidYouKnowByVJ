@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Face Unlock Actually Recognizes You",
     "Why Phone Batteries Die in Freezing Cold",
     "How Teleporting Photos Through Sound Works",
     "Why RAG Pipelines Fail Before Queries Reach the LLM",
@@ -99,10 +98,10 @@
     "How Touchscreens Actually Feel Textures",
     "Leaked API Keys Cost $82K Fast",
     "Building AI Privacy Tools Without Using AI",
-    "Basic LLM Blocklists Fail Against Injection"
+    "Basic LLM Blocklists Fail Against Injection",
+    "Cloudflare staging sites 3000% spike"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "token tracking",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Face Unlock Actually Recognizes You",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-10T23:26:27.621741+00:00"
-    },
     {
       "title": "Why Phone Batteries Die in Freezing Cold",
       "news_source_url": "",
@@ -1330,6 +1320,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-24T17:53:34.493803+00:00"
+    },
+    {
+      "title": "Cloudflare staging sites 3000% spike",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-24T20:10:35.993272+00:00"
     }
   ]
 }

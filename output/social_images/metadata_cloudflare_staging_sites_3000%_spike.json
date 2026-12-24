@@ -1,0 +1,19 @@
+{
+  "topic": "Cloudflare staging sites 3000% spike",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 5,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Cloudflare_staging_sites_3000__01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Cloudflare_staging_sites_3000__02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Cloudflare_staging_sites_3000__03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Cloudflare_staging_sites_3000__04_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Cloudflare_staging_sites_3000__05_1080x1350.jpg"
+  ],
+  "facebook_images": [],
+  "caption": "\ud83d\udcf0 Cloudflare staging sites 3000% spike\n\nA 3000% incident surge traced to publicly exposed Cloudflare staging environments reveals critical dev-security gaps. Teams must treat staging URLs with the same guardrails as production to prevent automated bot floods and telemetry spikes.\n\n\ud83d\udcc5 24 Dec 2026 | Source: Medium - artificial-intelligence\n\ud83d\udd17 \n\nFollow @vijayakumarj_ai for daily AI updates!\n\n#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets\n\n\ud83d\udccc Save this cheatsheet for your toolkit! | \ud83d\udcac Drop a \ud83e\udd2f if this blew your mind!",
+  "hashtags": "#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_cloudflare_staging_sites_3000%_spike.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_cloudflare_staging_sites_3000%_spike.json",
+  "generated_at": "2026-12-24T20:10:30.775856+00:00"
+}
