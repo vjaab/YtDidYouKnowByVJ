@@ -1,0 +1,148 @@
+{
+  "headline": "When AI Banned A Genius Solving P vs NP",
+  "summary": "An exploration of the famous P vs NP computational problem, why automated AI guardrails mistakenly flagged a breakthrough proof, and what it reveals about LLM hallucinations and cryptography.",
+  "source": "Medium - technology",
+  "source_url": "",
+  "date": "25 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "When AI Guardrails Banned A Proof",
+      "subtitle": "Can an automated system recognize a true mathematical breakthrough?",
+      "body": "When a researcher attempted to publish a solution to the legendary P vs NP problem, automated guardrails flagged it as a hallucination.",
+      "deep_dive": "Examines the fragile boundary between brilliant algorithmic breakthroughs and strict automated safety filters.",
+      "key_fact": "Automated systems struggle to validate hyper-complex mathematical proofs.",
+      "why_it_matters": "Shows the limits of AI validation in foundational computer science."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "Understanding P Versus NP",
+      "subtitle": "The core divide between verifying solutions and finding them.",
+      "body": "Class P problems are easy for computers to solve quickly. Class NP problems are easy to check, but agonizingly hard to solve from scratch.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Class P",
+          "desc": "Problems solved efficiently by standard algorithms."
+        },
+        {
+          "step": "2",
+          "title": "Class NP",
+          "desc": "Problems where a solution is quick to verify, slow to find."
+        },
+        {
+          "step": "3",
+          "title": "The Core Question",
+          "desc": "Can every problem that is easy to check also be solved easily?"
+        }
+      ],
+      "key_fact": "If P equals NP, every verifiable problem becomes instantly solvable.",
+      "why_it_matters": "It is the most famous unsolved problem in computer science."
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "From Complex Proof to Machine Filter",
+      "subtitle": "How raw mathematical logic interacts with automated moderation.",
+      "body": "Complex mathematical arguments are fed into automated validation pipelines, which test them against standard heuristic templates.",
+      "input": "Dense mathematical proof and formal logic structures.",
+      "processing": "Automated guardrail scanning for known error patterns and stylistic anomalies.",
+      "output": "A binary flag that either permits publication or triggers a strict system ban.",
+      "key_fact": "Rigid filters often misinterpret unconventional genius as noise or spam.",
+      "why_it_matters": "Highlights systemic flaws in automated peer review."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Strict Filtering vs Open Discovery",
+      "subtitle": "Balancing system safety with the pursuit of fundamental breakthroughs.",
+      "left_title": "Automated Guardrails",
+      "left_items": [
+        "High throughput processing",
+        "Low operational overhead",
+        "Prone to false positives on edge cases",
+        "Blind to novel paradigms"
+      ],
+      "right_title": "Human Peer Review",
+      "right_items": [
+        "Slow validation cycle",
+        "High cognitive cost",
+        "Capable of grasping radical logic",
+        "Essential for paradigm shifts"
+      ],
+      "key_fact": "Pure automation cannot replace human intuition in foundational math.",
+      "why_it_matters": "Prevents rigid software systems from stalling scientific progress."
+    },
+    {
+      "slide_number": 5,
+      "role": "common_antipattern",
+      "layout_type": "common_mistake",
+      "eyebrow": "AVOID THIS MISTAKE",
+      "title": "Blindly Trusting Automated Filters",
+      "subtitle": "Treating AI moderation as an infallible judge of deep research.",
+      "body": "Never rely entirely on strict pattern matching to evaluate complex, unconventional ideas.",
+      "deep_dive": "Always maintain human oversight loops for outlier research that defies standard heuristics.",
+      "key_fact": "Guardrails are built for safety, not for judging centuries-old math problems.",
+      "why_it_matters": "Ensure breakthrough insights are never silenced by rigid code.",
+      "takeaways": [
+        "Understand P vs NP as the ultimate test of computational limits.",
+        "Recognize that AI guardrails produce false positives on complex proofs.",
+        "Always combine automated moderation with expert human oversight."
+      ],
+      "cta": "Save this post and follow @vijayakumarj_ai for daily engineering insights."
+    }
+  ],
+  "_model_used": "gemini-3.5-flash-lite",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "P vs NP Problem",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "computer_scientists",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "Why did automated AI guardrails flag the proposed P vs NP proof?",
+      "What are the core mathematical and algorithmic definitions of P, NP, and NP-completeness?",
+      "Why are automated systems and LLMs prone to hallucination or false positives when validating complex mathematical proofs?",
+      "What are the implications for computational complexity and modern cryptography if P equals NP?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "When AI Banned A Genius Solving P vs NP",
+    "hook": "Did You Know an AI screenshot went viral for supposedly banning a researcher solving the P versus NP problem? \ud83e\udd2f",
+    "headline": "Viral AI Parody Exposes The Absurdity of Modern Tech Hype",
+    "fact_summary": "A satirical screenshot of Claude banning a user right before proving the Millennium Prize P = NP problem raked in 703,000 views. The internet believed it instantly because the current state of artificial intelligence behavior has become entirely unpredictable.",
+    "source": "Medium - technology",
+    "news_source_url": "https://medium.com/@saikumaresh/everyone-laughed-when-claude-banned-a-man-before-he-proved-p-np-dc4a6414207c?source=rss------technology-5",
+    "keywords": [
+      "Claude AI",
+      "P vs NP",
+      "viral tech news",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}

@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Google Antigravity Gives Free Pro AI Power",
     "Warren Buffett Rules Stop Autonomous AI Overpayments",
     "AI Financial APIs Powering 2027 Research",
     "Stop Using Claude Code Like A Chatbot",
@@ -99,10 +98,10 @@
     "Why Wi-Fi Passes Through Walls Easily",
     "AI Got An Office Job Playing HR",
     "PostgreSQL Powers Live Retail ML Clustering",
-    "Micron & Samsung reshape phone memory for AI era"
+    "Micron & Samsung reshape phone memory for AI era",
+    "When AI Banned A Genius Solving P vs NP"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "corporate HR",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Google Antigravity Gives Free Pro AI Power",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-11T18:09:07.358994+00:00"
-    },
     {
       "title": "Warren Buffett Rules Stop Autonomous AI Overpayments",
       "news_source_url": "",
@@ -1339,6 +1329,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-25T18:01:56.545121+00:00"
+    },
+    {
+      "title": "When AI Banned A Genius Solving P vs NP",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-25T20:01:53.697215+00:00"
     }
   ]
 }
