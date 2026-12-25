@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why RAG Pipelines Fail Before Queries Reach the LLM",
     "Scaling AI Agents Costs 1000x More",
     "Agentic AI Will Transform Indian Jobs",
     "Why Industrial AI Demands Verifiable Truth",
@@ -99,13 +98,10 @@
     "Basic LLM Blocklists Fail Against Injection",
     "Cloudflare staging sites 3000% spike",
     "Freelancers Recover $2,500 Monthly Using AI",
-    "DeepSeek Bypasses Nvidia Using Huawei Chips"
+    "DeepSeek Bypasses Nvidia Using Huawei Chips",
+    "Your AI is 70% sure. Should it act?"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "scope creep",
     "chatgpt automation",
     "did you know",
+    "did you know",
+    "machine learning",
+    "probability",
+    "decision models",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why RAG Pipelines Fail Before Queries Reach the LLM",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-11T04:35:25.439704+00:00"
-    },
     {
       "title": "Scaling AI Agents Costs 1000x More",
       "news_source_url": "",
@@ -1333,6 +1323,19 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-24T20:51:02.774840+00:00"
+    },
+    {
+      "title": "Your AI is 70% sure. Should it act?",
+      "news_source_url": "https://medium.com/@bkuturoglu1/your-ai-is-70-sure-should-it-act-94e73cf3ba81?source=rss------machine_learning-5",
+      "keywords": [
+        "machine learning",
+        "probability",
+        "decision models",
+        "did you know"
+      ],
+      "source": "Medium - machine-learning",
+      "platform": "instagram",
+      "timestamp": "2026-12-25T09:24:52.513802+00:00"
     }
   ]
 }

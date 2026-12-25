@@ -1,0 +1,64 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "chip",
+  "speaker_right": "vj",
+  "hook": "Did You Know your AI's 70% confidence score can be mathematically converted into a strict decision rule using the exact cost of its mistakes \ud83e\udd2f?",
+  "headline": "Your AI is 70% sure. Should it act?",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "chip",
+      "emotion": "curious",
+      "title": "70% Confidence Trap \ud83e\udd16",
+      "bubble": "Hey VJ! My AI model is 70% sure. Should it take action?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Probabilities Versus Action \ud83d\udcca",
+      "bubble": "Stop right there! Raw probabilities are not strict automated decisions.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "chip",
+      "emotion": "shocked",
+      "title": "The Cost of Mistakes \ud83d\udcb8",
+      "bubble": "What do you mean? Isn't seventy percent a good score?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Weighing False Alarms \u2696\ufe0f",
+      "bubble": "It depends entirely on the financial cost of a false mistake.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "chip",
+      "emotion": "curious",
+      "title": "The Mathematical Formula \ud83e\uddee",
+      "bubble": "How do engineers calculate the exact threshold for safe automation?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Smart Decision Rules \ud83e\udde0",
+      "bubble": "They balance false positive and negative costs into a strict rule.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "chip",
+      "emotion": "excited",
+      "title": "Save This Framework \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Modern decision models output raw probabilities instead of rigid classifications. By factoring in the financial and operational cost of false positives and negatives, engineers can calculate the exact mathematical threshold required to trigger automated actions safely.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour AI's 70% confidence score can be mathematically converted into a strict decision rule using the exact cost of its mistakes!\n\nHere is how modern machine learning works:\n\ud83d\udd39 AI models output raw probabilities instead of rigid yes or no answers.\n\ud83d\udd39 Engineers factor in the financial cost of false positives and false negatives.\n\ud83d\udd39 A precise mathematical threshold dictates when automated actions are truly safe.\n\n\ud83d\udccc Tap Save so you don't lose this!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #MachineLearning #ArtificialIntelligence #DataScience #TechFacts",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

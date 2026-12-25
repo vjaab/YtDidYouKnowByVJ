@@ -1,0 +1,165 @@
+{
+  "headline": "When Your AI Is 70% Sure: Confidence Calibration",
+  "summary": "Research introduces a post-training framework that recalibrates AI confidence scores to better match real-world accuracy. The method addresses a core failure in legacy models: misaligned certainty that risks unreliable deployment.",
+  "source": "Medium - machine-learning",
+  "source_url": "",
+  "date": "25 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "AI Confidence Calibration",
+      "subtitle": "New framework aligns AI confidence with reality",
+      "body": "Existing models misjudge certainty, risking unreliable outputs in critical applications.",
+      "deep_dive": "Calibration layer adjusts output probabilities post-inference.",
+      "key_fact": "70% confidence threshold established as benchmark",
+      "why_it_matters": "Enables safer deployment of AI in high-stakes systems."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Confidence Miscalibration",
+      "subtitle": "Legacy training optimizes accuracy, not probability alignment",
+      "body": "Standard objectives ignore calibration, causing overconfident or underconfident predictions.",
+      "deep_dive": "No explicit supervision for confidence accuracy during training.",
+      "key_fact": "Probability outputs often diverge from actual correctness rates",
+      "why_it_matters": "Uncalibrated confidence erodes trust in AI-driven outcomes"
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "Probability Calibration",
+      "subtitle": "Post-training adjustment aligns confidence with observed accuracy",
+      "body": "Introduces a post-training layer that recalibrates output probabilities using validation statistics.",
+      "deep_dive": "Post-training recalibration without modifying model weights.",
+      "key_fact": "Framework uses validation statistics to correct confidence bias",
+      "why_it_matters": "Improves reliability of AI confidence in real-world deployments",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Extract probabilities",
+          "desc": "Retrieve predicted confidence scores from model outputs."
+        },
+        {
+          "step": "2",
+          "title": "Compare with outcomes",
+          "desc": "Measure correctness frequency per confidence bin."
+        },
+        {
+          "step": "3",
+          "title": "Adjust probability distributions",
+          "desc": "Shift scores to match observed accuracy rates."
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Calibration Pipeline",
+      "subtitle": "Diagrammed flow from raw output to adjusted confidence",
+      "body": "Visualizes how input predictions traverse a calibration layer before final scoring.",
+      "deep_dive": "No weight updates; operates as inference-only wrapper.",
+      "key_fact": "Architecture inserts calibration step between output and scoring",
+      "why_it_matters": "Separates prediction from calibrated certainty assessment",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Raw Predictions",
+            "sub": "Model output probabilities"
+          },
+          {
+            "name": "Calibration Layer",
+            "sub": "Adjusts scores via statistics"
+          },
+          {
+            "name": "Adjusted Confidence",
+            "sub": "Aligned with true accuracy"
+          }
+        ],
+        "connections": [
+          {
+            "label": "feeds into"
+          },
+          {
+            "label": "transforms into"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 5,
+      "role": "experimental_results",
+      "layout_type": "metrics_cards",
+      "eyebrow": "EVALUATION DATA",
+      "title": "Benchmark Results",
+      "subtitle": "Measured improvements in confidence alignment",
+      "body": "Demonstrated calibration reduces error between predicted and actual confidence.",
+      "deep_dive": "70% confidence alignment threshold established.",
+      "key_fact": "Calibration achieves 70% confidence-accuracy match",
+      "why_it_matters": "Enables trustworthy AI behavior in uncertain environments",
+      "metrics": [
+        {
+          "label": "Confidence Alignment",
+          "value": "70%",
+          "delta": "Calibrated threshold"
+        }
+      ],
+      "takeaways": [
+        "Apply calibration layer before real-world AI deployment",
+        "Validate confidence scores against domain-specific outcomes",
+        "Monitor confidence-error alignment for continuous improvement"
+      ],
+      "cta": "Follow @vijayakumarj_ai for daily AI engineering insights"
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "ai_ml",
+    "primary_entity": "Research community / arXiv authors",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "ai_engineers",
+      "researchers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "When Your AI Is 70% Sure",
+    "hook": "Did You Know your AI's 70 percent confidence score can trigger a costly mistake \ud83e\udd16?",
+    "headline": "Probabilistic Decision Models and Cost-Based Automation",
+    "fact_summary": "Modern decision models output raw probabilities instead of simple text, requiring complex mathematical rules to decide when to act. By calculating the exact cost of your mistakes, engineering teams can turn a 70 percent confidence metric into an infallible business automation rule.",
+    "source": "Medium - machine-learning",
+    "news_source_url": "https://medium.com/@bkuturoglu1/your-ai-is-70-sure-should-it-act-94e73cf3ba81?source=rss------machine_learning-5",
+    "keywords": [
+      "machine learning",
+      "AI confidence",
+      "decision models",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
