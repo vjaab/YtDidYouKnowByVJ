@@ -40,3 +40,33 @@
 [15:26:11] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
 [15:26:11] STEP 4: Generating voiceover + word timestamps...
 [15:26:11] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[19:26:39] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[19:26:39] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[19:26:39] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[19:26:39] STEP 1: Content Ecosystem Check -> Day: Sat, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: PAUSE_AND_GUESS (Run 1/3)
+[19:26:39] STEP 2: Fetching articles (RSS + Trending Engine)...
+[19:28:18] 🔥 Trending Engine injected 571 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[19:28:18] 📈 vidIQ: Injected 8 high-signal topics.
+[19:29:15] ✅ Fetched 802 total articles (571 trending engine [all], 8 vidIQ, 162 research, 52 tools, 9 X.com).
+[19:29:15] 📚 Loaded 30 recent topics for deduplication
+[19:32:22] 🔍 Deduplication & classification: 802 → 20 candidates
+[19:32:22] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[19:32:22] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[20:09:25] Selected Headline: Apple just changed how you set up your Watch — here are the 5 things you MUST do
+[20:09:25] Selected URL: https://www.tomsguide.com/wellness/smartwatches/i-review-smartwatches-for-a-living-here-are-the-5-things-i-always-do-when-setting-up-a-new-apple-watch
+[20:09:25] Breaking Level: 9
+[20:09:25] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[20:09:32] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261225_200925.png
+[20:09:39] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261225_200932.png
+[20:09:39] STEP 4: Generating voiceover + word timestamps...
+[20:09:39] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[20:09:39] ⚠️ Script too long (76 words > 75). Asking for a tighter rewrite (shorten retry 1/2) before GPU work.
+[20:09:39] STEP 3 (Attempt 2/10): Gemini Searching & Generating Script...
+[20:14:24] Selected Headline: Meta ordered to stop selling smart glasses in the Netherlands
+[20:14:24] Selected URL: https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands
+[20:14:24] Breaking Level: 9
+[20:14:24] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[20:14:30] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261225_201424.png
+[20:14:36] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261225_201430.png
+[20:14:36] STEP 4: Generating voiceover + word timestamps...
+[20:14:36] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
