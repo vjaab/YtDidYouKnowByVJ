@@ -1,0 +1,113 @@
+{
+  "headline": "Micron & Samsung reshape phone memory for AI era",
+  "summary": "Memory manufacturers Micron and Samsung are redefining phone storage to accelerate on-device AI processing. The shift moves from traditional bandwidth limits to integrated high-throughput architectures. This enables faster local inference without cloud dependency.",
+  "source": "Micron Technology, Samsung Electronics (leading memory manufacturers)",
+  "source_url": "",
+  "date": "25 Dec 2026",
+  "category": "DATA",
+  "topic_type": "industry_trend",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "headline_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "INDUSTRY ANALYSIS",
+      "title": "Micron Memory Revolution",
+      "subtitle": "How phone memory architecture shifts for AI performance",
+      "body": "Memory is shifting from slow storage to fast integrated compute cores",
+      "deep_dive": "Vertical stacking lifts bandwidth limits",
+      "key_fact": "Memory bandwidth dictates phone multitasking limits",
+      "why_it_matters": "Developers gain smoother on-device AI capability"
+    },
+    {
+      "slide_number": 2,
+      "role": "market_context",
+      "layout_type": "what_happened",
+      "eyebrow": "WHY NOW",
+      "title": "Samsung's Market Pivot",
+      "body": "Samsung accelerates memory production to support rising on-device AI workloads"
+    },
+    {
+      "slide_number": 3,
+      "role": "technology_backbone",
+      "layout_type": "process_flow",
+      "eyebrow": "TECH DRIVER",
+      "title": "HBM Architecture Shift",
+      "body": "Vertical stacking connects memory dies for higher throughput",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Die stacking",
+          "desc": "Memory dies are layered vertically to increase capacity"
+        },
+        {
+          "step": "2",
+          "title": "Interconnect formation",
+          "desc": "Vertical connections enable signal transfer between layers"
+        },
+        {
+          "step": "3",
+          "title": "Bandwidth optimization",
+          "desc": "Higher layer count improves data transfer rates"
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "ecosystem_impact",
+      "layout_type": "side_by_side",
+      "eyebrow": "MARKET IMPACT",
+      "title": "Incumbents vs AI Memory",
+      "left_title": "Current Phone Memory",
+      "left_items": [
+        "High-density mobile RAM",
+        "Standard smartphone memory"
+      ],
+      "right_title": "New HBM Era",
+      "right_items": [
+        "High-bandwidth AI memory",
+        "Integrated compute stacks"
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "industry_trend",
+    "domain": "data",
+    "primary_entity": "Micron Technology / Samsung Electronics",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 6
+  },
+  "_archetype": "AI Industry Strategy & Market Shift",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Your Phone's Memory is Like a Tiny City",
+    "hook": "Did You Know Your phone's storage is built from billions of microscopic switches that remember everything, like a tiny city of light bulbs? \ud83d\udca1\ud83e\udd2f",
+    "headline": "The Astonishing Scale of Your Phone's Memory: Billions of Tiny Switches Storing Your Digital Life",
+    "fact_summary": "Inside your smartphone's storage chip, there are billions of individual 'switches' that can be turned on or off to represent a 0 or a 1.  Think of it like a city with billions of tiny light bulbs, where each bulb's state (on or off) stores a tiny piece of information, and together they hold all your photos, apps, and messages.",
+    "source": "Micron Technology, Samsung Electronics (leading memory manufacturers)",
+    "news_source_url": "",
+    "keywords": [
+      "smartphone memory",
+      "data storage",
+      "microscopic technology",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}

@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI's Leap: From Creation to Autonomy",
     "Google Antigravity Gives Free Pro AI Power",
     "Warren Buffett Rules Stop Autonomous AI Overpayments",
     "AI Financial APIs Powering 2027 Research",
@@ -99,10 +98,10 @@
     "Your AI is 70% sure. Should it act?",
     "Why Wi-Fi Passes Through Walls Easily",
     "AI Got An Office Job Playing HR",
-    "PostgreSQL Powers Live Retail ML Clustering"
+    "PostgreSQL Powers Live Retail ML Clustering",
+    "Micron & Samsung reshape phone memory for AI era"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "Claude",
     "corporate HR",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI's Leap: From Creation to Autonomy",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-11T17:20:34.261912+00:00"
-    },
     {
       "title": "Google Antigravity Gives Free Pro AI Power",
       "news_source_url": "",
@@ -1339,6 +1329,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-25T15:10:02.834409+00:00"
+    },
+    {
+      "title": "Micron & Samsung reshape phone memory for AI era",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-25T18:01:56.545121+00:00"
     }
   ]
 }
