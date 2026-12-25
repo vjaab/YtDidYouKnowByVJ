@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know retail transactions can drive instant machine learning insights \ud83d\uded2?",
+  "headline": "PostgreSQL Powers Live Retail ML Clustering",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Instant Shopping Insights \ud83d\uded2",
+      "bubble": "Can buying groceries instantly teach computers about your shopping habits?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Database Magic \u26a1",
+      "bubble": "Yes! PostgreSQL database storage powers live machine learning customer groups.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Smart Grouping \ud83d\udca1",
+      "bubble": "So raw checkout data instantly turns into actionable smart analytics?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the Tech \ud83d\udce2",
+      "bubble": "Exactly! Share this with a friend who loves smart shopping tech!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "MarketLens connects normalized storage with RFM feature engineering to transform raw retail transactions into live analytics.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know retail transactions can drive instant machine learning insights \ud83d\uded2?\n\n\ud83d\udca1 MarketLens connects normalized storage with RFM feature engineering to transform raw retail transactions into live analytics.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

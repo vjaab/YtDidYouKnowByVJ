@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Industrial AI Demands Verifiable Truth",
     "AI's Leap: From Creation to Autonomy",
     "Google Antigravity Gives Free Pro AI Power",
     "Warren Buffett Rules Stop Autonomous AI Overpayments",
@@ -99,10 +98,10 @@
     "DeepSeek Bypasses Nvidia Using Huawei Chips",
     "Your AI is 70% sure. Should it act?",
     "Why Wi-Fi Passes Through Walls Easily",
-    "AI Got An Office Job Playing HR"
+    "AI Got An Office Job Playing HR",
+    "PostgreSQL Powers Live Retail ML Clustering"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "artificial intelligence",
     "Claude",
     "corporate HR",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Industrial AI Demands Verifiable Truth",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-11T07:46:47.617394+00:00"
-    },
     {
       "title": "AI's Leap: From Creation to Autonomy",
       "news_source_url": "",
@@ -1339,6 +1329,16 @@
       "source": "Medium - artificial-intelligence",
       "platform": "threads",
       "timestamp": "2026-12-25T14:21:13.274371+00:00"
+    },
+    {
+      "title": "PostgreSQL Powers Live Retail ML Clustering",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-25T15:10:02.834409+00:00"
     }
   ]
 }
