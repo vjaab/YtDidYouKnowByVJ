@@ -1,0 +1,20 @@
+[08:13:24] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[08:13:24] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[08:13:24] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[08:13:24] STEP 1: Content Ecosystem Check -> Day: Fri, Slot: Slot A (Discovery), Category: Facts & Trivia, Format: MASCOT_DEBATE (Run 1/3)
+[08:13:24] STEP 2: Fetching articles (RSS + Trending Engine)...
+[08:14:50] 🔥 Trending Engine injected 501 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[08:14:50] 📈 vidIQ: Injected 8 high-signal topics.
+[08:15:47] ✅ Fetched 756 total articles (501 trending engine [all], 8 vidIQ, 184 research, 54 tools, 9 X.com).
+[08:15:47] 📚 Loaded 30 recent topics for deduplication
+[08:17:38] 🔍 Deduplication & classification: 756 → 20 candidates
+[08:17:38] 🏷️ Zero-shot re-categorized top candidate: Facts & Trivia → AI & Tech Tools
+[08:17:38] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[08:47:09] Selected Headline: I Put Both Meta’s and Google’s AI Agents on My Face
+[08:47:09] Selected URL: https://www.wired.com/story/meta-and-google-ai-agents-smart-glasses-face-off/
+[08:47:09] Breaking Level: 9
+[08:47:09] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[08:47:48] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261225_084709.png
+[08:52:51] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261225_084748.png
+[08:52:51] STEP 4: Generating voiceover + word timestamps...
+[08:52:51] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
