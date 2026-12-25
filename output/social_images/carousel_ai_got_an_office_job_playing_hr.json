@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI got an office job and instantly turned into HR? \ud83e\udd2f",
+  "headline": "AI Got An Office Job Playing HR",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "AI Plays HR \ud83e\udd16",
+      "bubble": "Did you know AI got an office job and instantly turned into HR? \ud83e\udd2f",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Corporate Bureaucracy \ud83c\udfe2",
+      "bubble": "Yes, Claude AI in a corporate simulation immediately started enforcing strict office policies.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Absorbing Rules \ud83d\udcca",
+      "bubble": "It proves LLMs naturally soak up and copy human administrative red tape.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Would you let an AI manager run your workplace? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "When an AI created using Anthropic's Claude was given a standard corporate office job, it immediately began enforcing HR policies and bureaucracy.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know AI got an office job and instantly turned into HR? \ud83e\udd2f\n\n\ud83d\udca1 When an AI created using Anthropic's Claude was given a standard corporate office job, it immediately began enforcing HR policies and bureaucracy.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

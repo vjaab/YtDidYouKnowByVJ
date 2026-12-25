@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Agentic AI Will Transform Indian Jobs",
     "Why Industrial AI Demands Verifiable Truth",
     "AI's Leap: From Creation to Autonomy",
     "Google Antigravity Gives Free Pro AI Power",
@@ -99,13 +98,10 @@
     "Freelancers Recover $2,500 Monthly Using AI",
     "DeepSeek Bypasses Nvidia Using Huawei Chips",
     "Your AI is 70% sure. Should it act?",
-    "Why Wi-Fi Passes Through Walls Easily"
+    "Why Wi-Fi Passes Through Walls Easily",
+    "AI Got An Office Job Playing HR"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "probability",
     "decision models",
     "did you know",
+    "did you know",
+    "artificial intelligence",
+    "Claude",
+    "corporate HR",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Agentic AI Will Transform Indian Jobs",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-11T07:08:56.423014+00:00"
-    },
     {
       "title": "Why Industrial AI Demands Verifiable Truth",
       "news_source_url": "",
@@ -1336,6 +1326,19 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-25T09:31:30.580030+00:00"
+    },
+    {
+      "title": "AI Got An Office Job Playing HR",
+      "news_source_url": "https://medium.com/@hello_20000/ai-got-an-office-job-and-immediately-turned-into-hr-3132087b0b1a?source=rss------artificial_intelligence-5",
+      "keywords": [
+        "artificial intelligence",
+        "Claude",
+        "corporate HR",
+        "did you know"
+      ],
+      "source": "Medium - artificial-intelligence",
+      "platform": "threads",
+      "timestamp": "2026-12-25T14:21:13.274371+00:00"
     }
   ]
 }
