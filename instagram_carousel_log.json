@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Financial APIs Powering 2027 Research",
     "Stop Using Claude Code Like A Chatbot",
     "AI Agents Now Code For 24 Hours Straight",
     "Most AI Lists Recommend Unloadable Models",
@@ -99,10 +98,10 @@
     "PostgreSQL Powers Live Retail ML Clustering",
     "Micron & Samsung reshape phone memory for AI era",
     "When AI Banned A Genius Solving P vs NP",
-    "Why Your Smartphone Camera Uses Time Travel"
+    "Why Your Smartphone Camera Uses Time Travel",
+    "AI Models Face An Unfixable Market Trap"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Financial APIs Powering 2027 Research",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-12T03:11:18.806468+00:00"
-    },
     {
       "title": "Stop Using Claude Code Like A Chatbot",
       "news_source_url": "https://medium.com/coding-unique/best-claude-code-skills-you-must-use-as-a-developer-6fb8da584ae7?source=rss------programming-5",
@@ -1339,6 +1329,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-25T20:06:33.775130+00:00"
+    },
+    {
+      "title": "AI Models Face An Unfixable Market Trap",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-25T20:47:29.931864+00:00"
     }
   ]
 }
