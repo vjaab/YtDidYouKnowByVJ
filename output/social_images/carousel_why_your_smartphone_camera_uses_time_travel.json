@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "camera",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone camera takes pictures of the past before you even press the button \ud83d\udcf8? \ud83e\udd2f",
+  "headline": "Why Your Smartphone Camera Uses Time Travel",
+  "source": "Computational Photography and Zero-Shutter Lag Technology Standards",
+  "slides": [
+    {
+      "speaker": "camera",
+      "emotion": "shocked",
+      "title": "Camera Time Travel \ud83d\udcf8",
+      "bubble": "Did you know I take pictures before you even press the button?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Secret Memory Loop \ud83d\udd04",
+      "bubble": "It's true! I record a secret loop into temporary memory constantly.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "camera",
+      "emotion": "curious",
+      "title": "Saving The Past \u26a1",
+      "bubble": "When you tap, I save frames from a split second ago!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share This Trick \ud83d\udce2",
+      "bubble": "Share this with someone who always misses the best smiles!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "The exact millisecond you open your camera app, your phone secretly records a continuous loop into temporary memory so you never miss a moment.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your phone camera takes pictures of the past before you even press the button \ud83d\udcf8? \ud83e\udd2f\n\n\ud83d\udca1 The exact millisecond you open your camera app, your phone secretly records a continuous loop into temporary memory so you never miss a moment.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "cybersecurity_secrets",
+  "characters": "auto"
+}
