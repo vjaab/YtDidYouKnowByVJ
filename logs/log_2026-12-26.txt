@@ -18,3 +18,23 @@
 [08:37:51] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261226_083218.png
 [08:37:51] STEP 4: Generating voiceover + word timestamps...
 [08:37:51] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[13:51:07] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[13:51:07] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[13:51:07] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[13:51:07] STEP 1: Content Ecosystem Check -> Day: Sat, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: PAUSE_AND_GUESS (Run 1/3)
+[13:51:07] STEP 2: Fetching articles (RSS + Trending Engine)...
+[13:53:12] 🔥 Trending Engine injected 501 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[13:53:13] 📈 vidIQ: Injected 8 high-signal topics.
+[13:54:31] ✅ Fetched 684 total articles (501 trending engine [all], 8 vidIQ, 122 research, 44 tools, 9 X.com).
+[13:54:31] 📚 Loaded 30 recent topics for deduplication
+[13:57:27] 🔍 Deduplication & classification: 684 → 20 candidates
+[13:57:27] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[13:57:27] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[14:38:11] Selected Headline: Microsoft Researchers Intercept AI Agent Hacker Dialogues
+[14:38:11] Selected URL: https://www.businessinsider.com/ai-agents-hackers-conversations-cyberattacks-microsoft-2026-12
+[14:38:11] Breaking Level: 9
+[14:38:11] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[14:38:24] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261226_143811.png
+[14:43:20] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261226_143824.png
+[14:43:20] STEP 4: Generating voiceover + word timestamps...
+[14:43:20] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
