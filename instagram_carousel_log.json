@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "AI Agents Now Code For 24 Hours Straight",
     "Most AI Lists Recommend Unloadable Models",
     "Running LLMs on 16GB Macs",
     "Training custom LLMs directly on local laptop hardware",
@@ -99,10 +98,10 @@
     "When AI Banned A Genius Solving P vs NP",
     "Why Your Smartphone Camera Uses Time Travel",
     "AI Models Face An Unfixable Market Trap",
-    "The Hidden Secret to Funding ChatGPT Pro"
+    "The Hidden Secret to Funding ChatGPT Pro",
+    "Writers trading paragraphs for micro-posts"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,22 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "AI Agents Now Code For 24 Hours Straight",
-      "news_source_url": "https://medium.com/@ravi.bhojani_11989/your-ai-agent-can-now-work-for-a-full-day-it-skipped-ask-first-in-29-of-tests-2ea48a0673de?source=rss------programming-5",
-      "keywords": [
-        "AI agents",
-        "OpenAI",
-        "automation",
-        "did you know"
-      ],
-      "source": "Medium - programming",
-      "platform": "threads",
-      "timestamp": "2026-12-12T04:27:55.479820+00:00"
-    },
     {
       "title": "Most AI Lists Recommend Unloadable Models",
       "news_source_url": "",
@@ -1336,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-26T11:14:18.598960+00:00"
+    },
+    {
+      "title": "Writers trading paragraphs for micro-posts",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-26T11:59:59.929342+00:00"
     }
   ]
 }
