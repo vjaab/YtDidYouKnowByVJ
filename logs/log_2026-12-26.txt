@@ -38,3 +38,23 @@
 [14:43:20] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261226_143824.png
 [14:43:20] STEP 4: Generating voiceover + word timestamps...
 [14:43:20] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[18:14:12] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[18:14:12] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[18:14:12] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[18:14:12] STEP 1: Content Ecosystem Check -> Day: Sat, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: PAUSE_AND_GUESS (Run 1/3)
+[18:14:12] STEP 2: Fetching articles (RSS + Trending Engine)...
+[18:16:11] 🔥 Trending Engine injected 499 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[18:16:11] 📈 vidIQ: Injected 8 high-signal topics.
+[18:17:26] ✅ Fetched 699 total articles (499 trending engine [all], 8 vidIQ, 135 research, 48 tools, 9 X.com).
+[18:17:26] 📚 Loaded 30 recent topics for deduplication
+[18:20:48] 🔍 Deduplication & classification: 699 → 20 candidates
+[18:20:48] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[18:20:48] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[19:04:00] Selected Headline: 5 ways to optimize your new Apple watch for sleep tracking — to make sure your sleep score is accurate
+[19:04:00] Selected URL: https://www.tomsguide.com/wellness/sleep-tech/5-sleep-tracking-settings-to-adjust-on-your-new-apple-watch-to-make-sure-your-sleep-score-is-accurate
+[19:04:00] Breaking Level: 9
+[19:04:00] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[19:08:57] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261226_190400.png
+[19:13:10] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261226_190857.png
+[19:13:10] STEP 4: Generating voiceover + word timestamps...
+[19:13:10] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
