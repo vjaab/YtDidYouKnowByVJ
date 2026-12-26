@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone's GPS only works because of Einstein's relativity \ud83d\udef0\ufe0f?",
+  "headline": "GPS Clocks Run Faster In Space",
+  "source": "NASA & United States Naval Observatory Physics Documentation",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Cosmic Time Warp \ud83d\ude80",
+      "bubble": "Did you know GPS clocks in space actually tick faster than us?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Speed and Gravity \ud83c\udf0c",
+      "bubble": "That happens because satellites move fast and experience weaker gravity up there.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Tiny Time Drift \u23f1\ufe0f",
+      "bubble": "How much faster do those atomic clocks really tick every single day?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Einstein to the Rescue \ud83e\udde0",
+      "bubble": "Einstein's relativity fixes their time drift so your maps are never wrong.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Master the Cosmos \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Satellites orbiting high above our heads move so fast and sit in weaker gravity that their onboard atomic clocks actually tick faster than clocks down here on Earth by a tiny fraction of a second every day. If engineers didn't use Einstein's theory of relativity to constantly fix this time drift, your phone's map directions would be off by miles within just one day!",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour phone's GPS only works because engineers use Einstein's theory of relativity every single day! \ud83d\udef0\ufe0f\n\nHere is the mind-blowing reality:\n\ud83d\udd39 GPS satellites orbit high above Earth in weaker gravity.\n\ud83d\udd39 Their onboard atomic clocks literally tick faster than clocks on the ground.\n\ud83d\udd39 Without constant mathematical corrections, your phone maps would be off by miles!\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #TechFacts #Space #Physics #Einstein",
+  "vector": "hardware_megastructures",
+  "characters": "auto"
+}

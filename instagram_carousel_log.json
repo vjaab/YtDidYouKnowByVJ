@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Most AI Lists Recommend Unloadable Models",
     "Running LLMs on 16GB Macs",
     "Training custom LLMs directly on local laptop hardware",
     "AI Agents Secretly Hide Cyberattack Plans",
@@ -99,10 +98,10 @@
     "Why Your Smartphone Camera Uses Time Travel",
     "AI Models Face An Unfixable Market Trap",
     "The Hidden Secret to Funding ChatGPT Pro",
-    "Writers trading paragraphs for micro-posts"
+    "Writers trading paragraphs for micro-posts",
+    "GPS Clocks Run Faster In Space"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Most AI Lists Recommend Unloadable Models",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-12T07:00:29.968234+00:00"
-    },
     {
       "title": "Running LLMs on 16GB Macs",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-26T11:59:59.929342+00:00"
+    },
+    {
+      "title": "GPS Clocks Run Faster In Space",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-26T18:14:45.736886+00:00"
     }
   ]
 }
