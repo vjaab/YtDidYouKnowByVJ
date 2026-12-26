@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Running LLMs on 16GB Macs",
     "Training custom LLMs directly on local laptop hardware",
     "AI Agents Secretly Hide Cyberattack Plans",
     "GPS Clocks Need Albert Einstein",
@@ -99,13 +98,10 @@
     "AI Models Face An Unfixable Market Trap",
     "The Hidden Secret to Funding ChatGPT Pro",
     "Writers trading paragraphs for micro-posts",
-    "GPS Clocks Run Faster In Space"
+    "GPS Clocks Run Faster In Space",
+    "Connect AI Directly to Laravel Apps"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "MCP",
+    "Laravel",
+    "Artificial Intelligence",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Running LLMs on 16GB Macs",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-12T07:05:57.575145+00:00"
-    },
     {
       "title": "Training custom LLMs directly on local laptop hardware",
       "news_source_url": "",
@@ -1333,6 +1323,19 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-26T18:14:45.736886+00:00"
+    },
+    {
+      "title": "Connect AI Directly to Laravel Apps",
+      "news_source_url": "https://medium.com/@xproapisupport/what-is-mcp-how-it-works-and-how-to-build-your-first-server-f7d168bd3213?source=rss------artificial_intelligence-5",
+      "keywords": [
+        "MCP",
+        "Laravel",
+        "Artificial Intelligence",
+        "did you know"
+      ],
+      "source": "Medium - artificial-intelligence",
+      "platform": "facebook",
+      "timestamp": "2026-12-26T18:27:26.837572+00:00"
     }
   ]
 }
