@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "GPS Clocks Need Albert Einstein",
     "When AIs Manage AIs Silently: Hierarchical Multi-Agent Pitfalls",
     "OpenAI GPT-6.3 Astra: Architecture Leap",
     "How Phone Glass Feels Your Finger",
@@ -99,10 +98,10 @@
     "GPS Clocks Run Faster In Space",
     "Connect AI Directly to Laravel Apps",
     "Google AI Agent builds full apps locally",
-    "Embedding Integrity Failure - OpenAI"
+    "Embedding Integrity Failure - OpenAI",
+    "Zero-Trust Local AI Protects Complete Privacy"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "Artificial Intelligence",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "GPS Clocks Need Albert Einstein",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-12T19:34:40.794981+00:00"
-    },
     {
       "title": "When AIs Manage AIs Silently: Hierarchical Multi-Agent Pitfalls",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-27T12:04:40.148903+00:00"
+    },
+    {
+      "title": "Zero-Trust Local AI Protects Complete Privacy",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-27T18:36:51.217706+00:00"
     }
   ]
 }
