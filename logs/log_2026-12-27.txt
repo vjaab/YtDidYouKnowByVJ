@@ -49,3 +49,23 @@
 [14:32:17] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261227_143209.png
 [14:32:17] STEP 4: Generating voiceover + word timestamps...
 [14:32:17] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[18:36:01] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[18:36:01] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[18:36:01] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[18:36:01] STEP 1: Content Ecosystem Check -> Day: Mon, Slot: Slot A (Discovery), Category: Facts & Trivia, Format: SOLO_EXPLAINER (Run 1/3)
+[18:36:01] STEP 2: Fetching articles (RSS + Trending Engine)...
+[18:37:43] 🔥 Trending Engine injected 355 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[18:37:43] 📈 vidIQ: Injected 8 high-signal topics.
+[18:38:51] ✅ Fetched 558 total articles (355 trending engine [all], 8 vidIQ, 133 research, 53 tools, 9 X.com).
+[18:38:51] 📚 Loaded 30 recent topics for deduplication
+[18:41:01] 🔍 Deduplication & classification: 558 → 20 candidates
+[18:41:01] 🏷️ Zero-shot re-categorized top candidate: Facts & Trivia → AI & Tech Tools
+[18:41:01] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[18:43:10] Selected Headline: How to block your Android from always scanning for Wi-Fi and Bluetooth
+[18:43:10] Selected URL: https://www.engadget.com/2353353/how-to-block-wifi-and-bluetooth-scanning-on-android/
+[18:43:10] Breaking Level: 9
+[18:43:10] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[18:43:14] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261227_184310.png
+[18:43:18] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261227_184314.png
+[18:43:18] STEP 4: Generating voiceover + word timestamps...
+[18:43:18] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
