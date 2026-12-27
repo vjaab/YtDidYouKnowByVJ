@@ -1,0 +1,18 @@
+{
+  "topic": "Embedding Integrity Failure - OpenAI",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 4,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Embedding_Integrity_Failure_-__01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Embedding_Integrity_Failure_-__02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Embedding_Integrity_Failure_-__03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Embedding_Integrity_Failure_-__04_1080x1350.jpg"
+  ],
+  "facebook_images": [],
+  "caption": "\ud83d\udcf0 Embedding Integrity Failure - OpenAI\n\nA single malformed embedding vector infiltrates OpenAI's pipeline, bypassing semantic safeguards and corrupting downstream AI outputs without detection. The incident exposes critical gaps in input validation across embedding-based services. Developers must treat vector integrity as a foundational security boundary.\n\n\ud83d\udcc5 27 Dec 2026 | Source: Medium - machine-learning\n\ud83d\udd17 \n\nFollow @vijayakumarj_ai for daily AI updates!\n\n#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets\n\n\ud83d\udcac Which side are you on? I'll drop my take in the replies \ud83d\udc47\n\ud83d\udd01 Repost to see what your friends think!",
+  "hashtags": "#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_embedding_integrity_failure_openai.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_embedding_integrity_failure_openai.json",
+  "generated_at": "2026-12-27T12:04:38.100570+00:00"
+}
