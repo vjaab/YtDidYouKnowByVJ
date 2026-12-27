@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Training custom LLMs directly on local laptop hardware",
     "AI Agents Secretly Hide Cyberattack Plans",
     "GPS Clocks Need Albert Einstein",
     "When AIs Manage AIs Silently: Hierarchical Multi-Agent Pitfalls",
@@ -99,10 +98,10 @@
     "The Hidden Secret to Funding ChatGPT Pro",
     "Writers trading paragraphs for micro-posts",
     "GPS Clocks Run Faster In Space",
-    "Connect AI Directly to Laravel Apps"
+    "Connect AI Directly to Laravel Apps",
+    "Google AI Agent builds full apps locally"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "MCP",
     "Laravel",
     "Artificial Intelligence",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Training custom LLMs directly on local laptop hardware",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-12T07:49:33.281557+00:00"
-    },
     {
       "title": "AI Agents Secretly Hide Cyberattack Plans",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Medium - artificial-intelligence",
       "platform": "facebook",
       "timestamp": "2026-12-26T18:27:26.837572+00:00"
+    },
+    {
+      "title": "Google AI Agent builds full apps locally",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-27T11:26:54.833727+00:00"
     }
   ]
 }

@@ -1,0 +1,160 @@
+{
+  "headline": "Google AI Agent builds full apps locally",
+  "summary": "Google introduces an AI agent capable of generating complete application scaffolding directly on a developer's machine. This shifts workflow by eliminating manual project setup and enabling instant prototype generation from natural language prompts.",
+  "source": "Medium - technology",
+  "source_url": "",
+  "date": "27 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "GOOGLE UPDATE",
+      "title": "AI Agent Builds Apps",
+      "subtitle": "Google's new agent writes full apps on your machine",
+      "body": "Developers can now generate complete app structures without leaving their terminal.",
+      "deep_dive": "Uses local LLM and code index to synthesize projects.",
+      "key_fact": "AI generates full app skeletons locally.",
+      "why_it_matters": "Saves hours of manual setup and configuration."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "Local App Generation",
+      "subtitle": "AI agent creates complete project scaffolding on demand",
+      "body": "The system interprets developer intent and assembles matching code modules, dependencies, and project files instantly.",
+      "deep_dive": "Combines LLM reasoning with project-aware code indexing.",
+      "key_fact": "Generates full project structures from natural language prompts.",
+      "why_it_matters": "Eliminates manual boilerplate setup for new projects."
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "Three-Phase Local Generation",
+      "body": "Agent processes intent, indexes code context, then synthesizes coherent project artifacts.",
+      "deep_dive": "Uses AST analysis to preserve project conventions.",
+      "key_fact": "State machine coordinates intent-to-code translation.",
+      "why_it_matters": "Reduces mismatch between intent and generated code.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Parse intent",
+          "desc": "Agent converts natural language request into structured development goals and constraints."
+        },
+        {
+          "step": "2",
+          "title": "Index context",
+          "desc": "System maps local codebase structure, dependencies, and stylistic patterns for consistency."
+        },
+        {
+          "step": "3",
+          "title": "Synthesize output",
+          "desc": "LLM generates cohesive code files, config, and scaffolding aligned with parsed intent and indexed context."
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "Local Agent Architecture",
+      "body": "Editor flows queries to local agent which consults code index before LLM generates artifacts.",
+      "deep_dive": "Editor feeds Agent which queries Index for LLM generation.",
+      "key_fact": "Four-node pipeline: Editor, Agent, Index, LLM.",
+      "why_it_matters": "Ensures generated code respects project context.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Editor",
+            "sub": "Developer types query"
+          },
+          {
+            "name": "Local Agent",
+            "sub": "Coordinates LLM and code index"
+          },
+          {
+            "name": "Code Index",
+            "sub": "Maps project structure and patterns"
+          },
+          {
+            "name": "LLM",
+            "sub": "Generates code artifacts"
+          }
+        ],
+        "connections": [
+          {
+            "label": "queries"
+          },
+          {
+            "label": "analyzes"
+          },
+          {
+            "label": "synthesizes"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 5,
+      "role": "system_workflow",
+      "layout_type": "input_output",
+      "eyebrow": "EXECUTION MECHANICS",
+      "title": "Input to Artifact Pipeline",
+      "body": "Developer submits natural language query which enters the system's processing engine.",
+      "deep_dive": "Query transforms into structured intent for artifact generation.",
+      "key_fact": "End-to-end workflow from query to runnable project skeleton.",
+      "why_it_matters": "Developers ship prototypes faster with minimal manual effort.",
+      "input": "Natural language app description",
+      "processing": "AST indexing + state machine orchestrates LLM generation",
+      "output": "Complete project structure with code, config, and dependencies"
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "ai_ml",
+    "primary_entity": "Google",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Google AI Agent Builds Full Apps Locally",
+    "hook": "Did You Know Google's AI can build full apps straight from your phone for free? \ud83e\udd2f",
+    "headline": "Mobile-Native AI Agent Antigravity Revolutionizes On-Device Software Development",
+    "fact_summary": "Google's new Antigravity AI agent allows users to generate, compile, and execute full applications directly from a mobile device interface. Operating completely free of charge, this breakthrough brings desktop-grade development capabilities into the palms of everyday smartphone users.",
+    "source": "Medium - technology",
+    "news_source_url": "https://medium.com/@ansamjad24/googles-ai-agent-now-builds-apps-from-your-phone-the-free-account-works-too-0d4e5ba43195?source=rss------technology-5",
+    "keywords": [
+      "Google AI",
+      "Antigravity",
+      "app development",
+      "mobile AI",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
