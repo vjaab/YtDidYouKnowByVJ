@@ -1,0 +1,32 @@
+[07:54:50] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[07:54:50] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[07:54:50] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[07:54:50] STEP 1: Content Ecosystem Check -> Day: Sun, Slot: Slot A (Discovery), Category: AI & Tech Tools, Format: SPEEDRUN (Run 1/3)
+[07:54:50] STEP 2: Fetching articles (RSS + Trending Engine)...
+[07:56:46] 🔥 Trending Engine injected 483 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[07:56:47] 📈 vidIQ: Injected 8 high-signal topics.
+[07:58:03] ✅ Fetched 683 total articles (483 trending engine [all], 8 vidIQ, 132 research, 51 tools, 9 X.com).
+[07:58:03] 📚 Loaded 30 recent topics for deduplication
+[08:00:34] 🔍 Deduplication & classification: 683 → 20 candidates
+[08:00:34] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[08:43:40] Selected Headline: GitHub Trending: pingdotgg/t3code — The best way to control Claude Code, Codex and more from any computer or phone
+[08:43:40] Selected URL: https://github.com/pingdotgg/t3code
+[08:43:40] Breaking Level: 9
+[08:43:40] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[08:47:27] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261227_084340.png
+[08:47:27] 🐙 GitHub repo detected — capturing README as evidence screenshot (MANDATORY)...
+[08:50:07] ✅ GitHub README captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_readme_20261227_084727.png
+[08:50:07] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
+[08:50:07] STEP 4: Generating voiceover + word timestamps...
+[08:50:07] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[08:50:07] ⚠️ Script too long (89 words > 75). Asking for a tighter rewrite (shorten retry 1/2) before GPU work.
+[08:50:07] STEP 3 (Attempt 2/10): Gemini Searching & Generating Script...
+[09:49:51] ERROR: Script generation failed.
+[09:49:51] STEP 3 (Attempt 3/10): Gemini Searching & Generating Script...
+[10:24:52] Selected Headline: AI Found 100,000 Bugs This Year. Nobody Is Coming to Fix Them.
+[10:24:52] Selected URL: https://medium.com/postmcp-ai/ai-found-100-000-bugs-this-year-nobody-is-coming-to-fix-them-60228869457d?source=rss------artificial_intelligence-5
+[10:24:52] Breaking Level: 9
+[10:24:52] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[10:25:07] ℹ️ Article screenshot unavailable for 'AI Found 100,000 Bugs This Year. Nobody Is Coming to Fix Them.' — proceeding with 3D CAD Cutaway + Remotion Motion visuals.
+[10:26:44] STEP 4: Generating voiceover + word timestamps...
+[10:26:44] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
