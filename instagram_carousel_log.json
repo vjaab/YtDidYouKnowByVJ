@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "OpenAI GPT-6.3 Astra: Architecture Leap",
     "How Phone Glass Feels Your Finger",
     "Run Claude-Level AI Locally \u2014 No Cloud Needed",
     "Prompt Engineering \u2192 Harness Engineering",
@@ -99,10 +98,10 @@
     "Google AI Agent builds full apps locally",
     "Embedding Integrity Failure - OpenAI",
     "Zero-Trust Local AI Protects Complete Privacy",
-    "Stop Paying For Three AI Subscriptions"
+    "Stop Paying For Three AI Subscriptions",
+    "Your Smartphone Battery Actually Predicts Time"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "OpenAI GPT-6.3 Astra: Architecture Leap",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-13T03:34:52.123239+00:00"
-    },
     {
       "title": "How Phone Glass Feels Your Finger",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-28T10:01:11.558681+00:00"
+    },
+    {
+      "title": "Your Smartphone Battery Actually Predicts Time",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-28T10:24:15.819512+00:00"
     }
   ]
 }

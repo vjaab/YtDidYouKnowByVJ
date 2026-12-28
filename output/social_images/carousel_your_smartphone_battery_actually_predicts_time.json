@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "battery",
+  "speaker_right": "vj",
+  "hook": "Did You Know your phone battery is secretly doing math to guess the future \ud83d\udd0b?",
+  "headline": "Your Smartphone Battery Actually Predicts Time",
+  "source": "Battery Management System Physics & IEEE Consumer Electronics",
+  "slides": [
+    {
+      "speaker": "battery",
+      "emotion": "shocked",
+      "title": "Secret Time Traveler \ud83d\udd2e",
+      "bubble": "Wait, how do I know exactly how many minutes you have left?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Tiny Weather Forecaster \ud83c\udf24\ufe0f",
+      "bubble": "You cannot see liquid inside, so you act like a weather forecaster!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "battery",
+      "emotion": "curious",
+      "title": "Math Magic \ud83e\uddee",
+      "bubble": "We track electricity flowing in and out to run complex future math formulas.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the Secret \ud83d\udce2",
+      "bubble": "Share this with someone whose phone battery always surprises them!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Unlike a car's gas tank that measures physical fluid, your smartphone battery cannot directly see energy. It tracks electricity flow and runs math to predict time.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know your phone battery is secretly doing math to guess the future \ud83d\udd0b?\n\n\ud83d\udca1 Unlike a car's gas tank that measures physical fluid, your smartphone battery cannot directly see energy. It tracks electricity flow and runs math to predict time.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "consumer_utility",
+  "characters": "auto"
+}
