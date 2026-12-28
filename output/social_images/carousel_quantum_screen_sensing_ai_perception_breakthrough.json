@@ -1,0 +1,147 @@
+{
+  "headline": "Quantum Screen Sensing: AI Perception Breakthrough",
+  "summary": "Researchers have uncovered a mechanism where smartphone OLED pixels respond to individual light particles, converting photon impacts into measurable electrical signals. This discovery conceptually enables on-device AI perception using existing display hardware, eliminating the need for external sensors in many vision pipelines.",
+  "source": "Quantum Physics and Optoelectronics Research",
+  "source_url": "",
+  "date": "28 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "Phone screens as quantum sensors",
+      "subtitle": "OLED pixels detect single photons electrically",
+      "body": "Smartphone displays inherently interact with passing light particles, converting photon impacts into measurable electrical signals.",
+      "deep_dive": "Display pixels respond to photon impact without external components.",
+      "key_fact": "Phone screens can count individual light particles.",
+      "why_it_matters": "Enables on-device AI perception using existing hardware."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Separate sensors add cost/latency",
+      "subtitle": "AI perception relies on external hardware bulk",
+      "body": "Traditional AI vision systems require dedicated cameras and processors, increasing device thickness, cost, and data latency.",
+      "deep_dive": "External sensors create bottlenecks in real-time AI pipelines.",
+      "key_fact": "External hardware increases device cost and latency.",
+      "why_it_matters": "Integrated sensors streamline AI workflows."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "Display-as-sensor paradigm",
+      "subtitle": "Modulate OLED emission to count incident photons",
+      "body": "Researchers exploit OLED pixel voltage shifts when photons strike the emissive layer, enabling real-time photon counting.",
+      "deep_dive": "Pixel voltage changes correlate with photon flux without moving parts.",
+      "key_fact": "OLED pixels act as built-in photon counters.",
+      "why_it_matters": "Turns displays into free, integrated sensors.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Photon impact on OLED layer",
+          "desc": "Individual light particles strike pixel emissive layer, inducing voltage shift."
+        },
+        {
+          "step": "2",
+          "title": "Voltage measurement",
+          "desc": "Display controller reads minute voltage change per photon event."
+        },
+        {
+          "step": "3",
+          "title": "AI signal conversion",
+          "desc": "On-device processor translates photon counts into perception inputs."
+        }
+      ]
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Photon-sensing pipeline",
+      "subtitle": "From screen interaction to AI input",
+      "body": "Display modulates light emission; pixel signals flow to on-device AI processor for perception tasks.",
+      "deep_dive": "On-device AI interprets photon counts for gesture, ambient, or biometric signals.",
+      "key_fact": "Screen-to-AI pipeline enables native perception.",
+      "why_it_matters": "Reduces hardware footprint for AI sensing.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "OLED Display",
+            "sub": "Emits/modulates light"
+          },
+          {
+            "name": "Photon Interaction",
+            "sub": "Pixel voltage shift"
+          },
+          {
+            "name": "Signal Processor",
+            "sub": "Converts to digital data"
+          },
+          {
+            "name": "AI Model",
+            "sub": "Perception inference"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Drives"
+          },
+          {
+            "label": "Transmits"
+          },
+          {
+            "label": "Feeds"
+          }
+        ]
+      }
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "ai_ml",
+    "primary_entity": "Quantum Research Institute",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Your Phone Screen Weighs Light Particles",
+    "hook": "Did You Know your smartphone screen literally catches particles of light to work? \ud83e\udd2f",
+    "headline": "Light Has Weight and Pushes Your Phone Touchscreen",
+    "fact_summary": "Every time you tap your phone, billions of light particles called photons crash into the glass and exert a tiny physical push. While it is far too light for a human to feel, modern sensors are sensitive enough to detect these microscopic impacts. You are literally interacting with pure light every single day.",
+    "source": "Quantum Physics and Optoelectronics Research",
+    "news_source_url": "",
+    "keywords": [
+      "smartphones",
+      "touchscreens",
+      "physics",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}

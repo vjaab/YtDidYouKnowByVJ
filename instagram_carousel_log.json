@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Solo Student Builds GraphRAG Logistics Platform",
     "Wi-Fi Uses Invisible Light To Stream",
     "How Ocean Cables Power The Internet",
     "Why Traffic Lights Hide Tiny Cameras",
@@ -99,10 +98,10 @@
     "Your Smartphone Battery Actually Predicts Time",
     "Submarine Cables: The Physical Backbone of Global Cloud",
     "How Your Phone Detects Earthquakes Early",
-    "Why Photos Taken In The Dark Seem Magically Bright"
+    "Why Photos Taken In The Dark Seem Magically Bright",
+    "Quantum Screen Sensing: AI Perception Breakthrough"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Solo Student Builds GraphRAG Logistics Platform",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-13T19:04:00.793592+00:00"
-    },
     {
       "title": "Wi-Fi Uses Invisible Light To Stream",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-28T18:10:25.449387+00:00"
+    },
+    {
+      "title": "Quantum Screen Sensing: AI Perception Breakthrough",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-28T21:42:08.624573+00:00"
     }
   ]
 }
