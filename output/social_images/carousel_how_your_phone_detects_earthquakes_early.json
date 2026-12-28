@@ -1,0 +1,52 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your smartphone can feel earthquakes before the shaking even arrives?",
+  "headline": "How Your Phone Detects Earthquakes Early",
+  "source": "US Geological Survey (USGS) ShakeAlert System & Mobile Accelerometer Research",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Earthquake Radar in Pockets \ud83c\udf0d",
+      "bubble": "Can our phones really sense hidden earthquakes coming toward us?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Hidden Tiny Sensors \ud83d\udcf1",
+      "bubble": "Yes! Inside every phone lies a microscopic motion sensor called an accelerometer.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Spotting Invisible Shockwaves \u26a1",
+      "bubble": "How do those tiny sensors catch fast underground shockwaves?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Beating the Destruction \ud83d\udea8",
+      "bubble": "Millions of phones combine signals to warn people seconds before destruction hits.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save This Tech Toolkit \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Inside every modern smartphone is a tiny accelerometer that catches invisible earthquake shockwaves to warn people seconds before the destructive shaking arrives.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour smartphone can feel earthquakes before the shaking even reaches you!\n\nHere is how it works:\n\ud83d\udd39 Every phone has a tiny motion sensor called an accelerometer.\n\ud83d\udd39 These sensors pick up invisible early shockwaves instantly.\n\ud83d\udd39 Millions of connected phones trigger early warnings miles away.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech breakdowns!\n#DidYouKnow #TechFacts #Earthquake #Smartphones #ScienceFacts",
+  "speaker_left_name": "vr",
+  "speaker_right_name": "vj",
+  "vector": "everyday_tech_mysteries",
+  "characters": "auto"
+}

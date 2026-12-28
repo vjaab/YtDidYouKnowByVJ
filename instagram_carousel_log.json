@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Run Claude-Level AI Locally \u2014 No Cloud Needed",
     "Prompt Engineering \u2192 Harness Engineering",
     "Solo Student Builds GraphRAG Logistics Platform",
     "Wi-Fi Uses Invisible Light To Stream",
@@ -99,10 +98,10 @@
     "Zero-Trust Local AI Protects Complete Privacy",
     "Stop Paying For Three AI Subscriptions",
     "Your Smartphone Battery Actually Predicts Time",
-    "Submarine Cables: The Physical Backbone of Global Cloud"
+    "Submarine Cables: The Physical Backbone of Global Cloud",
+    "How Your Phone Detects Earthquakes Early"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Run Claude-Level AI Locally \u2014 No Cloud Needed",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-13T05:21:17.680532+00:00"
-    },
     {
       "title": "Prompt Engineering \u2192 Harness Engineering",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-28T17:18:48.295323+00:00"
+    },
+    {
+      "title": "How Your Phone Detects Earthquakes Early",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-28T18:00:05.729263+00:00"
     }
   ]
 }
