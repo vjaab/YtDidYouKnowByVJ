@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know it's cheaper to buy ChatGPT Plus on your iPhone in Pakistan?",
+  "headline": "Paying More For ChatGPT On Web?",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Cheaper on iPhone? \ud83d\udcf1\ud83d\udcb8",
+      "bubble": "Did you know mobile ChatGPT is cheaper than the desktop version?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "The Price Paradox \ud83d\udcc9",
+      "bubble": "iPhone users in Pakistan pay about Rs 4,900 monthly.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Desktop Cost \ud83d\udcbb",
+      "bubble": "What does the standard web subscription cost right now?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Desktop Pricing \ud83d\udcca",
+      "bubble": "The direct web version runs around Rs 5,700 a month.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save Money \ud83d\udca1",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "ChatGPT Plus costs Rs 4,900 a month on the iPhone app in Pakistan, while the web version costs about Rs 5,700 based on standard pricing, saving mobile users roughly Rs 800 monthly.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nIt is actually cheaper to buy ChatGPT Plus on your iPhone than the web in Pakistan!\n\nHere is how the pricing works out:\n\ud83d\udd39 iPhone app subscriptions cost about Rs 4,900 monthly.\n\ud83d\udd39 Standard web versions run approximately Rs 5,700 monthly.\n\ud83d\udd39 Mobile users save roughly Rs 800 every single month!\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #ChatGPT #TechFacts #Apple #OpenAI",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

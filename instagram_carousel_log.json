@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Wi-Fi Uses Invisible Light To Stream",
     "How Ocean Cables Power The Internet",
     "Why Traffic Lights Hide Tiny Cameras",
     "Most Teams Can't Detect Broken AI",
@@ -99,10 +98,10 @@
     "Submarine Cables: The Physical Backbone of Global Cloud",
     "How Your Phone Detects Earthquakes Early",
     "Why Photos Taken In The Dark Seem Magically Bright",
-    "Quantum Screen Sensing: AI Perception Breakthrough"
+    "Quantum Screen Sensing: AI Perception Breakthrough",
+    "Paying More For ChatGPT On Web?"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,22 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Wi-Fi Uses Invisible Light To Stream",
-      "news_source_url": "",
-      "keywords": [
-        "wifi",
-        "radio waves",
-        "invisible light",
-        "did you know"
-      ],
-      "source": "Federal Communications Commission (FCC) Electromagnetic Spectrum Physics",
-      "platform": "threads",
-      "timestamp": "2026-12-13T20:16:07.735537+00:00"
-    },
     {
       "title": "How Ocean Cables Power The Internet",
       "news_source_url": "",
@@ -1336,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-28T21:42:08.624573+00:00"
+    },
+    {
+      "title": "Paying More For ChatGPT On Web?",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-28T23:54:47.809694+00:00"
     }
   ]
 }
