@@ -1,0 +1,20 @@
+[08:57:55] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[08:57:55] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[08:57:55] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[08:57:55] STEP 1: Content Ecosystem Check -> Day: Mon, Slot: Slot A (Discovery), Category: Facts & Trivia, Format: SOLO_EXPLAINER (Run 1/3)
+[08:57:55] STEP 2: Fetching articles (RSS + Trending Engine)...
+[08:59:27] 🔥 Trending Engine injected 355 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[08:59:27] 📈 vidIQ: Injected 8 high-signal topics.
+[09:00:40] ✅ Fetched 568 total articles (355 trending engine [all], 8 vidIQ, 142 research, 54 tools, 9 X.com).
+[09:00:40] 📚 Loaded 30 recent topics for deduplication
+[09:02:40] 🔍 Deduplication & classification: 568 → 20 candidates
+[09:02:40] 🏷️ Zero-shot re-categorized top candidate: Facts & Trivia → AI & Tech Tools
+[09:02:40] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[09:34:16] Selected Headline: ChatPlayground AI offers lifetime Unlimited Plan for $54.97
+[09:34:16] Selected URL: https://mashable.com/tech/dec-27-chatplayground-ai-unlimited-plan-lifetime-subscriptions
+[09:34:16] Breaking Level: 9
+[09:34:16] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[09:39:40] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261228_093416.png
+[09:40:06] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261228_093940.png
+[09:40:06] STEP 4: Generating voiceover + word timestamps...
+[09:40:06] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
