@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know most people waste money paying for multiple AI models when a simple workflow test proves free tiers are already enough \ud83e\udd2f?",
+  "headline": "Stop Paying For Three AI Subscriptions",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Quadruple AI Bills? \ud83d\udcb8",
+      "bubble": "Why do people pay for four different AI chatbots at once?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "The Subscription Trap \ud83d\uded1",
+      "bubble": "They buy ChatGPT, Claude, and Gemini without testing their actual needs.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Free Tier Power \u26a1",
+      "bubble": "Can free baseline models actually handle professional daily tasks?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Ninety Percent Solved \ud83d\udcca",
+      "bubble": "Free tiers easily handle ninety percent of standard daily work routines.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Keep Your Cash \ud83d\udca1",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Users routinely hemorrhage cash by subscribing to multiple AI models simultaneously without evaluating their actual task requirements.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nMost people waste hundreds of dollars paying for multiple AI chatbots when free versions are already enough!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Users routinely pay for ChatGPT, Claude, Gemini, and Perplexity all at once.\n\ud83d\udd39 A targeted benchmark test reveals free tiers handle up to 90 percent of tasks.\n\ud83d\udd39 Stop paying for redundant subscriptions and test your actual workflow needs first.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #ArtificialIntelligence #TechTips #SmartSpending #ProductivityHack",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
