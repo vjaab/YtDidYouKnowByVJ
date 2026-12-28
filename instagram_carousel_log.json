@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Phone Glass Feels Your Finger",
     "Run Claude-Level AI Locally \u2014 No Cloud Needed",
     "Prompt Engineering \u2192 Harness Engineering",
     "Solo Student Builds GraphRAG Logistics Platform",
@@ -99,10 +98,10 @@
     "Embedding Integrity Failure - OpenAI",
     "Zero-Trust Local AI Protects Complete Privacy",
     "Stop Paying For Three AI Subscriptions",
-    "Your Smartphone Battery Actually Predicts Time"
+    "Your Smartphone Battery Actually Predicts Time",
+    "Submarine Cables: The Physical Backbone of Global Cloud"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Phone Glass Feels Your Finger",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-13T04:22:47.234485+00:00"
-    },
     {
       "title": "Run Claude-Level AI Locally \u2014 No Cloud Needed",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-28T10:24:15.819512+00:00"
+    },
+    {
+      "title": "Submarine Cables: The Physical Backbone of Global Cloud",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-28T17:18:48.295323+00:00"
     }
   ]
 }

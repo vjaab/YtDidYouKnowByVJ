@@ -1,0 +1,147 @@
+{
+  "headline": "Submarine Cables: The Physical Backbone of Global Cloud",
+  "summary": "Submarine cables carry the vast majority of intercontinental internet traffic, forming the physical layer for global cloud services. The TeleGeography database documents cable routes, capacities, and repair metrics. Engineers must understand these infrastructure links to design resilient, multi-region architectures that withstand physical disruptions.",
+  "source": "TeleGeography Submarine Cable Database",
+  "source_url": "",
+  "date": "28 Dec 2026",
+  "category": "CLOUD",
+  "topic_type": "cloud_service",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "service_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "CLOUD INFRASTRUCTURE",
+      "title": "Submarine Cables: The Physical Backbone",
+      "subtitle": "Undersea cables power global digital services",
+      "body": "Submarine cables form the physical layer routing nearly all intercontinental data. Without them cloud regions would be isolated continents.",
+      "key_fact": "Source maps worldwide undersea cable connectivity",
+      "why_it_matters": "Cloud services rely on physical intercontinental links",
+      "deep_dive": "Cable integrity determines regional cloud availability windows"
+    },
+    {
+      "slide_number": 2,
+      "role": "system_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "CAPABILITIES",
+      "title": "Cable Capacity Growth",
+      "subtitle": "Engineered paths handling high data volumes across oceans",
+      "body": "Fiber pairs use repeaters to amplify signals enabling transoceanic data flow. Capacity scales with wavelength division multiplexing upgrades.",
+      "key_fact": "Source tracks capacity growth and route diversity trends",
+      "why_it_matters": "Engineers provision bandwidth based on documented growth patterns",
+      "deep_dive": "Wavelength multiplexing increases effective cable capacity over time"
+    },
+    {
+      "slide_number": 3,
+      "role": "infrastructure_topology",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "CLOUD TOPOLOGY",
+      "title": "Cable Network Topology Map",
+      "subtitle": "Landing stations connect continents via fiber routes",
+      "body": "Cables land at coastal data centers then traverse terrestrial networks to cloud regions. Physical connectivity shapes regional latency profiles.",
+      "key_fact": "Landing stations serve as interconnection hubs for multiple carriers",
+      "why_it_matters": "Route diversity across cables prevents single-point failures",
+      "deep_dive": "Terrestrial networks bridge cable landings to cloud availability zones",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Landing Station",
+            "sub": "Coastal Hub"
+          },
+          {
+            "name": "Undersea Segment",
+            "sub": "Ocean Route"
+          },
+          {
+            "name": "Terrestrial Network",
+            "sub": "City Link"
+          },
+          {
+            "name": "Cloud Region",
+            "sub": "Compute Storage Zone"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Landing to Terrestrial"
+          },
+          {
+            "label": "Cable Route between Stations"
+          },
+          {
+            "label": "Terrestrial to Cloud Zone"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 4,
+      "role": "metrics_or_sla",
+      "layout_type": "metrics_cards",
+      "eyebrow": "BENCHMARKS & SLA",
+      "title": "Cloud Latency & Uptime Metrics",
+      "subtitle": "Outage impact and restoration timeframes",
+      "body": "Cable outages disrupt regional connectivity but diversified routes sustain service. Repair timelines depend on ocean depth and accessibility constraints.",
+      "key_fact": "TeleGeography data supports provider uptime SLA justifications",
+      "why_it_matters": "Engineers design multi-region failover to absorb cable disruptions",
+      "deep_dive": "Latency varies with cable length repeater count and routing hops",
+      "metrics": [
+        {
+          "label": "Intercontinental Latency",
+          "value": "Variable per route",
+          "delta": "Not specified in source"
+        },
+        {
+          "label": "Route Redundancy",
+          "value": "Multi-cable paths",
+          "delta": "Ensures continuity"
+        },
+        {
+          "label": "Repair Timeframe",
+          "value": "Site-dependent",
+          "delta": "Conceptual metric"
+        }
+      ]
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "cloud_service",
+    "domain": "cloud",
+    "primary_entity": "TeleGeography",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "devops_engineers"
+    ],
+    "key_questions": [
+      "Which major submarine cable routes carry the bulk of intercontinental internet traffic?",
+      "How do cable outages or damage affect global connectivity and cloud service availability?",
+      "What metrics does the TeleGeography database track, and how is cable capacity measured and reported?",
+      "What redundancy and routing strategies should engineers implement to mitigate cable-related downtime?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Cloud Infrastructure & Distributed Systems",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Ocean Cables Carry 99 Percent of Internet",
+    "hook": "Did You Know your internet travels across the bottom of the dark ocean \ud83c\udf0a?",
+    "headline": "The World's Internet Runs on Underwater Garden-Hose Cables",
+    "fact_summary": "When you send a message to a friend across the world, it doesn't fly through space on a satellite. Instead, it races through hair-thin glass tubes resting on the pitch-black, freezing floor of the deep ocean, protected by armor no thicker than a garden hose.",
+    "source": "TeleGeography Submarine Cable Database",
+    "news_source_url": "",
+    "keywords": [
+      "submarine cables",
+      "internet",
+      "global network",
+      "did you know"
+    ],
+    "vector": "cybersecurity_secrets"
+  }
+}
