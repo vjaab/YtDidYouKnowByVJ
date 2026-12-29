@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Airplane Mode Cannot Stop Your Wi-Fi",
     "TrueDepth: How Face ID Works in the Dark",
     "Why Smartphone Batteries Forget Their Full Charge",
     "Why Your Microwave Hates Your Wi-Fi",
@@ -99,10 +98,10 @@
     "When 624 AI Sessions Break Security Rules",
     "Display tech breakthrough: pixels glow without backlight",
     "Your ChatGPT Chats Follow This Hidden Engineering Loop",
-    "Anthropic's Hidden Device Scanner in Claude"
+    "Anthropic's Hidden Device Scanner in Claude",
+    "Anthropic Secretly Scanned Mac Desktops"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Airplane Mode Cannot Stop Your Wi-Fi",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-15T02:32:16.474954+00:00"
-    },
     {
       "title": "TrueDepth: How Face ID Works in the Dark",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-29T15:59:27.371510+00:00"
+    },
+    {
+      "title": "Anthropic Secretly Scanned Mac Desktops",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-29T19:00:46.749047+00:00"
     }
   ]
 }
