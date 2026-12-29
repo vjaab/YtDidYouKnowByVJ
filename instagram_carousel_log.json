@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Smartphone Batteries Forget Their Full Charge",
     "Why Your Microwave Hates Your Wi-Fi",
     "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
     "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
@@ -99,10 +98,10 @@
     "Your ChatGPT Chats Follow This Hidden Engineering Loop",
     "Anthropic's Hidden Device Scanner in Claude",
     "Anthropic Secretly Scanned Mac Desktops",
-    "Steering LLMs Without Retraining Using Vectors"
+    "Steering LLMs Without Retraining Using Vectors",
+    "South Korea's AI-Led Economic Pivot"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,22 +300,10 @@
     "Steering Vectors",
     "LLM Behavior",
     "Neural Networks",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Smartphone Batteries Forget Their Full Charge",
-      "news_source_url": "",
-      "keywords": [
-        "smartphone battery",
-        "lithium ion",
-        "battery chemistry",
-        "did you know"
-      ],
-      "source": "Battery University & Royal Society of Chemistry",
-      "platform": "facebook",
-      "timestamp": "2026-12-15T07:42:16.922520+00:00"
-    },
     {
       "title": "Why Your Microwave Hates Your Wi-Fi",
       "news_source_url": "",
@@ -1336,6 +1323,16 @@
       "source": "Medium - artificial-intelligence",
       "platform": "instagram",
       "timestamp": "2026-12-29T21:28:02.499905+00:00"
+    },
+    {
+      "title": "South Korea's AI-Led Economic Pivot",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-29T22:07:47.346333+00:00"
     }
   ]
 }

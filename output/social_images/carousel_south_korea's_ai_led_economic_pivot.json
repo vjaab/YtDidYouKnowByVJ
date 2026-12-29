@@ -1,0 +1,44 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know South Korea is using AI to rewrite conservative economics \ud83e\udd16?",
+  "headline": "South Korea's AI-Led Economic Pivot",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "AI Rewrites Politics \u26a1",
+      "bubble": "Can artificial intelligence completely change traditional right wing economic rules?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "The Bold Pivot \ud83c\udf10",
+      "bubble": "Yes! South Korea is using smart machines to restructure its entire national economy.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Pragmatic Strategy \u2699\ufe0f",
+      "bubble": "They survived political chaos by deploying advanced machine learning for rapid financial growth.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Should governments let AI guide national economies? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Following unprecedented political shifts involving martial law, South Korea is breaking traditional right-wing political playbooks by deploying AI-led growth strategies to restructure national economics.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know South Korea is using AI to rewrite conservative economics \ud83e\udd16?\n\n\ud83d\udca1 Following unprecedented political shifts involving martial law, South Korea is breaking traditional right-wing political playbooks by deploying AI-led growth strategies to restructure national economics.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "takeaway_heading": "Key Takeaway",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
