@@ -1,0 +1,8 @@
+[00:08:08] Selected Headline: 19 Amazon devices worth shopping after Christmas — save up to 60% on Kindle, Ring, Echo, Blink and more
+[00:08:08] Selected URL: https://www.tomsguide.com/home/smart-home/19-amazon-devices-worth-shopping-after-christmas-save-up-to-60-percent-on-kindle-ring-echo-blink-and-more
+[00:08:08] Breaking Level: 9
+[00:08:08] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[00:09:06] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261229_000808.png
+[00:09:18] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261229_000906.png
+[00:09:18] STEP 4: Generating voiceover + word timestamps...
+[00:09:18] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
