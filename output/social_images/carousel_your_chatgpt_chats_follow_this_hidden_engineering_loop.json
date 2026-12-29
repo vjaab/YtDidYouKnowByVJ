@@ -1,0 +1,44 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know how your chaotic AI chats actually transform behind the scenes? \ud83e\udd2f",
+  "headline": "Your ChatGPT Chats Follow This Hidden Engineering Loop",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Hidden AI Loop \u26a1",
+      "bubble": "Wait! Is your casual AI chat actually a complex mathematical loop?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Token Magic \ud83c\udf10",
+      "bubble": "Totally! Hidden tokenization turns every simple word into raw number computations.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Memory Echoes \u2699\ufe0f",
+      "bubble": "And your chat history completely rewrites how the next response feels!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Did you know your chat history shapes the AI? Drop your take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Millions of daily users treat LLMs like search engines, yet hidden tokenization and state management turn casual prompts into complex neural computations that constantly reshape your chat persona.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know how your chaotic AI chats actually transform behind the scenes? \ud83e\udd2f\n\n\ud83d\udca1 Millions of daily users treat LLMs like search engines, yet hidden tokenization and state management turn casual prompts into complex neural computations that constantly reshape your chat persona.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "takeaway_title": "Takeaway \ud83d\udca1",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

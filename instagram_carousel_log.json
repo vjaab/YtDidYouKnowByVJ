@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Touchscreens Never Feel Your Gloves",
     "Why Your Phone Camera Has Magic Erasers",
     "Why Airplane Mode Cannot Stop Your Wi-Fi",
     "TrueDepth: How Face ID Works in the Dark",
@@ -99,10 +98,10 @@
     "Paying More For ChatGPT On Web?",
     "Why Your AI-Generated 3D Scroll Feels Broken",
     "When 624 AI Sessions Break Security Rules",
-    "Display tech breakthrough: pixels glow without backlight"
+    "Display tech breakthrough: pixels glow without backlight",
+    "Your ChatGPT Chats Follow This Hidden Engineering Loop"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Touchscreens Never Feel Your Gloves",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-14T16:28:53.234696+00:00"
-    },
     {
       "title": "Why Your Phone Camera Has Magic Erasers",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-29T10:05:37.097816+00:00"
+    },
+    {
+      "title": "Your ChatGPT Chats Follow This Hidden Engineering Loop",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-29T15:23:34.400665+00:00"
     }
   ]
 }
