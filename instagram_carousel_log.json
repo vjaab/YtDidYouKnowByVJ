@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Your Phone Camera Has Magic Erasers",
     "Why Airplane Mode Cannot Stop Your Wi-Fi",
     "TrueDepth: How Face ID Works in the Dark",
     "Why Smartphone Batteries Forget Their Full Charge",
@@ -99,10 +98,10 @@
     "Why Your AI-Generated 3D Scroll Feels Broken",
     "When 624 AI Sessions Break Security Rules",
     "Display tech breakthrough: pixels glow without backlight",
-    "Your ChatGPT Chats Follow This Hidden Engineering Loop"
+    "Your ChatGPT Chats Follow This Hidden Engineering Loop",
+    "Anthropic's Hidden Device Scanner in Claude"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Your Phone Camera Has Magic Erasers",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-14T17:29:13.336032+00:00"
-    },
     {
       "title": "Why Airplane Mode Cannot Stop Your Wi-Fi",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-29T15:23:34.400665+00:00"
+    },
+    {
+      "title": "Anthropic's Hidden Device Scanner in Claude",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-29T15:59:27.371510+00:00"
     }
   ]
 }
