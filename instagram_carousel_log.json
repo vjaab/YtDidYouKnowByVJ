@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Ocean Cables Power The Internet",
     "Why Traffic Lights Hide Tiny Cameras",
     "Most Teams Can't Detect Broken AI",
     "Why Touchscreens Never Feel Your Gloves",
@@ -99,10 +98,10 @@
     "How Your Phone Detects Earthquakes Early",
     "Why Photos Taken In The Dark Seem Magically Bright",
     "Quantum Screen Sensing: AI Perception Breakthrough",
-    "Paying More For ChatGPT On Web?"
+    "Paying More For ChatGPT On Web?",
+    "Why Your AI-Generated 3D Scroll Feels Broken"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Ocean Cables Power The Internet",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-14T02:56:02.637126+00:00"
-    },
     {
       "title": "Why Traffic Lights Hide Tiny Cameras",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-28T23:54:47.809694+00:00"
+    },
+    {
+      "title": "Why Your AI-Generated 3D Scroll Feels Broken",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-29T00:18:41.279450+00:00"
     }
   ]
 }
