@@ -6,3 +6,23 @@
 [00:09:18] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261229_000906.png
 [00:09:18] STEP 4: Generating voiceover + word timestamps...
 [00:09:18] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[08:58:10] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[08:58:10] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[08:58:10] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[08:58:10] STEP 1: Content Ecosystem Check -> Day: Tue, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: SPEEDRUN (Run 1/3)
+[08:58:10] STEP 2: Fetching articles (RSS + Trending Engine)...
+[08:59:53] 🔥 Trending Engine injected 564 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[08:59:54] 📈 vidIQ: Injected 8 high-signal topics.
+[09:00:48] ✅ Fetched 834 total articles (564 trending engine [all], 8 vidIQ, 181 research, 72 tools, 9 X.com).
+[09:00:48] 📚 Loaded 30 recent topics for deduplication
+[09:02:56] 🔍 Deduplication & classification: 834 → 20 candidates
+[09:02:56] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[09:02:56] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[09:34:33] Selected Headline: Samsung is bringing an OLED display to CES with an astounding 1,100Hz refresh rate
+[09:34:33] Selected URL: https://www.engadget.com/2357835/samsung-is-bringing-an-oled-display-to-ces-with-an-astounding-1100hz-refresh-rate/
+[09:34:33] Breaking Level: 9
+[09:34:33] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[09:35:10] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261229_093433.png
+[09:35:22] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261229_093510.png
+[09:35:22] STEP 4: Generating voiceover + word timestamps...
+[09:35:22] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
