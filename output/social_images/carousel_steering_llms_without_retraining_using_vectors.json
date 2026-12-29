@@ -1,0 +1,64 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know you can change an AI's personality with a single hidden direction \ud83e\udd2f?",
+  "headline": "Steering LLMs Without Retraining Using Vectors",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Change AI Instantly \ud83e\udde0",
+      "bubble": "Did you know you can completely change an AI's personality instantly?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "No Retraining Needed \u26a1",
+      "bubble": "Yes! You can steer LLMs without spending millions on retraining.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Hidden Math Vectors \ud83d\udcd0",
+      "bubble": "How do researchers adjust the AI without touching its core code?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Latent Space Levers \ud83c\udf9b\ufe0f",
+      "bubble": "They inject a single numerical vector directly inside the latent space.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "thinking",
+      "title": "Instant Honesty Boost \ud83d\udc8e",
+      "bubble": "Does this make the chatbot instantly more honest or cautious?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Tricky Consistency Tradeoff \u2696\ufe0f",
+      "bubble": "Exactly, but controlling these internal levers still causes unexpected consistency limits.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save This Tech Tip \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Researchers can instantly steer AI models to be more honest or cautious by applying a single numerical vector inside the latent space, bypassing costly retraining.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYou can change an AI's entire personality with just a single hidden direction without any expensive retraining!\n\nHere is how this breakthrough works:\n\ud83d\udd39 Scientists inject a single numerical vector directly into the model's latent space.\n\ud83d\udd39 This instantly makes the AI more honest, cautious, or flattering.\n\ud83d\udd39 It bypasses massive compute costs, though controlling internal levers still faces consistency limits.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #ArtificialIntelligence #MachineLearning #TechFacts #LLM",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

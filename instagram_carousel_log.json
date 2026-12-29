@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "TrueDepth: How Face ID Works in the Dark",
     "Why Smartphone Batteries Forget Their Full Charge",
     "Why Your Microwave Hates Your Wi-Fi",
     "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
@@ -99,13 +98,10 @@
     "Display tech breakthrough: pixels glow without backlight",
     "Your ChatGPT Chats Follow This Hidden Engineering Loop",
     "Anthropic's Hidden Device Scanner in Claude",
-    "Anthropic Secretly Scanned Mac Desktops"
+    "Anthropic Secretly Scanned Mac Desktops",
+    "Steering LLMs Without Retraining Using Vectors"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "Steering Vectors",
+    "LLM Behavior",
+    "Neural Networks",
     "did you know"
   ],
   "history": [
-    {
-      "title": "TrueDepth: How Face ID Works in the Dark",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-15T07:33:26.995101+00:00"
-    },
     {
       "title": "Why Smartphone Batteries Forget Their Full Charge",
       "news_source_url": "",
@@ -1333,6 +1323,19 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-29T19:00:46.749047+00:00"
+    },
+    {
+      "title": "Steering LLMs Without Retraining Using Vectors",
+      "news_source_url": "https://medium.com/@jainultrivedi55555/steering-vectors-can-you-change-an-llms-behavior-without-retraining-it-9b4319e0e2d1?source=rss------artificial_intelligence-5",
+      "keywords": [
+        "Steering Vectors",
+        "LLM Behavior",
+        "Neural Networks",
+        "did you know"
+      ],
+      "source": "Medium - artificial-intelligence",
+      "platform": "instagram",
+      "timestamp": "2026-12-29T21:28:02.499905+00:00"
     }
   ]
 }
