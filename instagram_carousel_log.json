@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Traffic Lights Hide Tiny Cameras",
     "Most Teams Can't Detect Broken AI",
     "Why Touchscreens Never Feel Your Gloves",
     "Why Your Phone Camera Has Magic Erasers",
@@ -99,10 +98,10 @@
     "Why Photos Taken In The Dark Seem Magically Bright",
     "Quantum Screen Sensing: AI Perception Breakthrough",
     "Paying More For ChatGPT On Web?",
-    "Why Your AI-Generated 3D Scroll Feels Broken"
+    "Why Your AI-Generated 3D Scroll Feels Broken",
+    "When 624 AI Sessions Break Security Rules"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Traffic Lights Hide Tiny Cameras",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-14T03:46:23.736038+00:00"
-    },
     {
       "title": "Most Teams Can't Detect Broken AI",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-29T00:18:41.279450+00:00"
+    },
+    {
+      "title": "When 624 AI Sessions Break Security Rules",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-29T09:53:07.046481+00:00"
     }
   ]
 }
