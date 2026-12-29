@@ -1,0 +1,131 @@
+{
+  "headline": "Display tech breakthrough: pixels glow without backlight",
+  "summary": "Research from IEEE Spectrum reveals a methodology where each phone screen pixel self-emits light via electroluminescent layers, eliminating the need for a traditional backlight unit. This conceptual shift enables thinner profiles, higher contrast, and improved energy efficiency for next-gen devices.",
+  "source": "IEEE Spectrum Display Technology Archives",
+  "source_url": "",
+  "date": "29 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "research_paper",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "big_idea_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RESEARCH BREAKTHROUGH",
+      "title": "Display Without Backlight",
+      "subtitle": "Pixels emit light directly, no bulb needed",
+      "body": "Traditional phones need a backlight bulb; new tech makes each pixel glow on its own, cutting thickness and power.",
+      "deep_dive": "Electroluminescent layers replace backlight entirely.",
+      "key_fact": "Each pixel self-emits light electrically.",
+      "why_it_matters": "Thinner phones, longer battery life."
+    },
+    {
+      "slide_number": 2,
+      "role": "problem_solved",
+      "layout_type": "what_happened",
+      "eyebrow": "THE CORE PROBLEM",
+      "title": "Backlights limit slim designs",
+      "body": "Backlights add bulk, waste energy, and limit contrast ratios in slim designs.",
+      "key_fact": "Fixed backlight prevents true black levels.",
+      "why_it_matters": "Infinite contrast impossible without per-pixel light control."
+    },
+    {
+      "slide_number": 3,
+      "role": "new_methodology",
+      "layout_type": "process_flow",
+      "eyebrow": "NEW METHODOLOGY",
+      "title": "Pixel-level electroluminescence",
+      "body": "Each pixel independently turns on/off via electron-hole recombination in thin-film semiconductors.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Carrier injection triggers emission",
+          "desc": "Electrons and holes recombine in quantum-well layers to release photons."
+        }
+      ],
+      "key_fact": "No backlight layer required in architecture.",
+      "why_it_matters": "Enables true always-on, ultra-thin profiles."
+    },
+    {
+      "slide_number": 4,
+      "role": "method_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "SYSTEM ARCHITECTURE",
+      "title": "Display pipeline structure",
+      "body": "Signal processor routes RGB data to pixel columns, triggering per-pixel electroluminescence.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Signal Source",
+            "sub": "RGB input data"
+          },
+          {
+            "name": "Row Driver",
+            "sub": "Activates horizontal lines"
+          },
+          {
+            "name": "Column Driver",
+            "sub": "Activates vertical columns"
+          },
+          {
+            "name": "Pixel Matrix",
+            "sub": "Self-emissive sub-pixels"
+          }
+        ],
+        "connections": [
+          {
+            "label": "feeds row driver"
+          },
+          {
+            "label": "feeds column driver"
+          },
+          {
+            "label": "activates pixel sub-rows"
+          }
+        ]
+      },
+      "key_fact": "Three sub-pixels per pixel control color independently.",
+      "why_it_matters": "Enables HDR without global dimming."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3.5-lightning:free",
+  "_topic_intelligence": {
+    "topic_type": "research_paper",
+    "domain": "programming",
+    "primary_entity": "IEEE Spectrum Display Technology Archives",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 8
+  },
+  "_archetype": "Research Breakthrough & Methodology",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Phone Screens Glow Without Bulbs",
+    "hook": "Did You Know your phone screen is actually made of millions of color-changing fireflies \ud83d\udcf1\u2728?",
+    "headline": "The Tiny Organic LEDs Powering Your Pocket",
+    "fact_summary": "Inside your smartphone display, millions of microscopic organic light-emitting diodes create their own light and color when electricity touches them. Unlike old television sets that needed a massive lightbulb behind the screen, every single pixel on your phone is its own tiny lightbulb, which is why displaying pure black turns those pixels completely off to save battery.",
+    "source": "IEEE Spectrum Display Technology Archives",
+    "news_source_url": "",
+    "keywords": [
+      "oled screens",
+      "smartphone technology",
+      "display physics",
+      "did you know"
+    ],
+    "vector": "consumer_utility"
+  }
+}
