@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why CD Scratches Don't Break Music",
     "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
     "Why Smartphone Lenses Never Fog Underwater",
     "How Face ID Works in Pitch Black",
@@ -99,10 +98,10 @@
     "South Korea's AI-Led Economic Pivot",
     "Hidden Code Lurks Inside Claude Mac App",
     "Mastering LLM Optimization For AI Search",
-    "Run 4 Local AIs Simultaneously on Your Machine"
+    "Run 4 Local AIs Simultaneously on Your Machine",
+    "Why Voice Agents Master The 10-Second Pause"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why CD Scratches Don't Break Music",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-15T12:10:19.654883+00:00"
-    },
     {
       "title": "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-30T14:41:30.436743+00:00"
+    },
+    {
+      "title": "Why Voice Agents Master The 10-Second Pause",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-30T15:24:13.812617+00:00"
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI voice agents can survive a brutal 10-second system timeout without breaking character? \ud83e\udd2f",
+  "headline": "Why Voice Agents Master The 10-Second Pause",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Ten-Second System Freeze \u23f0",
+      "bubble": "Can AI voice agents survive a brutal ten-second system timeout?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Monday Morning Traffic Jam \ud83d\ude97",
+      "bubble": "Yes! Monday morning broadband traffic slams booking systems with agonizing delays.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Handling the Unknown \ud83e\udde9",
+      "bubble": "How do agents handle what they cannot know yet?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Mastering the Timeout \u23f1\ufe0f",
+      "bubble": "Developers program smart conversational agents to stay calm at critical seconds.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Bookmark Your Tech Toolkit \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "AI voice agents survive brutal 10-second system timeouts during heavy Monday morning traffic jams by using smart timeout programming to stay in character.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nAI voice agents can survive a brutal 10-second system timeout without breaking character!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 Regional broadband scheduling systems face massive Monday morning traffic jams.\n\ud83d\udd39 Voice agents experience agonizing processing delays during critical booking seconds.\n\ud83d\udd39 Developers now program seamless timeout strategies to keep conversations alive.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #AIAgents #VoiceAI #TechFacts #FutureTech",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
