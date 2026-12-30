@@ -1,0 +1,18 @@
+{
+  "topic": "Why Android AsyncStorage Fails at Scale",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 4,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Why_Android_AsyncStorage_Fails_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Why_Android_AsyncStorage_Fails_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Why_Android_AsyncStorage_Fails_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_Why_Android_AsyncStorage_Fails_04_1080x1350.jpg"
+  ],
+  "facebook_images": [],
+  "caption": "\ud83d\udcf0 Why Android AsyncStorage Fails at Scale\n\nDefault key-value mobile storage breaks down under large row counts. When bulk queries exceed internal Android OS cursor window buffers, apps crash or drop frames.\n\n\ud83d\udcc5 30 Dec 2026 | Source: Medium - programming\n\ud83d\udd17 \n\nFollow @vijayakumarj_ai for daily AI updates!\n\n#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets\n\n\ud83d\udcac Which side are you on? I'll drop my take in the replies \ud83d\udc47\n\ud83d\udd01 Repost to see what your friends think!",
+  "hashtags": "#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_why_android_asyncstorage_fails_at_scale.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_why_android_asyncstorage_fails_at_scale.json",
+  "generated_at": "2026-12-30T21:37:07.554171+00:00"
+}

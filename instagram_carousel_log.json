@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Photos Travel Fast Through Air",
     "Satellite Video Call Latency Explained",
     "Why Video Calls Always Mirror You",
     "NVIDIA RTX: Real-Time Ray Tracing Explained",
@@ -99,13 +98,10 @@
     "Why Voice Agents Master The 10-Second Pause",
     "The AI World Before ChatGPT Existed",
     "The True Cost of AI Integration",
-    "Teach Claude By Recording Your Screen"
+    "Teach Claude By Recording Your Screen",
+    "Android AsyncStorage Crumbles At 5300 Rows"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "AsyncStorage",
+    "Android",
+    "React Native",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Photos Travel Fast Through Air",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-16T04:44:24.041564+00:00"
-    },
     {
       "title": "Satellite Video Call Latency Explained",
       "news_source_url": "",
@@ -1333,6 +1323,19 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-30T20:54:40.860308+00:00"
+    },
+    {
+      "title": "Android AsyncStorage Crumbles At 5300 Rows",
+      "news_source_url": "https://levelup.gitconnected.com/asyncstorage-on-android-has-a-size-ceiling-303c6e10dbc7?source=rss------programming-5",
+      "keywords": [
+        "AsyncStorage",
+        "Android",
+        "React Native",
+        "did you know"
+      ],
+      "source": "Medium - programming",
+      "platform": "threads",
+      "timestamp": "2026-12-30T21:37:57.585077+00:00"
     }
   ]
 }

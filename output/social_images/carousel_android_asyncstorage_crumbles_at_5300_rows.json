@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know a phone app can crash at just 5300 rows \ud83e\udd2f?",
+  "headline": "Android AsyncStorage Crumbles At 5300 Rows",
+  "source": "Medium - programming",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Tiny Limit \ud83d\udca5",
+      "bubble": "Did you know mobile phone apps can suddenly crash at 5300 rows?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Hidden Walls \ud83e\uddf1",
+      "bubble": "True! Simple phone memory tools completely break down under that tiny load.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Data Crunch \ud83d\udcc9",
+      "bubble": "It is like packing a giant truck into a tiny mailbox until it bursts.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Are basic storage tools dead? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Developers using React Native on Android face a strict storage size ceiling due to how AsyncStorage handles data persistence under the hood.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know a phone app can crash at just 5300 rows \ud83e\udd2f?\n\n\ud83d\udca1 Developers using React Native on Android face a strict storage size ceiling due to how AsyncStorage handles data persistence under the hood.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

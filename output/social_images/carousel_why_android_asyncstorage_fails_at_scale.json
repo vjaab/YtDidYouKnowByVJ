@@ -1,0 +1,123 @@
+{
+  "headline": "Why Android AsyncStorage Fails at Scale",
+  "summary": "Default key-value mobile storage breaks down under large row counts. When bulk queries exceed internal Android OS cursor window buffers, apps crash or drop frames.",
+  "source": "Medium - programming",
+  "source_url": "",
+  "date": "30 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "ARCHITECTURE PATTERN",
+      "title": "Why AsyncStorage Crumbles at 5,300 Rows",
+      "subtitle": "Treating simple mobile key-value stores like relational databases triggers silent crashes.",
+      "body": "Storing thousands of records in standard mobile storage triggers hidden OS buffer limits. Key-value stores were never designed for large data queries.",
+      "deep_dive": "Android SQLite cursor limits cap cross-process payload transfers.",
+      "key_fact": "Android enforces strict memory buffer windows on database cursor reads.",
+      "why_it_matters": "Silent crashes hit production users when query results exceed native memory."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Cursor Window Bottleneck",
+      "subtitle": "Think of it like drinking a gallon of water through a single coffee straw.",
+      "body": "Android transfers query results across processes using a fixed shared memory buffer called CursorWindow.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Batch Read Request",
+          "desc": "The application runtime asks native storage for thousands of persisted records at once."
+        },
+        {
+          "step": "2",
+          "title": "Buffer Saturation",
+          "desc": "Android packs raw serialized row data into a shared native memory buffer window."
+        },
+        {
+          "step": "3",
+          "title": "Boundary Failure",
+          "desc": "Payloads that exceed the OS window throw native exceptions and abort data retrieval."
+        }
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "From Bulk Query to Buffer Crash",
+      "subtitle": "Tracking how data flows across the native bridge before the ceiling hits.",
+      "body": "Unindexed bulk reads force heavy serialization across threads, overloading the underlying native storage driver.",
+      "input": "Bulk Read: Client requests thousands of serialized JSON objects across the bridge simultaneously.",
+      "processing": "Window Allocation: Android SQLite driver fills the fixed CursorWindow memory buffer with query rows.",
+      "output": "Memory Crash: Buffer size is exceeded, causing CursorWindowAllocationException and app termination."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Key-Value Stores vs Relational Mobile DBs",
+      "subtitle": "Pick the right storage engine based on data access patterns.",
+      "body": "Key-value engines excel at small metadata, while embedded relational databases safely handle large structured collections.",
+      "left_title": "AsyncStorage / Key-Value",
+      "left_items": [
+        "Best for auth tokens, preferences, and session flags",
+        "Serializes full JSON blobs across the native bridge",
+        "Lacks lazy loading, indexing, and partial record queries"
+      ],
+      "right_title": "SQLite / MMKV / WatermelonDB",
+      "right_items": [
+        "Direct memory mapping or indexed relational queries",
+        "Loads data incrementally with pagination offsets",
+        "Safely handles tens of thousands of records without memory crashes"
+      ]
+    }
+  ],
+  "_model_used": "gemini-3.8-flash",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "AsyncStorage",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "mobile_developers",
+      "react_native_engineers",
+      "software_engineers"
+    ],
+    "key_questions": [
+      "Why does AsyncStorage encounter catastrophic failure or performance bottlenecks at ~5,300 rows on Android?",
+      "How does the underlying Android storage mechanism (such as CursorWindow size limits) enforce this boundary?",
+      "What architectural trade-offs exist between key-value stores and relational mobile databases?",
+      "What alternative storage solutions (e.g., react-native-mmkv, SQLite, WatermelonDB) should engineers adopt instead?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Android AsyncStorage Crumbles At 5,300 Rows",
+    "hook": "Did You Know Android's AsyncStorage has a hidden size ceiling that can break your app at just 5,300 rows \ud83d\udcf1\ud83d\udca5?",
+    "headline": "The Silent Storage Bottleneck Hiding in React Native Apps",
+    "fact_summary": "Many developers overlook the underlying limits of mobile local storage. A single overlooked import can trigger critical failures when datasets scale past a modest 5,300 rows on Android.",
+    "source": "Medium - programming",
+    "news_source_url": "https://levelup.gitconnected.com/asyncstorage-on-android-has-a-size-ceiling-303c6e10dbc7?source=rss------programming-5",
+    "keywords": [
+      "AsyncStorage",
+      "Android",
+      "React Native",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
