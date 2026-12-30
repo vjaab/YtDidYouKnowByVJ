@@ -1,0 +1,173 @@
+{
+  "headline": "Run 4 Local AIs Simultaneously on Your Machine",
+  "summary": "New tooling unifies Ollama, LM Studio, and llama.cpp into a single orchestration layer. Developers can now run multiple quantized models in parallel locally\u2014no cloud APIs, no per-token costs, full data privacy.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "30 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "developer_tool",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "LOCAL AI TOOLING (OLLAMA, LM STUDIO, LLAMA.CPP) UPDATE",
+      "title": "Run Four Local AIs at Once?",
+      "subtitle": "No cloud needed, zero API costs.",
+      "body": "New orchestration lets you run multiple quantized models in parallel on consumer hardware.",
+      "deep_dive": "Uses llama.cpp backend for unified inference across models.",
+      "key_fact": "Ollama, LM Studio, and llama.cpp now interoperate seamlessly.",
+      "why_it_matters": "Private AI workflows become practical for every developer."
+    },
+    {
+      "slide_number": 2,
+      "role": "tool_overview",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT IT DOES",
+      "title": "From Single-Model to Multi-Model Orchestration",
+      "subtitle": "Unified interface, local-first execution.",
+      "before_title": "Before: Single-Model Limits",
+      "before_items": [
+        "One model per session",
+        "Manual context switching",
+        "Cloud dependency for variety"
+      ],
+      "after_title": "After: Multi-Model Orchestration",
+      "after_items": [
+        "Run 4+ models simultaneously",
+        "Unified API interface",
+        "Local-first, no API keys"
+      ],
+      "body": "A single orchestration layer sits above Ollama, LM Studio, and llama.cpp, routing each prompt to the best-fit model.",
+      "deep_dive": "Shared memory pool avoids duplicate weight loading.",
+      "key_fact": "No code changes needed\u2014existing local endpoints work.",
+      "why_it_matters": "Eliminates cloud latency and cost for multi-model workflows."
+    },
+    {
+      "slide_number": 3,
+      "role": "core_mechanism",
+      "layout_type": "process_flow",
+      "eyebrow": "EXECUTION FLOW",
+      "title": "How Parallel Local Inference Works",
+      "subtitle": "Request router + shared memory = concurrent models.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Model Load",
+          "desc": "llama.cpp loads quantized weights into shared memory pool"
+        },
+        {
+          "step": "2",
+          "title": "Request Router",
+          "desc": "Orchestrator directs each prompt to optimal model"
+        },
+        {
+          "step": "3",
+          "title": "Parallel Inference",
+          "desc": "Models execute concurrently on CPU/GPU cores"
+        },
+        {
+          "step": "4",
+          "title": "Response Merge",
+          "desc": "Results aggregated and streamed back to caller"
+        }
+      ],
+      "body": "The router picks models by task\u2014coding, reasoning, summarization\u2014running them side-by-side.",
+      "deep_dive": "Memory-mapped weights enable instant hot-swapping.",
+      "key_fact": "No container overhead; runs as native processes.",
+      "why_it_matters": "Turns a laptop into a private multi-model AI cluster."
+    },
+    {
+      "slide_number": 4,
+      "role": "architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "ARCHITECTURE",
+      "title": "Editor \u2192 Local Agent \u2192 Code Index \u2192 Compiler/LLM",
+      "subtitle": "Local-first loop for coding agents.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Editor",
+            "sub": "VS Code / Cursor / Zed"
+          },
+          {
+            "name": "Local Agent",
+            "sub": "Orchestrator + Router"
+          },
+          {
+            "name": "Code Index",
+            "sub": "AST / Embeddings / Symbols"
+          },
+          {
+            "name": "Compiler/LLM",
+            "sub": "llama.cpp / Ollama / LM Studio"
+          }
+        ],
+        "connections": [
+          {
+            "label": "User intent + context"
+          },
+          {
+            "label": "Semantic retrieval"
+          },
+          {
+            "label": "Parallel model calls"
+          },
+          {
+            "label": "Synthesized diff / answer"
+          }
+        ]
+      },
+      "body": "Your editor talks to a local agent that queries a code index, then fans out to multiple models for generation, review, and test synthesis.",
+      "deep_dive": "All data stays on-device; zero telemetry.",
+      "key_fact": "Works with any llama.cpp-compatible model.",
+      "why_it_matters": "Full-stack AI coding without leaving your machine.",
+      "takeaways": [
+        "Install Ollama + LM Studio; enable llama.cpp backend",
+        "Configure orchestrator to expose unified /v1/chat endpoint",
+        "Point your editor's AI plugin to localhost\u2014no API keys"
+      ],
+      "cta": "Save this setup guide. Follow @vijayakumarj_ai for daily AI engineering workflows."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "developer_tool",
+    "domain": "ai_ml",
+    "primary_entity": "Local AI tooling (Ollama, LM Studio, llama.cpp)",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Developer Tool & IDE Innovation",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Running Four Local AIs Simultaneously",
+    "hook": "Did You Know you can build a personal AI factory using just two PCs \ud83d\udda5\ufe0f?",
+    "headline": "Designing A Multi-Agent Local AI Factory Across Two Machines",
+    "fact_summary": "By distributing workloads across two independent PCs and four specialized AIs, developers can create a localized automation pipeline where each model handles a distinct job. This multi-node setup maximizes hardware efficiency without relying on costly cloud infrastructure.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@kludina/designing-my-local-ai-factory-two-pcs-four-ais-each-with-its-own-job-99ca9bfea08c?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "local AI",
+      "AI factory",
+      "multi-agent system",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}

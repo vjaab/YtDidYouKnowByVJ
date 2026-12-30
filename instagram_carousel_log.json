@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
     "Why CD Scratches Don't Break Music",
     "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
     "Why Smartphone Lenses Never Fog Underwater",
@@ -99,10 +98,10 @@
     "Steering LLMs Without Retraining Using Vectors",
     "South Korea's AI-Led Economic Pivot",
     "Hidden Code Lurks Inside Claude Mac App",
-    "Mastering LLM Optimization For AI Search"
+    "Mastering LLM Optimization For AI Search",
+    "Run 4 Local AIs Simultaneously on Your Machine"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-15T11:28:47.033021+00:00"
-    },
     {
       "title": "Why CD Scratches Don't Break Music",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2026-12-30T09:55:20.796589+00:00"
+    },
+    {
+      "title": "Run 4 Local AIs Simultaneously on Your Machine",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-30T14:41:30.436743+00:00"
     }
   ]
 }
