@@ -1,0 +1,132 @@
+{
+  "headline": "The True Cost of AI Integration",
+  "summary": "AI model pricing is just the tip of the iceberg. Hidden infrastructure\u2014data pipelines, continuous evaluation, and governance\u2014often exceeds model spend by multiples. Teams shipping AI features without budgeting for operational maturity face silent cost overruns and technical debt that compounds faster than traditional software.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "30 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "industry_trend",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "headline_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "INDUSTRY ANALYSIS",
+      "title": "AI Integration Costs More Than Models",
+      "subtitle": "Hidden infrastructure eats budgets silently",
+      "body": "Model pricing is visible. Real cost lives in data pipelines, observability, and governance layers teams rarely budget for.",
+      "deep_dive": "Inference is cheap; operational maturity is expensive.",
+      "key_fact": "Operational costs often dwarf model spend",
+      "why_it_matters": "Teams ship features then drown in ops debt"
+    },
+    {
+      "slide_number": 2,
+      "role": "market_context",
+      "layout_type": "what_happened",
+      "eyebrow": "WHY NOW",
+      "title": "From Prototype to Production Reality",
+      "subtitle": "Experiments ignore operational gravity",
+      "body": "Proof-of-concepts skip monitoring, eval pipelines, and compliance. Production demands all three at scale simultaneously.",
+      "deep_dive": "Technical debt compounds faster with AI systems.",
+      "key_fact": "Prototype-to-production gap widens with model complexity",
+      "why_it_matters": "Cost surprises kill ROI projections fast"
+    },
+    {
+      "slide_number": 3,
+      "role": "technology_backbone",
+      "layout_type": "process_flow",
+      "eyebrow": "TECH DRIVER",
+      "title": "The Infrastructure Stack Nobody Plans For",
+      "subtitle": "Three layers drive hidden spend",
+      "body": "Data quality pipelines, continuous evaluation frameworks, and governance tooling form the invisible foundation.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Data Quality Pipelines",
+          "desc": "Cleaning, labeling, and versioning data at production scale"
+        },
+        {
+          "step": "2",
+          "title": "Continuous Evaluation",
+          "desc": "Automated testing against drift, regression, and edge cases"
+        },
+        {
+          "step": "3",
+          "title": "Governance Tooling",
+          "desc": "Audit trails, access control, and compliance automation"
+        }
+      ],
+      "deep_dive": "Each layer requires dedicated engineering, not just API calls.",
+      "key_fact": "Observability and eval are ongoing, not one-time",
+      "why_it_matters": "Skipping layers creates silent failure modes"
+    },
+    {
+      "slide_number": 4,
+      "role": "ecosystem_impact",
+      "layout_type": "side_by_side",
+      "eyebrow": "MARKET IMPACT",
+      "title": "Build vs Buy Shifts Toward Platforms",
+      "subtitle": "Teams choose managed stacks over DIY",
+      "body": "Custom infrastructure burns engineering cycles. Platforms absorb ops complexity so teams focus on product differentiation.",
+      "left_title": "DIY Infrastructure",
+      "left_items": [
+        "Custom data pipelines",
+        "Manual evaluation loops",
+        "Ad-hoc compliance work",
+        "High engineering overhead"
+      ],
+      "right_title": "Managed Platforms",
+      "right_items": [
+        "Built-in data tooling",
+        "Automated eval frameworks",
+        "Native governance controls",
+        "Focus on product value"
+      ],
+      "deep_dive": "Managed eval and governance accelerate time-to-value.",
+      "key_fact": "Platform adoption rises as hidden costs surface",
+      "why_it_matters": "Strategic advantage moves to product, not plumbing"
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "industry_trend",
+    "domain": "ai_ml",
+    "primary_entity": "Industry Analysis",
+    "content_depth": "deep",
+    "best_story_angle": "business_impact",
+    "audience": [
+      "software_engineers",
+      "ai_engineers",
+      "engineering_managers",
+      "cto_vp_eng"
+    ],
+    "key_questions": [
+      "What are the hidden infrastructure and operational costs of AI integration?",
+      "How do model selection and deployment strategy affect total cost of ownership?",
+      "What are the real-world ROI benchmarks for AI features in production?",
+      "What cost optimization strategies should engineering teams prioritize?"
+    ],
+    "recommended_slide_count": 6
+  },
+  "_archetype": "AI Industry Strategy & Market Shift",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "The True Cost of AI Integration",
+    "hook": "Did You Know deploying AI agents across your company costs this much \ud83e\udd2f?",
+    "headline": "Mid-Size AI Consulting Price Shock",
+    "fact_summary": "For a company with 50 to 500 employees, implementing hands-on AI consulting to get autonomous agents working across real teams typically starts at $25,000. This investment bridges the gap between basic automation and fully operational enterprise AI workflows.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@samuelrclaassen/how-much-does-ai-consulting-cost-for-a-mid-size-company-b3fa4d2f3877?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "AI consulting",
+      "artificial intelligence",
+      "enterprise AI",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
