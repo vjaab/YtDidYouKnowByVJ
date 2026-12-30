@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
     "Why Smartphone Lenses Never Fog Underwater",
     "How Face ID Works in Pitch Black",
     "Why Photos Travel Fast Through Air",
@@ -99,10 +98,10 @@
     "Hidden Code Lurks Inside Claude Mac App",
     "Mastering LLM Optimization For AI Search",
     "Run 4 Local AIs Simultaneously on Your Machine",
-    "Why Voice Agents Master The 10-Second Pause"
+    "Why Voice Agents Master The 10-Second Pause",
+    "The AI World Before ChatGPT Existed"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-15T21:02:21.381777+00:00"
-    },
     {
       "title": "Why Smartphone Lenses Never Fog Underwater",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-30T15:24:13.812617+00:00"
+    },
+    {
+      "title": "The AI World Before ChatGPT Existed",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-30T15:33:24.386180+00:00"
     }
   ]
 }

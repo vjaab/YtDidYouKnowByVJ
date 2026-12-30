@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI existed long before ChatGPT went viral? \ud83e\udd2f",
+  "headline": "The AI World Before ChatGPT Existed",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "thinking",
+      "title": "AI Before Big Names \ud83e\udd14",
+      "bubble": "Wait, AI existed before ChatGPT? That's wild!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "The Old School AI \ud83c\udfd7\ufe0f",
+      "bubble": "Yes! We used powerful tools like CNNs and BERT for AI.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "thinking",
+      "title": "Building Blocks of AI \ud83e\uddf1",
+      "bubble": "So AI engineers built complex systems without generative tools?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share the AI History \ud83d\ude80",
+      "bubble": "Absolutely! Share this with tech friends who love AI!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "AI engineers built complex systems like CNNs and BERT before the ChatGPT boom in 2022.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know AI existed long before ChatGPT went viral? \ud83e\udd2f\n\n\ud83d\udca1 AI engineers built complex systems like CNNs and BERT before the ChatGPT boom in 2022.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
