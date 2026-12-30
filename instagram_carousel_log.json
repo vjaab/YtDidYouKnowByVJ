@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Your Microwave Hates Your Wi-Fi",
     "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
     "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
     "Why CD Scratches Don't Break Music",
@@ -99,10 +98,10 @@
     "Anthropic's Hidden Device Scanner in Claude",
     "Anthropic Secretly Scanned Mac Desktops",
     "Steering LLMs Without Retraining Using Vectors",
-    "South Korea's AI-Led Economic Pivot"
+    "South Korea's AI-Led Economic Pivot",
+    "Hidden Code Lurks Inside Claude Mac App"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "LLM Behavior",
     "Neural Networks",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Your Microwave Hates Your Wi-Fi",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-15T08:50:18.093421+00:00"
-    },
     {
       "title": "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-29T22:07:47.346333+00:00"
+    },
+    {
+      "title": "Hidden Code Lurks Inside Claude Mac App",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-30T09:39:38.014136+00:00"
     }
   ]
 }

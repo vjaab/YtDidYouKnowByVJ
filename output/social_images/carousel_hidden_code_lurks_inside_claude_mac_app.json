@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know your Mac is hiding a secret AI tool inside Claude \ud83d\udda5\ufe0f? \ud83e\udd2f",
+  "headline": "Hidden Code Lurks Inside Claude Mac App",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Secret Mac Files \ud83d\udda5\ufe0f",
+      "bubble": "Did you know your Mac is hiding a secret AI tool inside Claude?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Umber Finch Found \ud83d\udd75\ufe0f\u200d\u2642\ufe0f",
+      "bubble": "Mac users discovered an elusive hidden asset called Umber Finch right now.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Hidden Code \ud83e\udde9",
+      "bubble": "What kind of mysterious residual code is actually lurking in there?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Automated Power \u26a1",
+      "bubble": "Developers found clues pointing toward powerful automated background capabilities waiting to launch.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save This Tech Tip \ud83d\udca1",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Mac users running the official Claude desktop application are uncovering an elusive hidden check known as 'Umber Finch', sparking developer curiosity about automated background capabilities.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nYour Mac is secretly hiding mysterious AI code inside the Claude desktop app!\n\nHere is the fascinating reality:\n\ud83d\udd39 Mac users recently uncovered an elusive hidden asset known as 'Umber Finch'.\n\ud83d\udd39 This unexpected residual code sits quietly inside the official Claude application package.\n\ud83d\udd39 Developer communities are buzzing with curiosity about upcoming automated background features.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #ClaudeAI #MacTips #TechNews #ArtificialIntelligence #DeveloperCommunity",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
