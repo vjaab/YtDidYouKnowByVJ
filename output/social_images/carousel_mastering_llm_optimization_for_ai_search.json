@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know traditional SEO is dying and AI search engines rule 2027? \ud83e\udd2f",
+  "headline": "Mastering LLM Optimization For AI Search",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Old Search Is Dying \ud83d\udcc9",
+      "bubble": "Are traditional Google keyword searches disappearing by the year 2027?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "AI Search Rulebook \ud83e\udd16",
+      "bubble": "Yes! Smart AI engines now answer questions directly instead of showing links.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "The New SEO Shift \ud83d\udd0d",
+      "bubble": "So businesses must optimize for large language models to survive visibility?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Share The Future \ud83d\udce2",
+      "bubble": "Exactly! Share this with a business owner who needs AI optimization now!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "As AI-powered search platforms completely replace traditional web browsing in 2027, mastering LLM optimization and GEO is the only way to survive the massive algorithmic shift.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know traditional SEO is dying and AI search engines rule 2027? \ud83e\udd2f\n\n\ud83d\udca1 As AI-powered search platforms completely replace traditional web browsing in 2027, mastering LLM optimization and GEO is the only way to survive the massive algorithmic shift.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

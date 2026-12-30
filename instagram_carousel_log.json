@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
     "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
     "Why CD Scratches Don't Break Music",
     "IEEE Spectrum: Why Camera Lenses Never Get Dusty",
@@ -99,10 +98,10 @@
     "Anthropic Secretly Scanned Mac Desktops",
     "Steering LLMs Without Retraining Using Vectors",
     "South Korea's AI-Led Economic Pivot",
-    "Hidden Code Lurks Inside Claude Mac App"
+    "Hidden Code Lurks Inside Claude Mac App",
+    "Mastering LLM Optimization For AI Search"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "Neural Networks",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Self-Cleaning Camera Lenses: Physics & Piezoelectrics",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-15T11:19:20.929026+00:00"
-    },
     {
       "title": "Why Phone Screens Don't Shatter: Gorilla Glass Physics",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-30T09:39:38.014136+00:00"
+    },
+    {
+      "title": "Mastering LLM Optimization For AI Search",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-30T09:55:20.796589+00:00"
     }
   ]
 }
