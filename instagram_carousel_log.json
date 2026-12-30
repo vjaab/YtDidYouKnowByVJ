@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "How Face ID Works in Pitch Black",
     "Why Photos Travel Fast Through Air",
     "Satellite Video Call Latency Explained",
     "Why Video Calls Always Mirror You",
@@ -99,10 +98,10 @@
     "Run 4 Local AIs Simultaneously on Your Machine",
     "Why Voice Agents Master The 10-Second Pause",
     "The AI World Before ChatGPT Existed",
-    "The True Cost of AI Integration"
+    "The True Cost of AI Integration",
+    "Teach Claude By Recording Your Screen"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "How Face ID Works in Pitch Black",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-16T02:36:51.913325+00:00"
-    },
     {
       "title": "Why Photos Travel Fast Through Air",
       "news_source_url": "",
@@ -1333,6 +1323,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-30T18:47:04.941654+00:00"
+    },
+    {
+      "title": "Teach Claude By Recording Your Screen",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-30T20:54:40.860308+00:00"
     }
   ]
 }
