@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI algorithms are secretly driving customers straight to your rivals \ud83e\udd16?",
+  "headline": "Why ChatGPT Recommends Your Competitors Instead",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Secret AI Rivalry \u26a1",
+      "bubble": "Why does ChatGPT always recommend your competitors instead of you?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Hidden Footprints \ud83c\udf10",
+      "bubble": "AI models secretly scan hidden digital footprints and metadata to rank businesses.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Fix The Vector \u2699\ufe0f",
+      "bubble": "Five simple technical checks can instantly optimize your brand's vector representation!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Will you check your brand metadata today? Drop your honest take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Large language models evaluate hidden digital footprints and metadata to rank local businesses. Five simple technical checks can instantly optimize your brand's vector representation and stop AI from sending your revenue to the competition.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know AI algorithms are secretly driving customers straight to your rivals \ud83e\udd16?\n\n\ud83d\udca1 Large language models evaluate hidden digital footprints and metadata to rank local businesses. Five simple technical checks can instantly optimize your brand's vector representation and stop AI from sending your revenue to the competition.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}

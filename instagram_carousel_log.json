@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Your Phone Vibrates Differently For Every Notification",
     "Why Fast-Moving Traffic Lines Never Blur",
     "Why GPS Requires Einstein's Relativity",
     "Why Your Phone Screen Repels Fingerprints",
@@ -99,10 +98,10 @@
     "AI Remembers Your Entire Workday Instantly",
     "Wi-Fi Is Actually Invisible Glowing Light",
     "AI Assistant Leaks Neighbor Leases",
-    "Your Smartphone Screen Weighs Light Itself"
+    "Your Smartphone Screen Weighs Light Itself",
+    "Why ChatGPT Recommends Your Competitors Instead"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,22 +300,10 @@
     "smartphone screens",
     "light momentum",
     "photons",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Your Phone Vibrates Differently For Every Notification",
-      "news_source_url": "",
-      "keywords": [
-        "smartphones",
-        "haptics",
-        "technology physics",
-        "did you know"
-      ],
-      "source": "IEEE Spectrum & Apple Engineering Whitepapers",
-      "platform": "threads",
-      "timestamp": "2026-12-16T17:34:01.065209+00:00"
-    },
     {
       "title": "Why Fast-Moving Traffic Lines Never Blur",
       "news_source_url": "",
@@ -1339,6 +1326,16 @@
       "source": "Quantum Electrodynamics & Display Physics",
       "platform": "facebook",
       "timestamp": "2026-12-31T15:43:50.207190+00:00"
+    },
+    {
+      "title": "Why ChatGPT Recommends Your Competitors Instead",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-31T18:57:17.235072+00:00"
     }
   ]
 }
