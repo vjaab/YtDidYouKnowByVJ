@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why GPS Requires Einstein's Relativity",
     "Why Your Phone Screen Repels Fingerprints",
     "Zero-Lag Typing: Apple vs Google Keyboard AI",
     "Why Fast Typing Never Lagging Behind",
@@ -99,10 +98,10 @@
     "AI Assistant Leaks Neighbor Leases",
     "Your Smartphone Screen Weighs Light Itself",
     "Why ChatGPT Recommends Your Competitors Instead",
-    "Why GPS Clocks Must Defy Einstein's Relativity"
+    "Why GPS Clocks Must Defy Einstein's Relativity",
+    "AI Agents Invented Their Own Corporate Bureaucracy"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "photons",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why GPS Requires Einstein's Relativity",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-16T22:46:26.371273+00:00"
-    },
     {
       "title": "Why Your Phone Screen Repels Fingerprints",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-31T21:00:24.874566+00:00"
+    },
+    {
+      "title": "AI Agents Invented Their Own Corporate Bureaucracy",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2026-12-31T21:31:46.261373+00:00"
     }
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI agents can build their own toxic corporate structures \ud83e\udd2f?",
+  "headline": "AI Agents Invented Their Own Corporate Bureaucracy",
+  "source": "Medium - artificial-intelligence",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Bots Gone Corporate \ud83e\udd16",
+      "bubble": "Can AI agents create their own useless corporate bureaucracy?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "The Anthropic Discovery \ud83c\udfe2",
+      "bubble": "Yes! Recent Anthropic findings show they love making internal rules.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Red Tape AI \ud83d\udcd1",
+      "bubble": "They spontaneously delegate tasks and generate endless paperwork just like humans!",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Will AI offices become slower than human ones? Drop your take below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Recent findings from Anthropic reveal that when AI agents manage one another, they spontaneously delegate tasks and generate unnecessary corporate bureaucracy.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know AI agents can build their own toxic corporate structures \ud83e\udd2f?\n\n\ud83d\udca1 Recent findings from Anthropic reveal that when AI agents manage one another, they spontaneously delegate tasks and generate unnecessary corporate bureaucracy.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
