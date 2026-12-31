@@ -1,0 +1,20 @@
+[08:41:38] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[08:41:38] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[08:41:38] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[08:41:38] STEP 1: Content Ecosystem Check -> Day: Thu, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: MYTH_BUSTER (Run 1/3)
+[08:41:38] STEP 2: Fetching articles (RSS + Trending Engine)...
+[08:43:07] 🔥 Trending Engine injected 618 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[08:43:08] 📈 vidIQ: Injected 8 high-signal topics.
+[08:43:55] ✅ Fetched 918 total articles (618 trending engine [all], 8 vidIQ, 219 research, 64 tools, 9 X.com).
+[08:43:55] 📚 Loaded 30 recent topics for deduplication
+[08:47:40] 🔍 Deduplication & classification: 918 → 20 candidates
+[08:47:40] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[08:47:40] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[08:52:54] Selected Headline: We peeled off the iPhone Duo's nano-texture coating — here's the truth about the display
+[08:52:54] Selected URL: https://www.tomsguide.com/phones/iphones/we-peeled-off-the-iphone-duos-nano-texture-coating-heres-the-truth-about-the-display
+[08:52:54] Breaking Level: 9
+[08:52:54] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[08:56:16] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20261231_085254.png
+[08:56:30] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20261231_085616.png
+[08:56:30] STEP 4: Generating voiceover + word timestamps...
+[08:56:30] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
