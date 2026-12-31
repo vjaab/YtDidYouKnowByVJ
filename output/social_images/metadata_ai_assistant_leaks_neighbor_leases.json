@@ -1,0 +1,19 @@
+{
+  "topic": "AI Assistant Leaks Neighbor Leases",
+  "category": "AI News",
+  "type": "carousel",
+  "slides": 5,
+  "instagram_images": [
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_AI_Assistant_Leaks_Neighbor_Le_01_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_AI_Assistant_Leaks_Neighbor_Le_02_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_AI_Assistant_Leaks_Neighbor_Le_03_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_AI_Assistant_Leaks_Neighbor_Le_04_1080x1350.jpg",
+    "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_AI_Assistant_Leaks_Neighbor_Le_05_1080x1350.jpg"
+  ],
+  "facebook_images": [],
+  "caption": "\ud83d\udcf0 AI Assistant Leaks Neighbor Leases\n\nA property-management AI assistant exposed confidential lease data across tenants due to missing isolation in its retrieval layer. The incident reveals a critical flaw in multi-tenant RAG architectures where shared vector indexes lack mandatory tenant filtering.\n\n\ud83d\udcc5 31 Dec 2026 | Source: Medium - artificial-intelligence\n\ud83d\udd17 \n\nFollow @vijayakumarj_ai for daily AI updates!\n\n#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets\n\n\ud83d\udccc Save this cheatsheet for your toolkit! | \ud83d\udcac Drop a \ud83e\udd2f if this blew your mind!",
+  "hashtags": "#DidYouKnow #TechFacts #MindBlowingFacts #TechTrivia #ScienceFacts #EngineeringMarvels #ComputerScience #InterestingFacts #DailyFacts #TechLore #GeekFacts #DidYouKnowTech #LearnOnInstagram #STEMFacts #TechSecrets",
+  "poll_file": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/poll_ai_assistant_leaks_neighbor_leases.json",
+  "carousel_json": "/home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output/social_images/carousel_ai_assistant_leaks_neighbor_leases.json",
+  "generated_at": "2026-12-31T15:33:08.038122+00:00"
+}

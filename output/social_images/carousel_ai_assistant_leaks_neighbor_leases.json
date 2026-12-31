@@ -1,0 +1,187 @@
+{
+  "headline": "AI Assistant Leaks Neighbor Leases",
+  "summary": "A property-management AI assistant exposed confidential lease data across tenants due to missing isolation in its retrieval layer. The incident reveals a critical flaw in multi-tenant RAG architectures where shared vector indexes lack mandatory tenant filtering.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "31 Dec 2026",
+  "category": "SECURITY",
+  "topic_type": "security_incident",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "threat_hook",
+      "layout_type": "scenario_question",
+      "eyebrow": "SECURITY ALERT",
+      "title": "Your AI Assistant Leaks Neighbor Data",
+      "subtitle": "Multi-tenant RAG failure exposes private leases",
+      "body": "An AI assistant retrieved and showed another tenant's lease instantly. No auth bypass, just broken isolation.",
+      "deep_dive": "RAG query merged tenant contexts without partition checks.",
+      "key_fact": "Tenant data leaked via shared vector index.",
+      "why_it_matters": "One query exposes all tenants' sensitive docs."
+    },
+    {
+      "slide_number": 2,
+      "role": "what_happened",
+      "layout_type": "what_happened",
+      "eyebrow": "THE INCIDENT",
+      "title": "AI Assistant Returns Wrong Tenant's Lease",
+      "subtitle": "Shared vector store missing namespace filtering",
+      "body": "A property-management AI used a shared vector store. A user's query pulled chunks from another tenant's lease because namespace filtering was missing.",
+      "deep_dive": "Embedding similarity search ignored tenant_id metadata.",
+      "key_fact": "No logical isolation in retrieval layer.",
+      "why_it_matters": "Every tenant's confidential docs at risk."
+    },
+    {
+      "slide_number": 3,
+      "role": "attack_chain",
+      "layout_type": "process_flow",
+      "eyebrow": "ATTACK CHAIN",
+      "title": "How a Simple Query Exposes Neighbor Data",
+      "subtitle": "Four steps from user prompt to cross-tenant leak",
+      "body": "Retrieval skipped tenant checks, returning mixed chunks to the LLM for synthesis.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "User asks about their lease",
+          "desc": "Legitimate query enters the AI assistant."
+        },
+        {
+          "step": "2",
+          "title": "Retrieval queries shared index",
+          "desc": "No tenant_id filter applied to vector search."
+        },
+        {
+          "step": "3",
+          "title": "Top-k includes neighbor's chunks",
+          "desc": "Similarity search returns other tenants' lease text."
+        },
+        {
+          "step": "4",
+          "title": "AI synthesizes answer with leaked data",
+          "desc": "LLM generates response containing neighbor's terms."
+        }
+      ],
+      "key_fact": "Missing filter turns similarity into data breach.",
+      "why_it_matters": "Each step compounds the isolation failure."
+    },
+    {
+      "slide_number": 4,
+      "role": "vulnerable_architecture",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "VULNERABLE TOPOLOGY",
+      "title": "Shared Index Creates Cross-Tenant Path",
+      "subtitle": "Single vector store connects all tenant data",
+      "body": "User queries flow through a shared index with no tenant boundaries, allowing any query to reach any tenant's documents.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "User Query",
+            "sub": "Tenant A asks AI"
+          },
+          {
+            "name": "AI Assistant",
+            "sub": "LLM + Retrieval"
+          },
+          {
+            "name": "Shared Vector Index",
+            "sub": "No tenant partitions"
+          },
+          {
+            "name": "Tenant A Leases",
+            "sub": "Authorized docs"
+          },
+          {
+            "name": "Tenant B Leases",
+            "sub": "Unauthorized docs"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Query"
+          },
+          {
+            "label": "Retrieval (no filter)"
+          },
+          {
+            "label": "Returns A + B chunks"
+          },
+          {
+            "label": "Returns A + B chunks"
+          }
+        ]
+      },
+      "key_fact": "Shared index = single point of cross-tenant access.",
+      "why_it_matters": "Architecture assumes trust, not verification."
+    },
+    {
+      "slide_number": 5,
+      "role": "root_cause_analysis",
+      "layout_type": "common_mistake",
+      "eyebrow": "VULNERABLE VS SECURE",
+      "title": "Fix: Enforce Tenant Isolation at Retrieval",
+      "subtitle": "Compare flawed and hardened RAG designs",
+      "body": "Vulnerable design trusts shared index; secure design mandates per-tenant namespaces and query-time filters.",
+      "left_title": "Vulnerable Design",
+      "left_items": [
+        "Single vector index for all tenants",
+        "No metadata filtering on retrieval",
+        "LLM receives mixed tenant context"
+      ],
+      "right_title": "Secure Design",
+      "right_items": [
+        "Per-tenant namespaces or indexes",
+        "Mandatory tenant_id filter on every query",
+        "LLM only sees authorized tenant data"
+      ],
+      "takeaways": [
+        "Never share a vector index across tenants without enforced namespace filters.",
+        "Add tenant_id as a required filter in every retrieval call, not just in application logic.",
+        "Audit RAG pipelines for cross-tenant leakage before deploying to production."
+      ],
+      "cta": "Save this checklist and follow @vijayakumarj_ai for daily AI security insights.",
+      "key_fact": "Isolation must live in the retrieval layer, not just the app layer.",
+      "why_it_matters": "Defense-in-depth prevents single-point failures."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "security_incident",
+    "domain": "security",
+    "primary_entity": "AI Assistant Platform",
+    "content_depth": "medium",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers",
+      "security_engineers"
+    ],
+    "key_questions": [
+      "What vulnerability allowed the lease data to be exposed?",
+      "How did the AI assistant access and leak neighbor lease information?",
+      "What data isolation failures occurred in the multi-tenant architecture?",
+      "What mitigation steps should developers implement for RAG/data retrieval systems?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Security Vulnerability & Threat Analysis",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "AI Assistant Leaks Neighbor Leases Instantly",
+    "hook": "Did You Know AI chat leaks can expose private tenant data \ud83e\udd16?",
+    "headline": "RAG Assistant Document Exposure Vulnerability",
+    "fact_summary": "In just a 14-day analysis of 2,140 AI landlord conversations, 17 distinct chat traces accidentally displayed sensitive resident lease renewals to complete strangers. This security flaw highlights the hidden risks of retrieval-augmented generation in automated property management.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@ashutosh_veriprajna/rag-data-leak-affected-count-4e5ae26264ca?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "artificial intelligence",
+      "RAG security",
+      "data leak",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
