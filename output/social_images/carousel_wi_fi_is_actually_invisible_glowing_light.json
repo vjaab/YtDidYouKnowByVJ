@@ -1,0 +1,43 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know Wi-Fi is actually just invisible glowing light bouncing around your room? \ud83e\udd2f",
+  "headline": "Wi-Fi Is Actually Invisible Glowing Light",
+  "source": "Electromagnetic Spectrum Physics",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "Invisible Light Beam \ud83d\udca1",
+      "bubble": "Did you know Wi-Fi is actually just invisible glowing light?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Radio Wave Family \ud83c\udf08",
+      "bubble": "Totally true! It uses radio waves from your rainbow spectrum.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "Bouncing Signals \ud83d\udcf6",
+      "bubble": "Your router flashes this light millions of times every second.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "thinking",
+      "title": "Your Take? \ud83d\udcac",
+      "bubble": "Did you know your walls bounce your internet? Comment below!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "The Wi-Fi connecting your phone to the internet isn't magic; it is actually a form of light called radio waves, which are part of the exact same family as the light from your rainbow. Your router flashes this invisible light millions of times per second, and your device catches the reflections bouncing off your walls to stream movies instantly.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nDid You Know Wi-Fi is actually just invisible glowing light bouncing around your room? \ud83e\udd2f\n\n\ud83d\udca1 The Wi-Fi connecting your phone to the internet isn't magic; it is actually a form of light called radio waves, which are part of the exact same family as the light from your rainbow. Your router flashes this invisible light millions of times per second, and your device catches the reflections bouncing off your walls to stream movies instantly.\n\n\ud83d\udcac Did you already know this, or did this blow your mind? Drop a \ud83e\udd2f below!\n\nFollow @vijayakumarj_ai for daily mind-blowing tech & science facts!",
+  "vector": "bizarre_tech_history",
+  "characters": "auto"
+}
