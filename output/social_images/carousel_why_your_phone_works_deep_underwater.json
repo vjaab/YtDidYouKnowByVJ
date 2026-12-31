@@ -1,0 +1,132 @@
+{
+  "headline": "Why Your Phone Works Deep Underwater",
+  "summary": "Low-frequency RF signals penetrate water far better than high-frequency ones. FCC regulations reserve VLF/ELF bands for critical underwater communication, enabling niche IoT and emergency applications despite severe bandwidth limits.",
+  "source": "Federal Communications Commission (FCC) Radio Frequency Physics",
+  "source_url": "",
+  "date": "31 Dec 2026",
+  "category": "PROGRAMMING",
+  "topic_type": "programming_concept",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "problem_hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "RF PHYSICS",
+      "title": "Why Your Phone Works Underwater",
+      "subtitle": "RF physics defies intuition\u2014water isn't a total blocker.",
+      "body": "Low-frequency signals penetrate water better than high-frequency ones. FCC rules allocate these bands for critical comms.",
+      "deep_dive": "Attenuation drops exponentially as frequency decreases.",
+      "key_fact": "Lower frequency = deeper penetration.",
+      "why_it_matters": "Enables underwater IoT and emergency comms."
+    },
+    {
+      "slide_number": 2,
+      "role": "concept_mental_model",
+      "layout_type": "process_flow",
+      "eyebrow": "MENTAL MODEL",
+      "title": "The Frequency-Penetration Trade-off",
+      "subtitle": "Physics dictates: go low to go deep.",
+      "body": "Water absorbs high-frequency RF energy rapidly. Low frequencies (VLF/ELF) travel meters to kilometers underwater.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "High Frequencies",
+          "desc": "GHz signals absorbed in centimeters."
+        },
+        {
+          "step": "2",
+          "title": "Low Frequencies",
+          "desc": "kHz signals penetrate meters to kilometers."
+        },
+        {
+          "step": "3",
+          "title": "FCC Allocation",
+          "desc": "VLF/ELF reserved for submarine and critical comms."
+        }
+      ],
+      "deep_dive": "Conductivity causes attenuation; lower frequency = less loss.",
+      "key_fact": "VLF (3-30 kHz) reaches ~20m; ELF (<3 kHz) reaches kilometers.",
+      "why_it_matters": "Dictates feasible underwater data rates and range."
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_mechanics",
+      "layout_type": "input_output",
+      "eyebrow": "HOW IT WORKS",
+      "title": "Signal Propagation in Water",
+      "subtitle": "From transmitter to receiver through conductive medium.",
+      "input": "Low-frequency RF transmitter (kHz range)",
+      "processing": "EM waves propagate through water; conductivity causes attenuation but less at lower frequencies.",
+      "output": "Receiver detects signal at depth; data rate limited by low-frequency bandwidth.",
+      "deep_dive": "Seawater conductivity ~4 S/m dominates attenuation physics.",
+      "key_fact": "Bandwidth scales with frequency\u2014kHz carrier means bps data rates.",
+      "why_it_matters": "Forces simple, robust protocols for underwater links."
+    },
+    {
+      "slide_number": 4,
+      "role": "architectural_deep_dive",
+      "layout_type": "side_by_side",
+      "eyebrow": "PATTERN TRADE-OFFS",
+      "title": "Engineering Trade-offs for Underwater Comms",
+      "subtitle": "Physics imposes hard limits on data rate and range.",
+      "left_title": "Low Frequency (VLF/ELF)",
+      "left_items": [
+        "Penetrates deep (km)",
+        "Very low bandwidth (bps)",
+        "Large antennas required",
+        "FCC regulated for critical use"
+      ],
+      "right_title": "High Frequency (WiFi/Cellular)",
+      "right_items": [
+        "High bandwidth (Mbps+)",
+        "Absorbed in centimeters",
+        "Small antennas feasible",
+        "Unlicensed but useless underwater"
+      ],
+      "deep_dive": "No free lunch: physics couples range, bandwidth, and antenna size.",
+      "key_fact": "Underwater IoT uses low-rate telemetry, not streaming.",
+      "why_it_matters": "Design systems for physics, not wishful thinking."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "programming_concept",
+    "domain": "programming",
+    "primary_entity": "FCC",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "hardware_engineers",
+      "embedded_engineers"
+    ],
+    "key_questions": [
+      "What RF physics principles allow signals to penetrate water?",
+      "How do FCC regulations shape underwater communication capabilities?",
+      "What are the frequency-dependent attenuation characteristics in water?",
+      "How can developers leverage this for IoT/underwater applications?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Programming Concept & Architecture Pattern",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "Why Your Phone Works Deep Underwater",
+    "hook": "Did You Know your phone uses invisible waves that bend around obstacles like magic? \ud83c\udf0a\ud83d\udcf1\ud83e\udd2f",
+    "headline": "How Wi-Fi and Radio Waves Pass Through Walls",
+    "fact_summary": "Invisible radio waves travel through solid concrete walls just like light passes through a clear window. Because these waves move in long, sweeping ripples, they simply bend around solid objects in your house, bringing the internet straight to your device without you ever seeing a thing.",
+    "source": "Federal Communications Commission (FCC) Radio Frequency Physics",
+    "news_source_url": "",
+    "keywords": [
+      "radio waves",
+      "smartphone",
+      "physics",
+      "did you know"
+    ],
+    "vector": "everyday_tech_mysteries"
+  }
+}

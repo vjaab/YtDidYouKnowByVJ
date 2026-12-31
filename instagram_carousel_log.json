@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why elevators have mirrors inside them",
     "Why Your Phone Vibrates Differently For Every Notification",
     "Why Fast-Moving Traffic Lines Never Blur",
     "Why GPS Requires Einstein's Relativity",
@@ -99,13 +98,10 @@
     "AI Models Are Only 10% Of An Agent",
     "AI Remembers Your Entire Workday Instantly",
     "Wi-Fi Is Actually Invisible Glowing Light",
-    "AI Assistant Leaks Neighbor Leases"
+    "AI Assistant Leaks Neighbor Leases",
+    "Your Smartphone Screen Weighs Light Itself"
   ],
   "used_keywords": [
-    "did you know",
-    "did you know",
-    "did you know",
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +297,13 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
+    "smartphone screens",
+    "light momentum",
+    "photons",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why elevators have mirrors inside them",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-16T13:28:25.817787+00:00"
-    },
     {
       "title": "Why Your Phone Vibrates Differently For Every Notification",
       "news_source_url": "",
@@ -1336,6 +1326,19 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-31T15:33:09.750107+00:00"
+    },
+    {
+      "title": "Your Smartphone Screen Weighs Light Itself",
+      "news_source_url": "",
+      "keywords": [
+        "smartphone screens",
+        "light momentum",
+        "photons",
+        "did you know"
+      ],
+      "source": "Quantum Electrodynamics & Display Physics",
+      "platform": "facebook",
+      "timestamp": "2026-12-31T15:43:50.207190+00:00"
     }
   ]
 }
