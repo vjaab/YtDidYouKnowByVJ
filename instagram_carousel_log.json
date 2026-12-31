@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Fast-Moving Traffic Lines Never Blur",
     "Why GPS Requires Einstein's Relativity",
     "Why Your Phone Screen Repels Fingerprints",
     "Zero-Lag Typing: Apple vs Google Keyboard AI",
@@ -99,10 +98,10 @@
     "Wi-Fi Is Actually Invisible Glowing Light",
     "AI Assistant Leaks Neighbor Leases",
     "Your Smartphone Screen Weighs Light Itself",
-    "Why ChatGPT Recommends Your Competitors Instead"
+    "Why ChatGPT Recommends Your Competitors Instead",
+    "Why GPS Clocks Must Defy Einstein's Relativity"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "light momentum",
     "photons",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Fast-Moving Traffic Lines Never Blur",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-16T20:26:08.178110+00:00"
-    },
     {
       "title": "Why GPS Requires Einstein's Relativity",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2026-12-31T18:57:17.235072+00:00"
+    },
+    {
+      "title": "Why GPS Clocks Must Defy Einstein's Relativity",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-31T21:00:24.874566+00:00"
     }
   ]
 }
