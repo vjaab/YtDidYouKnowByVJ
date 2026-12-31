@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Video Calls Always Mirror You",
     "NVIDIA RTX: Real-Time Ray Tracing Explained",
     "Why Video Game Worlds Never Feel Empty",
     "Why elevators have mirrors inside them",
@@ -99,10 +98,10 @@
     "The True Cost of AI Integration",
     "Teach Claude By Recording Your Screen",
     "Android AsyncStorage Crumbles At 5300 Rows",
-    "AI Models Are Only 10% Of An Agent"
+    "AI Models Are Only 10% Of An Agent",
+    "AI Remembers Your Entire Workday Instantly"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "Android",
     "React Native",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Video Calls Always Mirror You",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-16T06:56:55.868336+00:00"
-    },
     {
       "title": "NVIDIA RTX: Real-Time Ray Tracing Explained",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2026-12-31T09:40:25.572815+00:00"
+    },
+    {
+      "title": "AI Remembers Your Entire Workday Instantly",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2026-12-31T09:54:18.273603+00:00"
     }
   ]
 }
