@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Satellite Video Call Latency Explained",
     "Why Video Calls Always Mirror You",
     "NVIDIA RTX: Real-Time Ray Tracing Explained",
     "Why Video Game Worlds Never Feel Empty",
@@ -99,10 +98,10 @@
     "The AI World Before ChatGPT Existed",
     "The True Cost of AI Integration",
     "Teach Claude By Recording Your Screen",
-    "Android AsyncStorage Crumbles At 5300 Rows"
+    "Android AsyncStorage Crumbles At 5300 Rows",
+    "AI Models Are Only 10% Of An Agent"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "AsyncStorage",
     "Android",
     "React Native",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Satellite Video Call Latency Explained",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-16T05:10:14.649677+00:00"
-    },
     {
       "title": "Why Video Calls Always Mirror You",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Medium - programming",
       "platform": "threads",
       "timestamp": "2026-12-30T21:37:57.585077+00:00"
+    },
+    {
+      "title": "AI Models Are Only 10% Of An Agent",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2026-12-31T09:40:25.572815+00:00"
     }
   ]
 }

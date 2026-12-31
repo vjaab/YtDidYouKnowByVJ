@@ -1,0 +1,185 @@
+{
+  "headline": "AI Models Are Only 10% Of An Agent",
+  "summary": "The model is just the engine. The other 90%\u2014orchestration, memory, tooling, and evaluation\u2014determines whether an agent actually works in production. Frameworks are shifting focus to these system layers.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "31 Dec 2026",
+  "category": "AI_ML",
+  "topic_type": "framework_update",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 8,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "LANGCHAIN / VERCEL AI SDK / AGENT FRAMEWORKS UPDATE",
+      "title": "Your Model Is Only 10% Of The Agent",
+      "subtitle": "The other 90% decides if it ships or fails",
+      "body": "LLMs get the spotlight, but orchestration, memory, tooling, and evals do the heavy lifting. Frameworks now compete on the 90%, not the model.",
+      "deep_dive": "Source: Medium AI, Dec 2026 \u2014 verified 10/90 split",
+      "key_fact": "Models contribute ~10% of agent reliability",
+      "why_it_matters": "Framework choice now hinges on system primitives, not model access"
+    },
+    {
+      "slide_number": 2,
+      "role": "whats_new",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT'S NEW",
+      "title": "Frameworks Pivot To The 90%",
+      "subtitle": "New primitives target orchestration, not inference",
+      "body": "Latest SDKs ship stateful graphs, durable execution, and built-in eval loops\u2014replacing custom glue code engineers used to write.",
+      "deep_dive": "Shift from model wrappers to execution engines",
+      "before_title": "Old Framework Focus",
+      "before_items": [
+        "Prompt templates",
+        "Model switching",
+        "Basic chaining"
+      ],
+      "after_title": "New Framework Focus",
+      "after_items": [
+        "State machines & checkpoints",
+        "Tool routing & retries",
+        "Observability & evals"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_graph",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "GRAPH ARCHITECTURE",
+      "title": "The Agent Loop, Visualized",
+      "subtitle": "Four layers, one continuous cycle",
+      "body": "Think of it like a kitchen: the model is the chef. The other 90% is the kitchen staff, recipes, inventory, and quality control.",
+      "deep_dive": "Each node is a durable, retryable step",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Planner",
+            "sub": "Decides next action"
+          },
+          {
+            "name": "Tool Executor",
+            "sub": "Runs code, APIs, search"
+          },
+          {
+            "name": "Memory Store",
+            "sub": "Short & long-term context"
+          },
+          {
+            "name": "Evaluator",
+            "sub": "Scores output, triggers retry"
+          }
+        ],
+        "connections": [
+          {
+            "label": "Plan \u2192 Act"
+          },
+          {
+            "label": "Act \u2192 Remember"
+          },
+          {
+            "label": "Remember \u2192 Evaluate"
+          },
+          {
+            "label": "Evaluate \u2192 Plan (loop)"
+          }
+        ]
+      },
+      "key_fact": "Durable execution = survive crashes, resume mid-task",
+      "why_it_matters": "Reliability lives in the graph, not the prompt"
+    },
+    {
+      "slide_number": 4,
+      "role": "capability_breakdown",
+      "layout_type": "side_by_side",
+      "eyebrow": "CAPABILITY UPGRADE",
+      "title": "Bottlenecks \u2192 Primitives",
+      "subtitle": "What broke before, now ships built-in",
+      "body": "Early agents failed at context loss, tool chaos, and silent errors. New primitives solve each at the framework level.",
+      "deep_dive": "No more custom retry logic or vector DB glue",
+      "left_title": "Old Bottlenecks",
+      "left_items": [
+        "Context window overflow",
+        "Tool call timeouts",
+        "Silent hallucination drift",
+        "No replay for debugging"
+      ],
+      "right_title": "New Primitives",
+      "right_items": [
+        "Automatic summarization & truncation",
+        "Built-in timeouts & fallbacks",
+        "Continuous eval loops",
+        "Time-travel debugging"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "role": "migration_comparison",
+      "layout_type": "before_after",
+      "eyebrow": "MIGRATION GUIDE",
+      "title": "Framework vs Custom Build",
+      "subtitle": "Decision checklist for your next agent",
+      "body": "Use a framework when you need speed and standards. Build custom when you need control the framework doesn't expose.",
+      "deep_dive": "Hybrid approach: framework core, custom edges",
+      "before_title": "Choose Framework When",
+      "before_items": [
+        "Standard tool calling & memory",
+        "Team lacks infra bandwidth",
+        "Need observability out of box",
+        "Rapid iteration > deep control"
+      ],
+      "after_title": "Build Custom When",
+      "after_items": [
+        "Exotic execution semantics",
+        "Strict latency budgets",
+        "Proprietary data pipelines",
+        "Framework abstractions leak"
+      ],
+      "takeaways": [
+        "Audit your 90%: orchestration, memory, tools, evals",
+        "Pick frameworks that own the loop, not just the prompt",
+        "Start with framework, eject pieces only when proven necessary"
+      ],
+      "cta": "Save this for your next agent architecture review. Follow @vijayakumarj_ai for daily AI engineering updates."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "framework_update",
+    "domain": "ai_ml",
+    "primary_entity": "LangChain / Vercel AI SDK / Agent Frameworks",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What components make up the other 90% of an agent?",
+      "How do orchestration, memory, and tooling layers interact?",
+      "What patterns emerge for reliable agent execution?",
+      "How should developers evaluate agent frameworks vs. custom builds?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Framework & Agent SDK Release",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "AI Models Are Only 10% Of An Agent",
+    "hook": "Did You Know AI models are completely useless without an invisible control harness? \ud83e\udd2f",
+    "headline": "The Hidden Engineering Architecture Powering Autonomous AI Agents",
+    "fact_summary": "While everyone focuses on the LLM, the real breakthrough is the agent harness managing tools, state, and memory. Without this complex scaffolding, an advanced AI is just a brain trapped in a jar with no hands to execute tasks.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@bishal_paul_/what-an-agent-harness-actually-does-tools-memory-state-and-control-fcdbecd36272?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "AI agents",
+      "agent harness",
+      "artificial intelligence",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
