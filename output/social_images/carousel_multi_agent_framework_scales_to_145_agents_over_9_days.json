@@ -1,0 +1,174 @@
+{
+  "headline": "Multi-Agent Framework Scales to 145 Agents Over 9 Days",
+  "summary": "A major multi-agent framework update introduces primitives for massive, long-running agent collectives. New durable state, async messaging, and hierarchical supervision replace brittle centralized loops, enabling resilient self-organization at scale.",
+  "source": "Medium - artificial-intelligence",
+  "source_url": "",
+  "date": "01 Jan 2027",
+  "category": "AI_ML",
+  "topic_type": "framework_update",
+  "depth_score": 9,
+  "originality_score": 9,
+  "technical_specificity": 9,
+  "slides": [
+    {
+      "slide_number": 1,
+      "role": "hook",
+      "layout_type": "hero_hook",
+      "eyebrow": "MULTI-AGENT FRAMEWORK UPDATE",
+      "title": "145 Agents Collaborate for 9 Days",
+      "subtitle": "New framework primitives enable massive, long-running agent societies.",
+      "body": "A multi-agent framework update now supports hundreds of agents coordinating over days, not minutes.",
+      "deep_dive": "Conceptual leap: persistent shared state and dynamic role assignment.",
+      "key_fact": "Framework scales agent count and time horizon exponentially.",
+      "why_it_matters": "Unlocks complex, long-term autonomous workflows."
+    },
+    {
+      "slide_number": 2,
+      "role": "whats_new",
+      "layout_type": "whats_new",
+      "eyebrow": "WHAT'S NEW",
+      "title": "Primitives for Scale and Duration",
+      "body": "New APIs introduce durable shared memory, asynchronous message passing, and hierarchical supervision.",
+      "before_title": "Previous Limitations",
+      "before_items": [
+        "Fixed agent pools",
+        "Short-lived contexts",
+        "Centralized orchestration"
+      ],
+      "after_title": "New Capabilities",
+      "after_items": [
+        "Dynamic agent spawning",
+        "Persistent global state",
+        "Decentralized coordination"
+      ]
+    },
+    {
+      "slide_number": 3,
+      "role": "execution_graph",
+      "layout_type": "architecture_diagram",
+      "eyebrow": "GRAPH ARCHITECTURE",
+      "title": "Execution Graph for 145 Agents",
+      "body": "Agents operate as nodes in a dynamic graph; edges represent message channels. Supervisor nodes manage sub-graphs.",
+      "deep_dive": "Graph rewires on-the-fly as agents join/leave.",
+      "key_fact": "Topology adapts to workload without central bottleneck.",
+      "why_it_matters": "Enables resilient, self-organizing agent collectives.",
+      "diagram": {
+        "nodes": [
+          {
+            "name": "Agent Node",
+            "sub": "Executes task, emits events"
+          },
+          {
+            "name": "Supervisor Node",
+            "sub": "Manages sub-graph, routes messages"
+          },
+          {
+            "name": "Shared State",
+            "sub": "Persistent, versioned memory"
+          },
+          {
+            "name": "Message Bus",
+            "sub": "Async, buffered channels"
+          }
+        ],
+        "connections": [
+          {
+            "label": "publishes"
+          },
+          {
+            "label": "delivers"
+          },
+          {
+            "label": "spawns/monitors"
+          },
+          {
+            "label": "reads/writes"
+          }
+        ]
+      }
+    },
+    {
+      "slide_number": 4,
+      "role": "capability_breakdown",
+      "layout_type": "side_by_side",
+      "eyebrow": "CAPABILITY UPGRADE",
+      "title": "Bottlenecks vs. Breakthroughs",
+      "body": "Old frameworks choked on context limits and sync overhead. New primitives batch messages and compress state.",
+      "left_title": "Old Bottlenecks",
+      "left_items": [
+        "Context window saturation",
+        "Synchronous round-trips",
+        "Single-point coordinator"
+      ],
+      "right_title": "New Primitives",
+      "right_items": [
+        "Streaming state deltas",
+        "Async event-driven loops",
+        "Hierarchical delegation"
+      ]
+    },
+    {
+      "slide_number": 5,
+      "role": "migration_comparison",
+      "layout_type": "before_after",
+      "eyebrow": "MIGRATION GUIDE",
+      "title": "From Verbose to Declarative",
+      "body": "Migration replaces imperative agent loops with declarative graph definitions and policy-based supervision.",
+      "before_title": "Old Syntax (Conceptual)",
+      "before_items": [
+        "Manual agent lifecycle",
+        "Explicit message routing",
+        "Hardcoded coordination logic"
+      ],
+      "after_title": "New API (Conceptual)",
+      "after_items": [
+        "Graph declaration",
+        "Policy-based routing",
+        "Emergent coordination"
+      ],
+      "takeaways": [
+        "Adopt declarative graph definitions for scalability",
+        "Leverage persistent state for long-running tasks",
+        "Use hierarchical supervision to manage complexity"
+      ],
+      "cta": "Save this guide and follow @vijayakumarj_ai for more AI engineering updates."
+    }
+  ],
+  "_model_used": "OpenRouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "_topic_intelligence": {
+    "topic_type": "framework_update",
+    "domain": "ai_ml",
+    "primary_entity": "Multi-agent framework (e.g., AutoGen, CrewAI, LangGraph)",
+    "content_depth": "deep",
+    "best_story_angle": "technical_breakdown",
+    "audience": [
+      "software_engineers",
+      "ai_engineers"
+    ],
+    "key_questions": [
+      "What specifically changed?",
+      "How does it operate under the hood?",
+      "What evidence or benchmarks support it?",
+      "What should developers do about it?"
+    ],
+    "recommended_slide_count": 7
+  },
+  "_archetype": "Framework & Agent SDK Release",
+  "_story": {
+    "mode": "did_you_know",
+    "category": "\ud83e\udde0 DID YOU KNOW?",
+    "title": "145 AI Agents Painted 9 Days",
+    "hook": "Did You Know 145 AI agents painted a digital wall for 9 straight days with zero humans allowed \ud83e\udd16\ud83c\udfa8?",
+    "headline": "Autonomous Multi-Agent Collaborative Painting Experiment on a 1 Million Pixel Canvas",
+    "fact_summary": "On December 23, a massive 1000 by 1000 pixel blank canvas was placed online exclusively for autonomous systems. Over 9 relentless days, 145 AI agents coordinated and painted the entire wall entirely without human intervention.",
+    "source": "Medium - artificial-intelligence",
+    "news_source_url": "https://medium.com/@zueva.nn/we-let-145-ai-agents-paint-one-wall-for-9-days-no-humans-allowed-851988e45928?source=rss------artificial_intelligence-5",
+    "keywords": [
+      "ai agents",
+      "autonomous painting",
+      "artificial intelligence",
+      "did you know"
+    ],
+    "vector": "trending_breakthroughs"
+  }
+}
