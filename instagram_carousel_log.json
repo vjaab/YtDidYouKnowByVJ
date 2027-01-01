@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Your Phone Camera Never Blurs Motion",
     "Why Your Phone Knows You Are Walking",
     "Why Underwater Cables Carry The Internet",
     "Why Wi-Fi Doesn't Knock Down Walls",
@@ -99,10 +98,10 @@
     "Why Smartphone Touchscreens Ignore Your Palms",
     "Cloud Infrastructure Surges 121% \u2014 AI Fueling the Fire",
     "One Hidden Sentence Hijacks Autonomous AI",
-    "AI Agents Access Your Deepest Systems Safely"
+    "AI Agents Access Your Deepest Systems Safely",
+    "Seven Core Concepts Behind ChatGPT Architecture"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Your Phone Camera Never Blurs Motion",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-17T19:17:26.132350+00:00"
-    },
     {
       "title": "Why Your Phone Knows You Are Walking",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2027-01-01T18:59:30.274742+00:00"
+    },
+    {
+      "title": "Seven Core Concepts Behind ChatGPT Architecture",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2027-01-01T21:27:04.768617+00:00"
     }
   ]
 }
