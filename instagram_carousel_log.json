@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Phone AI Learns Like a Toddler",
     "Why Your Phone Screen Never Crushes Your Food",
     "Why Your Phone Camera Never Blurs Motion",
     "Why Your Phone Knows You Are Walking",
@@ -99,10 +98,10 @@
     "AI Agents Invented Their Own Corporate Bureaucracy",
     "Multi-Agent Framework Scales to 145 Agents Over 9 Days",
     "Why Smartphone Touchscreens Ignore Your Palms",
-    "Cloud Infrastructure Surges 121% \u2014 AI Fueling the Fire"
+    "Cloud Infrastructure Surges 121% \u2014 AI Fueling the Fire",
+    "One Hidden Sentence Hijacks Autonomous AI"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Phone AI Learns Like a Toddler",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "instagram",
-      "timestamp": "2026-12-17T14:32:56.762077+00:00"
-    },
     {
       "title": "Why Your Phone Screen Never Crushes Your Food",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "threads",
       "timestamp": "2027-01-01T15:19:12.594206+00:00"
+    },
+    {
+      "title": "One Hidden Sentence Hijacks Autonomous AI",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "instagram",
+      "timestamp": "2027-01-01T15:58:13.595476+00:00"
     }
   ]
 }
