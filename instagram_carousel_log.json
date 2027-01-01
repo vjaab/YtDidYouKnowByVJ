@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Fast Typing Never Lagging Behind",
     "Phone AI Learns Like a Toddler",
     "Why Your Phone Screen Never Crushes Your Food",
     "Why Your Phone Camera Never Blurs Motion",
@@ -99,10 +98,10 @@
     "Why GPS Clocks Must Defy Einstein's Relativity",
     "AI Agents Invented Their Own Corporate Bureaucracy",
     "Multi-Agent Framework Scales to 145 Agents Over 9 Days",
-    "Why Smartphone Touchscreens Ignore Your Palms"
+    "Why Smartphone Touchscreens Ignore Your Palms",
+    "Cloud Infrastructure Surges 121% \u2014 AI Fueling the Fire"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Fast Typing Never Lagging Behind",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "threads",
-      "timestamp": "2026-12-17T13:42:10.206121+00:00"
-    },
     {
       "title": "Phone AI Learns Like a Toddler",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "facebook",
       "timestamp": "2027-01-01T10:14:18.811591+00:00"
+    },
+    {
+      "title": "Cloud Infrastructure Surges 121% \u2014 AI Fueling the Fire",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2027-01-01T15:19:12.594206+00:00"
     }
   ]
 }
