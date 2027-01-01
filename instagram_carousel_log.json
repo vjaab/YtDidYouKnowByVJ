@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Zero-Lag Typing: Apple vs Google Keyboard AI",
     "Why Fast Typing Never Lagging Behind",
     "Phone AI Learns Like a Toddler",
     "Why Your Phone Screen Never Crushes Your Food",
@@ -99,10 +98,10 @@
     "Why ChatGPT Recommends Your Competitors Instead",
     "Why GPS Clocks Must Defy Einstein's Relativity",
     "AI Agents Invented Their Own Corporate Bureaucracy",
-    "Multi-Agent Framework Scales to 145 Agents Over 9 Days"
+    "Multi-Agent Framework Scales to 145 Agents Over 9 Days",
+    "Why Smartphone Touchscreens Ignore Your Palms"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Zero-Lag Typing: Apple vs Google Keyboard AI",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-17T08:54:55.401658+00:00"
-    },
     {
       "title": "Why Fast Typing Never Lagging Behind",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2027-01-01T10:01:18.041707+00:00"
+    },
+    {
+      "title": "Why Smartphone Touchscreens Ignore Your Palms",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "facebook",
+      "timestamp": "2027-01-01T10:14:18.811591+00:00"
     }
   ]
 }
