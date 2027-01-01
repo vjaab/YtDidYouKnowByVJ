@@ -52,3 +52,25 @@
 [15:47:55] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
 [15:47:55] STEP 4: Generating voiceover + word timestamps...
 [15:47:55] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
+[20:59:27] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[20:59:27] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[20:59:27] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[20:59:27] STEP 1: Content Ecosystem Check -> Day: Sat, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: PAUSE_AND_GUESS (Run 1/3)
+[20:59:27] STEP 2: Fetching articles (RSS + Trending Engine)...
+[21:01:38] 🔥 Trending Engine injected 579 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[21:01:38] 📈 vidIQ: Injected 8 high-signal topics.
+[21:03:01] ✅ Fetched 824 total articles (579 trending engine [all], 8 vidIQ, 176 research, 52 tools, 9 X.com).
+[21:03:01] 📚 Loaded 30 recent topics for deduplication
+[21:06:42] 🔍 Deduplication & classification: 824 → 20 candidates
+[21:06:42] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[21:06:42] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[21:11:35] Selected Headline: GitHub Trending: physicsdolphin/nv-uefi-unlocker — UEFI pre-driver NVIDIA GPU unlocker
+[21:11:35] Selected URL: https://github.com/physicsdolphin/nv-uefi-unlocker
+[21:11:35] Breaking Level: 9
+[21:11:35] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[21:12:02] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20270101_211135.png
+[21:12:02] 🐙 GitHub repo detected — capturing README as evidence screenshot (MANDATORY)...
+[21:12:32] ✅ GitHub README captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_readme_20270101_211202.png
+[21:12:32] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
+[21:12:32] STEP 4: Generating voiceover + word timestamps...
+[21:12:32] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
