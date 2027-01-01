@@ -1,0 +1,20 @@
+[09:01:05] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[09:01:05] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[09:01:05] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[09:01:05] STEP 1: Content Ecosystem Check -> Day: Fri, Slot: Slot A (Discovery), Category: Facts & Trivia, Format: MASCOT_DEBATE (Run 1/3)
+[09:01:05] STEP 2: Fetching articles (RSS + Trending Engine)...
+[09:02:33] 🔥 Trending Engine injected 492 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[09:02:34] 📈 vidIQ: Injected 8 high-signal topics.
+[09:03:35] ✅ Fetched 770 total articles (492 trending engine [all], 8 vidIQ, 201 research, 60 tools, 9 X.com).
+[09:03:35] 📚 Loaded 30 recent topics for deduplication
+[09:05:49] 🔍 Deduplication & classification: 770 → 20 candidates
+[09:05:49] 🏷️ Zero-shot re-categorized top candidate: Facts & Trivia → AI & Tech Tools
+[09:05:49] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[09:09:07] Selected Headline: Five AI features hiding in your iPhone that most people never touch
+[09:09:07] Selected URL: https://www.tomsguide.com/ai/five-ai-features-hiding-in-your-iphone-that-most-people-never-touch
+[09:09:07] Breaking Level: 9
+[09:09:07] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[09:09:18] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20270101_090907.png
+[09:09:59] Evidence screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_20270101_090918.png
+[09:09:59] STEP 4: Generating voiceover + word timestamps...
+[09:09:59] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
