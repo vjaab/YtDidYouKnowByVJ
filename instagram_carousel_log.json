@@ -1,6 +1,5 @@
 {
   "used_titles": [
-    "Why Wi-Fi Doesn't Knock Down Walls",
     "How NFC Powers Invisible Chips Without Batteries",
     "German CPAs Debug ChatGPT in Audits",
     "Why Your Phone Screen Works With Gloves Off",
@@ -99,10 +98,10 @@
     "AI Agents Access Your Deepest Systems Safely",
     "Seven Core Concepts Behind ChatGPT Architecture",
     "Hidden Architecture: How ChatGPT Works Under the Hood",
-    "AI Agents Can Now Navigate The Web Entirely Alone"
+    "AI Agents Can Now Navigate The Web Entirely Alone",
+    "Amazon Toy Phone Hid Secret Text Spyware"
   ],
   "used_keywords": [
-    "did you know",
     "did you know",
     "did you know",
     "did you know",
@@ -301,19 +300,10 @@
     "did you know",
     "did you know",
     "did you know",
+    "did you know",
     "did you know"
   ],
   "history": [
-    {
-      "title": "Why Wi-Fi Doesn't Knock Down Walls",
-      "news_source_url": "",
-      "keywords": [
-        "did you know"
-      ],
-      "source": "Did You Know By VJ",
-      "platform": "facebook",
-      "timestamp": "2026-12-18T08:47:09.300027+00:00"
-    },
     {
       "title": "How NFC Powers Invisible Chips Without Batteries",
       "news_source_url": "",
@@ -1336,6 +1326,16 @@
       "source": "Did You Know By VJ",
       "platform": "instagram",
       "timestamp": "2027-01-02T11:42:39.344208+00:00"
+    },
+    {
+      "title": "Amazon Toy Phone Hid Secret Text Spyware",
+      "news_source_url": "",
+      "keywords": [
+        "did you know"
+      ],
+      "source": "Did You Know By VJ",
+      "platform": "threads",
+      "timestamp": "2027-01-02T12:36:38.395028+00:00"
     }
   ]
 }
