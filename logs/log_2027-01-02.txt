@@ -1,0 +1,22 @@
+[08:35:39] === STARTING DAILY TECH PIPELINE (DID_YOU_KNOW) | COUNTRY: GB | SOURCE: ALL ===
+[08:35:39] 🌐 Generic Tech Mode: Aggregating across ALL tech sources (tech_news, google_trends, hackernews, youtube, youtube_outliers, reddit, github, medium, huggingface_hub)
+[08:35:39] Output folder cleaned: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/output
+[08:35:39] STEP 1: Content Ecosystem Check -> Day: Sat, Slot: Slot A (Discovery), Category: Tech Gadgets & Inventions, Format: PAUSE_AND_GUESS (Run 1/3)
+[08:35:39] STEP 2: Fetching articles (RSS + Trending Engine)...
+[08:37:46] 🔥 Trending Engine injected 549 high-signal articles (active_source='all', sources=['tech_news', 'google_trends', 'hackernews', 'youtube', 'youtube_outliers', 'reddit', 'github', 'medium', 'huggingface_hub']).
+[08:37:46] 📈 vidIQ: Injected 8 high-signal topics.
+[08:39:06] ✅ Fetched 768 total articles (549 trending engine [all], 8 vidIQ, 154 research, 48 tools, 9 X.com).
+[08:39:06] 📚 Loaded 30 recent topics for deduplication
+[08:41:36] 🔍 Deduplication & classification: 768 → 20 candidates
+[08:41:36] 🏷️ Zero-shot re-categorized top candidate: Tech Gadgets & Inventions → AI & Tech Tools
+[08:41:36] STEP 3 (Attempt 1/10): Gemini Searching & Generating Script...
+[08:47:16] Selected Headline: GitHub Trending: physicsdolphin/nv-uefi-unlocker UEFI NVIDIA GPU Unlocker
+[08:47:16] Selected URL: https://github.com/physicsdolphin/nv-uefi-unlocker
+[08:47:16] Breaking Level: 9
+[08:47:16] STEP 3b: Capturing article screenshot (MANDATORY — before audio)...
+[08:47:29] ✅ Main screenshot captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/screenshot_20270102_084716.png
+[08:47:29] 🐙 GitHub repo detected — capturing README as evidence screenshot (MANDATORY)...
+[08:47:40] ✅ GitHub README captured: /home/runner/work/YtDidYouKnowByVJ/YtDidYouKnowByVJ/assets/screenshots/evidence_readme_20270102_084729.png
+[08:47:40] ℹ️ GitHub README already captured as evidence — skipping secondary screenshot
+[08:47:40] STEP 4: Generating voiceover + word timestamps...
+[08:47:40] 🎭 Selected Sequential Avatar Video: assets/video/cloud_green.mp4 (from 41 options)
