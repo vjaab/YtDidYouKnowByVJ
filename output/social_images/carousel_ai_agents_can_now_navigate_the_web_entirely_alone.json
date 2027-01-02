@@ -1,0 +1,50 @@
+{
+  "mode": "did_you_know",
+  "category": "\ud83e\udde0 DID YOU KNOW?",
+  "speaker_left": "vr",
+  "speaker_right": "vj",
+  "hook": "Did You Know AI agents are now operating terminals and writing code independently \ud83e\udd2f?",
+  "headline": "AI Agents Can Now Navigate The Web Entirely Alone",
+  "source": "Medium - machine-learning",
+  "slides": [
+    {
+      "speaker": "vr",
+      "emotion": "shocked",
+      "title": "AI Beyond Chatbots \ud83e\udd16",
+      "bubble": "Did you know AI agents now surf websites and write code alone?",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "excited",
+      "title": "Autonomous Web Surfing \ud83c\udf10",
+      "bubble": "They no longer need humans to click buttons or type commands.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "curious",
+      "title": "How They Operate \ud83d\udcbb",
+      "bubble": "They actually open terminal windows and execute complex software commands safely.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vj",
+      "emotion": "smug",
+      "title": "Real-World Engineering \u26a1",
+      "bubble": "New platforms evaluate how these digital workers handle real engineering tasks.",
+      "is_takeaway": false
+    },
+    {
+      "speaker": "vr",
+      "emotion": "excited",
+      "title": "Save This Tech Tool \ud83d\udccc",
+      "bubble": "\ud83d\udccc Tap Save so you have this in your toolkit!",
+      "is_takeaway": true
+    }
+  ],
+  "takeaway": "Modern AI agents have evolved past simple chat interfaces to actively navigate websites, interact with complex APIs, and execute terminal commands.",
+  "caption": "\ud83e\udde0 DID YOU KNOW? \ud83e\udd2f\n\nAI agents are now operating terminals and writing code independently!\n\nHere is the mind-blowing reality:\n\ud83d\udd39 AI has evolved past simple chat boxes into autonomous workers.\n\ud83d\udd39 They can actively navigate live websites and talk to complex APIs.\n\ud83d\udd39 New evaluation platforms test their real-world software engineering skills.\n\n\ud83d\udccc Tap Save so you have this in your toolkit!\n\nFollow @vijayakumarj_ai for daily visual tech breakdowns & facts!\n#DidYouKnow #AIAgents #TechTrends #ArtificialIntelligence #FutureOfWork",
+  "vector": "trending_breakthroughs",
+  "characters": "auto"
+}
